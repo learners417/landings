@@ -444,6 +444,25 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .sena::before,.sena::after{content:"";flex:1;height:1px;background:var(--linea-fuerte)}
 .sena svg{width:44px;height:44px;flex:none}
 .sena.rv{opacity:1;transform:none}
+
+
+.testis iframe{display:block;width:100%;height:100%;border:0}
+.ruta{list-style:none;margin:0;padding:0;max-width:960px}
+.ruta>li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:clamp(18px,3vw,36px);padding-bottom:clamp(30px,3.4vw,44px)}
+.ruta>li:last-child{padding-bottom:0}
+.ruta>li::before{content:"";position:absolute;left:31px;top:68px;bottom:6px;width:2px;background:var(--linea-fuerte)}
+.ruta>li:last-child::before{display:none}
+.nodo{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coihue-claro);color:var(--coihue)}
+.nodo svg{width:30px;height:30px}
+.ruta .cuando{display:block;font:800 16px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--coihue);margin-bottom:6px}
+.ruta .d3{margin-bottom:8px}
+.ruta p{font-size:19px;line-height:1.5;color:var(--tinta-2);max-width:38em}
+.tramo-corto{padding-block:clamp(40px,5vw,72px)}
+.tres{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.tres>li{display:flex;align-items:center;gap:16px;border-top:2px solid var(--coihue);padding-top:18px}
+.tres .nodo{flex:none;width:56px;height:56px}
+.tres p{font-size:20px;font-weight:700;line-height:1.3}
+@media (max-width:760px){.tres{grid-template-columns:1fr}.ruta>li{grid-template-columns:52px minmax(0,1fr)}.ruta .nodo{width:52px;height:52px}.ruta>li::before{left:25px;top:56px}}
 </style>
 </head>
 <body>
@@ -502,7 +521,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     </div>
     <div class="testis rv">
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186fb38ca5e57a3fe0b/gasti#t=0.1" data-nombre="gasti" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186bfc81f2b0f03f649/testimonio-jean-carlo#t=0.1" data-nombre="jean-carlo" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
+      <div><div class="marco"><iframe src="https://www.youtube.com/embed/XjtzlclCTqI?rel=0&amp;playsinline=1" title="Testimonio en video de un evento producido por Ailu en Bariloche" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
       <div><div class="marco"><video src="https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69b4c186fb38ca137ba3fe0a.mov#t=0.1" data-nombre="tercero" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a8c/img-5155.mov#t=0.1" data-nombre="testimonio-1" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1036afbbd33f357025e/img-5153.mov#t=0.1" data-nombre="testimonio-2" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
@@ -539,7 +558,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <figure class="foto g-e rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/69aedd54248bef80f5fc1b05/7.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
       <figure class="foto g-i rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1400/u_https://files.leadconnectorhq.com/file/6b08d44666f2f87a81f7a7d9/diseno-sin-titulo-3.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
       <figure class="foto g-g arco clip rv"><video src="https://files.leadconnectorhq.com/file/6b08d4a467b603994b7be40b/diseno-sin-titulo.mp4" data-desde="1" muted playsinline loop preload="metadata" aria-label="Tres segundos de un evento producido por Ailu en Bariloche"></video></figure>
-      <figure class="foto g-f redonda rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/6b08d4463abd658855d65560/diseno-sin-titulo-1.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
+      <figure class="foto g-f rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/6b08d4463abd658855d65560/diseno-sin-titulo-1.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
       <figure class="foto g-h rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/6b08d4466afbbd33f3574552/diseno-sin-titulo-2.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
       <figure class="foto g-j rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1400/u_https://files.leadconnectorhq.com/file/6b08d4465374a3433db4cd90/diseno-sin-titulo-1.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
   </div>
@@ -553,33 +572,31 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <h2 class="d2 balance rv">Desde que reservás hasta que se va <em>el último participante.</em></h2>
     <p class="lead rv d1x">Vos hablás conmigo. Yo coordino a cada proveedor y estoy en el evento todos los días.</p>
   </div>
-  <ol class="recorrido">
-    <li class="rv"><span class="cuando">90 días antes</span><div><h3 class="d4">Presupuesto y lugar, cerrados</h3><p>Elegimos el alojamiento para tu grupo y te entrego el presupuesto completo, con tu punto de equilibrio: cuántos lugares tenés que vender para cubrir todo.</p></div></li>
-    <li class="rv"><span class="cuando">30 días antes</span><div><h3 class="d4">Cada participante, resuelto</h3><p>El vuelo, la habitación y el menú de cada persona, con celíacos, vegetarianos y alergias. Y el cronograma final, con horarios.</p></div></li>
-    <li class="rv"><span class="cuando">El día que llegan</span><div><h3 class="d4">Del aeropuerto a la cena</h3><p>Traslados según el vuelo de cada uno, habitaciones asignadas y la primera cena servida.</p></div></li>
-    <li class="rv"><span class="cuando">Cada día</span><div><h3 class="d4">Tu sala lista antes de tu sesión</h3><p>Desayuno, almuerzo, coffee break y cena. Sala armada con sonido y pantalla. Salida de la tarde con guía habilitado, seguro y plan B por clima.</p></div></li>
-    <li class="rv"><span class="cuando">A cualquier hora</span><div><h3 class="d4">Los imprevistos son míos</h3><p>Una valija que no llegó, un vuelo demorado, alguien que necesita un médico. Me llamás a mí y lo resuelvo.</p></div></li>
-    <li class="rv"><span class="cuando">El último día</span><div><h3 class="d4">Cierre y rendición</h3><p>Traslados al aeropuerto, el pago a cada proveedor y la rendición de gastos, con cada factura.</p></div></li>
+  <ol class="ruta">
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><span class="cuando">90 días antes</span><h3 class="d3">Presupuesto y lugar, cerrados</h3><p>Elegimos el alojamiento para tu grupo y te entrego el presupuesto completo, con tu punto de equilibrio: cuántos lugares tenés que vender para cubrir todo.</p></div></li>
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6.2 7-6.2s7 2.2 7 6.2"/></svg></span><div><span class="cuando">30 días antes</span><h3 class="d3">Cada participante, resuelto</h3><p>El vuelo, la habitación y el menú de cada persona, con celíacos, vegetarianos y alergias. Y el cronograma final, con horarios.</p></div></li>
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><span class="cuando">El día que llegan</span><h3 class="d3">Del aeropuerto a la cena</h3><p>Traslados según el vuelo de cada uno, habitaciones asignadas y la primera cena servida.</p></div></li>
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span><div><span class="cuando">Cada día</span><h3 class="d3">Tu sala lista antes de tu sesión</h3><p>Desayuno, almuerzo, coffee break y cena. Sala armada con sonido y pantalla. Salida de la tarde con guía habilitado, seguro y plan B por clima.</p></div></li>
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><span class="cuando">A cualquier hora</span><h3 class="d3">Los imprevistos son míos</h3><p>Una valija que no llegó, un vuelo demorado, alguien que necesita un médico. Me llamás a mí y lo resuelvo.</p></div></li>
+    <li class="rv"><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11.5l-2.5 4 2.5 4H6"/></svg></span><div><span class="cuando">El último día</span><h3 class="d3">Cierre y rendición</h3><p>Traslados al aeropuerto, el pago a cada proveedor y la rendición de gastos, con cada factura.</p></div></li>
   </ol>
 </section>
 
-<div class="cordillera a-vino rv" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false"><path class="masa" d="M0,90 L0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66 L1440,90 Z"/><path class="cresta" pathLength="1" d="M0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66"/></svg></div>
-<section class="oscuro vino tramo-c" id="proximo">
+<section class="papel tramo-c tramo-corto" id="proximo">
   <div class="caja">
     <div class="encabezado">
-      <div class="pila"><p class="ojo rv">Y después del evento</p><h2 class="d2 balance rv">Te vas con el lanzamiento del próximo, <em>ya armado.</em></h2></div>
-      <p class="lead rv d1x">Si querés, registramos tu evento mientras sucede y con ese material armamos todo lo que necesitás para volver a venderlo.</p>
+      <div class="pila"><p class="ojo rv">Y después del evento</p><h2 class="d2 balance rv">Te vas con el próximo lanzamiento <em>ya armado.</em></h2></div>
+      <p class="lead rv d1x">Servicio adicional: registramos tu evento mientras sucede y con ese material armamos todo para volver a venderlo.</p>
     </div>
-    <ul class="lineas rv">
-      <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Foto y video de tu evento, grabados durante esos días.</li>
-      <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>El video de venta y la página de tu próximo evento.</li>
-      <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Los anuncios, listos para publicar.</li>
+    <ul class="tres rv">
+      <li><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg></span><p>Foto y video de tu evento</p></li>
+      <li><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span><p>Video de venta y página del próximo</p></li>
+      <li><span class="nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4l3 .5L15 19V5L7 9.5z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></svg></span><p>Anuncios listos para publicar</p></li>
     </ul>
-    <p class="lead rv" style="margin-top:26px">Es un servicio adicional. Lo vemos en la llamada.</p>
   </div>
 </section>
 
-<div class="cordillera sobre-vino rv" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false"><path class="masa" d="M0,90 L0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66 L1440,90 Z"/><path class="cresta" pathLength="1" d="M0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66"/></svg></div>
+<div class="cordillera sobre-papel rv" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false"><path class="masa" d="M0,90 L0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66 L1440,90 Z"/><path class="cresta" pathLength="1" d="M0,64 L120,40 L210,58 L330,20 L420,52 L520,33 L640,69 L740,43 L860,10 L960,46 L1080,27 L1190,60 L1300,36 L1440,66"/></svg></div>
 <section class="oscuro tramo-c" id="como">
   <div class="caja">
     <div class="encabezado">
