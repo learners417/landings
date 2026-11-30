@@ -218,3 +218,5 @@ todo lo que incluye la producción, un cronograma de ejemplo y las fechas 2027. 
 - `fijas/mapa-kensho-r7.html` → `ropaez.com/mapa-kensho-r7` (subcuenta de Roberto, embudo «Método Kensho») · la pizarra del negocio
   de Roberto al 30 nov 2026: números, plata, dónde se pierde la venta, campañas de fiestas, automatización, productos y pasos.
   `noindex`, sin píxel. La ruta no es obvia a propósito: tiene números y nombres de sus prospectos.
+  Paso «KENSHO · Mapa del negocio (privado)» `8d34fee3-ebd0-4081-8f12-a3a9e781b319` (clonado de la-decision-revision el 30 nov 2026);
+  panel SEO con su título y descripción, sin imagen y con la metaetiqueta `robots: noindex, nofollow`.
