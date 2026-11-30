@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KENSHO · el negocio completo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>
+/* VOICE: la pizarra de trabajo de Javo, ahora para Roberto: directa, cálida, sin adornos
+   IDEA: un tablero de corcho grande con fichas e hilos, que se recorre zona por zona
+   PICTURE: la propia pizarra: fichas de colores unidas por hilos
+   COLOUR and TYPE: paleta Paisaje (papel, tinta, oro mate) · Manrope, letra grande
+   LAYOUT: 9 zonas en grilla, menú arriba, ficha de detalle abajo a la derecha */
+:root{color-scheme:light;--nieve:#FAF8F4;--papel:#F1EBE0;--tinta:#23201D;--piedra:#5A534C;--oro:#A8875A;--lago:#2B4E68;--montana:#904932;--viento:#B48B3F;--rio:#46979E;--bosque:#294637}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:21px/1.42 Manrope,system-ui,"Segoe UI",sans-serif;color:var(--tinta);background:var(--papel);overflow:hidden;height:100vh}
+#vista{position:fixed;inset:0;cursor:grab;touch-action:none}
+#tabla{position:absolute;left:0;top:0;transform-origin:0 0}
+svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.hilo{fill:none;stroke:var(--piedra);stroke-width:2.5}
+.hilo.duda{stroke-dasharray:3 9;stroke-linecap:round}
+.hilo.luz{stroke:var(--montana);stroke-width:5}
+.rot{position:absolute;transform:translate(-50%,-50%);background:var(--papel);padding:2px 8px;border-radius:6px;font-size:18px;line-height:1.3;text-align:center;width:max-content;max-width:190px;pointer-events:none;z-index:3}
+.rot.luz{background:var(--montana);color:#F4EEE3;z-index:5}
+h1{position:absolute;left:0;top:-215px;font-size:100px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+h1 small{display:block;font-size:30px;font-weight:600;color:var(--piedra);letter-spacing:0}
+.zona{position:absolute;font-size:48px;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--oro);white-space:nowrap}
+.zona small{display:block;font-size:24px;font-weight:500;color:var(--piedra)}
+.n{position:absolute;z-index:2;background:var(--nieve);border-radius:14px;padding:16px 18px;box-shadow:0 2px 0 rgba(35,32,29,.10);border-top:7px solid var(--c);cursor:pointer;user-select:none}
+.n b{display:block;font-size:26px;line-height:1.2;margin-bottom:6px}
+.n p{color:var(--piedra);white-space:pre-line}
+.n .num{font-size:76px;font-weight:800;line-height:1;color:var(--c);margin:2px 0 8px;letter-spacing:-.02em}
+.n.duda{border:2px dashed var(--piedra);border-top:7px solid var(--c);background:var(--papel)}
+.n.reco{outline:3px solid var(--montana);outline-offset:4px}
+.n.paso{background:var(--c);color:#F4EEE3;border:0;border-radius:12px 12px 0 0}
+.n.paso b{font-size:52px;font-weight:800;line-height:1}
+.n.paso p{color:inherit;font-weight:700;font-size:22px;line-height:1.3}
+.n.paso.duda{background:var(--papel);color:var(--piedra);border:2px dashed var(--piedra);border-bottom:0}
+.n.sel{outline:4px solid var(--oro)}
+.est{display:inline-block;margin-top:9px;font-size:18px;font-weight:700}
+.est::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:2px solid currentColor}
+.v{color:var(--bosque)}.v::before{background:currentColor}
+.d{color:var(--lago)}.d::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.c{color:#8a6a2e}.c::before{border-style:dotted}
+.f{color:var(--montana)}
+.paso .est{color:inherit}
+.solo-huecos .n:not([data-e=f]){opacity:.16}
+.solo-huecos .rot,.solo-huecos .hilo{opacity:.12}
+nav{position:fixed;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:9;pointer-events:none}
+button{pointer-events:auto;font:700 16px Manrope,system-ui,sans-serif;background:var(--nieve);border:1px solid var(--oro);border-radius:10px;padding:9px 13px;min-height:40px;cursor:pointer;color:var(--tinta)}
+button[aria-pressed=true],button.on{background:var(--montana);color:#F4EEE3}
+button:focus-visible{outline:3px solid var(--lago);outline-offset:2px}
+#leyenda{position:fixed;left:10px;bottom:10px;background:var(--nieve);border-radius:10px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 18px;z-index:8;max-width:calc(100vw - 20px);font-size:16px}
+#leyenda .est{margin:0}
+#ficha{position:fixed;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));max-height:64vh;overflow:auto;background:var(--nieve);border-radius:14px;box-shadow:0 12px 34px rgba(35,32,29,.28);padding:20px;z-index:10}
+#ficha h2{font-size:23px;margin-bottom:6px}#ficha h3{font-size:17px;margin-top:14px}#ficha li{margin:6px 0 0 18px}
+#ficha button{float:right;margin-left:10px}
+[hidden]{display:none!important}
+@media(max-width:700px){#leyenda{display:none}button{font-size:15px;padding:8px 10px}.zb{display:none}}
+</style>
+</head>
+<body>
+<div id="vista"><div id="tabla"><h1>KENSHO · el negocio de Roberto<small>Situación al 30 de noviembre de 2026 · para la reunión del martes 1 de diciembre</small></h1><svg id="hilos" width="1" height="1"><defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A534C"/></marker></defs></svg></div></div>
+<nav id="menu"></nav>
+<div id="leyenda"><span class="est v">Visto en el sistema</span><span class="est d">Dato de Roberto o documento</span><span class="est c">Cálculo o propuesta</span><span class="est f">Falta o por confirmar</span><span>Ventas a precio de lista hasta tener los montos reales</span></div>
+<aside id="ficha" hidden><button id="cerrar">Cerrar</button><div></div></aside>
+<script>
+{
+const C={l:'var(--lago)',m:'var(--montana)',v:'var(--viento)',r:'var(--rio)',b:'var(--bosque)'};
+const ZONAS=[],N={},E=[];
+let zx=0,zy=0;
+function zona(id,nombre,corto,x,y,sub){zx=x;zy=y;ZONAS.push({id,nombre,corto,x,y,w:1900,h:1000,sub})}
+/* caja: id, x, y, ancho, color, título, texto, estado, etiqueta, detalle, extra */
+function n(id,x,y,w,c,t,p,e,est,det,extra={}){N[id]={id,x:zx+x,y:zy+y,w,c,t,p,e,est,det:det||[],zi:ZONAS.length-1,...extra}}
+function h(a,b,txt='',duda=false){E.push({a,b,txt,duda})}
+
+/* 1 · HOY */
+const W=1900,c3=[0,650,1300],c2=[0,975],c4=[0,485,970,1455];
+zona('hoy','1 · Hoy en una mirada','Hoy',0,0,'Octubre y noviembre de 2026');
+n('k1',c3[0],140,600,C.v,'Invertido en Meta','Octubre US$991 · Noviembre US$906','v','Visto en Meta hoy',['30 de noviembre todavía está en curso','Costo por mil: 7,58 en octubre y 7,36 en noviembre'],{num:'US$1.897'});
+n('k2',c3[1],140,600,C.l,'Sesiones agendadas','Anotadas en tu planilla. Meta cuenta 115.','d','Planilla de Roberto',['Octubre 41 · Noviembre 38','En la planilla octubre suma 42, pero las filas son 41','Meta cuenta el día en que reservan y también reservas repetidas o canceladas; tu planilla cuenta el día de la sesión. Para la plata uso tu planilla'],{num:'79'});
+n('k3',c3[2],140,600,C.m,'Llegaron a la sesión','3 de cada 10 agendas','d','Planilla de Roberto',['Octubre 15 de 41 · Noviembre 9 de 38'],{num:'24'});
+n('k4',c3[0],400,600,C.b,'Ventas','2 en octubre · 4 en noviembre.\nTodas en la llamada.','d','Planilla de Roberto',['Octubre: Eddy D. y Mónica F.','Noviembre: Omar A., Jessica D. (presencial), María José M. (empieza el 1/12) y Tatiana S. (empieza el 5/12)'],{num:'6'});
+n('k5',c3[1],400,600,C.v,'Facturación estimada','6 ventas × US$750','c','Precio de lista',['Faltan el monto real y la forma de pago de cada una (pago único, 3 × US$250 o US$600 sin KUDERT)'],{num:'US$4.500'});
+n('k6',c3[2],400,600,C.r,'Por cada dólar en pauta','Volvieron US$2,4. En noviembre, US$3,3.','c','Cálculo',['US$4.500 ÷ US$1.897','Noviembre: US$3.000 ÷ US$906'],{num:'US$2,4'});
+n('lectura',0,700,W,C.m,'La lectura','Los anuncios traen agendas a buen precio. La plata se pierde entre la agenda y la llamada: 7 de cada 10 no llegan. Cuando llegan, 1 de cada 4 compra.','c','Mi lectura',['Cierre sobre los que llegaron: 6 de 24']);
+
+/* 2 · RECORRIDO */
+const f4=[0,490,980,1470];
+zona('rec','2 · Del anuncio a la venta','Recorrido',2100,0,'Cómo llega una persona hasta KENSHO Senior');
+n('r1',f4[0],140,430,C.v,'Anuncios en Meta','Frío sugerido a mujeres 35–55 en Ecuador y Perú.\nRetargeting a quien vio y no agendó.','v','Visto hoy',['Ganador: «te ascendieron»','Desde el 27/11: US$30 frío + US$5 retargeting','Retargeting con 3 ángulos: la pregunta no es, qué sigue después del éxito, la decisión más cara']);
+n('r2',f4[1],140,430,C.r,'Página de KENSHO','Video y agenda en ropaez.com/kensho','d','Documentado');
+n('r3',f4[2],140,430,C.r,'Agenda con filtro','Pregunta qué vive y si puede invertir US$600. Sin reprogramar.','v','Calendario activo',['Entrevista de Diagnóstico: 45 min, lunes a viernes de 18 a 23','4 situaciones: ascenso, quedarse o irse, subir de nivel, explorando']);
+n('r4',f4[3],140,430,C.l,'Antes de la sesión','Guía PDF según su situación. Confirma por WhatsApp o se libera el lugar a las 12 h.','v','Flujos publicados',['Correo «Tu lugar está reservado: falta tu confirmación» (25/11)','Recordatorio 24 h antes']);
+n('r5',f4[3],430,430,C.l,'Sesión de diagnóstico','45 min con Roberto. Valorada en US$147, sin costo.','d','Documentado',['Vienes a recibir tu diagnóstico y a confirmar si KENSHO es para ti']);
+n('r6',f4[2],430,430,C.m,'Propuesta en la llamada','US$750 o 3 × US$250. Beneficio solo si decide ahí.','d','Documentado',['Beneficio: una sesión para ensayar su conversación más difícil','Pago único: suma seguimiento a los 30 días (a confirmar por Roberto)','US$600 sin KUDERT: solo ante objeción de precio']);
+n('r7',f4[1],430,430,C.b,'Entrega','6 semanas, 3 sesiones, KUDERT, reportes y WhatsApp','d','Documentado',['Origen · Claridad · Dirección']);
+n('b2',f4[3],690,430,C.l,'No llega','Mensaje sin reagenda: por reescribir','f','Pendiente');
+n('b3',f4[2],690,430,C.m,'No compra','Seguimiento a los 5 días y el libro como opción','f','Por armar',['Seguimiento a 5 días decidido el 13/10: no lo vi andando']);
+n('b4',f4[0],690,430,C.v,'Instagram: palabra LIBRO','Recibe el capítulo 1 y al día siguiente la página del libro','f','Flujo por armar',['Ver la zona 7: la escalera del libro']);
+h('r1','r2');h('r2','r3');h('r3','r4');h('r4','r5');h('r5','r6');h('r6','r7');h('r5','b2');h('r6','b3','',true);
+
+/* 3 · LA PLATA */
+zona('plata','3 · La plata','Plata',4200,0,'Inversión, ventas y lo que queda. Ventas a precio de lista.');
+n('m10',c3[0],140,600,C.l,'Octubre','Pauta US$991 · 41 sesiones\n15 llegaron · 2 ventas\nCosto por venta US$496\nFacturación est. US$1.500','c','Meta + planilla');
+n('m11',c3[1],140,600,C.b,'Noviembre','Pauta US$906 · 38 sesiones\n9 llegaron · 4 ventas\nCosto por venta US$226\nFacturación est. US$3.000','c','Meta + planilla');
+n('p1',c3[2],140,600,C.v,'Lo que queda después de la pauta','Unos US$2.600 en dos meses.\nFaltan restar PayPal, KUDERT y honorarios.','c','Cálculo',['US$4.500 − US$1.897']);
+n('p2',c3[0],440,600,C.m,'Lo que se va en ausencias','Unos US$1.320 de los US$1.897 pagaron agendas que no llegaron.','c','Cálculo',['55 de 79 no llegaron','US$1.897 × 55 ÷ 79']);
+n('p3',c3[1],440,600,C.r,'Dinero en la mesa','6 personas dijeron «sí, pero después». Hasta US$4.500 si entran.','c','Planilla de Roberto',['Lo dejan para 2027: Cristian I., Rosemberth, Roy F.','Aceptaron y no concluyeron: Gabriela T., Washington M.','Dijo fin de noviembre: Andrés M.']);
+n('p4',c3[2],440,600,C.b,'Si llegan 5 de cada 10','Con la misma pauta: unas 10 ventas cada dos meses en vez de 6.','c','Proyección',['79 agendas × 50% que llegan × 25% que compran ≈ 10','Hoy llegan 3 de cada 10']);
+n('p5',0,690,W,C.m,'Para cerrar los números','Monto real y forma de pago de las 6 ventas · Cuánto se cobró y cuánto falta en cuotas · Costo del KUDERT','f','Falta de Roberto');
+h('m10','m11');
+
+/* 4 · DÓNDE SE PIERDE */
+zona('pierde','4 · Dónde se pierde la venta','Dónde se pierde',0,1200,'Entre la agenda y la llamada');
+n('a1',c3[0],140,600,C.m,'Asistencia','Octubre 37% · Noviembre 24%\n7 de cada 10 agendas no llegan.','d','Planilla de Roberto');
+n('a2',c3[1],140,600,C.b,'Confirmar lo anticipa todo','Confirmaron por WhatsApp: llegaron 13 de 14.\nNo confirmaron: llegaron 0 de 22.','d','Tablero al 25/11');
+n('a3',c3[2],140,600,C.m,'El filtro deja pasar','23 de 56 dijeron que no pueden invertir US$600 y agendaron igual.','d','Tablero al 25/11');
+n('a4',c3[0],400,600,C.b,'Cuando llegan, compran','Cierre: octubre 13% · noviembre 44%','d','Planilla de Roberto',['Todas las compras ocurren en la llamada']);
+n('a5',c3[1],400,600,C.l,'Por qué no compraron (18)','Pospone o deja de responder 5\nRecursos 4 · Otra opción 3\nLo deja para 2027 3\nAcepta y no concluye 2\nNo le gustó el perfil 1','d','Planilla de Roberto');
+n('a6',c3[2],400,600,C.r,'Quién compra','Mujeres de edad mediana en transición. Agendan a US$15; los hombres, a US$20.','d','Meta 90 días + Roberto',['Hombres de 45 o más: 6 agendas a US$47','Necesidad que cuenta Roberto: autoestima, liderazgo y decidir']);
+n('a7',c3[0],720,600,C.v,'Perú llega más','Asistencia: Perú 40% · Ecuador 36%','d','Tablero al 25/11');
+n('a8',c3[1],720,1250,C.m,'Dos registros','La planilla de Roberto y el tablero no coinciden: el tablero tiene 34 agendas sin marcar. Conviene quedarse con uno.','f','Por decidir');
+
+/* 5 · FIESTAS */
+zona('fiestas','5 · Campañas: Navidad, Año Nuevo y enero','Fiestas',2100,1200,'Del 1/12 al 31/1 · La pregunta para Roberto: ¿qué días atiende del 20/12 al 4/1?');
+n('f0',c2[0],140,925,C.v,'Hoy','US$35 por día: US$30 frío + US$5 retargeting.\nDesde el 27/11: 9 agendas a unos US$13 (3 días, temprano).','v','Visto en Meta hoy');
+n('f1',c2[1],140,925,C.l,'Lo que pesa','4 clientes en proceso en diciembre.\nEnero es el mes de decidir el año.\nTodo queda programado antes del 18/12.','d','Datos tuyos y del equipo',['María José empieza el 1/12 y Tatiana el 5/12','El equipo de Javo vuelve el 25 de enero','En la cuenta de Roberto el costo por mil no subió en noviembre (7,58 → 7,36)']);
+n('oA',c4[0],400,445,C.r,'A · Igual todo el período','US$35 por día del 1/12 al 31/1.\nTotal ≈ US$2.170','c','Opción',['A favor: no se pierde lo aprendido','En contra: las agendas del 20/12 al 4/1 probablemente lleguen menos, y Roberto tiene que atender esas fechas']);
+n('oB',c4[1],400,445,C.b,'B · Mínimo en fiestas','Hasta el 19/12: US$35\nDel 20/12 al 4/1: US$15\nDesde el 5/1: US$35\nTotal ≈ US$1.850\nAhorra US$320','c','Recomendada',['El anuncio sigue vivo y el regreso es rápido','La agenda se abre solo los días que Roberto atiende','Con US$10 de frío Meta casi no aprende, pero no se apaga'],{reco:true});
+n('oC',c4[2],400,445,C.l,'C · Pausar el frío en fiestas','Del 20/12 al 4/1: solo retargeting a US$5.\nTotal ≈ US$1.690\nAhorra US$480','c','Si Roberto descansa',['Al volver, Meta tarda unos días en reacomodarse']);
+n('oD',c4[3],400,445,C.m,'D · Subir en enero','Todavía no: primero que suba la asistencia.','c','No recomendada',['Subir la pauta con 7 de cada 10 ausencias multiplica agendas que no llegan']);
+n('f2',c2[0],720,925,C.b,'Enero: la vuelta','5/1: anuncio de año nuevo, «decide tu 2027».\nPrimera semana: llamar a los 3 que lo dejaron para 2027.','c','Propuesta');
+n('f3',c2[1],720,925,C.v,'En fiestas, el libro','Si el libro ya se vende: retargeting con «empieza 2027 con tu decisión tomada», en 21 días.','f','Depende de PayPal');
+
+/* 6 · AUTOMATIZACIÓN */
+zona('auto','6 · Lo que corre solo y lo que sigue','Automatización',4200,1200,'Lo hecho a la izquierda; lo que sigue, en orden, a la derecha');
+const fila=i=>140+i*150;
+n('au1',c2[0],fila(0),925,C.b,'Agenda con filtro, sin reprogramar','','v','Activo');
+n('au2',c2[0],fila(1),925,C.b,'Guía PDF según su situación','','v','Publicado 19/11');
+n('au3',c2[0],fila(2),925,C.b,'Confirmación por WhatsApp y lugar liberado a las 12 h','','v','Activo');
+n('au4',c2[0],fila(3),925,C.b,'Correo «falta tu confirmación»','','v','Corregido 25/11');
+n('au5',c2[0],fila(4),925,C.b,'Público mujeres 35–55 y retargeting','','v','Desde 27/11');
+n('nx1',c2[1],fila(0),925,C.m,'1 · Avisarle a Meta quién llega y quién compra','','f','Falta la sesión de Facebook',['Eventos: «Agenda calificada», «Asistió» y «Compró» con el monto','Limpiar 2 conversiones engañosas: «Agenda confirmada» y «envia wpp»']);
+n('nx2',c2[1],fila(1),925,C.m,'2 · Libro a la venta','','f','Falta PayPal y compra de prueba');
+n('nx3',c2[1],fila(2),925,C.m,'3 · Quien no llega recibe el libro','','f','Por armar',['55 de 79 no llegaron: en vez de reagendar, el capítulo 1 y el libro']);
+n('nx4',c2[1],fila(3),925,C.m,'4 · «No por recursos»: libro o sesión de US$97','','f','Por armar');
+n('nx5',c2[1],fila(4),925,C.m,'5 · 5 de enero: reactivar a «lo dejo para 2027»','','f','Por armar');
+n('nx6',c2[1],fila(5),925,C.v,'6 · Informe automático cada lunes','','c','Lo dejo programado',['Sigue llegando durante las fiestas']);
+
+/* 7 · ESCALERA */
+zona('esc','7 · Productos y escalera','Productos',0,2500,'Precios en US$. Cada escalón, con más Roberto.');
+const base=760,p5=[0,390,780,1170,1560],paso=(id,i,alto,c,t,p,est,e,det)=>n(id,p5[i],base-alto,340,c,t,p,e,est,det,{paso:true,alto});
+paso('e0',0,300,C.v,'Sin costo','Capítulo 1 del libro. Palabra LIBRO','Flujo por armar','f',['31 páginas: la semana 1 completa']);
+paso('e27',1,380,C.r,'27','Libro «Transición»: 42 días, o 21 en modo Sprint','Falta PayPal','f',['136 páginas completables','Antes se llamaba «La decisión · KENSHO Express»']);
+paso('e17',2,440,C.r,'+17','Roberto le escribe cada mañana, los 42 días','Falta PayPal','f',['En el mismo pago que el libro','Se mide a las 100 compras']);
+paso('e97',3,520,C.l,'97','Sesión 1-1 sobre su libro. Se descuenta si entra en 7 días','Falta PayPal','f');
+paso('e750',4,620,C.b,'750','KENSHO Senior: 6 semanas, 3 sesiones, KUDERT incluido','6 vendidos en 2 meses','d',['O 3 × US$250','KUDERT valorado en US$150','US$600 sin KUDERT: solo ante objeción']);
+n('o1',c4[0],810,445,C.l,'Sesión de diagnóstico','Valorada en US$147, sin costo. La puerta de los anuncios.','d','Activa');
+n('o2',c4[1],810,445,C.b,'Presencial','Las mismas sesiones, en persona. Jessica D. compró así.','d','Planilla de Roberto');
+n('o3',c4[2],810,445,C.v,'El Viaje de Martín','El libro anterior. Se vende por WhatsApp.','d','Sigue a la venta');
+n('o4',c4[3],810,445,C.m,'Ojo con el nombre','El libro ahora es «Transición» y el presencial se llamaba TRANSITION. ¿Se confunden?','f','Por decidir');
+
+/* 8 · PÁGINAS Y PIEZAS */
+zona('piezas','8 · Páginas y piezas','Páginas',2100,2500,'Lo que ya está hecho y dónde vive');
+n('g1',c3[0],140,600,C.r,'ropaez.com/kensho','Video y agenda de la sesión','d','Documentado');
+n('g2',c3[1],140,600,C.r,'ropaez.com/preparacion','Lo que ve después de agendar','d','Documentado');
+n('g3',c3[2],140,600,C.v,'3 guías PDF','Ascenso · Quedarse o irse · Subir de nivel','v','Se envían solas');
+n('g4',c3[0],400,600,C.b,'Libro: 5 páginas en vivo','Venta, oferta de la sesión, gracias, capítulo 1 y ejercicio del día','d','En vivo desde el 20/11',['/la-decision · /la-decision-sesion · /la-decision-gracias · /la-decision-capitulo-1 · /la-decision-hoy','Con el nombre «Transición» cambian títulos y quizás direcciones']);
+n('g5',c3[1],400,600,C.b,'El libro y el capítulo 1','136 páginas completables y 31 sin costo','d','Listos');
+n('g6',c3[2],400,600,C.m,'Revisión del libro','Los 6 puntos para que Roberto apruebe, en /la-decision-revision','f','¿Llegó su respuesta?');
+n('g7',c3[0],640,600,C.m,'Videos','Video 3 editado. Faltan los crudos de 1 y 2.','f','Falta de Roberto');
+n('g8',c3[1],640,600,C.l,'Tablero de asistencia','Roberto marca; Claude mueve el pipeline y avisa a Meta.','f','34 sin marcar al 25/11');
+n('g9',c3[2],640,600,C.l,'Plan de Roberto','Documento con el libro, la escalera y los pendientes','d','Documento');
+
+/* 9 · PASOS */
+zona('pasos','9 · Próximos pasos','Próximos pasos',4200,2500,'Quién hace qué y cuándo');
+n('s1',c3[0],140,600,C.m,'Mañana, en la reunión','1. Fiestas: A, B o C\n2. Días que atiende Roberto del 20/12 al 4/1\n3. Montos reales de las 6 ventas\n4. Conectar PayPal','f','Javo y Roberto',[],{reco:true});
+n('s2',c3[1],140,600,C.l,'Esta semana · Roberto','Llamar a Andrés M.\nMarcar la asistencia cada día\nMandar los crudos de los videos 1 y 2','f','Roberto');
+n('s3',c3[2],140,600,C.b,'Esta semana · Javo y Claude','Señales a Meta y limpieza de conversiones\nFlujos del libro y compra de prueba\nMensaje para quien no llega','f','Javo y Claude');
+n('s4',c2[0],480,925,C.v,'Antes del 18/12','Anuncio de año nuevo listo · Cambios de presupuesto programados · Informe de cada lunes andando','f','Claude, con el visto bueno de Javo');
+n('s5',c2[1],480,925,C.r,'5 de enero','Vuelve la pauta completa · Llamada a los 3 de 2027','f','Roberto y Claude');
+
+/* MOTOR */
+const $=s=>document.querySelector(s),T=$('#tabla'),V=$('#vista'),S=$('#hilos'),F=$('#ficha');
+const crear=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+ZONAS.forEach(z=>{const d=crear('div','zona',z.nombre);d.style.cssText=`left:${z.x}px;top:${z.y}px`;d.append(crear('small','',z.sub));T.append(d)});
+Object.values(N).forEach(o=>{const d=crear('div','n'+(o.paso?' paso':'')+(o.e==='f'&&!o.paso?' duda':'')+(o.reco?' reco':''));d.dataset.id=o.id;d.dataset.e=o.e;d.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;--c:${o.c}`+(o.alto?`;height:${o.alto}px`:'');d.append(crear('b','',o.t));if(o.num)d.append(crear('div','num',o.num));if(o.p)d.append(crear('p','',o.p));d.append(crear('span','est '+o.e,o.est));T.append(d);o.el=d});
+const alturas=()=>ZONAS.forEach((z,i)=>{const b=Object.values(N).filter(o=>o.zi===i).map(o=>o.y+o.el.offsetHeight);z.h=Math.max(...b)-z.y+30});alturas();
+const NS='http://www.w3.org/2000/svg';
+E.forEach(e=>{e.path=document.createElementNS(NS,'path');e.path.setAttribute('class','hilo'+(e.duda?' duda':''));e.path.setAttribute('marker-end','url(#p)');S.append(e.path);if(e.txt){e.rot=crear('div','rot',e.txt);T.append(e.rot)}});
+const caja=o=>({x:o.x,y:o.y,w:o.w,h:o.el.offsetHeight,cx:o.x+o.w/2,cy:o.y+o.el.offsetHeight/2});
+function trazar(){E.forEach(e=>{const a=caja(N[e.a]),b=caja(N[e.b]);let d,mx,my;
+ const gx=Math.max(b.x-a.x-a.w,a.x-b.x-b.w),gy=Math.max(b.y-a.y-a.h,a.y-b.y-b.h);
+ if(gx>=gy){const s=b.cx>a.cx?1:-1,x1=a.cx+s*a.w/2,x2=b.cx-s*b.w/2,m=(x1+x2)/2;d=`M${x1} ${a.cy}C${m} ${a.cy} ${m} ${b.cy} ${x2} ${b.cy}`;mx=m;my=(a.cy+b.cy)/2}
+ else{const s=b.cy>a.cy?1:-1,y1=a.cy+s*a.h/2,y2=b.cy-s*b.h/2,m=(y1+y2)/2;d=`M${a.cx} ${y1}C${a.cx} ${m} ${b.cx} ${m} ${b.cx} ${y2}`;mx=(a.cx+b.cx)/2;my=m}
+ e.path.setAttribute('d',d);if(e.rot){e.rot.style.left=mx+'px';e.rot.style.top=my+'px'}})}
+
+let x=0,y=0,k=1,g=null,ultima,actual=-1;
+const pintar=()=>T.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+function encuadrar(rx,ry,rw,rh){const arriba=innerWidth<700?70:innerWidth<1200?140:80,abajo=60;k=Math.min((innerWidth-30)/rw,(innerHeight-arriba-abajo)/rh,1.3);x=(innerWidth-rw*k)/2-rx*k;y=arriba+(innerHeight-arriba-abajo-rh*k)/2-ry*k;pintar()}
+const todo=()=>{ultima=todo;actual=-1;marcar();const x1=Math.min(...ZONAS.map(z=>z.x)),y1=-210,x2=Math.max(...ZONAS.map(z=>z.x+z.w)),y2=Math.max(...ZONAS.map(z=>z.y+z.h));encuadrar(x1-20,y1,x2-x1+40,y2-y1+20)};
+const irA=i=>{const z=ZONAS[i];actual=i;ultima=()=>irA(i);marcar();const top=i===0?-215:z.y-30;encuadrar(z.x-30,top,z.w+60,z.y+z.h+10-top);try{history.replaceState(null,'','#'+z.id)}catch(e){}};
+function zoom(m,cx=innerWidth/2,cy=innerHeight/2){const q=Math.min(2.5,Math.max(.06,k*m));x=cx-(cx-x)*q/k;y=cy-(cy-y)*q/k;k=q;pintar()}
+const menu=$('#menu'),boton=(t,f,cls)=>{const b=crear('button',cls||'',t);b.onclick=()=>f(b);menu.append(b);return b};
+const botones=[];
+boton('Ver todo',todo);
+boton('‹',()=>irA(actual<=0?ZONAS.length-1:actual-1)).ariaLabel='Zona anterior';
+ZONAS.forEach((z,i)=>botones.push(boton(z.corto,()=>irA(i),'zb')));
+boton('›',()=>irA(actual>=ZONAS.length-1?0:actual+1)).ariaLabel='Zona siguiente';
+function marcar(){botones.forEach((b,i)=>b.classList.toggle('on',i===actual))}
+boton('Solo lo que falta',b=>{const on=T.classList.toggle('solo-huecos');b.setAttribute('aria-pressed',on)});
+boton('−',()=>zoom(.8)).ariaLabel='Alejar';boton('+',()=>zoom(1.25)).ariaLabel='Acercar';
+V.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+const dedos=new Map();let pinza=null;
+V.addEventListener('pointerdown',e=>{dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(dedos.size===2){const[p,q]=[...dedos.values()];pinza={d:Math.hypot(p.x-q.x,p.y-q.y),k};g=null;return}
+ const el=e.target.closest('.n');g={a:e.clientX,b:e.clientY,x,y,o:el&&N[el.dataset.id],movido:false};if(g.o){g.ox=g.o.x;g.oy=g.o.y}});
+addEventListener('pointermove',e=>{if(dedos.has(e.pointerId))dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinza&&dedos.size===2){const[p,q]=[...dedos.values()],d=Math.hypot(p.x-q.x,p.y-q.y);zoom((pinza.k*d/pinza.d)/k,(p.x+q.x)/2,(p.y+q.y)/2);return}
+ if(!g)return;const dx=e.clientX-g.a,dy=e.clientY-g.b;if(Math.hypot(dx,dy)>6)g.movido=true;if(!g.movido)return;
+ if(g.o){g.o.x=g.ox+dx/k;g.o.y=g.oy+dy/k;g.o.el.style.left=g.o.x+'px';g.o.el.style.top=g.o.y+'px';trazar()}else{x=g.x+dx;y=g.y+dy;pintar()}});
+const soltar=e=>{dedos.delete(e.pointerId);if(dedos.size<2)pinza=null;if(g&&g.o&&!g.movido)abrir(g.o);g=null};
+addEventListener('pointerup',soltar);addEventListener('pointercancel',soltar);
+function limpiar(){document.querySelectorAll('.sel,.luz').forEach(e=>e.classList.remove('sel','luz'));F.hidden=true}
+function abrir(o){limpiar();o.el.classList.add('sel');const c=F.querySelector('div');c.replaceChildren(crear('h2','',o.t+(o.num?' · '+o.num:'')),crear('span','est '+o.e,o.est));
+ const lista=(titulo,l)=>{if(!l.length)return;if(titulo)c.append(crear('h3','',titulo));const u=crear('ul');u.append(...l.map(s=>crear('li','',s)));c.append(u)};
+ lista('',[o.p,...o.det].filter(Boolean));
+ const rel=E.filter(e=>e.a===o.id||e.b===o.id);rel.forEach(e=>{e.path.classList.add('luz');e.rot&&e.rot.classList.add('luz')});
+ lista('Se conecta con',rel.map(e=>(e.a===o.id?'Hacia '+N[e.b].t:'Desde '+N[e.a].t)+(e.txt?': '+e.txt:'')));
+ F.hidden=false}
+$('#cerrar').onclick=limpiar;
+addEventListener('keydown',e=>{if(e.key==='Escape')limpiar();if(e.key==='ArrowRight')irA(actual>=ZONAS.length-1?0:actual+1);if(e.key==='ArrowLeft')irA(actual<=0?ZONAS.length-1:actual-1)});
+addEventListener('resize',()=>ultima&&ultima());
+const desdeEnlace=()=>{const i=ZONAS.findIndex(z=>'#'+z.id===location.hash);if(i>=0)irA(i);else todo()};
+document.fonts.ready.then(()=>{alturas();trazar();ultima&&ultima()});trazar();desdeEnlace();addEventListener('hashchange',desdeEnlace);
+}
+</script>
+</body>
+</html>

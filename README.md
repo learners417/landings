@@ -215,3 +215,6 @@ todo lo que incluye la producción, un cronograma de ejemplo y las fechas 2027. 
 - `fijas/arelis.html` → `/arelis` (embudo «Planes de Negocio», paso ARELIS) · el plan de 90 días de Arelis Marimón.
   Hasta el 27 nov 2026 estaba pegado entero en el bloque de GHL; desde ese día va con la línea del cargador.
   `noindex` y sin píxel. Lo que dice sale de su plan en Claude; se actualiza acá cada vez que cambia el plan.
+- `fijas/mapa-kensho-r7.html` → `ropaez.com/mapa-kensho-r7` (subcuenta de Roberto, embudo «Método Kensho») · la pizarra del negocio
+  de Roberto al 30 nov 2026: números, plata, dónde se pierde la venta, campañas de fiestas, automatización, productos y pasos.
+  `noindex`, sin píxel. La ruta no es obvia a propósito: tiene números y nombres de sus prospectos.
