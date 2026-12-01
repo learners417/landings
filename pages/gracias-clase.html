@@ -12,11 +12,16 @@
 <style>/*PAISAJE_CSS*/</style>
 <style>
 .top{justify-content:center;position:static}
-.gc{width:min(100% - 40px,620px);margin-inline:auto;min-height:70svh;display:grid;gap:40px;align-content:center;padding:32px 0 88px;text-align:center}
+.gc{width:min(100% - 40px,620px);margin-inline:auto;display:grid;gap:30px;padding:32px 0 88px;text-align:center}
 .gc h1{font-size:clamp(46px,12vw,72px)}
-.gc .paso{display:grid;gap:22px;justify-items:center;border-top:1px solid var(--hilo);padding-top:36px}
+.gc .cuando{font-size:clamp(23px,5.8vw,28px);font-weight:700;line-height:1.35}
+.gc .cuando small{display:block;margin-top:4px;font-size:clamp(19px,5vw,22px);font-weight:600;color:var(--g)}
+.gc .paso{display:grid;gap:18px;justify-items:center;border-top:1px solid var(--hilo);padding-top:30px}
+.gc .n{width:48px;height:48px;border-radius:50%;background:#1C3345;color:#E7C583;display:grid;place-items:center;font-size:24px;font-weight:800}
 .gc p{font-size:clamp(23px,5.8vw,28px);font-weight:600;line-height:1.4}
+.gc p b{font-weight:800}
 .gc .btn{width:100%;max-width:420px;min-height:66px;font-size:21px}
+.gc .caso{font-size:clamp(20px,5.2vw,24px);font-weight:600;color:var(--g)}
 </style>
 </head>
 <body class="vivo" data-pagina="gracias-clase">
@@ -25,11 +30,22 @@
 </header>
 <main class="gc">
   <h1 class="h1">Listo, ya tienes tu lugar.</h1>
+  <p class="cuando">Clase gratuita en vivo · Jueves 10 de diciembre<small>19:00 Argentina · 17:00 Ecuador, Colombia y Perú · 16:00 México</small></p>
   <div class="paso">
-    <p>Calcula tu hora real ahora:</p>
+    <span class="n">1</span>
+    <p><b>Entra a la comunidad.</b> La clase es ahí, en vivo.</p>
+    <a class="btn" href="https://tuclinicadigital.app.clientclub.net/communities/groups/sanadores-libres/home" target="_blank" rel="noopener" onclick="window.pxc&&pxc('IrComunidad')">Entrar a Sanadores Libres</a>
+  </div>
+  <div class="paso">
+    <span class="n">2</span>
+    <p>Regístrate, únete al grupo y en <b>«Eventos»</b> toca <b>«Asistir»</b> en la clase del jueves 10.</p>
+  </div>
+  <div class="paso">
+    <span class="n">3</span>
+    <p>Calcula tu hora real y trae tu número a la clase.</p>
     <a class="btn" href="/herramienta?h=plan">Calcular mi hora real</a>
   </div>
-  <p>El acceso a “Sanadores Libres” te llega por correo.</p>
+  <p class="caso">Ya tengo tu caso. Si lo elijo para analizarlo en vivo, te escribo antes de la clase.</p>
 </main>
 <script>/*PAISAJE_JS*/</script>
 </body>
