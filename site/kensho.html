@@ -163,7 +163,7 @@ img,video,iframe{max-width:100%}
 .q-no{text-align:center}
 .q-no p{color:var(--tx-2);font-size:18px;line-height:1.55;margin-bottom:14px}
 .q-no .btn{margin-top:10px}
-.q-no iframe{width:100%;border:0;border-radius:14px;background:#fff;min-height:380px}
+.q-no iframe{width:100%;border:0;border-radius:14px;background:#fff;min-height:330px}
 .q-firme{text-align:center;font-size:17px;color:var(--tx-2);line-height:1.5;margin:0 auto 18px;max-width:480px}
 .q-firme b{color:var(--ivory);font-weight:500}
 [hidden]{display:none!important}
@@ -337,7 +337,7 @@ img,video,iframe{max-width:100%}
      del contacto con esas claves (kensho_decision, kensho_plazo, kensho_inversion).
      formNo: id del formulario de GHL «KENSHO · No calificado».
      metaCalificada: evento propio a Meta, apagado hasta el visto bueno. */
-  var KS={calendario:'hM0ZZs4tDEf0DNRCL2DS',formNo:'',metaCalificada:false};
+  var KS={calendario:'hM0ZZs4tDEf0DNRCL2DS',formNo:'bNj3ptKxnhFa6rnMJgYa',metaCalificada:false};
   var pasos=[].slice.call(document.querySelectorAll('#quiz .q-paso[data-clave]'));
   var salida=document.getElementById('salida'),quiz=document.getElementById('quiz'),calendario=document.getElementById('calendario');
   var resp={},actual=0;
@@ -349,6 +349,8 @@ img,video,iframe{max-width:100%}
   }
   function consulta(){
     var p=new URLSearchParams();for(var k in resp)p.set(k,resp[k]);
+    /* la decisión va también al campo que lee el workflow de la guía (clave del formulario del calendario) */
+    if(resp.kensho_decision)p.set('botón_de_opción_1160d',resp.kensho_decision);
     new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|fbclid)/.test(k))p.set(k,v)});
     return p.toString();
   }
