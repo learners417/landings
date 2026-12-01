@@ -125,1058 +125,272 @@
 fbq('set','autoConfig',false,'1306012398373458');
 fbq('init','1306012398373458');
 fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'vsl-la-mentoria-joven'});
+fbq('track','ViewContent',{content_name:'vsl-instala-tu-clinica'});
 </script>
 
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/6756q87ti6.js" async type="module"></script>
 <style>
-/* ══════ El Ascenso · con la piel del libro Sanadores Libres ══════ */
-wistia-player[media-id='6756q87ti6']:not(:defined){display:block;padding-top:56.25%}
+:root{--papel:#F4EEE3;--claro:#FBF8F1;--tinta:#2B2724;--gris:#5A534A;--linea:#DCD2C1;--lago:#2B4E68;--noche:#1C3345;--terra:#904932;--oro:#E7C583;--oro2:#7A5F33}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#F2EEE6;--paper:#FFFDF8;--ink:#2B2723;--muted:#6F665C;--line:#E4DDD0;
---gold:#A8875A;--gline:rgba(168,135,90,.5);
---forest:#2F4642;--forest-h:#25393A;--cream:#F6F1E7;
---lake:#E3E9E6;--lakeBd:#C5D3D2;
---no:#A6402F;--noBg:#FBF2EF;--noBd:#EBCFC7;
---fd:'Fraunces',Georgia,'Times New Roman',serif;--fb:'Lora',Georgia,'Times New Roman',serif;
---e:cubic-bezier(.2,.7,.2,1);
-}
-/* GHL: fondo parejo y bandas de borde a borde, aunque meta la página en una caja */
-html,body{overflow-x:hidden;overflow-x:clip}
-.c-section,.c-row,.c-column,.c-wrapper,.hl_page-preview--content,.preview-container{background:var(--bg)!important}
-.hero,.player,.band.alt,.foot{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
-.hero{box-shadow:0 -400px 0 400px var(--bg)}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.5 Manrope,sans-serif;background:var(--papel);color:var(--tinta);overflow-x:hidden}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,7.4vw,40px);text-align:center}
+em{font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+.btn{display:block;width:100%;max-width:420px;margin:0 auto;border:0;border-radius:99px;background:var(--oro);color:var(--noche);font:800 18px Manrope,sans-serif;padding:17px;text-align:center;text-decoration:none;cursor:pointer}
+.lomo{display:flex;height:6px}.lomo i{flex:1}
 
-html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--lake)}
-img,video,iframe{max-width:100%}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
-.grain{position:fixed;inset:-120px;z-index:9;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ── primera pantalla ── */
+.hero{background:var(--noche);color:var(--claro);padding:18px 0 0;text-align:center}
+.marca{font:800 12px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+.hero h1{font-size:clamp(31px,8.6vw,52px);margin:14px 0 10px}
+.hero h1 em{color:var(--oro);display:block}
+.hero p{font-size:16px;color:#CBD8E0;max-width:520px;margin:0 auto}
+.video{position:relative;margin:18px auto 0;max-width:760px;aspect-ratio:4/5;max-height:56svh;width:100%;overflow:hidden;cursor:pointer;background:#000;border:0;display:block;padding:0}
+.video img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;animation:vivo 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes vivo{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.video:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.92))}
+.play{position:absolute;z-index:2;left:50%;bottom:62px;translate:-50% 0;width:74px;height:74px;border-radius:50%;background:var(--oro);display:grid;place-items:center}
+.play:before{content:"";border-left:22px solid var(--noche);border-block:14px solid transparent;margin-left:6px}
+.play:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--oro);animation:onda 2s ease-out infinite}
+@keyframes onda{to{transform:scale(1.65);opacity:0}}
+.video span{position:absolute;z-index:2;inset:auto 0 22px;font:700 15px Manrope;color:#fff}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video.on{aspect-ratio:16/9}.video.on:after{display:none}
+@media(min-width:700px){.video{aspect-ratio:16/9;max-height:none;border-radius:16px}.video img{object-position:50% 25%}}
 
-/* tipografía del libro */
-h1,h2,h3{font-family:var(--fd);font-weight:500;letter-spacing:-.018em;text-wrap:balance;color:var(--ink)}
-h2{font-weight:400;font-size:clamp(32px,7.6vw,48px);line-height:1.08;margin-top:14px}
-.g{color:var(--forest)}
-h1 .g,h2 .g{font-style:italic}
-.cen{text-align:center;margin-left:auto;margin-right:auto}
-.kicker{display:block;text-align:center;font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.kicker::before{content:"";display:block;width:56px;border-top:1px solid var(--gold);margin:0 auto 20px}
-.intro{margin:16px auto 0;max-width:34ch;font-size:18px;line-height:1.55;color:var(--muted);text-align:center}
-.pill,.sub,.intro,.filtro,.dosmin,.gtxt,.cupos,.foot-disc{text-wrap:balance}
+/* ── agenda ── */
+.agenda{padding:34px 0 44px}
+.agenda h2{font-size:clamp(25px,6.6vw,34px)}
+.cupos{display:table;margin:12px auto;padding:6px 16px;border:1.5px solid currentColor;border-radius:99px;color:var(--terra);font:800 14px Manrope,sans-serif;text-align:center}
+.cierre .cupos{color:var(--oro)}
+.suba{text-align:center;font-weight:700;font-size:15px;margin:-4px 0 12px}
+.cierre .suba{margin-bottom:18px}
+.sub{text-align:center;color:var(--gris);margin:8px auto 18px;max-width:480px}
+.cal{background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+.cal iframe{display:block;width:100%;height:640px;border:0}
 
-/* cabecera fija */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:120;background:rgba(242,238,230,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.tb-in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.tb-marca{font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.3;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.tb-btn{flex:none;background:var(--forest);color:var(--cream);text-decoration:none;font-family:var(--fb);font-weight:600;font-size:16px;line-height:1.2;padding:13px 18px;border-radius:12px;transition:background .25s}
-.tb-btn:hover{background:var(--forest-h)}
+/* ── testimonios ── */
+.casos{background:var(--claro);padding:52px 0}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px max(20px,calc(50% - 360px)) 10px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.t{flex:0 0 68%;max-width:250px;aspect-ratio:9/15;scroll-snap-align:center;position:relative;border:0;border-radius:18px;overflow:hidden;background:var(--lago);cursor:pointer;text-align:left}
+.t video{width:100%;height:100%;object-fit:cover;transform:scale(1.38);transform-origin:50% 68%}
+.t:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#101D28 48%)}
+.t div{position:absolute;z-index:2;inset:auto 14px 14px;color:#fff}
+.t b{display:block;font:italic 500 20px/1.2 Literata,serif}
+.t small{display:block;margin-top:6px;font:800 12px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.nota{text-align:center;font-size:13px;color:var(--gris);margin-top:8px}
 
-/* portada */
-.hero{padding:98px 0 4px;text-align:center}
-.pill{margin:0 auto;max-width:36ch;font-size:17px;line-height:1.5;color:var(--muted)}
-.hero h1{margin-top:18px;font-size:clamp(30px,8vw,58px);line-height:1.06;letter-spacing:-.022em}
-.hero h1 .w{display:inline-block}
-.js .hero h1 .w{opacity:0;transform:translateY(14px);animation:wu .65s var(--e) forwards;animation-delay:calc(var(--i,0) * 45ms)}
-@keyframes wu{to{opacity:1;transform:none}}
-.sub{margin:16px auto 0;max-width:36ch;font-size:19px;line-height:1.55;color:var(--muted)}
-.sub b{color:var(--ink);font-weight:600}
-.paso-pill,.paso{display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-align:center}
-.paso-pill::before,.paso-pill::after,.paso::before,.paso::after{content:"";flex:none;width:26px;border-top:1px solid var(--gold)}
-.hero .paso-pill{margin-top:26px}
-#agenda .paso-pill{flex-direction:column;gap:0;letter-spacing:.1em}
-#agenda .paso-pill::before{width:56px;margin:0 auto 20px}
-#agenda .paso-pill::after{display:none}
+/* ── cinco sistemas ── */
+.ruta{background:var(--noche);color:var(--claro);padding:52px 0 44px;transition:--c .6s}
+.monte{display:block;width:100%;max-width:620px;margin:14px auto 0;overflow:visible}
+.monte .base{fill:none;stroke:#ffffff2e;stroke-width:2;stroke-dasharray:3 7}
+.monte .hecho{fill:none;stroke:var(--oro);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+.hito{cursor:pointer}.hito circle{fill:var(--noche);stroke:#ffffff66;stroke-width:2;transition:.4s}
+.hito text{fill:#fff;font:800 15px Manrope;text-anchor:middle;dominant-baseline:central}
+.hito.ya circle{fill:var(--lago);stroke:var(--oro)}.hito.es circle{fill:var(--oro);r:21px}.hito.es text{fill:var(--noche)}
+.paso{display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:center;margin-top:18px;min-height:290px}
+.libro{position:relative;min-height:250px}
+.libro img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:260px;opacity:0;transform:translateY(24px) rotate(5deg);transition:.65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px #0008)}
+.libro img.es{opacity:1;transform:rotate(-3deg)}
+.txt small{font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.txt h3{font:800 26px/1.15 Manrope;margin:6px 0 10px}
+.txt p{font-size:16px;color:#D5DFE6}
+.entra{animation:entra .55s ease}@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+.barras{display:flex;gap:6px;max-width:300px;margin:14px auto 0}
+.barras button{flex:1;height:28px;border:0;background:none;cursor:pointer;position:relative}
+.barras button:before,.barras button i{content:"";position:absolute;left:0;top:12px;height:4px;border-radius:4px}
+.barras button:before{right:0;background:#ffffff30}
+.barras button i{width:0;background:var(--oro)}
+.barras .es i{animation:llena 4.2s linear forwards}.barras .ya i{width:100%}
+@keyframes llena{to{width:100%}}
 
-/* video */
-.player{padding:16px max(14px,calc(50vw - 440px)) 0}
-.wframe{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1F2526;box-shadow:0 30px 60px -36px rgba(43,39,35,.55)}
-.wframe wistia-player{display:block;width:100%;border:0}
-/* VSL vertical (9:16): entra entero en la pantalla, centrado */
-#vsl{width:100%;max-width:800px;margin:0 auto;border-radius:18px;aspect-ratio:16/9;}
+/* ── caminos y garantía ── */
+.caminos{padding:52px 0}
+.sel{display:grid;grid-template-columns:1fr 1fr;background:#E9E0D0;border-radius:99px;padding:5px;max-width:420px;margin:20px auto 16px;position:relative}
+.sel button{position:relative;z-index:1;border:0;background:none;font:800 16px Manrope;color:var(--gris);padding:12px;cursor:pointer;transition:color .3s}
+.sel button[aria-selected=true]{color:#fff}
+.sel i{position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);background:var(--lago);border-radius:99px;transition:translate .35s cubic-bezier(.4,0,.2,1)}
+.sel.b i{translate:100% 0}
+.panel{background:var(--claro);border:1px solid var(--linea);border-radius:20px;padding:22px}
+.panel strong{display:block;font:800 21px Manrope;margin-bottom:12px}
+.panel ul{list-style:none;display:grid;gap:9px}
+.panel li{padding-left:24px;position:relative}.panel li:before{content:"";position:absolute;left:3px;top:6px;width:6px;height:11px;border:solid var(--terra);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.garantia{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;background:var(--lago);color:#fff;border-radius:20px;padding:22px}
+.sello{width:94px;height:94px;border-radius:50%;border:2px dashed var(--oro);display:grid;place-content:center;text-align:center;color:var(--oro);font:800 12px/1.1 Manrope;text-transform:uppercase}
+.sello b{font-size:36px;display:block}
+.garantia p{font-size:16px}.garantia p strong{display:block;font-size:19px;margin-bottom:4px}
 
-/* bandas */
-.band{padding:76px 0}
-.band.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* ── Javo + preguntas ── */
+.javo{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.javo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.javo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.96) 62%)}
+.javo .w{position:relative;z-index:2;padding-bottom:30px}
+.javo h2{text-align:left;margin-bottom:10px}
+.cifras{display:flex;gap:30px;margin-top:18px}.cifras b{display:block;font:800 34px Manrope;color:var(--oro)}.cifras span{font-size:13px}
+.faq{padding:48px 0}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;font-weight:700;padding:17px 30px 17px 0;position:relative}
+summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:22px;color:var(--terra)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 16px;color:var(--gris)}
+.cierre{background:var(--noche);color:#fff;text-align:center;padding:52px 0 40px}
+.cierre h2{margin-bottom:22px}
+footer{font-size:12.5px;color:#9FB2BF;margin-top:28px;line-height:1.5}
+.fija{position:fixed;z-index:20;inset:auto 14px 12px;transition:translate .35s;box-shadow:0 8px 30px #0006}
+.fija:not(.ver){translate:0 150%}
+.rv{opacity:0;transform:translateY(26px);transition:.7s ease}.rv.in{opacity:1;transform:none}
+dialog{border:0;background:#000;border-radius:14px;padding:0;margin:auto;width:min(92vw,400px)}
+dialog::backdrop{background:#000c}dialog video{width:100%;max-height:82vh;display:block}
+dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;font-size:20px;cursor:pointer}
+@media(max-width:420px){.paso{grid-template-columns:36% 1fr;gap:12px}.txt h3{font-size:23px}.garantia{grid-template-columns:1fr;text-align:center}.sello{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-/* paso 2 · agenda */
-#agenda{padding-top:60px}
-.ag-t{text-align:center}
-.filtro{margin:16px auto 0;max-width:34ch;text-align:center;font-size:18px;line-height:1.55;color:var(--muted)}
-.filtro b{color:var(--ink)}
-.garmini{display:flex;gap:14px;align-items:flex-start;text-align:left;margin:28px auto 0;max-width:460px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper);font-size:17px;line-height:1.5;color:var(--ink)}
-.garmini::before{content:"";flex:none;width:30px;height:30px;margin-top:1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23A8875A' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3.5l10 4.2v7.1c0 7-5 12-10 14.2C11 26.8 6 21.8 6 14.8V7.7z'/%3E%3Cpath d='M11.6 15.8l3.2 3.2 5.8-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
-.cupos{margin:14px auto 0;max-width:460px;text-align:center;font-size:17px;line-height:1.5;color:var(--muted);padding:14px 4px;border-bottom:1px solid var(--line)}
-.cupos b{color:var(--ink);font-weight:600}
-#elige{margin-top:30px}
-.dosmin{margin:8px auto 0;max-width:34ch;text-align:center;font-size:16px;line-height:1.5;color:var(--muted)}
-.cal{margin-top:20px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.cal iframe{display:block;min-height:760px}
-.vertest{margin-top:18px;text-align:center}
-.vertest a{display:inline-block;padding:10px 4px;font-size:17px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
-#agenda .wa{margin-top:18px;text-align:center;font-size:17px;color:var(--muted)}
-.wa-link{background:none;border:0;padding:10px 4px;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;cursor:pointer}
-
-/* método */
-.metfoto{margin:30px auto 0;max-width:600px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
-.metfoto img{width:100%;height:auto;display:block}
-.sinlist{list-style:none;margin:28px auto 0;max-width:32ch;display:grid;gap:12px}
-.sinlist li{display:flex;align-items:flex-start;gap:12px;font-size:18px;line-height:1.45;color:var(--ink)}
-.sinlist li::before{content:"";width:20px;height:20px;flex:none;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F4642' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
-#sistemas .intro{margin-top:30px}
-
-/* ruta de 90 días */
-.ruta{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:28px auto 6px;max-width:600px;position:relative}
-.ruta::before{content:"";position:absolute;left:10%;right:10%;top:21px;border-top:1px solid var(--gold)}
-.ruta li{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center}
-.ruta .rd{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:20px;color:var(--gold)}
-.ruta b{font-family:var(--fb);font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);white-space:nowrap}
-.ruta i{font-size:16px;line-height:1.2;color:var(--muted);white-space:nowrap}
-@media(max-width:560px){
- .ruta{margin-top:24px}
- .ruta li{display:grid;grid-template-rows:20px 20px 42px 20px 20px;row-gap:4px;justify-items:center;align-items:center}
- .ruta .rd{grid-row:3}
- .ruta b{grid-row:4}.ruta i{grid-row:5}
- .ruta li:nth-child(even) b{grid-row:1}.ruta li:nth-child(even) i{grid-row:2}
- .ruta{grid-template-columns:repeat(5,minmax(0,1fr))}.ruta li{grid-template-rows:20px 20px 42px auto auto;grid-template-columns:minmax(0,1fr)}
- .ruta li:last-child b,.ruta li:last-child i{justify-self:end;text-align:right}
- .ruta::before{top:69px}
-}
-
-/* los 5 sistemas */
-.sis{list-style:none;display:grid;gap:14px;margin-top:30px}
-.sis li{display:block}
-.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 20px 20px;transition:transform .45s var(--e),box-shadow .45s var(--e)}
-.card:hover{transform:translateY(-2px);box-shadow:0 24px 44px -32px rgba(43,39,35,.45)}
-.top{display:flex;align-items:center;gap:16px}
-.ico{flex:none;width:60px;height:60px;border-radius:18px;background:var(--lake);display:flex;align-items:center;justify-content:center}
-.ico svg{width:30px;height:30px;fill:none;stroke:var(--forest);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.snum{font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.card h3{margin-top:4px;font-size:clamp(23px,6.2vw,27px);line-height:1.15}
-.canje{margin-top:18px;display:grid;gap:10px}
-.canje p{border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.45}
-.canje span{display:block;margin-bottom:4px;font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase}
-.canje .hoy{background:var(--noBg);border:1px solid var(--noBd);color:var(--muted)}
-.canje .hoy span{color:var(--no)}
-.canje .hoy s{text-decoration-color:var(--no);text-decoration-thickness:1px}
-.canje .luego{background:var(--lake);border:1px solid var(--lakeBd);color:var(--ink)}
-.canje .luego span{color:var(--forest)}
-.cuenta{margin-top:12px;padding:16px 14px;border:1px solid var(--gline);border-radius:14px;text-align:center;font-family:var(--fd);font-size:19px;line-height:1.3}
-.cuenta span{display:block;white-space:nowrap}
-.cuenta i{font-style:normal;color:var(--gold);margin:0 6px}
-.cuenta b{font-weight:500}
-.cuenta .tot{display:block;margin-top:6px;font-size:28px;font-weight:500;font-style:italic;letter-spacing:-.01em}
-
-/* garantía: una página del libro, con el paisaje arriba y el sello */
-.band.alt.gband{background:transparent;border:0;padding:76px 0}
-.gar{position:relative;text-align:center;background:var(--paper);border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:0 34px 64px -38px rgba(43,39,35,.55),0 1px 0 rgba(43,39,35,.05)}
-.gar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(43,39,35,.04);z-index:2}
-.gart{position:relative;aspect-ratio:356/142;max-height:256px;overflow:hidden}
-.gart svg{position:absolute;inset:0;width:100%;height:100%;display:block;--cielo:#FFFDF8}
-.gar-in{position:relative;padding:0 22px 32px}
-.sello{position:relative;z-index:3;width:168px;height:168px;margin:-84px auto 0}
-.sello svg{width:100%;height:100%;overflow:visible}
-.s1{fill:var(--paper);stroke:var(--gold);stroke-width:1}
-.s2{fill:var(--bg);stroke:var(--gline);stroke-width:1}
-.sello text{font-family:var(--fd);font-weight:600;font-size:11.5px;letter-spacing:.06em;fill:var(--gold)}
-.s3{fill:none;stroke:var(--forest);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.srot{transform-box:view-box;transform-origin:60px 60px;animation:srot 40s linear infinite}
-@keyframes srot{to{transform:rotate(360deg)}}
-.gk{margin-top:18px;font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.gar h2{margin-top:10px;font-size:clamp(32px,8.4vw,46px)}
-.gtxt{margin:16px auto 0;max-width:30ch;font-size:19px;line-height:1.55;color:var(--muted)}
-.gpts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:26px auto 0;max-width:460px;border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
-.gpts li{padding:16px 6px 14px}
-.gpts li+li{border-left:1px solid var(--line)}
-.gpts b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(32px,8.6vw,40px);line-height:1;color:var(--gold);font-variant-numeric:lining-nums}
-.gpts span{display:block;margin-top:8px;font-size:16px;line-height:1.3;color:var(--muted)}
-.pacto{margin:24px auto 0;max-width:500px;text-align:left;border:1px solid var(--gold);border-radius:12px;padding:8px 22px;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--gline)}
-.pt{padding:16px 0}
-.pt+.pt{border-top:1px solid var(--line)}
-.pk{font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.pt p:not(.pk){margin-top:6px;font-size:18px;line-height:1.5;color:var(--ink)}
-.gfirma{margin-top:24px;font-family:var(--fd);font-style:italic;font-weight:400;font-size:24px;line-height:1.25;color:var(--forest)}
-.porque{margin-top:44px}
-.porque h3{font-size:clamp(25px,6.6vw,30px);line-height:1.15;text-align:center}
-.raz{display:grid;grid-template-columns:38px 1fr;gap:14px;margin-top:20px}
-.rn{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;color:var(--gold)}
-.raz p{font-size:18px;line-height:1.6;color:var(--muted)}
-.firma{display:flex;align-items:center;gap:14px;margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
-.foto{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid var(--gold);background:var(--lake)}
-.fn{font-family:var(--fd);font-weight:500;font-size:22px;line-height:1.2}
-.fr{font-size:16px;line-height:1.35;color:var(--muted)}
-.fa{margin-top:2px;font-size:16px;line-height:1.35;color:var(--ink)}
-.fa i{font-family:var(--fd);font-weight:500}
-.tapa-mini{margin-left:auto;flex:none;width:58px;height:auto;border-radius:1px 3px 3px 1px;box-shadow:6px 8px 16px -8px rgba(43,39,35,.5)}
-
-/* botones */
-.cta-in{margin-top:34px;text-align:center}
-.btn{display:block;max-width:460px;margin:0 auto;text-align:center;background:var(--forest);color:var(--cream);text-decoration:none;font-family:var(--fb);font-weight:600;font-size:clamp(17px,4.7vw,20px);line-height:1.3;padding:19px 16px 17px;border-radius:14px;transition:transform .25s var(--e),box-shadow .25s,background .25s}
-.btn:hover{background:var(--forest-h);transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(47,70,66,.7)}
-.btn small{display:block;margin-top:5px;font-family:var(--fb);font-weight:400;font-style:italic;font-size:16px;color:rgba(246,241,231,.8)}
-.bt{display:inline}
-.fl{display:inline-block;vertical-align:-3px;margin-left:8px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--e)}
-.btn:hover .fl{transform:translateX(4px)}
-.btn:focus-visible,.tb-btn:focus-visible,.tcard:focus-visible,.wa-link:focus-visible,.vertest a:focus-visible,.bplay:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* testimonios */
-#testimonios{scroll-margin-top:84px}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}
-.tcard{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#2B2723;cursor:pointer;aspect-ratio:9/16;transition:border-color .3s}
-.tcard:hover{border-color:var(--gold)}
-.tcard video,.tcard img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.tcard img.yth{position:absolute;left:50%;top:50%;width:auto;height:134%;max-width:none;transform:translate(-50%,-50%)}
-.tcard .play,.bplay{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,253,248,.95);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--e)}
-.tcard .play::after,.bplay::after{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--forest)}
-.tcard:hover .play{transform:scale(1.08)}
-@media(min-width:760px){.tgrid{gap:14px}.tcard{border-radius:16px}.tcard .play{width:56px;height:56px;margin:-28px 0 0 -28px}.tcard .play::after{border-width:9px 0 9px 15px;margin-left:4px}}
-@media(min-width:760px){#testimonios .wrap{max-width:940px}.tgrid{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:1100px){#testimonios .wrap{max-width:1100px}.tgrid{grid-template-columns:repeat(6,1fr)}}
-.tstack{display:flex;flex-direction:column;gap:14px;margin:30px auto 0;max-width:540px}
-.tstack img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;background:var(--paper)}
-.lb{position:fixed;inset:0;z-index:180;background:rgba(30,27,24,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;overflow:auto}
-.lb.on{display:flex}
-.lb img{max-width:100%;max-height:92vh;border-radius:12px}
-.tv{position:fixed;inset:0;z-index:190;background:rgba(30,27,24,.95);display:none;align-items:center;justify-content:center;padding:16px}
-.tv.on{display:flex}
-.tv video{max-width:100%;max-height:88vh;aspect-ratio:9/16;border-radius:14px;background:#000}
-.tvyt{display:none;width:min(100%,calc(88vh*9/16));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
-.tvyt iframe{width:100%;height:100%;border:0;display:block}
-@media (orientation:landscape){.tvyt{width:min(100%,calc(88vh*16/9));aspect-ratio:16/9}}
-.tv-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:400 30px/1 var(--fd);cursor:pointer}
-
-/* eventos y rodajes en la Patagonia */
-.gal-band{overflow:hidden}
-.bstage{position:relative;margin:30px auto 26px;max-width:300px}
-.bstage video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#2B2723;display:block}
-.bplay{border:0;cursor:pointer;width:64px;height:64px;margin:-32px 0 0 -32px}
-.bplay::after{border-width:10px 0 10px 17px;margin-left:5px}
-.bplay[hidden]{display:none}
-.gal-row{overflow:hidden;margin-top:12px;width:100vw;margin-left:calc(50% - 50vw)}
-.gal-track{display:flex;gap:12px;width:max-content;animation:gal 60s linear infinite}
-.gal-row.der .gal-track{animation-direction:reverse;animation-duration:70s}
-.gal-track img{height:170px;width:auto;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;flex:none;background:var(--bg)}
-@keyframes gal{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(min-width:760px){.gal-track img{height:230px}}
-
-/* pie */
-.foot{padding:44px 0 104px;text-align:center;border-top:1px solid var(--line)}
-.foot-brand{font-family:var(--fd);font-weight:500;font-size:21px;color:var(--ink)}
-.foot-links{margin-top:4px;font-size:16px;color:var(--muted)}
-.foot-links a{display:inline-block;padding:12px 6px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.foot-disc{max-width:48ch;margin:10px auto 0;font-size:16px;line-height:1.65;color:var(--muted)}
-
-/* el video, vendido: qué hay adentro y cuánto dura */
-.vsell{margin:16px auto 0;max-width:430px}
-.vs-t{font-family:var(--fd);font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);text-align:center}
-.vsell .sinlist{margin:12px 0 0;max-width:none;gap:9px;text-align:left}
-.vsell .sinlist li{font-size:18px;line-height:1.4}
-.hero .vsell + * {margin-top:0}
-@media(max-width:640px){.vsell{margin-top:12px}.vs-t{font-size:21px}.vsell .sinlist{gap:7px}.vsell .sinlist li{font-size:17px}}
-
-/* fin de año: «todavía estás a tiempo», debajo del video y antes del último botón */
-.cierre{display:flex;flex-direction:column;align-items:center;gap:5px;width:fit-content;max-width:100%;margin:26px auto 0;padding:13px 24px 14px;border:1px solid var(--gline);border-radius:14px;background:var(--paper);text-align:center}
-.cierre .ck{font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.cierre .cd{font-family:var(--fd);font-style:italic;font-weight:400;font-size:21px;line-height:1.25;color:var(--ink);text-wrap:balance}
-.cta-in .cierre{margin:0 auto 22px}
-@media(max-width:640px){.cierre{padding:11px 18px 12px}.cierre .ck{letter-spacing:.1em}.cierre .cd{font-size:19px}}
-
-/* barra fija (apagada) */
-.barra{display:none!important}
-
-/* whatsapp: botón flotante y las 5 preguntas (la 4 es el filtro de inversión, igual que el formulario del calendario) */
-.fab-wa{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:101;width:58px;height:58px;border-radius:50%;border:0;background:var(--forest);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -12px rgba(43,39,35,.6);cursor:pointer;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s var(--e),transform .35s var(--e),background .25s}
-.fab-wa:hover{background:var(--forest-h)}
-.fab-wa.on{opacity:1;transform:none;pointer-events:auto}
-.fab-wa svg{width:28px;height:28px;fill:var(--cream)}
-.ws{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
-.ws[hidden]{display:none}
-.ws-bg{position:absolute;inset:0;background:rgba(43,39,35,.55)}
-.ws-card{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:sube .45s var(--e)}
-@keyframes sube{from{transform:translateY(40px);opacity:0}}
-.ws-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 28px/1 var(--fd);cursor:pointer}
-.ws-head{display:flex;gap:12px;align-items:center;padding-right:52px}
-.ws-head img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid var(--gold)}
-.ws-n{font-family:var(--fd);font-weight:500;font-size:20px;line-height:1.2}
-.ws-s{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--muted)}
-.ws-s span{width:8px;height:8px;border-radius:50%;background:#3F7A5A}
-.ws-card h3{margin-top:16px;font-size:25px;line-height:1.2}
-.ws-bar{margin-top:16px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.ws-bar i{display:block;height:100%;width:25%;background:var(--forest);transition:width .45s var(--e)}
-.q{display:none;border:0;margin-top:20px;min-width:0}
-.q.on{display:block;animation:sube .35s var(--e)}
-.q legend{font-family:var(--fd);font-weight:500;font-size:21px;line-height:1.3;margin-bottom:14px;padding:0;color:var(--ink)}
-.q legend span{display:block;margin-bottom:4px;font-family:var(--fd);font-weight:600;font-size:16px;letter-spacing:.16em;color:var(--gold)}
-.q input[type=text],.q textarea{width:100%;font:400 17px/1.4 var(--fb);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);outline:none}
-.q input[type=text]:focus,.q textarea:focus{border-color:var(--forest);background:#fff}
-.op{display:flex;flex-wrap:wrap;gap:8px}
-.op.col{flex-direction:column}
-.op label{position:relative;cursor:pointer}
-.op input{position:absolute;opacity:0;pointer-events:none}
-.op b{display:block;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:500;font-size:17px;line-height:1.3;transition:background .2s,color .2s,border-color .2s}
-.op label:hover b{border-color:var(--gold)}
-.op input:checked+b{background:var(--forest);border-color:var(--forest);color:var(--cream)}
-.op input:focus-visible+b{outline:2px solid var(--gold);outline-offset:2px}
-.q.err .op b,.q.err input[type=text]{border-color:var(--no)}
-.duda{display:block;margin-top:18px;font-weight:600;font-size:16px}
-.duda em{font-weight:400;color:var(--muted)}
-.duda textarea{margin-top:8px;resize:vertical}
-.q-fuera{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#F4EEE3;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--fb);font-size:17px;line-height:1.45;color:var(--ink)}
-.q-fuera b{display:block;font-weight:700;margin-bottom:4px}
-.q legend .q-ctx{display:block;margin-bottom:10px;font-family:var(--fb);font-style:normal;font-weight:400;font-size:17px;line-height:1.45;letter-spacing:0;color:var(--ink)}
-.ws-nav{display:flex;gap:10px;margin-top:22px}
-.ws-back{padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:600 17px var(--fb);cursor:pointer}
-.ws-back[hidden]{display:none}
-.ws-go{flex:1;padding:15px;border:0;border-radius:12px;background:var(--forest);color:var(--cream);font:600 18px var(--fb);cursor:pointer;transition:background .25s}
-.ws-go:hover{background:var(--forest-h)}
-
-/* aparición suave */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--e),transform .8s var(--e)}
-.js .rv.in{opacity:1;transform:none}
-
-@media(min-width:760px){
- .band{padding:104px 0}
- #agenda{padding-top:72px}
- .card{padding:30px 30px 26px}
- .ico{width:72px;height:72px;border-radius:20px}.ico svg{width:36px;height:36px}
- .gar-in{padding:0 48px 44px}
- .ws{align-items:center}.ws-card{border-radius:24px;padding:28px}
-}
-/* computadora: título en tres líneas para que el video entre en la primera pantalla */
-@media(min-width:900px){
- .hero{padding-top:94px}
- .hero .wrap{max-width:1000px}
- .pill{max-width:none}
- .hero h1{max-width:16em;margin-left:auto;margin-right:auto;font-size:clamp(40px,4.1vw,54px)}
- .sub{max-width:52ch}
- .hero .paso-pill{margin-top:22px}
-}
-/* celular: el video asoma completo en la primera pantalla */
-@media(max-width:640px){
- .topbar .tb-in{padding:9px 14px}
- .tb-marca{font-size:16px;letter-spacing:.16em}
- .tb-btn{font-size:16px;padding:12px 15px}
- .hero{padding-top:84px}
- .pill{font-size:16px;max-width:34ch}
- .hero h1{margin-top:14px;font-size:clamp(28px,7.9vw,34px)}
- .sub{margin-top:12px;font-size:17px;line-height:1.5}
- .hero .paso-pill{margin-top:18px}
- .player{padding-top:14px}
-}
-@media(max-width:400px){#agenda .paso-pill{letter-spacing:.06em}}
-@media(max-width:380px){.ico{width:54px;height:54px;border-radius:16px}.ico svg{width:27px;height:27px}.top{gap:13px}.paso-pill::before,.paso-pill::after,.paso::before,.paso::after{width:18px}}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .js .rv{opacity:1;transform:none;transition:none}
- .js .hero h1 .w{opacity:1;transform:none;animation:none}
- .srot,.gal-track,.ws-card,.q.on{animation:none}
- .gal-row{overflow-x:auto}
- .btn,.card,.fab-wa{transition:none}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   PIEL UNIFICADA · la misma de libros.tuclinica.digital
-   Papel cálido, tinta, oro mate solo en líneas, versalitas y numerales.
-   Cormorant Garamond para los títulos, Manrope para leer. Nada por debajo de 16 px.
-   ══════════════════════════════════════════════════════════════ */
-:root{
---bg:#F4EEE3;--paper:#FBF8F1;--papel3:#EDE5D6;--ink:#2B2724;--muted:#5A534A;--line:#DCD2C1;
---oro:#A8875A;--gold:#7A5F33;--gline:rgba(168,135,90,.55);
---forest:#2B2724;--forest-h:#1E1B19;--cream:#FBF8F1;--verde:#2F5638;--verde-h:#264730;
---lake:#EDE5D6;--lakeBd:#DCD2C1;
---no:#9C3626;--noBg:#F8EEE9;--noBd:#E7D0C6;
---fd:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
---fb:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
---anillo:inset 0 0 0 1px rgba(168,135,90,.55),0 18px 34px -20px rgba(43,39,36,.7);
-}
-html{color-scheme:light}
-body{font-family:var(--fb);font-weight:500;font-size:19px;line-height:1.6;text-rendering:optimizeLegibility}
-::selection{background:#E7D6B4}
-h1,h2,h3{font-family:var(--fd);font-weight:500;letter-spacing:-.01em}
-h1 .g,h2 .g,h3 .g,.g{color:var(--gold)}
-b,strong{font-weight:700}
-
-/* versalitas: todas las etiquetas en Manrope, como en los libros */
-.kicker,.kick,.paso-pill,.paso,.gk,.snum,.pk,.canje span,.cierre .ck,.lk,.libro .lk,.q legend span,.pasos,.vfin .fk{font-family:var(--fb)!important;font-weight:700!important;letter-spacing:.18em;color:var(--gold)}
-.kicker::before,.paso-pill::before,.paso-pill::after,.paso::before,.paso::after{border-top-color:var(--oro)!important}
-
-/* títulos: la Cormorant es más fina, va más grande */
-h2{font-size:clamp(38px,9.4vw,60px);line-height:1.04;font-weight:500}
-.hero h1{font-size:clamp(34px,9.2vw,64px);line-height:1.02}
-.s-head h1{font-size:clamp(42px,11.5vw,68px);line-height:.98}
-.card h3,.conf h2{font-weight:600}
-.card h3{font-size:clamp(27px,7vw,33px);line-height:1.08}
-.prep h3,.porque h3{font-size:clamp(30px,7.6vw,38px);font-weight:600}
-.libro h3{font-size:27px;font-weight:600}
-.fn,.foot-brand,.ws-n{font-family:var(--fd);font-weight:600;font-size:25px}
-.gfirma{font-family:var(--fd);font-weight:500;font-size:30px;color:var(--gold)}
-.cierre .cd{font-family:var(--fd);font-weight:500;font-size:25px}
-.cuenta{font-family:var(--fd);font-size:23px}
-.cuenta .tot{font-size:34px;font-weight:600;color:var(--gold)}
-.gpts b,.rd,.lista .n,.rn,.ruta .rd{font-family:var(--fd)!important;font-weight:600;font-variant-numeric:lining-nums;color:var(--gold)}
-.gpts b{font-size:clamp(40px,10vw,50px)}
-.sello text{font-family:var(--fb);font-weight:700;font-size:11.5px;letter-spacing:.1em}
-.s3{stroke:var(--ink)}
-
-/* textos */
-.pill,.sub,.intro,.filtro,.dosmin,.gtxt,.lead,.raz p,.repro p,.foot-disc,.fr,.cn,.hnota{color:var(--muted)}
-.sub,.gtxt{font-size:20px}
-.intro,.filtro,.lead{font-size:19px}
-
-/* botones: píldora de tinta con filo de oro, como en las páginas de los libros */
-.btn,.tb-btn,.ws-go{background:var(--ink)!important;color:var(--cream)!important;border-radius:999px!important;box-shadow:var(--anillo);font-family:var(--fb)!important;font-weight:700!important;letter-spacing:.01em}
-.btn{padding:19px 16px 17px}
-.btn:hover,.tb-btn:hover,.ws-go:hover{background:var(--forest-h)!important;box-shadow:inset 0 0 0 1px rgba(168,135,90,.85),0 24px 40px -22px rgba(43,39,36,.75)}
-.btn small{font-family:var(--fb);font-style:normal;font-weight:500;color:#D9CBB0}
-.tb-btn{padding:12px 20px}
-.bsec,.wa-r,.ws-back{border-radius:999px!important;font-family:var(--fb)!important;font-weight:700!important;border-color:var(--ink)!important}
-.tb-marca{font-family:var(--fd)!important;font-weight:600;font-size:21px!important;letter-spacing:.2em;color:var(--ink)!important;line-height:1.05}
-.tb-marca b{font-weight:600}
-/* WhatsApp: el verde de la marca, no el de la app */
-.bwa,.barra a,.fab-wa{background:var(--verde)!important;color:var(--cream)!important;border-radius:999px!important;font-family:var(--fb)!important;font-weight:700!important;box-shadow:inset 0 0 0 1px rgba(168,135,90,.45),0 18px 34px -20px rgba(47,86,56,.7)}
-.bwa:hover,.barra a:hover,.fab-wa:hover{background:var(--verde-h)!important}
-.bwa svg,.barra svg,.fab-wa svg{fill:var(--cream)!important}
-.op input:checked+b{background:var(--ink);border-color:var(--ink)}
-.q input[type=text],.q textarea{font-family:var(--fb)}
-
-/* tarjetas e iconos */
-.card,.lista li,.libro,.firma,.cierre,.cal,.garmini{border-color:var(--line)}
-.ico{background:transparent;border:1px solid var(--oro)}
-.ico svg{stroke:var(--ink);stroke-width:1.6}
-.canje .luego{background:var(--paper);border-color:var(--line)}
-.canje .luego span{color:var(--verde)}
-.okb{border-color:var(--line)}
-.okb .okc{background:var(--verde)}
-.foto{border-color:var(--oro)}
-.pbar i.ok{background:var(--ink)}
-.pbar i.now{background:linear-gradient(90deg,var(--ink) 50%,var(--line) 50%);background-size:200% 100%;background-position:100% 0}
-.vbar i{background:#F1E3C6}
-.tcard .play::after,.bplay::after,.pausa::after{border-color:transparent transparent transparent var(--ink)}
-.checks li::before{filter:hue-rotate(40deg) saturate(.8)}
-
-/* ── tres formas de hacerlo ── */
-.planes{display:grid;gap:22px;margin-top:40px}
-@media(min-width:860px){.planes{grid-template-columns:1fr 1fr;align-items:stretch}#opciones .wrap{max-width:1040px}}
-@media(min-width:860px){.planes.tres{grid-template-columns:repeat(3,1fr)}#opciones .wrap{max-width:1180px}}
-@media(min-width:860px) and (max-width:1099px){.planes.tres .plan{padding:28px 20px 24px}.planes.tres .plan li{font-size:17px}}
-#opciones .cupos{margin-top:30px;max-width:520px;padding:16px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.plan{position:relative;display:flex;flex-direction:column;padding:30px 24px 26px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 0 rgba(43,39,36,.04),0 28px 60px -36px rgba(43,39,36,.42);text-align:left}
-.plan.fuerte{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 28px 60px -36px rgba(43,39,36,.5)}
-.plan .cinta{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--ink);color:#F1E3C6;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
-.plan .nom{font-family:var(--fd);font-size:clamp(38px,9vw,46px);font-weight:600;line-height:1}
-.plan .que{margin-top:8px;font-family:var(--fd);font-style:italic;font-size:clamp(25px,6vw,29px);line-height:1.15;color:var(--gold)}
-.plan ul{list-style:none;margin:22px 0 22px;padding:0;display:grid;gap:13px;align-content:start;flex:1}
-.plan li{position:relative;padding-left:34px;font-size:18px;line-height:1.45}
-.plan li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F1' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
-.plan .para{padding-top:16px;border-top:1px solid var(--line);font-size:17px;line-height:1.5;color:var(--muted)}
-.plan .para b{color:var(--ink)}
-.opc-nota{margin:22px auto 0;max-width:36ch;text-align:center;font-size:17px;line-height:1.5;color:var(--muted);text-wrap:balance}
-
-/* el estante: los 8 libros */
-.estante{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:18px auto 0;max-width:400px;align-items:end}
-.estante img{width:100%;height:auto;border-radius:1px 3px 3px 1px;box-shadow:4px 6px 12px -6px rgba(0,0,0,.55)}
-h1,h2,h3,.plan .nom,.cuenta,.gpts b{font-variant-numeric:lining-nums}
-.tb-marca small{display:block;font-family:var(--fb);font-size:16px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-top:2px;text-transform:none}
-/* marca en una línea */.tb-marca{white-space:nowrap}
-@media (max-width:520px){ .tb-marca{font-size:19px!important;letter-spacing:.14em} .tb-marca small{display:none} }
-@media (max-width:400px){ .topbar .tb-in{gap:10px;padding:9px 12px} .tb-marca{font-size:17px!important;letter-spacing:.1em} .tb-btn{padding:11px 14px!important} }
-.estante-t{margin-top:10px;text-align:center;font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.04em}
-
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 auto 12px}
-.foot-nav a{padding:8px 2px;font-family:var(--fb);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
-.foot-nav a:hover{text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:5px}
-/* celular (aprobado el 7 nov): arriba la línea, el Paso 1 y el video entero; el título y la bajada, debajo del video.
-   La computadora no cambia: .portada solo actúa en el celular. */
-@media(max-width:640px){
- .portada{display:flex;flex-direction:column;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:84px 20px 0;box-shadow:0 -400px 0 400px var(--bg);text-align:center}
- .portada .hero,.portada .hero .wrap{display:contents}
- .portada .pill{order:1}
- .portada .hero .paso-pill{order:2;margin-top:16px}
- .portada .player{order:3;padding-top:12px}
- .portada .hero h1{order:4;margin-top:26px}
- .portada .sub{order:5}
- #vsl{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 300px);max-height:calc(100svh - 300px)}
-}
-/* «Toca para escucharlo»: cubre el video mientras corre sin sonido (solo aparece en el celular).
-   La invitación va arriba del video (17 nov, decidido por Javo): al pie quedaba fuera de la primera pantalla */
-.vsl-son{position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;display:flex;align-items:flex-start;justify-content:center;margin:0;padding:7% 6px 0;border:0;background:transparent;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-.vsl-son[hidden]{display:none}
-.vsl-son span{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;padding:13px 17px 13px 14px;border-radius:999px;border:1px solid var(--gline);background:var(--paper);color:var(--ink);font-family:var(--fb);font-weight:700;font-size:18px;line-height:1.25;text-align:center;box-shadow:0 12px 28px -14px rgba(20,24,24,.55)}
-.vsl-son svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.vsl-son:focus-visible span{outline:2px solid var(--gold);outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.vsl-son span{animation:sonar 2.6s var(--e) infinite}}
-/* GHL suma 40 px arriba (sección, fila y columna): en el celular se quitan, así el video entra entero en la primera pantalla */
-@media(max-width:640px){.c-section:has(.portada),.c-row:has(.portada),.c-column:has(.portada){padding-top:0!important}}
-@supports not selector(:has(*)){@media(max-width:640px){.portada{margin-top:-40px}}}
-@keyframes sonar{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-/* 9 nov: en el celular, la promesa arriba del video; en todas las pantallas, «Elegir mi horario» apenas termina el video */
-.promesa{display:none}
-.tras-video{max-width:500px;margin:0 auto;padding:26px 20px 4px}
-@media(max-width:640px){
- .portada .promesa{display:block;order:2;margin:14px auto 0;max-width:20ch;font-family:var(--fd);font-weight:500;font-size:clamp(27px,7.6vw,33px);line-height:1.14;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
- .portada .promesa .g{font-style:italic}
- .portada .hero .paso-pill{order:3}
- .portada .player{order:4}
- .portada .tras-video{order:5;width:100%;padding:20px 0 0}
- .portada .hero h1{order:6}
- .portada .sub{order:7}
- #vsl{max-width:min(100%,calc((100vh - 300px) * 16 / 9));max-width:min(100%,calc((100svh - 300px) * 16 / 9));aspect-ratio:16/9;}
-}
-/* ═══ PAISAJE VIVO (16 nov 2026): la piel de la home ═══
-   Manrope para lo que se mira, Literata para lo que se lee, Cormorant solo en la firma.
-   Botones redondos del azul del lago, tarjetas claras y redondas, letra normal (sin versalitas). */
-:root{--fd:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--fb:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--lectura:Literata,Georgia,serif;
-  --forest:#2B4E68;--forest-h:#213D52;--tarjeta:#FBF8F2;--banda:#EBE3D5;--bg:#F4EEE3}
-.grain{display:none!important}
-h1,h2,h3{font-family:var(--fd)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.06!important;font-style:normal}
-h1 .g,h2 .g,h3 .g,.portada .promesa .g,.cuenta .tot{font-style:normal!important;color:inherit!important}
-.kicker,.paso-pill,.paso,.snum,.canje span,.gk,.pk,.cierre .ck,.plan .cinta,.pasos,.vfin .fk,.libro .lk,.lk,.ck{font-family:var(--fd)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-style:normal!important}
-.kicker,.gk,.pk,.cierre .ck,.libro .lk,.lk{color:#7A5F33!important;font-size:17px!important}
-.ruta .rd,.gpts b,.rn,.fn,.lista .n,.foot-brand,.ws-n,.q legend,.vs-t,.cuenta,.plan .nom{font-family:var(--fd)!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.02em!important}
-.cierre .cd,.plan .que{font-family:var(--fd)!important;font-style:normal!important;font-weight:800!important}
-.gfirma{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important}
-.btn,.tb-btn,.ws-go,.fab-wa{border-radius:999px!important;box-shadow:none!important;font-family:var(--fd)!important;font-weight:700!important}
-.btn,.tb-btn,.ws-go{background:#2B4E68!important}
-.btn:hover,.tb-btn:hover,.ws-go:hover{background:#213D52!important}
-.tb-marca,.marca{display:inline-flex!important;align-items:center;gap:12px;font-family:var(--fd)!important;font-weight:800!important;letter-spacing:-.025em!important;text-transform:none!important;font-size:19px!important;color:#2B2724!important}
-.lomos{display:inline-flex;gap:3px;height:24px;flex:none}
-.lomos i{width:6px;border-radius:2px;background:var(--c)}
-.lomos i:nth-child(1){--c:#2B4E68}.lomos i:nth-child(2){--c:#904932}.lomos i:nth-child(3){--c:#B48B3F}.lomos i:nth-child(4){--c:#46979E}.lomos i:nth-child(5){--c:#294637}
-.sello text{font-family:var(--fd)!important;font-weight:800!important}
-/* en el celular, Manrope ocupa más que Cormorant: los títulos bajan un poco para que el video y el botón sigan arriba */
-@media (max-width:599px){.portada .promesa{font-size:25px!important;line-height:1.16!important}h1{font-size:30px!important}h2{font-size:30px!important}}
-/* en el celular la cabecera lleva los cinco lomos y el botón: el nombre aparece desde 460 px */
-@media (max-width:459px){.tb-marca .tm-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-
-/* lo que se lee, en Literata */
-.sub,.filtro,.dosmin,.intro,.para,.gtxt,.fr,.fa,.pacto .pt p:not(.pk),.porque p,.foot-disc{font-family:var(--lectura)!important}
-.canje .hoy,.canje .luego{font-family:var(--lectura)!important}
-/* las tarjetas: claras y redondas */
-.card,.plan,.tcard,.cupos,.cierre,.pacto .pt{border-radius:24px!important}
-.card,.plan{background:var(--tarjeta)!important}
-
-/* ═══ AGENDA EN FRÍO · v2 (16 nov 2026, noche): el nivel de la home, todo lleva al calendario ═══
-   Portada: el video dentro de un celular sobre el lago · la llamada en tres líneas · «¿No me crees? Mira» ·
-   hoy / en 90 días que se tacha y se tilda · los cinco sistemas con la app real · o te enseño o te lo instalo ·
-   la garantía · por qué hago esto (noche del lago) · preguntas. Clases propias (af-), sin tocar las de antes. */
-:root{--af-papel:#F4EEE3;--af-tarjeta:#FBF8F2;--af-banda:#EBE3D5;--af-tinta:#2B2724;--af-piedra:#5A534C;
-  --af-lago:#2B4E68;--af-lago2:#213D52;--af-noche:#1C3346;--af-hilo:#A8875A;--af-oro:#7A5F33;--af-rojo:#9C3626;--af-verde:#2F5638;
-  --af-linea:rgba(43,39,36,.14);--af-f:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--af-l:Literata,Georgia,serif;--af-e:cubic-bezier(.2,.7,.2,1)}
-.af-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
-.af-in{width:min(100% - 40px,1180px);margin-inline:auto}
-.af-sec{padding:76px 0}
-.af-sec h2.af-h2{max-width:18ch;margin:0 auto;font-size:clamp(32px,8vw,58px)!important;line-height:1.04!important;letter-spacing:-.04em!important;text-wrap:balance}
-.af-lead{max-width:36ch;margin:16px auto 0;text-align:center;font:400 19px/1.55 var(--af-l);color:var(--af-piedra);text-wrap:balance}
-
-/* 1 · portada: para quién, la promesa y la garantía; el video, dentro del celular, sobre el lago */
-.af-hero{padding:92px 20px 0;text-align:center}
-.af-para{max-width:34ch;margin:0 auto;font:600 16px/1.45 var(--af-f);color:var(--af-piedra);text-wrap:balance}
-.af-hero h1.af-h1{max-width:16ch;margin:14px auto 0;font-size:clamp(30px,8.2vw,62px)!important;line-height:1.04!important;letter-spacing:-.042em!important;color:var(--af-tinta);text-wrap:balance}
-.gar-h{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:18px auto 0;padding:10px 18px 10px 14px;border:1px solid rgba(47,86,56,.32);border-radius:16px;background:var(--af-tarjeta);text-align:left;font:600 19px/1.3 var(--af-f);color:var(--af-tinta)}
-.gar-h svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--af-verde);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gar-h b{font-weight:800;color:var(--af-verde)}
-.af-video{position:relative;padding:24px 20px 40px;text-align:center}
-.af-video::before{content:"";position:absolute;left:0;right:0;bottom:0;top:42%;background:var(--af-lago)}
-.af-video>*{position:relative}
-.af-cel{width:min(92vw,800px);margin:14px auto 0;padding:9px;border-radius:30px;background:#23201D;box-shadow:inset 0 0 0 2px #3A3530,0 44px 70px -40px rgba(20,30,40,.7)}
-.af-cel #vsl{position:relative;border-radius:21px;overflow:hidden;background:#1F2526}
-/* 19 nov: mientras llega el reproductor, se ve nítido el primer cuadro del video (antes, una mancha borrosa).
-   El reproductor queda encima y lo tapa al cargar; el video no cambia. */
-.af-cel .vsl-tapa{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.af-cel wistia-player{position:relative;z-index:1;display:block;width:100%;border:0}
-.af-video .btn{background:#F4EEE3!important;color:#2B2724!important;margin-top:26px}
-.af-video .btn:hover{background:#FFFFFF!important}
-.af-video .btn small{color:#5A534C!important;opacity:1}
-/* 20 nov (Javo, botón «Sí, debajo del botón»): el WhatsApp con sus 5 preguntas también debajo de «Elegir mi horario». Va sobre el azul del lago: letra clara, subrayado oro. */
-.af-video .wa-v{margin:12px 0 0;font-size:17px;line-height:1.4}
-.af-video .wa-v .wa-link{color:#F4EEE3;text-decoration-color:var(--af-hilo)}
-@media(max-width:640px){.af-hero{padding-top:84px}.af-para{font-size:16px}.gar-h{margin-top:14px;padding:9px 16px 9px 12px;font-size:17px;gap:10px}.gar-h svg{width:26px;height:26px}.gar-h span{max-width:24ch}.af-video{padding-top:18px}}
-
-/* 2 · la agenda: tres líneas y el calendario, sin nada más */
-#agenda.af-agenda{padding:60px 0 72px}
-#agenda .ag-t{margin-top:2px}
-.af-dx{list-style:none;margin:24px auto 0;padding:0;max-width:430px;display:grid;gap:10px;text-align:left}
-.af-dx li{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--af-tarjeta);border:1px solid var(--line);border-radius:18px;font:500 18px/1.35 var(--af-f);color:var(--af-tinta)}
-.af-dx b{font-weight:800}
-.af-dx svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--af-lago);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.af-filtro{margin:18px auto 0;max-width:32ch;text-align:center;font:400 18px/1.5 var(--af-l);color:var(--af-piedra);text-wrap:balance}
-.af-priv{margin:6px auto 0;max-width:46ch;text-align:center;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:balance}
-.af-priv a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
-
-/* 18 nov (Javo): las capturas, juntas en un carrusel que se desliza, con el estilo de la página */
-.caps{margin:48px auto 0;max-width:980px}
-.caps-t{margin:0 0 16px;text-align:center;font:800 22px/1.25 var(--af-f);letter-spacing:-.015em;color:var(--af-tinta)}
-.caps-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px calc(50% - min(31vw,120px)) 18px;scrollbar-width:none;outline:none}
-.caps-track::-webkit-scrollbar{display:none}
-.caps-track:focus-visible{outline:2px solid var(--af-hilo);outline-offset:4px;border-radius:12px}
-.cap{flex:none;width:min(62vw,240px);margin:0;padding:8px;border-radius:26px;background:var(--af-tarjeta);border:1px solid var(--line);box-shadow:0 26px 50px -36px rgba(43,39,36,.45);scroll-snap-align:center}
-.cap-i{display:block;width:100%;aspect-ratio:1/2;object-fit:contain;border-radius:19px;background:#EFE8DC;cursor:zoom-in}
-.caps-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
-.caps-dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .25s var(--af-e),background .25s}
-.caps-dots i.on{width:22px;background:var(--af-tinta)}
-@media(min-width:900px){.caps-track{padding-inline:20px}.cap:first-child{margin-left:auto}.cap:last-child{margin-right:auto}}
-/* 18 nov (Javo): las fotos de rodajes y encuentros, en dos filas que se deslizan solas */
-.af-gal{margin-top:40px}
-.af-gal .gal-row{overflow:hidden;margin-top:12px}
-.af-gal .gal-track{display:flex;gap:12px;width:max-content;padding-right:12px;animation:afgal 80s linear infinite}
-.af-gal .gal-row.der .gal-track{animation-direction:reverse;animation-duration:90s}
-.af-gal .gal-track img{flex:none;height:180px;width:auto;object-fit:cover;border-radius:16px;cursor:zoom-in;background:#24384A}
-.af-gal .gal-row:hover .gal-track{animation-play-state:paused}
-@keyframes afgal{to{transform:translateX(-50%)}}
-@media(min-width:760px){.af-gal .gal-track img{height:240px}}
-@media(prefers-reduced-motion:reduce){.af-gal .gal-track{animation:none}.af-gal .gal-row{overflow-x:auto}}
-/* 18 nov (Javo): letra más grande, para leer sin esfuerzo */
-.intro{font-size:20px}
-.af-para{font-size:18px}
-.af-lead{font-size:20px}
-.af-dx li{font-size:19px}
-.af-filtro{font-size:20px;max-width:30ch}
-.af-faq details p{font-size:19px}
-.plan li{font-size:19px}
-.plan .para{font-size:18px}
-@media(max-width:640px){.af-para{font-size:17px}}
-/* 18 nov (Javo): en la computadora se ve igual que en el celular, una sola columna: el video arriba y el calendario debajo */
-@media(min-width:900px){#agenda .wrap{max-width:760px}}
-
-/* 3 · testimonios: los primeros a la vista y el resto con un toque */
-#testimonios .tcard{border-radius:18px!important;border:0;box-shadow:0 0 0 1px rgba(43,39,36,.1),0 18px 30px -22px rgba(43,39,36,.55)}
-.js .tgrid.af-corto .tcard:nth-child(n+7){display:none}
-@media(min-width:760px){.js .tgrid.af-corto .tcard:nth-child(n+7){display:block}.js .tgrid.af-corto .tcard:nth-child(n+10){display:none}}
-.af-mas{display:none}
-.js .af-mas{display:flex;align-items:center;justify-content:center;margin:20px auto 0;min-height:52px;padding:12px 28px;border:1px solid var(--af-tinta);border-radius:999px;background:transparent;font:700 17px/1.2 var(--af-f);color:var(--af-tinta);cursor:pointer;transition:background .25s,color .25s}
-.js .af-mas[hidden]{display:none}
-.af-mas:hover{background:var(--af-tinta);color:#F4EEE3}
-
-/* 4 · hoy / en 90 días: se tacha y se tilda al llegar */
-.af-dos{display:grid;gap:14px;max-width:1000px;margin:34px auto 0;text-align:left}
-.af-lado{padding:24px 22px 12px;border-radius:24px}
-.af-lado.hoy{background:var(--af-banda)}
-.af-lado.luego{background:var(--af-tarjeta);box-shadow:0 0 0 1px var(--af-linea)}
-.af-lado-t{margin:0 0 4px;font:800 clamp(25px,6.4vw,34px)/1.1 var(--af-f);letter-spacing:-.03em;color:var(--af-tinta)}
-.af-lado.hoy .af-lado-t{color:var(--af-piedra)}
-.af-lado ul{margin:0;padding:0;list-style:none}
-.af-lado li{position:relative;padding:15px 0;border-top:1px solid var(--af-linea);font:700 clamp(21px,5.5vw,27px)/1.25 var(--af-f);letter-spacing:-.02em;color:var(--af-tinta)}
-.af-lado.hoy li span{color:var(--af-piedra);background:linear-gradient(var(--af-rojo),var(--af-rojo)) no-repeat 0 60%/100% 2.5px}
-.af-lado.luego li{padding-left:38px}
-.af-lado.luego li::before{content:"";position:absolute;left:5px;top:19px;width:10px;height:18px;border:solid var(--af-verde);border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
-@media(prefers-reduced-motion:no-preference){
-.js .af-dos:not(.visto) .af-lado.hoy li span{background-size:0 2.5px}
-.af-dos .af-lado.hoy li span{transition:background-size .7s var(--af-e)}
-.af-dos .af-lado.hoy li:nth-child(2) span{transition-delay:.35s}
-.af-dos .af-lado.hoy li:nth-child(3) span{transition-delay:.7s}
-.js .af-dos:not(.visto) .af-lado.luego li::before{transform:rotate(45deg) scale(0)}
-.af-dos .af-lado.luego li::before{transition:transform .4s var(--af-e) 1.1s}
-.af-dos .af-lado.luego li:nth-child(2)::before{transition-delay:1.35s}
-.af-dos .af-lado.luego li:nth-child(3)::before{transition-delay:1.6s}}
-@media(min-width:900px){.af-dos{grid-template-columns:1fr 1fr;gap:20px}.af-lado{padding:34px 38px 20px}}
-
-/* 5 · los cinco sistemas: cada paisaje con su día en la app */
-.af-reco{display:grid;gap:24px;max-width:1100px;margin:34px auto 0}
-.af-reco-tel{display:grid;place-items:center}
-.af-tel{position:relative;width:min(64vw,280px);padding:2.8%;border-radius:15%/7%;background:#23201D;box-shadow:inset 0 0 0 2px #3A3530,0 34px 60px -34px rgba(28,40,52,.55)}
-.af-pant{position:relative;aspect-ratio:780/1688;border-radius:12.5%/5.8%;overflow:hidden;background:#EAE4D9}
-.af-pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--af-e)}
-.af-pant img.on{opacity:1}
-.af-pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 6px;margin:0;padding:0;list-style:none}
-.af-pasos>li{display:contents}
-.af-pasos .lago{--c:#2B4E68}.af-pasos .montana{--c:#904932}.af-pasos .viento{--c:#B48B3F;--fg:#2B2724}.af-pasos .rio{--c:#46979E;--fg:#2B2724}.af-pasos .bosque{--c:#294637}
-.af-pasos button{grid-row:1;display:grid;justify-items:center;gap:8px;padding:8px 0 10px;border:0;border-radius:14px;background:transparent;cursor:pointer;font:700 16px/1.2 var(--af-f);color:var(--af-piedra)}
-.af-pasos .lomo{width:14px;height:44px;border-radius:5px;background:var(--c);opacity:.45;transition:width .35s var(--af-e),opacity .35s}
-.af-pasos button[aria-selected=true]{color:var(--af-tinta)}
-.af-pasos button[aria-selected=true] .lomo{width:30px;opacity:1}
-.af-pasos button:focus-visible{outline:2px solid var(--af-hilo);outline-offset:2px}
-.af-det{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:clamp(84px,24vw,116px) 1fr;gap:18px;align-items:start;margin-top:8px;padding:22px 20px 20px;border-radius:24px;background:var(--c);color:var(--fg,#F4EEE3);text-align:left}
-.af-det[hidden]{display:none}
-.af-det .tapa{width:100%;height:auto;aspect-ratio:2/3;border-radius:4px;box-shadow:0 14px 24px -12px rgba(20,18,16,.55)}
-.af-det .dias{margin:0;font:700 16px/1.3 var(--af-f);opacity:.9}
-.af-det h3{margin:4px 0 6px;color:inherit;font-size:clamp(30px,7.4vw,44px)!important;line-height:1!important;letter-spacing:-.04em!important}
-.af-det .sis{margin:0;font:800 20px/1.2 var(--af-f)}
-.af-det .que{margin:10px 0 0;font:400 18px/1.5 var(--af-l)}
-.af-det .libertad{margin:14px 0 0;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);font:700 16px/1.3 var(--af-f)}
-@media(prefers-reduced-motion:no-preference){.af-det:not([hidden]){animation:af-entra .45s var(--af-e) both}}
-@keyframes af-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(min-width:1000px){.af-reco{grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:center}.af-reco-tel{order:2}.af-tel{width:320px}
-.af-pasos{display:block}.af-pasos>li{display:block;border-top:1px solid var(--af-linea)}.af-pasos>li:last-child{border-bottom:1px solid var(--af-linea)}
-.af-pasos button{width:100%;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:18px;padding:16px 6px}
-.af-pasos .lomo{height:36px;width:12px}.af-pasos button[aria-selected=true] .lomo{width:12px}.af-pasos .n{font-size:26px;font-weight:800;letter-spacing:-.03em}.af-det{margin:0 0 18px}}
-
-/* 6 · o te enseño, o te lo instalo: en el celular, uno a la vez */
-/* 18 nov (Javo): las dos a la vista, primero la instalación; sin nada que tocar */
-.af-caminos .planes{margin-top:40px;gap:30px}
-.af-caminos .plan .que{color:var(--af-tinta)}
-.af-caminos .plan .ic{width:52px;height:52px;margin-bottom:16px;border-radius:50%;border:1px solid var(--af-hilo);display:flex;align-items:center;justify-content:center}
-.af-caminos .plan .ic svg{width:26px;height:26px;fill:none;stroke:var(--af-tinta);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.af-caminos .plan.fuerte .ic{margin-top:6px}
-@media(min-width:860px){.af-caminos .planes{gap:22px}}
-
-/* 7 · por qué hago esto: la noche del lago, la foto, las cifras y los rodajes */
-section.af-noche{background:var(--af-noche)!important;border:0!important;color:#F4EEE3;padding:76px 0 56px}
-.af-noche .af-in{display:grid;gap:28px}
-.af-f-foto{width:min(64%,360px);aspect-ratio:4/5;margin:0;border-radius:26px;overflow:hidden;background:var(--af-lago)}
-.af-f-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.af-noche h2.af-h2{max-width:none;margin:0;color:#F4EEE3!important;text-align:left}
-.af-f-txt{display:grid;gap:16px;align-content:start}
-.af-f-txt p{margin:0;max-width:40ch;font:400 19px/1.6 var(--af-l);color:#E4DCCF}
-.af-cifras{display:flex;flex-wrap:wrap;gap:12px 34px;margin:8px 0 0;padding-top:20px;border-top:1px solid rgba(244,238,227,.22)}
-.af-cifras div{display:grid}
-.af-cifras dt{font:800 clamp(46px,11vw,64px)/1 var(--af-f);letter-spacing:-.04em;color:#C2A374}
-.af-cifras dd{margin:4px 0 0;font:600 16px/1.3 var(--af-f);color:#E4DCCF}
-.af-rodajes{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 20px 10px;margin-top:40px;scrollbar-width:none}
-.af-rodajes::-webkit-scrollbar{display:none}
-.af-rodajes img{flex:none;height:clamp(200px,26vw,320px);width:auto;aspect-ratio:var(--a,3/2);object-fit:cover;border-radius:20px;scroll-snap-align:start;background:var(--af-lago)}
-.af-rodajes-pie{margin:8px 0 0;text-align:center;font:600 16px/1.4 var(--af-f);color:#CFC6B8}
-@media(min-width:1000px){.af-noche .af-in{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:72px;align-items:center}.af-f-foto{width:100%}.af-rodajes{padding-inline:max(32px,calc((100vw - 1180px) / 2))}}
-
-/* 8 · preguntas y el último botón */
-.af-faq{max-width:620px;margin:30px auto 0;display:grid;gap:10px;text-align:left}
-.af-faq details{background:var(--af-tarjeta);border:1px solid var(--line);border-radius:18px}
-.af-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font:800 19px/1.3 var(--af-f);letter-spacing:-.01em;color:var(--af-tinta);border-radius:18px}
-.af-faq summary::-webkit-details-marker{display:none}
-.af-faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-right:2px solid var(--af-tinta);border-bottom:2px solid var(--af-tinta);transform:translateY(-3px) rotate(45deg);transition:transform .25s var(--af-e)}
-.af-faq details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.af-faq details p{margin:0;padding:0 20px 20px;font:400 18px/1.55 var(--af-l);color:var(--af-piedra)}
-.af-faq summary:focus-visible{outline:2px solid var(--af-hilo);outline-offset:2px}
-#preguntas .cta-in{margin-top:44px}
-/* 18 nov 2026 (Javo): los 5 sistemas nombrados arriba del video; en la sección, la lista en el celular;
-   en las preguntas, la respuesta con lista */
-.sis5{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;max-width:34em;margin:16px auto 0;padding:0;list-style:none}
-.sis5 li{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.25 var(--af-f);color:var(--af-tinta);white-space:nowrap}
-.sis5 li::before{content:"";flex:none;width:6px;height:18px;border-radius:2px;background:var(--c)}
-.sis5 li:nth-child(1){--c:#2B4E68}.sis5 li:nth-child(2){--c:#904932}.sis5 li:nth-child(3){--c:#B48B3F}.sis5 li:nth-child(4){--c:#46979E}.sis5 li:nth-child(5){--c:#294637}
-.af-det .que b{font-weight:700}
-.af-det .que+.que{margin-top:8px}
-@media(max-width:999px){.af-pasos{display:block}.af-pasos>li{display:block;border-top:1px solid var(--af-linea)}.af-pasos>li:last-child{border-bottom:1px solid var(--af-linea)}
- .af-pasos button{width:100%;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:16px;padding:14px 4px}
- .af-pasos .lomo{height:32px;width:12px}.af-pasos button[aria-selected=true] .lomo{width:12px}
- .af-pasos .n{font-size:22px;font-weight:800;letter-spacing:-.02em}.af-det{margin:0 0 16px}}
-.af-faq details ul{margin:0;padding:0 20px 14px 40px;font:400 18px/1.55 var(--af-l);color:var(--af-piedra)}
-.af-faq details li{margin:0 0 8px}
-.af-faq details li b{font-weight:700;color:var(--af-tinta)}
-.af-faq details p+ul{margin-top:-10px}
-@media(prefers-reduced-motion:reduce){.af-faq summary::after,.js .af-mas,.af-pant img,.af-pasos .lomo{transition:none}.af-det:not([hidden]){animation:none}}
+/* calendario entero, sin desplazamiento propio */
+.cal iframe{height:auto;min-height:760px;overflow:hidden}
+.video wistia-player{position:absolute;inset:0;width:100%;height:100%}
+.video .tapa{position:absolute;inset:0;z-index:3;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.video.on .tapa{display:none}
+.tapa .play{display:grid}
+.tapa span{position:absolute;z-index:2;inset:auto 0 22px;font:700 15px Manrope;color:#fff}
+.tapa:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.92))}
+.video:after{display:none}
+.marca{display:inline-block;text-decoration:none}
+.wa-link{border:0;background:none;color:inherit;font:700 15px Manrope;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px}
+.wa-p{text-align:center;color:var(--gris);font-size:15px;margin-top:8px}.hero .wa-p{color:#CBD8E0}
+/* testimonios en cuadrícula: se ve cuántos son */
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.t{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--lago);cursor:pointer;max-width:none}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.t:after{content:"▶";inset:auto 6px 6px auto;width:30px;height:30px;border-radius:50%;background:var(--oro);color:var(--noche);font:800 12px/30px Manrope;text-align:center;position:absolute}
+.grilla.corta .t:nth-child(n+10){display:none}
+.mas{margin-top:16px;background:var(--lago);color:#fff}
+.yt{position:fixed;inset:0;width:100%;height:100%}
+#dlg iframe{display:block;width:min(92vw,400px);height:min(82vh,710px);border:0}
+/* historia: foto en círculo sobre los libros y la app */
+.javo{display:block;min-height:0;background:var(--noche);padding:0 0 44px;text-align:center}
+.javo:after{display:none}
+.estante{position:relative;height:230px;overflow:hidden}
+.estante img{position:absolute;top:34px;width:23%;max-width:150px;border-radius:4px;box-shadow:0 14px 24px #0009;opacity:.55}
+.estante img:nth-child(1){left:-3%;rotate:-12deg}.estante img:nth-child(2){left:17%;top:16px;rotate:-5deg}
+.estante img:nth-child(3){left:61%;top:16px;rotate:5deg}.estante img:nth-child(4){left:81%;rotate:12deg}
+.estante img.app{left:39%;top:8px;width:22%;max-width:140px;border-radius:16px;opacity:.6}
+.estante:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,var(--noche))}
+.javo .w{padding-bottom:0;margin-top:-92px}
+.javo .cara{width:176px;height:176px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--oro);box-shadow:0 14px 34px #000a;display:block;margin:0 auto 18px}
+.javo h2{text-align:center}.javo p{max-width:480px;margin:0 auto}
+.cifras{justify-content:center}
+/* WhatsApp: 5 preguntas */
+.ws{position:fixed;inset:0;z-index:60;display:grid;place-items:end center}.ws[hidden]{display:none}
+.ws-bg{position:absolute;inset:0;background:#000a}
+.ws-card{position:relative;width:min(100%,480px);max-height:92svh;overflow:auto;background:var(--claro);border-radius:22px 22px 0 0;padding:20px}
+.ws-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:28px;cursor:pointer}
+.ws-head{display:flex;gap:10px;align-items:center}.ws-head img{border-radius:50%;object-fit:cover}.ws-n{font-weight:800}.ws-s{font-size:13px;color:var(--gris)}
+.ws-card h3{font:800 20px/1.25 Manrope;margin:14px 0}
+.ws-bar{height:4px;background:var(--linea);border-radius:4px}.ws-bar i{display:block;height:100%;background:var(--lago);border-radius:4px}
+.q{display:none;border:0;margin-top:14px}.q.on{display:block}
+.q legend{font-weight:800;margin-bottom:10px}.q legend span{color:var(--terra);margin-right:8px}
+.q input[type=text],.q textarea{width:100%;font:500 17px Manrope;padding:13px;border:1.5px solid var(--linea);border-radius:12px;background:#fff}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op.col{flex-direction:column}
+.op label{position:relative;cursor:pointer}.op input{position:absolute;opacity:0}
+.op b{display:block;padding:11px 15px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;font-size:15px}
+.op input:checked+b{border-color:var(--lago);background:var(--lago);color:#fff}.op input:focus-visible+b{outline:3px solid var(--oro)}
+.q.err legend:after{content:" · falta responder";color:#9C3626;font-size:13px}
+.q-fuera{margin-top:12px;font-size:15px}.duda{display:block;margin-top:14px;font-size:15px}
+.ws-nav{display:flex;gap:10px;margin-top:16px}.ws-back{border:0;background:none;font:700 15px Manrope;cursor:pointer}
+.ws-go{flex:1;border:0;border-radius:99px;background:var(--lago);color:#fff;font:800 17px Manrope;padding:15px;cursor:pointer}.ws-go.wa{background:#2F5638}
 </style>
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="sl-cm"><path d="M0 247l0-65.7 1.8.2 1.8.1 1.8 0 1.8 0 1.8-.1 1.8-.2 1.8-.1 1.8 0 1.8-.1 1.8-.2 1.8.2 1.8.7 1.8.3 1.8-.4 1.8 0 1.8.8 1.8.5 1.8-.2 1.8-.2 1.8-.1 1.8-.2 1.8-.2 1.8-.6 1.8-1.1 1.8-.6 1.8-.1 1.8-.4 1.8-.9 1.8-.8 1.8-1 1.8-1.2 1.8-1.6 1.8-1.8 1.8-1.5 1.8-.7 1.8-.6 1.8-1.3 1.8-1.4 1.8-1.2 1.8-1.4 1.8 1.5 1.8 1.8 1.8 1.2 1.8.9 1.8 1.4 1.8 1.7 1.8 1.6 1.8 1 1.8.8 1.8.9 1.8.6 1.8.9 1.8 1 1.8.5 1.8.3 1.8.4 1.8.6 1.8.1 1.8-.6 1.8-1 1.8-1.1 1.8-1 1.8-1 1.8-1 1.8-1 1.8-.8 1.8-.3 1.8.7 1.8.6 1.8.9 1.8 1.4 1.8 1.8 1.8 1.2 1.8.4 1.8 0 1.8.3 1.8.4 1.8.1 1.8-.1 1.8-.2 1.8-.1 1.8.4 1.8.4 1.8-.1 1.8 0 1.8.5 1.8.2 1.8-.3 1.8.1 1.8.7 1.8.7 1.8.2 1.8-.5 1.8-.8 1.8-.3 1.8.5 1.8.7 1.8-.2 1.8-1 1.8-.8 1.8 0 1.8.4 1.8.5 1.8 0 1.8-.5 1.8-.3 1.8.3 1.8.6 1.8.7 1.8.5 1.8-.1 1.8-.3 1.8-.2 1.8-.3 1.8-.2 1.8.5 1.8.5 1.8-.3 1.8-1.1 1.8-2 1.8-2.8 1.8-2.3 1.8-2.1 1.8-3.3 1.8-2.9 1.8-2.7 1.8-3.5 1.8-.8 1.8-.7 1.8 0 1.8.4 1.8-.4 1.8-.1 1.8-.8 1.8-1 1.8-2.2 1.8-3.8 1.8-3.1 1.8-3.1 1.8-4.1 1.8-2.9 1.8-3.4 1.8-3.2 1.8-5.8 1.8-4.1 1.8 3.6 1.8 4.5 1.8 4.3 1.8 4.2 1.8 3.5 1.8 4.3 1.8 2.8 1.8 4.2 1.8 2.3 1.8 2.4 1.8 1.5 1.8 1.6 1.8 2.2 1.8 2 1.8 0 1.8-.4 1.8-.9 1.8-.7 1.8-1.2 1.8.1 1.8 3 1.8 2.7 1.8 2.3 1.8 2.7 1.8 2.8 1.8 3 1.8 2 1.8 1.4 1.8 1 1.8.3 1.8-.5 1.8-.3 1.8-.4 1.8-.6 1.8-.1 1.8.4 1.8.8 1.8.9 1.8.5 1.8.1 1.8.4 1.8.3 1.8-.6 1.8-1.1 1.8-.9 1.8-.3 1.8 0 1.8.5 1.8 1 1.8.7 1.8 0 1.8-.4 1.8-.2 0 64.3z"/></clipPath><g id="sl-pz"><rect width="356.2" height="246" style="fill:var(--cielo,#F1EEE6)"/><circle cx="304.6" cy="110.5" r="8.5" fill="none" stroke="#A8875A" stroke-width=".35"/><path d="M0 247l0-81.9 1.8 0 1.8.1 1.8-.3 1.8-1.1 1.8-1.2 1.8-.6 1.8 0 1.8-.1 1.8 0 1.8.2 1.8-.1 1.8-.7 1.8-1.1 1.8-1.2 1.8-.7 1.8-.1 1.8 0 1.8-.5 1.8-1 1.8-1.3 1.8-1 1.8-.7 1.8-.9 1.8-1.2 1.8-.6 1.8.1 1.8.7 1.8 1.4 1.8 1.2 1.8.8 1.8.3 1.8.2 1.8.5 1.8.9 1.8.8 1.8-.2 1.8-.8 1.8 0 1.8 1.3 1.8 1.7 1.8.9 1.8.2 1.8.1 1.8.3 1.8.5 1.8.8 1.8 1.2 1.8 1.4 1.8 1.2 1.8.9 1.8.5 1.8.2 1.8-.5 1.8-1.2 1.8-.8 1.8.2 1.8.3 1.8-.5 1.8-1.3 1.8-1.3 1.8-.8 1.8-.5 1.8-1 1.8-1.1 1.8-.3 1.8.4 1.8-.1 1.8-1 1.8-1.2 1.8-1.2 1.8-.9 1.8-.1 1.8.3 1.8.2 1.8-.2 1.8 0 1.8.6 1.8 1.2 1.8 1.5 1.8 1.5 1.8 1 1.8.3 1.8-.4 1.8-.7 1.8-.5 1.8 0 1.8.3 1.8.7 1.8 1 1.8.6 1.8.2 1.8.7 1.8 1.4 1.8 1.5 1.8 1 1.8.2 1.8-.5 1.8-.5 1.8.1 1.8.3 1.8.2 1.8.2 1.8.3 1.8 0 1.8-.4 1.8-.6 1.8-1 1.8-1.1 1.8-.6 1.8-.4 1.8-1.2 1.8-2 1.8-1.8 1.8-1.1 1.8-.9 1.8-.9 1.8-.8 1.8-1 1.8-1.2 1.8-.9 1.8-.7 1.8-.9 1.8-1 1.8-1.2 1.8-1.9 1.8-2.1 1.8-1.1 1.8-.1 1.8-.6 1.8-1.5 1.8-1.7 1.8-1.5 1.8-1.5 1.8-1.5 1.8-1.2 1.8-1 1.8-.3 1.8 1.3 1.8 1.3 1.8 1.2 1.8 1.2 1.8 1.5 1.8 1.3 1.8 1 1.8 1 1.8 1.1 1.8.9 1.8 1 1.8 1.4 1.8.7 1.8.1 1.8.4 1.8 1 1.8 1.1 1.8.5 1.8-.3 1.8-.5 1.8.2 1.8.8 1.8.2 1.8-.9 1.8-1.1 1.8-.5 1.8.3 1.8.7 1.8.5 1.8-.4 1.8-1.8 1.8-1.2 1.8-.5 1.8-.7 1.8-1.7 1.8-2.4 1.8-1.9 1.8-.2 1.8 1.7 1.8 1.2 1.8 1 1.8 1.3 1.8 1.6 1.8 1.6 1.8 1 1.8.6 1.8 1.5 1.8 2.6 1.8 2.4 1.8 1.3 1.8.9 1.8.9 1.8.7 1.8.6 1.8 1.1 1.8 1.2 1.8.6 1.8 0 1.8 0 1.8.2 1.8.5 0 84z" style="fill:var(--lejano,#D3DBDA)"/><path d="M0 247l0-76.4 1.8-.1 1.8-.3 1.8-.8 1.8-1.1 1.8-1 1.8-.8 1.8-.3 1.8-.3 1.8-1 1.8-1.5 1.8-1.1 1.8-.3 1.8 0 1.8.6 1.8 1 1.8 1.4 1.8 1.2 1.8.2 1.8-.5 1.8-.5 1.8.1 1.8.5 1.8.5 1.8.4 1.8.6 1.8.9 1.8 1.3 1.8 1.4 1.8 1.1 1.8.6 1.8.3 1.8.2 1.8-.2 1.8-.4 1.8 0 1.8.4 1.8 0 1.8-1.1 1.8-1.8 1.8-2 1.8-1.7 1.8-1.1 1.8-.5 1.8-.2 1.8-.3 1.8-.6 1.8-.7 1.8-1 1.8-1.8 1.8-2 1.8-1.1 1.8-.3 1.8-.6 1.8.2 1.8.4 1.8.7 1.8 1.3 1.8 1.1 1.8.5 1.8.8 1.8 1.7 1.8 1.8 1.8.7 1.8-.2 1.8-.1 1.8.7 1.8 1.3 1.8 1.4 1.8 1 1.8.7 1.8.6 1.8.6 1.8.5 1.8.3 1.8 0 1.8-.3 1.8-.2 1.8.3 1.8.9 1.8.9 1.8.3 1.8-.3 1.8-.5 1.8-.3 1.8.2 1.8.3 1.8-.1 1.8-.2 1.8-.2 1.8-.2 1.8-.1 1.8 0 1.8-.4 1.8-.7 1.8-.4 1.8.2 1.8.6 1.8.5 1.8.3 1.8.3 1.8.5 1.8.4 1.8.1 1.8-.2 1.8-.5 1.8-.5 1.8-.1 1.8 0 1.8-.8 1.8-1.5 1.8-1.1 1.8-.5 1.8-.6 1.8-1 1.8-.9 1.8-1.3 1.8-2.1 1.8-2.5 1.8-2.1 1.8-1.2 1.8-.7 1.8-1.1 1.8-1.5 1.8-1.4 1.8-1.4 1.8-1.9 1.8-1.2 1.8 1.2 1.8 1.4 1.8 1.4 1.8 1.8 1.8 2.3 1.8 2.1 1.8 1.4 1.8 1.1 1.8.8 1.8.5 1.8.6 1.8 1.1 1.8 1.2 1.8 1.1 1.8 1.2 1.8 1.4 1.8 1.2 1.8 1.1 1.8 1.5 1.8 1.6 1.8.6 1.8-.2 1.8-.8 1.8-1.1 1.8-1.2 1.8-.5 1.8.8 1.8 1.4 1.8.8 1.8-.3 1.8-.7 1.8-.2 1.8.3 1.8.2 1.8 0 1.8-.2 1.8-.2 1.8.3 1.8.8 1.8.6 1.8.1 1.8 0 1.8-.1 1.8-.8 1.8-1 1.8-.6 1.8-.5 1.8-1 1.8-1.2 1.8-1 1.8-1.1 1.8-1.5 1.8-1.7 1.8-1.5 1.8-1.4 1.8-1.5 1.8-1.2 1.8-.5 1.8-.4 1.8-1.2 1.8-1.9 1.8-2 1.8-1.7 1.8 1.3 1.8 1.3 1.8 1.1 1.8 1 1.8 1 1.8 1.3 1.8 1.5 1.8 1.6 0 85.9z" style="fill:var(--medio-l,#B2C3C3)"/><path d="M0 247l0-65.7 1.8.2 1.8.1 1.8 0 1.8 0 1.8-.1 1.8-.2 1.8-.1 1.8 0 1.8-.1 1.8-.2 1.8.2 1.8.7 1.8.3 1.8-.4 1.8 0 1.8.8 1.8.5 1.8-.2 1.8-.2 1.8-.1 1.8-.2 1.8-.2 1.8-.6 1.8-1.1 1.8-.6 1.8-.1 1.8-.4 1.8-.9 1.8-.8 1.8-1 1.8-1.2 1.8-1.6 1.8-1.8 1.8-1.5 1.8-.7 1.8-.6 1.8-1.3 1.8-1.4 1.8-1.2 1.8-1.4 1.8 1.5 1.8 1.8 1.8 1.2 1.8.9 1.8 1.4 1.8 1.7 1.8 1.6 1.8 1 1.8.8 1.8.9 1.8.6 1.8.9 1.8 1 1.8.5 1.8.3 1.8.4 1.8.6 1.8.1 1.8-.6 1.8-1 1.8-1.1 1.8-1 1.8-1 1.8-1 1.8-1 1.8-.8 1.8-.3 1.8.7 1.8.6 1.8.9 1.8 1.4 1.8 1.8 1.8 1.2 1.8.4 1.8 0 1.8.3 1.8.4 1.8.1 1.8-.1 1.8-.2 1.8-.1 1.8.4 1.8.4 1.8-.1 1.8 0 1.8.5 1.8.2 1.8-.3 1.8.1 1.8.7 1.8.7 1.8.2 1.8-.5 1.8-.8 1.8-.3 1.8.5 1.8.7 1.8-.2 1.8-1 1.8-.8 1.8 0 1.8.4 1.8.5 1.8 0 1.8-.5 1.8-.3 1.8.3 1.8.6 1.8.7 1.8.5 1.8-.1 1.8-.3 1.8-.2 1.8-.3 1.8-.2 1.8.5 1.8.5 1.8-.3 1.8-1.1 1.8-2 1.8-2.8 1.8-2.3 1.8-2.1 1.8-3.3 1.8-2.9 1.8-2.7 1.8-3.5 1.8-.8 1.8-.7 1.8 0 1.8.4 1.8-.4 1.8-.1 1.8-.8 1.8-1 1.8-2.2 1.8-3.8 1.8-3.1 1.8-3.1 1.8-4.1 1.8-2.9 1.8-3.4 1.8-3.2 1.8-5.8 1.8-4.1 1.8 3.6 1.8 4.5 1.8 4.3 1.8 4.2 1.8 3.5 1.8 4.3 1.8 2.8 1.8 4.2 1.8 2.3 1.8 2.4 1.8 1.5 1.8 1.6 1.8 2.2 1.8 2 1.8 0 1.8-.4 1.8-.9 1.8-.7 1.8-1.2 1.8.1 1.8 3 1.8 2.7 1.8 2.3 1.8 2.7 1.8 2.8 1.8 3 1.8 2 1.8 1.4 1.8 1 1.8.3 1.8-.5 1.8-.3 1.8-.4 1.8-.6 1.8-.1 1.8.4 1.8.8 1.8.9 1.8.5 1.8.1 1.8.4 1.8.3 1.8-.6 1.8-1.1 1.8-.9 1.8-.3 1.8 0 1.8.5 1.8 1 1.8.7 1.8 0 1.8-.4 1.8-.2 0 64.3z" style="fill:var(--medio,#8BA2A3)"/><path d="M0-1l356.2 0 .6 152.8-.8-1.3-.8-1.2-.8.5-.8 1.4-.8.2-.8-1.1-.8-1.3-.8-.6-.8-.1-.8-.2-.8 0-.8.3-.8.3-.8.3-.8.1-.8-.4-.8.1-.8 1.3-.8 1.4-.8.2-.8-1.4-.8-2-.8-.8-.8 1-.8 1.4-.8.3-.8-.1-.8.4-.8.1-.8.2-.8.8-.8.3-.8-.8-.8-.7-.8-.3-.8-.8-.8-.5-.8.8-.8.7-.8-.8-.8-.5-.8.9-.8.6-.8 0-.8.3-.8.3-.8-.1-.8-.6-.8-.6-.8.6-.8 1.1-.8.3-.8.1-.8.6-.8-.4-.8-1.6-.8-1.3-.8-.4-.8.5-.8.6-.8-.3-.8-.5-.8-.4-.8-.4-.8.4-.8 1.4-.8 1.5-.8.7-.8-.1-.8-.2-.8 0-.8.1-.8.2-.8 0-.8-.6-.8-1.4-.8-1.3-.8-.5-.8-.2-.8-.1-.8.5-.8 1.5-.8 1.9-.8 1.3-.8.2-.8-1-.8-1.7-.8-1.3-.8-.8-.8-.5-.8.6-.8 1.1-.8.1-.8-.4-.8-.1-.8 0-.8 0-.8-.5-.8-.8-.8-.2-.8.8-.8.8-.8.1-.8.4-.8 1.3-.8.2-.8-1.3-.8-.4-.8 1-.8.6-.8-.4-.8-.6-.8.6-.8 1.3-.8 0-.8-1.6-.8-1.6-.8-.8-.8-.3-.8.3-.8 1.2-.8 1.1-.8.7-.8.9-.8.4-.8-.8-.8-1-.8-.5-.8-.2-.8-.1-.8-.4-.8-.6-.8-.2-.8.1-.8.3-.8.8-.8.5-.8-.6-.8-.2-.8.7-.8.6-.8.7-.8 1.2-.8.7-.8-.8-.8-1.6-.8-1-.8.1-.8 1.1-.8 1.4-.8.5-.8-1.2-.8-1.5-.8-.4-.8-.4-.8-1-.8-.1-.8.8-.8 1-.8.8-.8-.1-.8-.4-.8 1.1-.8 1.7-.8.4-.8-.6-.8-.4-.8.2-.8 0-.8-1.3-.8-1.7-.8-.1-.8 1.3-.8 1.2-.8.5-.8 0-.8.1-.8-.5-.8-1.8-.8-1.8-.8-.6-.8.1-.8.1-.8-.2-.8-.4-.8.5-.8 1.4-.8 1.4-.8.6-.8 0-.8-.5-.8-.9-.8-.9-.8-.1-.8.7-.8.2-.8-.3-.8.7-.8 1.2-.8-.6-.8-1.7-.8-.2-.8.6-.8-.3-.8-.3-.8.1-.8.2-.8.8-.8 1-.8 0-.8-.3-.8.2-.8-.3-.8-.8-.8-.1-.8 0-.8-.2-.8.6-.8.8-.8-.1-.8-.2-.8-.4-.8-.8-.8.2-.8 1.2-.8.4-.8 0-.8.9-.8.9-.8-.1-.8-.3-.8.3-.8.1-.8-1.1-.8-1.3-.8-.3-.8.3-.8.1-.8-.2-.8-.8-.8-1.4-.8-.7-.8 1-.8 1.2-.8-.3-.8-.9-.8.1-.8 1-.8.8-.8.7-.8.9-.8.3-.8-1.3-.8-2.1-.8-1-.8.5-.8 1.1-.8 1.1-.8.9-.8.3-.8-.8-.8-1.7-.8-1.3-.8.3-.8 1.2-.8.6-.8.1-.8.1-.8-.3-.8-.9-.8-.7-.8.6-.8 1-.8-.5-.8-1.3-.8 0-.8.5-.8-.1-.8.2-.8.2-.8-.1-.8.6-.8.6-.8-.1-.8-.5-.8-.8-.8-.3-.8.6-.8.6-.8-.1-.8-.4-.8 0-.8 1-.8.9-.8-.5-.8-.5-.8.9-.8.4-.8-1.5-.8-1.6-.8-.4-.8 0-.8.5-.8.8-.8.2-.8.2-.8.8-.8.3-.8-.7-.8-.4-.8.6-.8 1.2-.8.6-.8-.3-.8-1.1-.8-1.2-.8.4-.8 1.8-.8.7-.8-1-.8-1.1-.8-.5-.8-.5-.8 0-.8.9-.8.2-.8-.6-.8.1-.8.7-.8.8-.8.1-.8-1.2-.8-.7-.8 1.4-.8 1.6-.8-.2-.8-1.1-.8-.5-.8.4-.8.4-.8-.5-.8-1.1-.8-.8-.8-.6-.8-.5-.8.1-.8.2-.8-.3-.8 0-.8.3-.8-.6-.8-.9-.8.2-.8 1.5-.8 2-.8 1.2-.8 0-.8-.5-.8-.2-.8-.1-.8-.3-.8-.5-.8-.7-.8-.5-.8.6-.8 1-.8-.1-.8-.3-.8.5-.8 0-.8-.7-.8.2-.8 1.3-.8.3-.8-.8-.8-.1-.8.6-.8.2-.8-.7-.8-1.2-.8-.6-.8.4-.8 1.4-.8 1-.8-1.2-.8-2.5-.8-1.4-.8.4-.8 1.6-.8 1.8-.8.9-.8-.2-.8-.5-.8-.3-.8-.4-.8-1.1-.8-1.5-.8-.3-.8 1.1-.8 1.3-.8.6-.8-.1-.8-.7-.8-.6-.8.7-.8 1.5-.8.1-.8-1-.8-.3-.8-.2-.8-.8-.8.3-.8 1.8-.8 1-.8-.8-.8-1.3-.8-.7-.8.3-.8.8-.8.2-.8 0-.8.5-.8-.2-.8-1.1-.8-.6-.8.1-.8.5-.8.2-.8-.3-.8-.5-.8-.8-.8-.1-.8 1.4-.8 1.6-.8.6-.8-.1-.8-.3-.8-.5-.8-.5-.8.1-.8.6-.8.3-.8-.6-.8-1.5-.8-.9-.8.1z" style="fill:var(--nieve,#ECEBE3)" clip-path="url(#sl-cm)"/><path d="M0 181.3l1.8.2 1.8.1 1.8 0 1.8 0 1.8-.1 1.8-.2 1.8-.1 1.8 0 1.8-.1 1.8-.2 1.8.2 1.8.7 1.8.3 1.8-.4 1.8 0 1.8.8 1.8.5 1.8-.2 1.8-.2 1.8-.1 1.8-.2 1.8-.2 1.8-.6 1.8-1.1 1.8-.6 1.8-.1 1.8-.4 1.8-.9 1.8-.8 1.8-1 1.8-1.2 1.8-1.6 1.8-1.8 1.8-1.5 1.8-.7 1.8-.6 1.8-1.3 1.8-1.4 1.8-1.2 1.8-1.4 1.8 1.5 1.8 1.8 1.8 1.2 1.8.9 1.8 1.4 1.8 1.7 1.8 1.6 1.8 1 1.8.8 1.8.9 1.8.6 1.8.9 1.8 1 1.8.5 1.8.3 1.8.4 1.8.6 1.8.1 1.8-.6 1.8-1 1.8-1.1 1.8-1 1.8-1 1.8-1 1.8-1 1.8-.8 1.8-.3 1.8.7 1.8.6 1.8.9 1.8 1.4 1.8 1.8 1.8 1.2 1.8.4 1.8 0 1.8.3 1.8.4 1.8.1 1.8-.1 1.8-.2 1.8-.1 1.8.4 1.8.4 1.8-.1 1.8 0 1.8.5 1.8.2 1.8-.3 1.8.1 1.8.7 1.8.7 1.8.2 1.8-.5 1.8-.8 1.8-.3 1.8.5 1.8.7 1.8-.2 1.8-1 1.8-.8 1.8 0 1.8.4 1.8.5 1.8 0 1.8-.5 1.8-.3 1.8.3 1.8.6 1.8.7 1.8.5 1.8-.1 1.8-.3 1.8-.2 1.8-.3 1.8-.2 1.8.5 1.8.5 1.8-.3 1.8-1.1 1.8-2 1.8-2.8 1.8-2.3 1.8-2.1 1.8-3.3 1.8-2.9 1.8-2.7 1.8-3.5 1.8-.8 1.8-.7 1.8 0 1.8.4 1.8-.4 1.8-.1 1.8-.8 1.8-1 1.8-2.2 1.8-3.8 1.8-3.1 1.8-3.1 1.8-4.1 1.8-2.9 1.8-3.4 1.8-3.2 1.8-5.8 1.8-4.1 1.8 3.6 1.8 4.5 1.8 4.3 1.8 4.2 1.8 3.5 1.8 4.3 1.8 2.8 1.8 4.2 1.8 2.3 1.8 2.4 1.8 1.5 1.8 1.6 1.8 2.2 1.8 2 1.8 0 1.8-.4 1.8-.9 1.8-.7 1.8-1.2 1.8.1 1.8 3 1.8 2.7 1.8 2.3 1.8 2.7 1.8 2.8 1.8 3 1.8 2 1.8 1.4 1.8 1 1.8.3 1.8-.5 1.8-.3 1.8-.4 1.8-.6 1.8-.1 1.8.4 1.8.8 1.8.9 1.8.5 1.8.1 1.8.4 1.8.3 1.8-.6 1.8-1.1 1.8-.9 1.8-.3 1.8 0 1.8.5 1.8 1 1.8.7 1.8 0 1.8-.4 1.8-.2" fill="none" stroke="#A8875A" stroke-width=".22"/><path d="M0 247l0-54.4 1.8-.7 1.8-.8 1.8-.7 1.8-.5 1.8-.7 1.8-1.2 1.8-1.3 1.8-.9 1.8-.5 1.8-.5 1.8-.5 1.8-.4 1.8-.2 1.8-.1 1.8-.5 1.8-.8 1.8-.7 1.8-.1 1.8.4 1.8.5 1.8 1 1.8.4 1.8 0 1.8.3 1.8.8 1.8.8 1.8.5 1.8.4 1.8.9 1.8 1.2 1.8 1 1.8.4 1.8-.2 1.8-.2 1.8.2 1.8.5 1.8.1 1.8-.3 1.8-.2 1.8.1 1.8.3 1.8.3 1.8.3 1.8.4 1.8.4 1.8.5 1.8.6 1.8.6 1.8.9 1.8.9 1.8.2 1.8-.8 1.8-1.5 1.8-1.1 1.8-.2 1.8.3 1.8.2 1.8-.2 1.8-.2 1.8.3 1.8.7 1.8.5 1.8 0 1.8-.4 1.8-.5 1.8-.2 1.8.3 1.8.4 1.8-.1 1.8-.6 1.8-.3 1.8.2 1.8.1 1.8-.2 1.8-.4 1.8-.4 1.8-.2 1.8.1 1.8.4 1.8.4 1.8.4 1.8.5 1.8.1 1.8-.6 1.8-.8 1.8-.7 1.8-.6 1.8-.4 1.8.2 1.8.8 1.8.7 1.8-.1 1.8-.7 1.8-.8 1.8-1 1.8-1.1 1.8-.9 1.8-.3 1.8 0 1.8-.4 1.8-.1 1.8.2 1.8.6 1.8.4 1.8.1 1.8.2 1.8.7 1.8 1.2 1.8 1.3 1.8 1.1 1.8.5 1.8-.2 1.8-.5 1.8-.4 1.8-.1 1.8.1 1.8.2 1.8.3 1.8.5 1.8.7 1.8.7 1.8.6 1.8.2 1.8-.4 1.8-.7 1.8-.6 1.8-.3 1.8 0 1.8.5 1.8.8 1.8.7 1.8 0 1.8-.5 1.8-.5 1.8-.5 1.8-.6 1.8-.5 1.8-.1 1.8.3 1.8.4 1.8.2 1.8 0 1.8.1 1.8.6 1.8.7 1.8.4 1.8-.2 1.8-.3 1.8 0 1.8.2 1.8.3 1.8.1 1.8-.3 1.8-.6 1.8-.5 1.8 0 1.8.2 1.8.3 1.8.2 1.8-.3 1.8-.8 1.8-.6 1.8 0 1.8.2 1.8 0 1.8 0 1.8.1 1.8.1 1.8-.1 1.8-.2 1.8-.4 1.8-.8 1.8-.9 1.8-.7 1.8-.6 1.8-.8 1.8-.8 1.8-.5 1.8-.4 1.8-.9 1.8-1.5 1.8-1.5 1.8-.8 1.8 0 1.8.5 1.8.4 1.8-.2 1.8-1.1 1.8-1.7 1.8-1.5 1.8.3 1.8 1 1.8 1.3 1.8 1 1.8.5 1.8.2 1.8.2 1.8.4 0 63.8z" style="fill:var(--cerca,#657F80)"/><rect x="0" y="195.9" width="356.2" height="246" style="fill:var(--lago,#DFE6E3)"/><g stroke="#A8875A" stroke-width=".3" stroke-linecap="round" fill="none"><path d="M285.2 200.4h38.9"/><path d="M291.3 204.4h26.7"/><path d="M296.1 208.4h17"/><path d="M300.4 212.4h8.5"/></g><path d="M-2 247l0-34.6a2.3 1.9 0 0 1 3.6.2l0 0a3.2 2.7 0 0 1 5.1 0l0 1a2.4 2 0 0 1 3.8.4l0-2.6a3.5 3 0 0 1 5.6 0l0 .7a2.9 2.5 0 0 1 4.7-.3l0 2.2a1.9 1.7 0 0 1 3.1-.2l0-1.8a3.1 2.6 0 0 1 4.9-.5l0 1.2a3.5 3 0 0 1 5.6-.3l0 0a2.4 2 0 0 1 3.8-.5l0 .6a3.9 3.3 0 0 1 6.2.3l0 2.4a3.6 3.1 0 0 1 5.8.1l0-1.8a2 1.7 0 0 1 3.2-.2l0 .7a2.9 2.5 0 0 1 4.6-.5l0-.7a3.8 3.2 0 0 1 6.1-.2l0 1.2a2.2 1.9 0 0 1 3.6.4l0-1a2.2 1.9 0 0 1 3.5.5l0-1.3a2.8 2.4 0 0 1 4.5.1l0 .3a2.6 2.2 0 0 1 4.2 0l0-1a2.3 2 0 0 1 3.7-.6l0 2.8a3.6 3.1 0 0 1 5.8-.3l0 1.8a3.5 2.9 0 0 1 5.5-.3l0-2.5a3.8 3.2 0 0 1 6.1.5l0 .3a3.4 2.9 0 0 1 5.5.3l0-2.6a3.1 2.6 0 0 1 4.9.3l0 3.1a2.2 1.9 0 0 1 3.5 0l0-.7a3.5 3 0 0 1 5.7-.3l0 .2a3.7 3.2 0 0 1 6 .5l0-.7a2.7 2.3 0 0 1 4.4-.2l0-.5a2.8 2.4 0 0 1 4.5-.1l0 .8a3.9 3.3 0 0 1 6.2-.1l0 .2a2 1.7 0 0 1 3.2-.5l0-2.1a3.3 2.8 0 0 1 5.3.6l0 1.2a2.9 2.5 0 0 1 4.7 0l0-1.1a3 2.6 0 0 1 4.8.3l0 .5a2.4 2 0 0 1 3.8.1l0 1.6a3 2.6 0 0 1 4.8.2l0-2.4a2.3 1.9 0 0 1 3.7-.4l0 .9a2.6 2.2 0 0 1 4.2.5l0-1.1a2.6 2.2 0 0 1 4.2.1l0 1.3a2.5 2.2 0 0 1 4.1-.5l0 .6a2.1 1.8 0 0 1 3.3.4l0 .3a3.5 2.9 0 0 1 5.5-.2l0-.4a3.3 2.8 0 0 1 5.2.2l0-1.9a3.7 3.1 0 0 1 5.9.5l0 .3a2.7 2.3 0 0 1 4.4.6l0-1a3.8 3.2 0 0 1 6.1.1l0 0a3.7 3.1 0 0 1 5.8 0l0 .2a2.7 2.3 0 0 1 4.3-.3l0 .8a3.6 3.1 0 0 1 5.8-.4l0 2.1a2.1 1.8 0 0 1 3.3.4l0-.8a3.5 2.9 0 0 1 5.5 0l0 .1a3.6 3 0 0 1 5.7-.5l0-2.4a2.4 2.1 0 0 1 3.9-.2l0 .8a2.8 2.3 0 0 1 4.4-.4l0 1.8a2.1 1.8 0 0 1 3.3-.2l0-.3a3.7 3.1 0 0 1 5.9.6l0-.3a3.4 2.9 0 0 1 5.4 0l0-.8a2.4 2.1 0 0 1 3.9.5l0 .3a3 2.5 0 0 1 4.7.3l0-2a2 1.7 0 0 1 3.2-.4l0 1a3.6 3 0 0 1 5.7.4l0 .7a3.7 3.1 0 0 1 5.8.1l0-1.7a2.8 2.4 0 0 1 4.4.1l0 .7a3.6 3 0 0 1 5.8-.2l0 .3a3 2.5 0 0 1 4.8-.3l0 .2a3.4 2.9 0 0 1 5.5-.6l0 1.3a3.3 2.8 0 0 1 5.2.6l0-.5a2 1.7 0 0 1 3.2.1l0-.4a3.2 2.7 0 0 1 5.1.4l0-.8a3.1 2.6 0 0 1 4.9-.3l0 .2a2.7 2.3 0 0 1 4.4.6l0-1.6a3.7 3.1 0 0 1 5.9-.4l0 1.5a2.1 1.8 0 0 1 3.4-.5l0 .9a2 1.7 0 0 1 3.2-.1l0 .7a2.2 1.9 0 0 1 3.6.4l0-2a3.2 2.7 0 0 1 5.1-.4l0 .5a3 2.5 0 0 1 4.8-.2l-.9 35.1z" style="fill:var(--bosque2,#46605B)"/><path d="M-2 247l0-25.4a4.1 3.5 0 0 1 6.5.1l0 0a4.7 4 0 0 1 7.4-.3l0 .3a4.2 3.6 0 0 1 6.8.5l0-2a4.9 4.2 0 0 1 7.8-.4l0 1.1a4.2 3.6 0 0 1 6.8.1l0-.3a3.9 3.3 0 0 1 6.2.6l0-1.6a4 3.4 0 0 1 6.3-.1l0 1a5 4.2 0 0 1 7.9.2l0-1.5a3.4 2.9 0 0 1 5.4-.2l0 1.7a3.9 3.3 0 0 1 6.2-.5l0 .2a4.2 3.5 0 0 1 6.6.3l0 .2a3.7 3.1 0 0 1 5.9.4l0-1.4a4.9 4.2 0 0 1 7.9.1l0 1.2a4.3 3.7 0 0 1 6.9-.5l0-.6a2.8 2.4 0 0 1 4.5.6l0 .5a3.4 2.9 0 0 1 5.4-.3l0 1.5a4.8 4.1 0 0 1 7.8.3l0-1.2a3 2.5 0 0 1 4.8-.2l0-1a3.3 2.8 0 0 1 5.2-.3l0 1.3a2.7 2.3 0 0 1 4.3 0l0 .6a3.4 2.9 0 0 1 5.5-.1l0-.8a3.1 2.6 0 0 1 5-.5l0 0a2.8 2.3 0 0 1 4.4.4l0 .6a4.5 3.8 0 0 1 7.2.1l0-1.1a3 2.5 0 0 1 4.8-.4l0-.1a3 2.5 0 0 1 4.7-.2l0-.5a2.8 2.4 0 0 1 4.5-.3l0 .8a3.2 2.7 0 0 1 5.1-.4l0 .9a4.3 3.6 0 0 1 6.8 0l0-.1a3.8 3.2 0 0 1 6.1-.2l0 .1a4 3.4 0 0 1 6.4.3l0 1.1a3.4 2.9 0 0 1 5.5-.5l0-.4a3.8 3.3 0 0 1 6.1-.1l0 .5a4.6 3.9 0 0 1 7.3-.5l0 1a4.8 4.1 0 0 1 7.7-.6l0 .6a4 3.4 0 0 1 6.4-.1l0-2.2a3.4 2.9 0 0 1 5.5.5l0 .5a4.4 3.7 0 0 1 7-.4l0 1.9a3.9 3.3 0 0 1 6.2.1l0-.2a2.8 2.3 0 0 1 4.4-.5l0 0a4.1 3.5 0 0 1 6.6.3l0-.7a3.8 3.2 0 0 1 6.1-.1l0 1.4a3.9 3.3 0 0 1 6.3-.3l0-.5a4.8 4.1 0 0 1 7.7.6l0-2a3.8 3.3 0 0 1 6.1-.6l0 2.2a3.6 3.1 0 0 1 5.8.4l0-1a3.5 2.9 0 0 1 5.5-.5l0 .3a3.1 2.6 0 0 1 5 .2l0-1.2a4.2 3.5 0 0 1 6.7-.3l0 1.7a4.2 3.6 0 0 1 6.7.3l0-.5a5 4.3 0 0 1 8 .4l0-1a3.7 3.2 0 0 1 6 .4l0 .3a4.9 4.2 0 0 1 7.9.4l0-1.3a4.5 3.8 0 0 1 7.2.1l0 .2a3.9 3.3 0 0 1 6.3.4l0 .5a4.2 3.6 0 0 1 6.7.3l0 .1a3.2 2.7 0 0 1 5.2-.5l0 .3a3.3 2.8 0 0 1 5.3.1l0 1a4.1 3.5 0 0 1 6.5-.4l-2.5 24.8z" style="fill:var(--bosque,#2F4642)"/><g style="fill:var(--bosque,#2F4642)"><path d="M326 224.1l.1-1.6-.2-1.6 .6-1.6-.2-1.6 1.2-1.6-.3-1.6 .3-1.6-.3-1.6 .4-1.6 0-1.6 .6-1.6 .2-1.6 .3-1.6-.5-1.6 .7-1.6-.1-1.6 0-1.6 .3-1.6 .2-1.6 .3-1.6 .2-1.6 .3-1.6 0 0 .3 1.6 .2 1.6 .2 1.6 .1 1.6 .1 1.6 .1 1.6 .5 1.6 .2 1.6 .1 1.6-.1 1.6 .7 1.6-.3 1.6 .6 1.6-.7 1.6 1.1 1.6 .3 1.6-.6 1.6-.3 1.6 .3 1.6 .1 1.6 .8 1.6 .6 1.6z"/><rect x="329.7" y="223.3" width=".9" height="4.9"/><path d="M332.1 223.5l-1.1-2.5 1.6-2.5 1.2-2.5-1.9-2.5 1.3-2.5-.5-2.5 .5-2.5 .6-2.5-.3-2.5 1.1-2.5-.2-2.5 .6-2.5 .7-2.5-.4-2.5 1.2-2.5 .2-2.5-.4-2.5 .6-2.5 .3-2.5 .3-2.5 .6-2.5 .4-2.5 0 0 .4 2.5 .3 2.5 .5 2.5 .2 2.5 .3 2.5 .5 2.5 .4 2.5 .3 2.5 .1 2.5-.3 2.5 1 2.5 .8 2.5 .4 2.5 .3 2.5 .2 2.5-.3 2.5-.1 2.5 1.1 2.5-1.5 2.5 1.3 2.5-.8 2.5 .2 2.5z"/><rect x="338.2" y="222.3" width=".9" height="6.9"/><path d="M340.5 223.7l.9-1.9 .5-1.9 0-1.9-1.4-1.9 1.5-1.9-.5-1.9 1.2-1.9 .2-1.9-.3-1.9 .1-1.9 0-1.9 .9-1.9 .1-1.9-.1-1.9 .6-1.9-.3-1.9 .3-1.9 .6-1.9 .1-1.9 .5-1.9 .3-1.9 .4-1.9 0 0 .4 1.9 .4 1.9 .2 1.9 .3 1.9 .4 1.9 .3 1.9-.4 1.9 .3 1.9 .4 1.9 .2 1.9 .9 1.9 .1 1.9 0 1.9 .3 1.9-.3 1.9 .6 1.9-.5 1.9 0 1.9 1.6 1.9 .2 1.9-.4 1.9 .5 1.9z"/><rect x="345.5" y="222.8" width=".9" height="5.6"/><path d="M346.6 224l.7-2.2-.7-2.2 .5-2.2-.2-2.2 .4-2.2 .4-2.2-.4-2.2 .3-2.2 1.4-2.2 .4-2.2-.9-2.2 .5-2.2 .6-2.2 .1-2.2-.1-2.2 .5-2.2 .6-2.2-.1-2.2 .1-2.2 .4-2.2 .4-2.2 .3-2.2 0 0 .3 2.2 .3 2.2 .2 2.2 .4 2.2 .3 2.2-.1 2.2 .4 2.2 .3 2.2 .1 2.2 .7 2.2 .6 2.2-.3 2.2-.2 2.2 .7 2.2-.3 2.2 .2 2.2 1.1 2.2 .5 2.2-1.4 2.2 .8 2.2 .5 2.2 .9 2.2z"/><rect x="351.5" y="223" width=".9" height="6.2"/><path d="M356 225.3l-.4-1.4 .1-1.4 0-1.4 .8-1.4 .5-1.4-.4-1.4 .1-1.4 0-1.4 .1-1.4 .5-1.4-.2-1.4 0-1.4 .7-1.4 .2-1.4-.3-1.4 .6-1.4-.2-1.4 .5-1.4 .1-1.4 .1-1.4 .2-1.4 .3-1.4 0 0 .3 1.4 .2 1.4 .3 1.4-.1 1.4 .1 1.4 .2 1.4 .1 1.4 .6 1.4-.4 1.4 .7 1.4 .1 1.4 .2 1.4 .3 1.4-.3 1.4 0 1.4-.2 1.4 .6 1.4 .3 1.4-.4 1.4 .7 1.4 .6 1.4 .3 1.4z"/><rect x="358.8" y="224.6" width=".9" height="4.4"/><path d="M191.9 226.3l0-1.1 .2-1.2 .3-1.1 .8-1.1 .1-1.1 0-1.2 .2-1.1-.7-1.1 .7-1.2-.2-1.1 .3-1.1-.2-1.2 .4-1.1 .3-1.1-.2-1.1 .2-1.2 .3-1.1 0-1.1 .1-1.2 .3-1.1 .1-1.1 .2-1.2 0 0 .2 1.2 .2 1.1 .2 1.1 .1 1.2 0 1.1 .2 1.1 0 1.2 .5 1.1 .3 1.1 0 1.1 .1 1.2-.3 1.1 .8 1.1-.5 1.2 .1 1.1 .4 1.1 .2 1.2 .4 1.1 .2 1.1-.8 1.1 .1 1.2 .7 1.1z"/><rect x="194.9" y="225.8" width=".9" height="3.7"/><path d="M199.6 225.4l-.7-1.5 .5-1.5 .6-1.5 .3-1.5-1.1-1.5 1-1.5 .2-1.5 .2-1.5 .1-1.5-.1-1.5 .4-1.5 0-1.5 .2-1.5 .4-1.5 .1-1.5-.1-1.5 .3-1.5-.2-1.5 .3-1.5 .1-1.5 .3-1.5 .2-1.5 0 0 .3 1.5 .2 1.5 .1 1.5 .1 1.5 .3 1.5 .1 1.5 0 1.5 .3 1.5 0 1.5 .6 1.5 0 1.5-.1 1.5 .9 1.5 .1 1.5-.1 1.5 .3 1.5-.5 1.5 .9 1.5 .1 1.5 .2 1.5-.2 1.5-.1 1.5z"/><rect x="202.2" y="224.7" width=".9" height="4.6"/><path d="M-6.9 223.5l1.1-2 .8-2-1.3-2 .5-2 1.2-2-1.2-2 1-2 .2-2 .4-2 .1-2-.4-2 .9-2 .6-2-.2-2 .5-2 .2-2-.1-2 .5-2 0-2 .4-2 .3-2 .4-2 0 0 .4 2 .4 2 .4 2-.2 2 .8 2 .2 2-.1 2 .2 2 .4 2 .5 2 .4 2 .5 2-.9 2 1 2 .8 2-.3 2 .9 2-1.2 2 1.2 2 .7 2-.8 2 0 2z"/><rect x="-1.1" y="222.6" width=".9" height="5.8"/><path d="M.7 222.3l-.1-2.6-.3-2.6 .3-2.6-.3-2.6 2-2.6-.3-2.6-.4-2.6 .4-2.6 1-2.6 0-2.6 .6-2.6-.1-2.6 .1-2.6 .1-2.6 1-2.6-.3-2.6 .3-2.6 .8-2.6 .3-2.6 .2-2.6 .3-2.6 .4-2.6 0 0 .4 2.6 .2 2.6 .6 2.6 0 2.6 .2 2.6 .9 2.6-.1 2.6 .2 2.6 .3 2.6 .8 2.6 0 2.6-.7 2.6 .2 2.6 1.9 2.6-.3 2.6 .9 2.6-.7 2.6 .1 2.6 .9 2.6 .8 2.6-.3 2.6-1.2 2.6z"/><rect x="6.2" y="221" width=".9" height="7.2"/><path d="M10.3 224.8l.7-1.6 0-1.6-1-1.6 .7-1.6-.2-1.6 .7-1.6-.1-1.6-.2-1.6 .8-1.6 0-1.6 .2-1.6 .2-1.6-.2-1.6 .7-1.6 .2-1.6-.1-1.6 .3-1.6-.1-1.6 .2-1.6 .2-1.6 .3-1.6 .3-1.6 0 0 .3 1.6 .2 1.6 .1 1.6 .3 1.6 .4 1.6 .2 1.6 .1 1.6 .1 1.6 .1 1.6 .2 1.6-.3 1.6 .3 1.6 .5 1.6 0 1.6 0 1.6 .9 1.6-.9 1.6 .5 1.6 0 1.6 .9 1.6-.2 1.6 .2 1.6z"/><rect x="13.5" y="224.1" width=".9" height="4.9"/><path d="M18.2 225.5l.6-1.2-.4-1.2 .3-1.2 .6-1.2-.4-1.2-.1-1.2 .4-1.2 .4-1.2 0-1.2-.4-1.2 .1-1.2 .7-1.2-.1-1.2 0-1.2 .1-1.2 .4-1.2 0-1.2 .1-1.2 .3-1.2 .1-1.2 .2-1.2 .2-1.2 0 0 .2 1.2 .2 1.2 .2 1.2 .1 1.2 0 1.2 .2 1.2 .3 1.2 .1 1.2 0 1.2 0 1.2 .1 1.2 .5 1.2-.3 1.2 .6 1.2-.4 1.2 .3 1.2 .6 1.2-.5 1.2-.1 1.2 .4 1.2 .7 1.2-.8 1.2z"/><rect x="20.8" y="224.9" width=".9" height="4"/><path d="M126.9 225.3l-.6-1 .5-1-.1-1 0-1.1 .8-1 0-1.1-.2-1-.2-1.1 .6-1.1 .2-1-.4-1 .2-1.1 .3-1.1 .3-1 .1-1.1-.2-1 .1-1.1 .3-1 .1-1.1 .2-1 .2-1.1 .2-1 0 0 .2 1 .2 1.1 .1 1 .2 1.1 .1 1 .4 1.1 0 1 .3 1.1-.3 1 .3 1.1 .3 1.1-.4 1 .2 1 .7 1.1-.7 1.1 .2 1 0 1.1 .3 1 .7 1.1 .4 1 0 1-.9 1z"/><rect x="128.8" y="224.8" width=".9" height="3.5"/><path d="M133.9 225.4l.2-1.4 .8-1.4-1.2-1.4 1.3-1.4-.3-1.4 .8-1.4-.2-1.4-.4-1.4 .8-1.4-.3-1.4-.3-1.4 .2-1.4 .8-1.4-.2-1.4 .5-1.4 .2-1.4 .2-1.4 .2-1.4-.1-1.4 .4-1.4 .2-1.4 .3-1.4 0 0 .3 1.4 .2 1.4 .1 1.4 .1 1.4 .2 1.4 .5 1.4-.4 1.4 .7 1.4 .1 1.4 .1 1.4-.3 1.4 .8 1.4-.1 1.4 .7 1.4-.1 1.4 .2 1.4 .1 1.4 .5 1.4-.2 1.4 .3 1.4-.6 1.4 .7 1.4z"/><rect x="137.3" y="224.7" width=".9" height="4.4"/></g><rect x="0" y="226.6" width="356.2" height="246" style="fill:var(--bosque,#2F4642)"/></g></defs></svg>
-<div class="grain" aria-hidden="true"></div>
+<div class="lomo"><i style="background:#2B4E68"></i><i style="background:#904932"></i><i style="background:#B08A3E"></i><i style="background:#4A979B"></i><i style="background:#2C4A38"></i></div>
 
-<!-- ══════ CABECERA FIJA ══════ -->
-<div class="topbar"><div class="tb-in"><span class="tb-marca"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tm-t">Tu Clínica Digital</span></span><a class="tb-btn" href="#agenda" data-cta="cabecera">Agendar diagnóstico</a></div></div>
-
-<!-- ══════ PORTADA Y AGENDA: en la computadora, el video y el calendario lado a lado ══════ -->
-<div class="af-duo">
-<header class="af-hero">
-  <p class="af-para">Para coaches, terapeutas, nutricionistas, entrenadores y médicos que atienden 1 a 1 hace años.</p>
-  <h1 class="af-h1">Del 1 a 1 a tu programa, en 90&nbsp;días.</h1>
-  <p class="gar-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7 2.9v5.4c0 4.3-2.9 7.9-7 9.3-4.1-1.4-7-5-7-9.3V6.1z"/><path d="m8.9 12.1 2.2 2.2 4.1-4.4"/></svg><span><b>Garantía:</b> te vas con los 5 sistemas funcionando.</span></p>
+<header class="hero">
+  <div class="w">
+    <a class="marca" href="#ruta">Tu Clínica Digital</a>
+    <h1 id="titular">Tu experiencia, convertida en una <em>Clínica Digital.</em></h1>
+    <p id="bajada">Para quienes atienden 1 a 1 hace años. En 90 días instalamos 5 sistemas con IA, sin que tengas que volverte viral.</p>
+  </div>
+  <div class="video" id="vsl">
+    <wistia-player media-id="6756q87ti6" aspect="1.7777"></wistia-player>
+    <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video"><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-corta.webp" alt="Javo Katz en la nieve, en Bariloche" fetchpriority="high"><i class="play"></i><span>Toca para verlo con sonido</span></button>
+  </div>
+  <div style="padding:18px 20px 14px"><a class="btn" href="#agenda" data-cta="video">Agendar mi diagnóstico sin costo</a><p class="wa-p"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p></div>
 </header>
-<div class="af-video af-full">
-  <p class="paso-pill">Mira cómo funciona · 7 minutos</p>
-  <div class="af-cel"><div class="af-pant-v" id="vsl"><wistia-player media-id="6756q87ti6" aspect="1.7777"></wistia-player><button type="button" class="vsl-son" id="vsl-son" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>Toca para escucharlo</span></button></div></div>
-  <a class="btn" href="#agenda" data-cta="video"><span class="bt">Elegir mi horario<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Te atiendo yo, por videollamada</small></a>
-  <p class="wa-v"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p>
-</div>
-<script>
-/* celular (aprobado el 7 nov): el video arranca solo, sin sonido, y encima queda «Toca para escucharlo».
-   Al tocar, empieza de cero y con sonido. En la computadora no cambia nada. */
-(function(){
-  if(window.__vslSon)return;window.__vslSon=1;
-  if(!(window.matchMedia&&matchMedia('(max-width:640px)').matches))return;
-  var el=document.querySelector('wistia-player[media-id="6756q87ti6"]'),b=document.getElementById('vsl-son');
-  if(!el||!b)return;
-  el.setAttribute('muted','');el.setAttribute('autoplay','');el.setAttribute('silent-autoplay','true');el.setAttribute('playsinline','');
-  var api=null,tocado=false,n=0;
-  window._wq=window._wq||[];
-  window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
-  function nuevo(){return typeof el.play==='function'&&('muted' in el)&&Number(el.duration)>0;}
-  function juega(p){if(p&&p.catch)p.catch(function(){});}
-  /* si el reproductor no arrancó solo, lo arranca sin sonido (si el teléfono no deja, queda el botón) */
-  function arranca(){
-    if(tocado)return;
-    try{
-      if(nuevo()){if(el.state==='beforeplay'){el.muted=true;juega(el.play());}}
-      else if(api&&api.state()==='beforeplay'){api.mute();api.play();}
-    }catch(e){}
-  }
-  /* el botón aparece cuando el reproductor ya responde, así ningún toque se pierde */
-  var iv=setInterval(function(){
-    n++;
-    if(nuevo()||api){clearInterval(iv);b.hidden=false;arranca();}
-    else if(n>400)clearInterval(iv);
-  },150);
-  /* 27 nov: al arrancar, la portada sale (no se mezcla con el video); después del toque, 2,5 s en que
-     otros toques no pausan el video; y si no arrancó con sonido, el botón vuelve (hasta 2 veces). */
-  var tapa=document.querySelector('#vsl .vsl-tapa'),esc=document.createElement('div'),veces=0;
-  esc.style.cssText='position:absolute;top:0;right:0;bottom:0;left:0;z-index:5';esc.hidden=true;
-  if(b.parentNode)b.parentNode.insertBefore(esc,b);
-  function estado(){try{return nuevo()?el.state:(api?api.state():'');}catch(e){return '';}}
-  function suena(){try{return estado()==='playing'&&(nuevo()?!el.muted:!api.isMuted());}catch(e){return false;}}
-  function va(){try{return Number(nuevo()?el.currentTime:(api?api.time():0))||0;}catch(e){return 0;}}
-  var iv2=setInterval(function(){if(va()>0.4){clearInterval(iv2);if(tapa)tapa.style.visibility='hidden';}},200);
-  b.addEventListener('click',function(){
-    tocado=true;b.hidden=true;veces++;
-    try{
-      if(nuevo()){el.muted=false;if(Number(el.volume)===0)el.volume=1;el.currentTime=0;juega(el.play());}
-      else if(api){api.unmute();if(api.volume()===0)api.volume(1);api.time(0);api.play();}
-    }catch(e){}
-    esc.hidden=false;
-    setTimeout(function(){esc.hidden=true;if(!suena()&&veces<3)b.hidden=false;},2500);
-  });
-})();
-  </script>
 
-<!-- ══════ PASO 2 · AGENDA ══════ -->
-<section class="band af-agenda" id="agenda">
- <div class="wrap">
-  <p class="paso-pill">Agenda tu diagnóstico</p>
-  <h2 class="ag-t">Tu diagnóstico, conmigo.</h2>
-  <ul class="af-dx"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><b>45 minutos</b>, tú y yo, por videollamada.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Miramos tu caso y te muestro <b>cómo se aplican los 5 sistemas</b>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="m9 11.5 2 2 4-4"/><path d="M9 17h6"/></svg><span>Salga como salga, te vas con <b>tu plan de acción</b> escrito.</span></li></ul>
-  <p class="af-filtro">Es para profesionales que atienden 1 a 1 hace años y tienen la agenda llena.</p>
-  <p class="paso" id="elige">Elige tu horario</p>
-  <p class="dosmin">Elige el día y la hora en que puedas estar presente, con cámara y buen sonido.</p>
-  <div class="cal" id="cal"><iframe loading="lazy" src="https://api.leadconnectorhq.com/widget/booking/FWSjxWxwv7BOYkd40xLA" id="FWSjxWxwv7BOYkd40xLA_1788828053848" allow="payment" style="width:100%;border:none;" title="Calendario para agendar tu diagnóstico"></iframe></div>
-  <p class="wa">¿Ningún horario te sirve? <button type="button" class="wa-link" data-wa="horario">Escríbeme por WhatsApp</button></p>
- </div>
-</section>
-</div>
+<section class="agenda" id="agenda"><div class="w">
+  <h2>Elige tu horario</h2>
+  <p class="cupos">Últimos 7 cupos de 2026</p>
+  <p class="suba">El 1 de enero suben los precios.</p>
+  <p class="sub">45 minutos conmigo, por videollamada. Te llevas tu plan de acción por escrito.</p>
+  <div class="cal" id="cal"><iframe title="Calendario para agendar tu diagnóstico" src="https://api.leadconnectorhq.com/widget/booking/FWSjxWxwv7BOYkd40xLA" id="FWSjxWxwv7BOYkd40xLA_1788828053848" allow="payment" scrolling="no" style="width:100%;border:none;"></iframe></div>
+  <p class="wa-p">¿Ningún horario te sirve? <button type="button" class="wa-link" data-wa="horario">Escríbeme por WhatsApp</button></p>
+</div></section>
 
-<!-- ══════ TESTIMONIOS ══════ -->
-<section class="band alt" id="testimonios">
- <div class="wrap">
-  <p class="kicker rv">Casos y clientes</p>
-  <h2 class="rv cen">¿No me crees? <span class="g">Mira.</span></h2>
-  <p class="intro rv cen">Atendían 1 a 1, como tú. Hoy venden su programa. Toca cualquiera.</p>
-  <div class="tgrid af-corto rv" id="tgrid">
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver el testimonio de Ani"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver el testimonio de Roberto"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio a065" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-yt="FjW8chAxRPk" data-nombre="Ale" aria-label="Ver el testimonio de Ale"><img class="yth" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver el testimonio de Rosana"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-yt="U7ablyCr2_Y" data-nombre="Jon" aria-label="Ver el testimonio de Jon"><img class="yth" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-yt="cdcGh-oIV9Y" data-nombre="Testimonio 6 ene" aria-label="Ver testimonio"><img class="yth" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver el testimonio de Majo"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver el testimonio de Gastón"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver el testimonio de Karina"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver el testimonio de Kath"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver el testimonio de Federico"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio 6" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver el testimonio de Damián"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver el testimonio de Grace"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Gastón · evento" aria-label="Ver el testimonio de Gastón · evento"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Damián · evento" aria-label="Ver el testimonio de Damián · evento"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Testimonio" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani" aria-label="Ver el testimonio de Ani"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
-   <button class="tcard" type="button" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio"><video muted playsinline preload="none" data-poster="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4#t=0.1"></video><span class="play" aria-hidden="true"></span></button>
+<section class="casos" id="casos"><div class="w">
+  <h2 class="rv">28 videos. <em>Míralos.</em></h2>
+  <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Testimonio d7b4" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Testimonio f025" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button></div>
+  <button type="button" class="btn mas" id="mas">Ver los 19 videos restantes</button>
+  <p class="nota">Toca cualquiera · Los resultados varían</p>
+</div></section>
+
+<section class="ruta" id="ruta"><div class="w">
+  <h2 class="rv">90 días. <em>Cinco sistemas.</em></h2>
+  <svg class="monte" viewBox="0 0 600 170" role="img" aria-label="Camino de los cinco sistemas">
+    <path d="M0 165 L90 105 L135 130 L235 62 L300 112 L395 48 L455 85 L535 22 L600 70 L600 170 L0 170Z" fill="#ffffff0d"/>
+    <path class="base" d="M40 146 C95 142 105 112 170 112 S245 100 300 84 S390 84 430 60 S505 30 560 26"/>
+    <path class="hecho" id="hecho" pathLength="1" d="M40 146 C95 142 105 112 170 112 S245 100 300 84 S390 84 430 60 S505 30 560 26"/>
+    <g id="hitos"></g>
+  </svg>
+  <div class="paso">
+    <div class="libro" id="libros"></div>
+    <div class="txt" id="txt" aria-live="polite"></div>
   </div>
-  <button type="button" class="af-mas" id="af-mas">Ver todos los testimonios</button>
-  <div class="caps rv">
-   <p class="caps-t">Lo que me escriben</p>
-   <div class="caps-track" id="tstack" tabindex="0" aria-label="Mensajes de clientes">
-    <figure class="cap"><img class="cap-i" decoding="async" loading="lazy" src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d4ae2763b2eec24a678.jpeg" alt="Mensaje de un psicólogo sobre su primer mes cobrando con seguridad"></figure>
-    <figure class="cap"><img class="cap-i" decoding="async" loading="lazy" src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6790e3b22aa71a8f8b682154.jpeg" alt="Mensaje de un cliente"></figure>
-    <figure class="cap"><img class="cap-i" decoding="async" loading="lazy" src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8080cfc76856ca1136421.jpeg" alt="Mensaje de un cliente"></figure>
-   </div>
-   <div class="caps-dots" aria-hidden="true"></div>
+  <div class="barras" id="barras"></div>
+</div></section>
+
+<section class="caminos"><div class="w">
+  <h2 class="rv">¿Te lo instalo <em>o te enseño?</em></h2>
+  <div class="sel" id="sel" role="tablist"><i></i><button role="tab" aria-selected="true">Instalación</button><button role="tab" aria-selected="false">Mentoría</button></div>
+  <div class="panel" id="panel"></div>
+  <div class="garantia rv">
+    <div class="sello"><span><b>90</b>días</span></div>
+    <p><strong>Garantía en los dos caminos</strong>Si al día 90 alguno de los 5 sistemas no está funcionando, sigo contigo 1 a 1, sin costo extra, hasta que funcione. Tu parte: venir a las sesiones, hacer las tareas y grabar en las fechas acordadas.</p>
   </div>
-  <div class="cta-in rv"><a class="btn" href="#agenda" data-cta="testimonios"><span class="bt">Quiero mi diagnóstico sin costo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Te atiendo yo, por videollamada</small></a></div>
- </div>
+</div></section>
+
+<section class="javo">
+  <div class="estante" aria-hidden="true"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-grande.webp" alt=""><img class="app" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia5.webp" alt=""></div>
+  <div class="w rv">
+    <img class="cara" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="Javo Katz en Bariloche">
+    <h2>Por qué hago esto.</h2>
+    <p>Vengo de una familia de sanadores que trabajaba cansada y sin tiempo. A los 8 años perdí a mi papá y aprendí que el tiempo no vuelve.</p>
+    <div class="cifras"><div><b data-n="50">+50</b><span>profesionales</span></div><div><b data-n="6">+6</b><span>años</span></div><div><b data-n="8">8</b><span>libros</span></div></div>
+  </div>
 </section>
 
-<!-- ══════ HOY Y EN 90 DÍAS ══════ -->
-<section class="band af-sec" id="cambio">
- <div class="wrap" style="max-width:1080px">
-  <h2 class="af-h2 rv cen">Del uno a uno a tu propio sistema.</h2>
-  <div class="af-dos" data-af-revela>
-   <div class="af-lado hoy"><h3>Hoy</h3><ul><li><span>Tu programa espera.</span></li><li><span>Tu tiempo se agota.</span></li><li><span>Tu crecimiento está frenado.</span></li></ul></div>
-   <div class="af-lado luego"><h3>En 90 días</h3><ul><li><span>Tu sistema vende tu programa.</span></li><li><span>Tu tiempo se multiplica.</span></li><li><span>Tu negocio crece con libertad.</span></li></ul></div>
-  </div>
- </div>
-</section>
+<section class="faq"><div class="w">
+  <h2 style="margin-bottom:14px">Antes de agendar</h2>
+  <details><summary>¿Cuánto cuesta?</summary><p>Te lo digo en el diagnóstico, cuando ya conozco tu caso y sé qué camino te conviene.</p></details>
+  <details><summary>¿Qué pasa en el diagnóstico?</summary><p>Son 45 minutos, tú y yo, por videollamada. Miramos tu caso, te muestro cómo se aplican los 5 sistemas y te vas con tu plan de acción escrito.</p></details>
+  <details><summary>¿Sirve para mi profesión?</summary><p>Sí, si atiendes personas 1 a 1 hace años: coaches, terapeutas, médicos, nutricionistas, entrenadores y consultores.</p></details>
+  <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la manejamos nosotros: tú te grabas y atiendes.</p></details>
+</div></section>
 
-<!-- ══════ LO QUE TE LLEVAS: LOS CINCO SISTEMAS ══════ -->
-<section class="band alt af-sec" id="sistemas">
- <div class="wrap" style="max-width:1180px">
-  <p class="kicker rv">Lo que te llevas</p>
-  <h2 class="af-h2 rv cen">90 días. Cinco sistemas.</h2>
-  <p class="af-lead rv">Cada sistema transforma un dolor real de tu 1 a 1 en la app.</p>
-  <div class="af-reco" data-af-reco>
-   <div class="af-reco-tel"><div class="af-tel"><div class="af-pant">
-     <img class="on" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia5.webp" alt="La app de Tu Clínica Digital: Tu reset" width="780" height="1688" loading="lazy" decoding="async">
-     <img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia10.webp" alt="La app de Tu Clínica Digital: Tu programa" width="780" height="1688" loading="lazy" decoding="async">
-     <img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia30.webp" alt="La app de Tu Clínica Digital: Tu captación" width="780" height="1688" loading="lazy" decoding="async">
-     <img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia38.webp" alt="La app de Tu Clínica Digital: Tu propia app" width="780" height="1688" loading="lazy" decoding="async">
-     <img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia88.webp" alt="La app de Tu Clínica Digital: Tu ecosistema" width="780" height="1688" loading="lazy" decoding="async">
-   </div></div></div>
-   <ol class="af-pasos" role="tablist" aria-label="Los cinco sistemas">
-    <li class="lago">
-     <button type="button" role="tab" id="af-t-lago" aria-controls="af-d-lago" aria-selected="true"><span class="lomo"></span><span class="n">Tu reset</span></button>
-     <div class="af-det" id="af-d-lago" role="tabpanel" aria-labelledby="af-t-lago">
-      <img class="tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-grande.webp" alt="Tapa del libro Lo que el lago te enseña" width="480" height="720" loading="lazy" decoding="async">
-      <div><p class="dias">Días 1 a 7</p><h3>Tu reset</h3><p class="que">Transforma tu cansancio en tiempo libre y multiplica tu valor, saliendo del modelo por sesión.</p><p class="libertad">El libro de esta etapa: Lo que el lago te enseña</p></div>
-     </div>
-    </li>
-    <li class="montana">
-     <button type="button" role="tab" id="af-t-montana" aria-controls="af-d-montana" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu programa</span></button>
-     <div class="af-det" id="af-d-montana" role="tabpanel" aria-labelledby="af-t-montana" hidden>
-      <img class="tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-grande.webp" alt="Tapa del libro Lo que la montaña te enseña" width="480" height="720" loading="lazy" decoding="async">
-      <div><p class="dias">Días 8 a 14</p><h3>Tu programa</h3><p class="que">Convierte sesiones sueltas en un programa de 1.000 USD con nombre, etapas y enlace de pago listo para vender.</p><p class="libertad">El libro de esta etapa: Lo que la montaña te enseña</p></div>
-     </div>
-    </li>
-    <li class="viento">
-     <button type="button" role="tab" id="af-t-viento" aria-controls="af-d-viento" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu captación</span></button>
-     <div class="af-det" id="af-d-viento" role="tabpanel" aria-labelledby="af-t-viento" hidden>
-      <img class="tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-grande.webp" alt="Tapa del libro Lo que el viento te enseña" width="480" height="720" loading="lazy" decoding="async">
-      <div><p class="dias">Días 15 a 35</p><h3>Tu captación</h3><p class="que">Deja de esperar referencias. Atrae a personas que no te conocen, ven tu video y agendan contigo.</p><p class="libertad">El libro de esta etapa: Lo que el viento te enseña</p></div>
-     </div>
-    </li>
-    <li class="rio">
-     <button type="button" role="tab" id="af-t-rio" aria-controls="af-d-rio" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu propia app</span></button>
-     <div class="af-det" id="af-d-rio" role="tabpanel" aria-labelledby="af-t-rio" hidden>
-      <img class="tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-grande.webp" alt="Tapa del libro Lo que el río te enseña" width="480" height="720" loading="lazy" decoding="async">
-      <div><p class="dias">Días 36 a 84</p><h3>Tu propia app</h3><p class="que">Centraliza tus videos, ejercicios y planes en una app con tu marca, sin el caos de WhatsApp.</p><p class="libertad">El libro de esta etapa: Lo que el río te enseña</p></div>
-     </div>
-    </li>
-    <li class="bosque">
-     <button type="button" role="tab" id="af-t-bosque" aria-controls="af-d-bosque" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu ecosistema</span></button>
-     <div class="af-det" id="af-d-bosque" role="tabpanel" aria-labelledby="af-t-bosque" hidden>
-      <img class="tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/bosque-grande.webp" alt="Tapa del libro Lo que el bosque te enseña" width="480" height="720" loading="lazy" decoding="async">
-      <div><p class="dias">Días 85 a 90</p><h3>Tu ecosistema</h3><p class="que">Crea doce semanas de contenido y un plan para los próximos seis meses.</p><p class="libertad">El libro de esta etapa: Lo que el bosque te enseña</p></div>
-     </div>
-    </li>
-   </ol>
-  </div>
- </div>
-</section>
+<section class="cierre"><div class="w">
+  <h2 class="rv">Empieza 2027 con tus <em style="color:var(--oro)">sistemas instalados.</em></h2>
+  <p class="cupos">Últimos 7 cupos de 2026</p>
+  <p class="suba">El 1 de enero suben los precios.</p>
+  <a class="btn" href="#agenda" data-cta="cierre">Agendar mi diagnóstico sin costo</a>
+  <footer>Este es un programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos: las cifras que aparecen son casos reales de clientes, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.<br>Al agendar, aceptas la <a style="color:inherit" href="https://tuclinica.digital/privacidad">política de privacidad</a> y los <a style="color:inherit" href="https://tuclinica.digital/terminos">términos</a>.</footer>
+</div></section>
 
-<!-- ══════ DOS CAMINOS ══════ -->
-<section class="band af-sec af-caminos" id="opciones">
- <div class="wrap" style="max-width:1080px">
-  <p class="kicker rv">Dos caminos</p>
-  <h2 class="af-h2 rv cen">Te lo instalo, o te enseño.</h2>
-  <p class="af-lead rv">Los mismos 5 sistemas y la misma garantía. Tú eliges cuánto quieres involucrarte en la implementación.</p>
-  <div class="planes">
-   <div class="plan fuerte rv" id="af-p2">
-    <span class="cinta">Lo hacemos por ti</span>
-    <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="m8.5 10.5 2.2 2.2 4.8-4.9"/></svg></span>
-    <p class="nom">Instalación</p>
-    <p class="que">Tú grabas y atiendes. Yo instalo, edito, armo tu página y subo tus anuncios. Tu app con tu método. Y un ejecutivo de cuentas gestiona tu instalación por 90 días.</p>
-    <ul>
-     <li>Tu programa y tus guiones, palabra por palabra.</li>
-     <li>Editamos tus videos, armamos tu página y subimos tus anuncios.</li>
-     <li>Tu propia app, con tu método adentro.</li>
-     <li>Un ejecutivo de cuentas lleva tu instalación los 90 días.</li>
-     <li>Todo queda a tu nombre.</li>
-    </ul>
-    <p class="para">Para quien ya tiene experiencia y <b>poco tiempo para montar sistemas.</b></p>
-   </div>
-   <div class="plan rv" id="af-p1">
-    <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 20c0-3.3 2.2-6 5-6s5 2.7 5 6"/><path d="M14 5h7v8h-4"/><path d="m16 15 2-2"/></svg></span>
-    <p class="nom">Mentoría</p>
-    <p class="que">Armamos juntos tu programa y tus guiones. Mentorías grupales 3 veces/semana para destrabar cada duda. Aprendes a usar IA y manejas tu sistema. Mi app te guía día por día.</p>
-    <ul>
-     <li>Armamos juntos tu programa y tus guiones, sesión a sesión.</li>
-     <li>Mentorías en grupo tres veces por semana, para destrabar cada duda.</li>
-     <li>Aprendes a usar la IA y manejas tu sistema.</li>
-     <li>Mi app te guía día por día, los 90 días.</li>
-    </ul>
-    <p class="para">Para quien quiere <b>entender cada pieza y dominarla.</b></p>
-   </div>
-  </div>
-  <p class="cupos rv"><b>Quedan 3 cupos de instalación al precio de 2026.</b> El 1 de enero suben los precios.</p>
-  <div class="cta-in rv"><a class="btn" href="#agenda" data-cta="opciones"><span class="bt">Quiero ver cuál me conviene<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Lo vemos juntos en tu diagnóstico</small></a></div>
-  <p class="opc-nota rv">El valor de cada camino te lo digo en el diagnóstico, según tu caso.</p>
- </div>
-</section>
+<a class="btn fija" id="fija" href="#agenda" data-cta="barra">Elegir mi horario</a>
+<dialog id="dlg"><button aria-label="Cerrar">×</button><video controls playsinline></video><div id="tvyt"></div></dialog>
 
-<!-- ══════ GARANTÍA ══════ -->
-<section class="band alt gband" id="garantia">
- <div class="wrap">
-  <div class="gar rv">
-   <div class="gart" aria-hidden="true"><svg viewBox="0 96 356.2 142" preserveAspectRatio="xMidYMax slice"><use href="#sl-pz"/></svg></div>
-   <div class="gar-in">
-   <div class="sello"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="57" class="s1"/><circle cx="60" cy="60" r="35" class="s2"/><g class="srot"><text textLength="286" lengthAdjust="spacing"><textPath href="#circ" startOffset="0" textLength="286" lengthAdjust="spacing">GARANTÍA DE RESULTADOS · 90 DÍAS ·</textPath></text></g><path class="s3" d="M60 43l12 5v8.5c0 8.5-6 14.5-12 17-6-2.5-12-8.5-12-17V48z"/><path class="s3" d="m54.5 59 4 4 7-7.5"/></svg></div>
-   <p class="gk">Garantía</p>
-   <h2>Te vas con los <span class="g">5 sistemas funcionando.</span></h2>
-   <p class="gtxt">En la mentoría y en la instalación, si al día 90 alguno todavía no está andando, sigo contigo 1 a 1, sin costo, hasta que funcione.</p>
-   <ul class="gpts">
-    <li><b>90</b><span>días 1‑1</span></li>
-    <li><b>5</b><span>sistemas andando</span></li>
-    <li><b>$0</b><span>si necesitas más días</span></li>
-   </ul>
-   <div class="pacto">
-    <div class="pt"><p class="pk">Mi parte</p><p>Te acompaño 1 a 1 hasta que los 5 sistemas funcionen. Sin límite de tiempo.</p></div>
-    <div class="pt"><p class="pk">Tu parte</p><p>Vienes a cada sesión, haces las tareas de cada semana y grabas tus videos en las fechas que acordamos.</p></div>
-   </div>
-   <p class="gfirma">Tu éxito es mi compromiso.</p>
-   </div>
-  </div>
-  <div class="cta-in rv"><a class="btn" href="#agenda" data-cta="garantia"><span class="bt">Quiero mi diagnóstico sin costo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Te atiendo yo, por videollamada</small></a></div>
- </div>
-</section>
-
-<!-- ══════ POR QUÉ HAGO ESTO ══════ -->
-<section class="band alt af-noche" id="javo">
- <div class="af-in">
-  <figure class="af-f-foto"><img src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_760/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg'" alt="Javo Katz en Bariloche, Patagonia" width="1024" height="1280" loading="lazy" decoding="async"></figure>
-  <div class="af-f-txt">
-   <h2 class="af-h2 rv">Por qué hago esto.</h2>
-   <p>Soy Javo Katz. Vengo de una familia de sanadores: mi mamá es psicoanalista y mi abuelo era médico. Crecí viéndolos trabajar con mucho sacrificio, cansados y sin tiempo.</p>
-   <p>A los 8 años perdí a mi papá. Ahí aprendí que el tiempo no vuelve.</p>
-   <p>Por eso, hace más de seis años que acompaño a profesionales que atienden 1 a 1, para que ganen más y tengan tiempo para los suyos.</p>
-   <dl class="af-cifras">
-    <div><dt data-af-contar="50" data-pre="+">+50</dt><dd>profesionales</dd></div>
-    <div><dt data-af-contar="6" data-pre="+">+6</dt><dd>años</dd></div>
-    <div><dt data-af-contar="8">8</dt><dd>libros</dd></div>
-   </dl>
-  </div>
- </div>
- <div class="af-gal">
- <div class="gal-row izq"><div class="gal-track"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f8f9e7e4c006b47f6.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f8f9e7e4c006b47f6.png'" alt="Set de rodaje frente al lago" loading="lazy" decoding="async"><img style="aspect-ratio:4/3" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e00e4494aefa6d8297657.jpg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e00e4494aefa6d8297657.jpg'" alt="Rodaje al aire libre" loading="lazy" decoding="async"><img style="aspect-ratio:740/1600" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42d50c4ff184edb838.jpeg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42d50c4ff184edb838.jpeg'" alt="Javo, invitado de honor en un evento en Buenos Aires" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a95b7bfc7685e4ad16a204.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a95b7bfc7685e4ad16a204.png'" alt="Un grupo celebrando en la Patagonia" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a75cfe604f9b.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a75cfe604f9b.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7d3d929115899f03677541.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7d3d929115899f03677541.png'" alt="Una mentoría en sala" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f8f9e7e4c006b47f6.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f8f9e7e4c006b47f6.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/3" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e00e4494aefa6d8297657.jpg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e00e4494aefa6d8297657.jpg'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:740/1600" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42d50c4ff184edb838.jpeg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42d50c4ff184edb838.jpeg'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a95b7bfc7685e4ad16a204.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a95b7bfc7685e4ad16a204.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a75cfe604f9b.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a75cfe604f9b.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:1/1" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7d3d929115899f03677541.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7d3d929115899f03677541.png'" alt="" loading="lazy" decoding="async"></div></div>
- <div class="gal-row der"><div class="gal-track"><img style="aspect-ratio:4/3" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e0125c0662ee5c46bb552.jpg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e0125c0662ee5c46bb552.jpg'" alt="Jornada al aire libre con el grupo" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027ffc768597de1360da.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027ffc768597de1360da.png'" alt="Cierre de un programa con sus diplomas" loading="lazy" decoding="async"><img style="aspect-ratio:740/1600" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42e2763b2eec24a60c.jpeg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42e2763b2eec24a60c.jpeg'" alt="Javo, invitado en otro evento en Buenos Aires" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e15ee6581091.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e15ee6581091.png'" alt="Un encuentro en persona" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a71ac3604f9c.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a71ac3604f9c.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e17938581092.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e17938581092.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:4/3" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e0125c0662ee5c46bb552.jpg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a7e0125c0662ee5c46bb552.jpg'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027ffc768597de1360da.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027ffc768597de1360da.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:740/1600" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42e2763b2eec24a60c.jpeg" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d42e2763b2eec24a60c.jpeg'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e15ee6581091.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e15ee6581091.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a71ac3604f9c.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f9769a71ac3604f9c.png'" alt="" loading="lazy" decoding="async"><img style="aspect-ratio:16/9" aria-hidden="true" src="https://images.leadconnectorhq.com/image/f_webp/q_72/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e17938581092.png" onerror="this.onerror=null;this.src='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8027f4325e17938581092.png'" alt="" loading="lazy" decoding="async"></div></div>
- </div>
-</section>
-
-<!-- ══════ PREGUNTAS Y ÚLTIMO BOTÓN ══════ -->
-<section class="band" id="preguntas">
- <div class="wrap">
-  <p class="kicker rv">Antes de agendar</p>
-  <h2 class="rv cen">Lo que suelen preguntarme.</h2>
-  <div class="af-faq rv">
-   <details><summary>¿Qué me instalan exactamente?</summary><p>Cinco sistemas, todos a tu nombre:</p><ul><li><b>Tu reset:</b> calculas lo que vale tu hora y subes tu precio.</li><li><b>Tu programa:</b> con nombre, etapas, un precio de 1.000&nbsp;USD por consultante y su enlace de pago.</li><li><b>Tu captación:</b> tu página, tus anuncios y tu agenda, para que personas que no te conocen agenden una llamada contigo.</li><li><b>Tu propia app:</b> tus videos, ejercicios y planes en una app con tu nombre.</li><li><b>Tu ecosistema:</b> doce semanas de contenido escritas y tu plan para los seis meses siguientes.</li></ul><p>En la mentoría los instalas conmigo, paso a paso. En la instalación te los instalamos nosotros.</p></details>
-   <details><summary>¿Qué pasa en el diagnóstico?</summary><p>Son 45 minutos, tú y yo, por videollamada. Miramos tu caso, te muestro cómo se aplican los 5 sistemas y te vas con tu plan de acción escrito.</p></details>
-   <details><summary>¿Cuánto cuesta?</summary><p>Te lo digo en el diagnóstico, cuando ya conozco tu caso y sé qué camino te conviene.</p></details>
-   <details><summary>¿Sirve para mi profesión?</summary><p>Sí, si atiendes personas 1 a 1 hace años: coaches, terapeutas, nutricionistas, entrenadores, consultores y médicos.</p></details>
-   <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso, como la aprendí yo. En la instalación la manejamos nosotros: tú te grabas y atiendes.</p></details>
-  </div>
-  <div class="cta-in rv"><p class="cierre"><span class="ck">El año aún no terminó</span><span class="cd">Empieza 2027 con tus sistemas instalados.</span></p><a class="btn" href="#agenda" data-cta="final"><span class="bt">Quiero mi diagnóstico sin costo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Te atiendo yo, por videollamada</small></a></div>
- </div>
-</section>
-
-<div class="lb" id="lb"><img id="lbimg" src="" alt=""></div>
-<div class="tv" id="tv" role="dialog" aria-modal="true" aria-label="Testimonio"><button class="tv-x" id="tvx" type="button" aria-label="Cerrar">×</button><video id="tvv" controls playsinline></video><div class="tvyt" id="tvyt"></div></div>
-
-<footer class="foot">
- <div class="wrap">
-  <p class="foot-brand">Javo Katz · Tu Clínica Digital</p>
-  <nav class="foot-nav"><a href="/inicio">Inicio</a><a href="/libros">Los libros</a><a href="/el-numero">El Número</a><a href="/app">La app</a><a href="/recursos-gratuitos">Recursos</a></nav>
-  <p class="foot-links">Al agendar, aceptas la <a href="https://tuclinica.digital/privacidad">política de privacidad</a> y los <a href="https://tuclinica.digital/terminos">términos</a>.</p>
-  <p class="foot-disc">Este es un programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos: las cifras que aparecen son casos reales de clientes, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.</p>
- </div>
-</footer>
-
-<div class="barra" id="barra"><a href="#agenda" data-cta="barra">Quiero mi diagnóstico sin costo<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div class="ws" id="ws" role="dialog" aria-modal="true" aria-labelledby="ws-t" hidden>
  <div class="ws-bg" data-close></div>
  <form class="ws-card" id="wsf" novalidate>
@@ -1194,6 +408,83 @@ section.af-noche{background:var(--af-noche)!important;border:0!important;color:#
  </form>
 </div>
 
+<script>
+(function(){
+
+const $=s=>document.querySelector(s);
+const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
+if(new URLSearchParams(location.search).get('t')==='b'){
+  $('#titular').innerHTML='5 sistemas con IA para generar <em>10.000 USD al mes</em>';
+  $('#bajada').textContent='Con solo 10 consultantes y sin volverte viral. Para quienes atienden 1 a 1 hace años.';
+}
+/* video: la portada tapa el reproductor; al tocar, empieza de cero y con sonido */
+(function(){
+  var caja=$('#vsl'),b=$('#vsl-son'),el=caja.querySelector('wistia-player'),api=null;
+  window._wq=window._wq||[];window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
+  b.addEventListener('click',function(){
+    caja.classList.add('on');var n=0;
+    (function va(){
+      try{
+        if(typeof el.play==='function'&&Number(el.duration)>0){el.muted=false;if(Number(el.volume)===0)el.volume=1;if(Number(el.currentTime)>0)el.currentTime=0;var p=el.play();if(p&&p.catch)p.catch(function(){});return;}
+        if(api){api.unmute();api.time(0);api.play();return;}
+      }catch(e){}
+      if(++n<80)setTimeout(va,150);
+    })();
+  });
+})();
+
+/* testimonios: se abren con sonido y avisan cuál se vio */
+(function(){
+  var dlg=$('#dlg'),vv=dlg.querySelector('video'),yt=$('#tvyt'),vistos={};
+  function cierra(){vv.pause();vv.removeAttribute('src');vv.load();yt.innerHTML='';if(dlg.open)dlg.close();}
+  document.querySelectorAll('#grilla .t').forEach(function(t){t.addEventListener('click',function(){
+    var y=t.getAttribute('data-yt');vv.style.display=y?'none':'';
+    if(y){yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Testimonio"></iframe>';dlg.showModal();}
+    else{vv.src=t.getAttribute('data-src');dlg.showModal();var p=vv.play();if(p&&p.catch)p.catch(function(){});}
+    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackCustom','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
+  });});
+  dlg.querySelector('button').addEventListener('click',cierra);
+  dlg.addEventListener('cancel',cierra);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)cierra();});
+  $('#mas').addEventListener('click',function(){$('#grilla').classList.remove('corta');this.remove();});
+})();
+
+const IMG='https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/';
+const S=[['Días 1 a 7','Tu reset','De cansado a con energía: ordenas mente, cuerpo y el valor de tu hora.','lago'],
+ ['Días 8 a 14','Tu programa','De sesiones sueltas a un programa de 1.000 USD, con nombre y enlace de pago.','montana'],
+ ['Días 15 a 35','Tu captación','Personas que no te conocen ven tu video y agendan contigo.','viento'],
+ ['Días 36 a 84','Tu propia app','Tus videos, ejercicios y planes con tu marca, sin el caos de WhatsApp.','rio'],
+ ['Días 85 a 90','Tu ecosistema','Doce semanas de contenido y tu plan para los próximos seis meses.','bosque']];
+const P=[[40,146],[170,112],[300,84],[430,60],[560,26]], F=[0,.27,.52,.76,1];
+$('#hitos').innerHTML=P.map(([x,y],i)=>`<g class="hito" tabindex="0" role="button" aria-label="Sistema ${i+1}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${i+1}</text></g>`).join('');
+$('#libros').innerHTML=S.map(s=>`<img src="${IMG+s[3]}-grande.webp" alt="Libro de ${s[1]}">`).join('');
+$('#barras').innerHTML=S.map((s,i)=>`<button aria-label="${s[1]}"><i></i></button>`).join('');
+let k=0,reloj,visible=false;
+function ir(n){k=(n+S.length)%S.length;const s=S[k];
+  $('#hecho').style.strokeDashoffset=1-F[k];
+  document.querySelectorAll('.hito').forEach((h,i)=>h.setAttribute('class','hito'+(i<k?' ya':i===k?' ya es':'')));
+  document.querySelectorAll('#libros img').forEach((m,i)=>m.classList.toggle('es',i===k));
+  $('#txt').innerHTML=`<div class="entra"><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p></div>`;
+  document.querySelectorAll('#barras button').forEach((b,i)=>{b.className='';void b.offsetWidth;b.className=i<k?'ya':i===k&&visible?'es':''});
+  clearTimeout(reloj);if(visible)reloj=setTimeout(()=>ir(k+1),4200)}
+document.querySelectorAll('.hito,#barras button').forEach((el,i)=>el.onclick=()=>ir(i%5));
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;ir(visible?0:k)},{threshold:.4}).observe($('.paso'));ir(0);
+
+const C=[['Los instala mi equipo, con mi guía',['Tu programa y tus guiones, palabra por palabra','Editamos videos, armamos la página y subimos anuncios','Tu app, con tu método adentro','Un ejecutivo de cuentas los 90 días']],
+ ['Los instalas tú, conmigo',['Mentorías grupales 3 veces por semana','Programa y guiones armados juntos','Aprendes a usar la IA y manejas tu sistema','Mi app te guía día por día']]];
+function camino(i){$('#sel').classList.toggle('b',!!i);document.querySelectorAll('#sel button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  $('#panel').innerHTML=`<div class="entra"><strong>${C[i][0]}</strong><ul>${C[i][1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
+document.querySelectorAll('#sel button').forEach((b,i)=>b.onclick=()=>camino(i));camino(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n,m=n>5&&n!==8?'+':n===6?'+':'';let t0;requestAnimationFrame(function f(t){t0??=t;const a=Math.min(1,(t-t0)/1100);c.textContent=m+Math.round(n*a);if(a<1)requestAnimationFrame(f)})});
+  io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const fija=()=>$('#fija').classList.toggle('ver',$('#agenda').getBoundingClientRect().bottom<0&&$('.cierre').getBoundingClientRect().top>innerHeight);
+addEventListener('scroll',fija,{passive:true});
+
+})();
+</script>
 <script>
 /* ── retención del video → Meta (VSL25 / VSL50 / VSL75 / VSL95) ──
    Solo cuenta lo que se mira CON sonido (cambio aprobado el 7 nov): cada segundo del video que pasa
@@ -1233,56 +524,17 @@ document.querySelectorAll('[data-cta]').forEach(function(a){
   a.addEventListener('click',function(e){
 if(window.fbq){fbq('trackCustom','CTA',{ubicacion:a.getAttribute('data-cta')});}
     if(window.tcdCl)tcdCl('CTA');
-    var t=document.getElementById('elige')||document.getElementById('agenda');if(!t)return;
+    var t=document.getElementById('agenda');if(!t)return;
     e.preventDefault();
     if(history.replaceState)history.replaceState(null,'','#agenda');
     /* un solo salto al calendario y suelta (17 nov, decidido por Javo): antes lo sostenía 3 s y,
        con el dedo o el mouse sobre el calendario, la página no se podía mover */
     var raiz=document.documentElement,ant=raiz.style.scrollBehavior;
     raiz.style.scrollBehavior='auto';
-    window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-84);
+    window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset);
     raiz.style.scrollBehavior=ant;
   });
 });
-
-/* ── barra fija: aparece al pasar el video, se va sobre el calendario ── */
-(function(){
-  var b=document.getElementById('barra'),v=document.getElementById('vsl'),c=document.getElementById('cal');
-  if(!b||!v||!c)return;
-  var pasoVideo=false,enCal=false;
-  var fw=document.getElementById('fabwa');
-  function pinta(){b.classList.toggle('on',pasoVideo&&!enCal);if(fw){fw.classList.toggle('on',pasoVideo);fw.classList.toggle('baja',enCal);}}
-  new IntersectionObserver(function(e){pasoVideo=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;pinta();},{threshold:0}).observe(v);
-  new IntersectionObserver(function(e){enCal=e[0].isIntersecting;pinta();},{threshold:0}).observe(c);
-})();
-
-/* ── testimonios: cada video carga su primer cuadro recién al acercarse ── */
-(function(){
-  var vs=document.querySelectorAll('#tgrid video[data-poster], .tdest video[data-poster]');
-  function carga(v){if(!v.getAttribute('src')){v.preload='metadata';v.src=v.getAttribute('data-poster');}}
-  if(!('IntersectionObserver' in window)){vs.forEach(carga);return;}
-  var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){carga(x.target);o.unobserve(x.target);}});},{rootMargin:'300px 0px'});
-  vs.forEach(function(v){o.observe(v);});
-})();
-
-/* ── testimonios: se abren grandes, con sonido ── */
-(function(){
-  var tv=document.getElementById('tv'),vv=document.getElementById('tvv'),vistos={};
-  function cierra(){vv.pause();vv.removeAttribute('src');vv.load();var bx=document.getElementById('tvyt');bx.innerHTML='';bx.style.display='none';tv.classList.remove('on');}
-  document.querySelectorAll('#tgrid .tcard, .tdest .tcard').forEach(function(b){b.addEventListener('click',function(){
-    var yt=b.getAttribute('data-yt');var box=document.getElementById('tvyt');if(yt){vv.style.display='none';box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Testimonio"></iframe>';box.style.display='block';tv.classList.add('on');}else{box.style.display='none';box.innerHTML='';vv.style.display='';vv.src=b.getAttribute('data-src');tv.classList.add('on');var p=vv.play();if(p&&p.catch)p.catch(function(){});}
-    var n=b.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=true;if(window.fbq)fbq('trackCustom','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
-  });});
-  document.getElementById('tvx').addEventListener('click',cierra);
-  tv.addEventListener('click',function(e){if(e.target===tv)cierra();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tv.classList.contains('on'))cierra();});
-})();
-
-/* ── ampliar capturas ── */
-var lb=document.getElementById('lb');
-document.querySelectorAll('#tstack img').forEach(function(im){im.addEventListener('click',function(){document.getElementById('lbimg').src=im.src;lb.classList.add('on');})});
-lb.addEventListener('click',function(){lb.classList.remove('on')});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 
 /* ── los datos del anuncio (utm, fbclid) pasan al calendario, para que GHL guarde de qué anuncio vino cada agenda.
    18 nov: antes lo hacía el código del embudo en GHL; con la línea del cargador ese código ya no corre. ── */
@@ -1313,26 +565,6 @@ window.addEventListener('message',function(e){
 },false);
 </script>
 <script>
-/* ── aparición suave al bajar ── */
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var o=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(function(e){o.observe(e)});
-})();
-</script>
-<script>
-/* ── cifras que cuentan al aparecer ── */
-(function(){
-  var bs=document.querySelectorAll('.stats b[data-n]');if(!bs.length||!('IntersectionObserver' in window))return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  function run(b){var n=+b.getAttribute('data-n'),p=b.getAttribute('data-p')||'',t0=null;
-    function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1300);k=1-Math.pow(1-k,3);b.textContent=p+Math.round(n*k);if(k<1)requestAnimationFrame(st);}
-    b.textContent=p+'0';requestAnimationFrame(st);}
-  var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();bs.forEach(run);},{threshold:.4});
-  o.observe(bs[0].closest('.stats'));
-})();
-
 /* ── WhatsApp: 5 preguntas y el mensaje sale armado ──
    La 4 es el mismo filtro del formulario del calendario: «NO puedo invertir» y «Menos de 750» no abren WhatsApp,
    llevan a /para-empezar y a /libros, con ?desde=diagnostico (NoCalifica y público «No califican»). El resto llega con su respuesta. */
@@ -1391,86 +623,12 @@ window.addEventListener('message',function(e){
     cierra();
   });
 })();
-</script>
-<script>
-/* eventos y rodajes: arranca solo, sin sonido y en bucle al acercarse · galería se amplía al tocar */
-(function(){
-  var v=document.querySelector('.bstage video'),bp=document.querySelector('.bstage .bplay');
-  if(v){
-    v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-    var carga=function(){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');};
-    var juega=function(){carga();v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){if(bp)bp.hidden=false;});};
-    v.addEventListener('playing',function(){if(bp)bp.hidden=true;});
-    v.addEventListener('error',function(){var f=v.closest('figure');if(f)f.hidden=true;});
-    if(bp)bp.addEventListener('click',juega);
-    if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)juega();else if(!v.paused)v.pause();},{rootMargin:'240px 0px'}).observe(v);}else juega();
-  }
-  var lb=document.getElementById('lb'),li=document.getElementById('lbimg');
-  document.querySelectorAll('.gal-track img').forEach(function(im){im.addEventListener('click',function(){li.src=im.src;lb.classList.add('on');});});
-})();
-</script>
-<script>
-/* ── /instala-tu-clinica v2 (16 nov): lo que se mueve en la página. Sin píxel: solo la página. ── */
-(function(){
-  var d=document,quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* testimonios: los primeros a la vista y el resto con un toque */
-  (function(){
-    var g=d.getElementById('tgrid'),b=d.getElementById('af-mas');
-    if(!g||!b)return;
-    function pinta(){
-      if(!g.classList.contains('af-corto'))return;
-      var n=[].filter.call(g.querySelectorAll('.tcard'),function(c){return getComputedStyle(c).display==='none';}).length;
-      b.hidden=!n;if(n)b.textContent='Ver '+n+' testimonios más';
-    }
-    pinta();window.addEventListener('resize',pinta);
-    b.addEventListener('click',function(){g.classList.remove('af-corto');b.hidden=true;});
-  })();
-
-  /* los cinco sistemas: cada paisaje muestra su día en la app */
-  d.querySelectorAll('[data-af-reco]').forEach(function(r){
-    var tabs=[].slice.call(r.querySelectorAll('[role=tab]')),imgs=[].slice.call(r.querySelectorAll('.af-pant img'));
-    function abrir(k,foco){
-      tabs.forEach(function(t,j){var on=j===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;var p=d.getElementById(t.getAttribute('aria-controls'));if(p)p.hidden=!on;});
-      imgs.forEach(function(im,j){im.classList.toggle('on',j===k);});
-      if(foco)tabs[k].focus();
-    }
-    tabs.forEach(function(t,j){
-      t.addEventListener('click',function(){abrir(j);});
-      t.addEventListener('keydown',function(e){var n=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;if(n){e.preventDefault();abrir((j+n+tabs.length)%tabs.length,true);}});
-    });
-  });
-
-  /* hoy / en 90 días se tacha y se tilda al llegar; las cifras cuentan una vez */
-  var rev=d.querySelectorAll('[data-af-revela]'),con=d.querySelectorAll('[data-af-contar]');
-  if(quieto||!('IntersectionObserver' in window)){rev.forEach(function(x){x.classList.add('visto');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;io.unobserve(e.target);var x=e.target;
-    if(x.hasAttribute('data-af-revela')){x.classList.add('visto');return;}
-    var h=+x.getAttribute('data-af-contar'),pre=x.getAttribute('data-pre')||'',t0=performance.now();
-    (function paso(t){var p=Math.min(1,(t-t0)/1100),v=Math.round(h*(1-Math.pow(1-p,3)));x.textContent=pre+v;if(p<1)requestAnimationFrame(paso);})(t0);
-  });},{threshold:.4});
-  rev.forEach(function(x){io.observe(x);});con.forEach(function(x){io.observe(x);});
-})();
-</script>
-<script>
-/* 18 nov: las capturas se deslizan y los puntos marcan cuál se ve; las fotos cargan al acercarse */
-(function(){
-  var t=document.getElementById('tstack'),d=document.querySelector('.caps-dots');
-  if(t&&d){
-    var cs=[].slice.call(t.querySelectorAll('.cap'));
-    cs.forEach(function(){d.appendChild(document.createElement('i'));});
-    var ds=[].slice.call(d.children),pend=false;
-    var marca=function(){pend=false;var r=t.getBoundingClientRect(),c=r.left+r.width/2,mejor=0,dm=1e9;
-      cs.forEach(function(x,i){var b=x.getBoundingClientRect(),m=Math.abs(b.left+b.width/2-c);if(m<dm){dm=m;mejor=i;}});
-      ds.forEach(function(x,i){x.classList.toggle('on',i===mejor);});
-      d.style.visibility=t.scrollWidth>t.clientWidth+4?'visible':'hidden';};
-    t.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(marca);}},{passive:true});
-    window.addEventListener('resize',marca);marca();
-  }
-  var g=document.querySelector('.af-gal');
-  if(g){var ya=false,trae=function(){if(ya)return;ya=true;g.querySelectorAll('img').forEach(function(i){i.loading='eager';});};
-    if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){trae();o.disconnect();}},{rootMargin:'900px 0px'});o.observe(g);}else trae();}
-})();
+/* clic en el nombre (lleva a los 5 sistemas): se mide como en la página en vivo */
+(function(){var a=document.querySelector('a.marca');if(a)a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','LogoSistemas');if(window.tcdCl)tcdCl('LogoSistemas');});})();
+/* calendario entero: GHL avisa la altura que necesita; sin esto quedaría cortado, porque ya no tiene desplazamiento propio */
+addEventListener('message',function(e){
+  if(!/leadconnectorhq|msgsndr/.test(e.origin||'')||typeof e.data!=='string'||e.data.indexOf('highlevel.setHeight')<0)return;
+  try{var h=JSON.parse(e.data)[1].height,f=document.querySelector('#cal iframe');if(f&&h>300)f.style.minHeight=h+'px';}catch(x){}
+});
 </script>
 </body></html>
