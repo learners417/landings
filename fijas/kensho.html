@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KENSHO Senior · Roberto Páez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* En la vista previa (?rama=) y en local no se carga el píxel: no se ensucian los números de la campaña. */
+var KS_PRUEBA=!!(window.__tcdCarga&&window.__tcdCarga.rama!=='main')||!/(^|\.)ropaez\.com$/.test(location.hostname);
+if(!KS_PRUEBA){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','862806975907599');fbq('track','PageView');
+}
+function trkCal(){try{fbq('track','InitiateCheckout',{content_name:'Senior - abrir calendario'})}catch(e){}}
+</script>
+<style>
+:root{--navy:#060828;--navy-2:#04061C;--panel:#0B0D2A;--panel-2:#0E1030;--gold:#C4933F;--gold-soft:#D8B06A;--gold-line:rgba(196,147,63,.26);
+--ivory:#F1EFE9;--grey:#AEAEBC;--tx-2:rgba(241,239,233,.82);--grn:#4A9B6E;
+--sf:'Playfair Display',Georgia,serif;--sn:'Poppins',sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body,#__nuxt,.hl_page-preview--content,.preview-container,.c-section,.c-row,.c-column,.c-wrapper,.bg-fixed{background:#060828 !important}
+body{color:var(--ivory);font-family:var(--sn);font-weight:300;font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+background-image:radial-gradient(120% 60% at 50% -8%,rgba(30,34,84,.5),transparent 55%);max-width:100%}
+::selection{background:var(--gold);color:var(--navy)}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+h1{font-family:var(--sf);font-weight:500;line-height:1.07;letter-spacing:-.01em;font-size:clamp(32px,8vw,46px)}
+.gd{color:var(--gold)}.it{font-style:italic}
+.ic{flex:none;display:inline-block;vertical-align:middle}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));z-index:90;transition:width .1s linear}
+
+.topbar{position:sticky;top:0;z-index:60;background:rgba(6,8,40,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,147,63,.14)}
+.topbar .row{height:64px;display:flex;align-items:center;justify-content:center}
+.topbar img{height:40px;opacity:.95}
+
+.hero{text-align:center;padding:34px 0 22px;position:relative}
+.stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 16% 24%,rgba(241,239,233,.7),transparent),radial-gradient(1px 1px at 34% 14%,rgba(196,147,63,.6),transparent),radial-gradient(1px 1px at 60% 20%,rgba(241,239,233,.5),transparent),radial-gradient(1px 1px at 82% 16%,rgba(196,147,63,.5),transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:.55}}
+.hero>.wrap{position:relative;z-index:1}
+.brandline{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.scar{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(196,147,63,.4);border-radius:40px;padding:7px 16px;margin-bottom:18px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:600;background:rgba(196,147,63,.06);line-height:1.3}
+.lead{color:var(--tx-2);font-size:clamp(19px,4.8vw,23px);max-width:520px;margin:18px auto 0;line-height:1.5}
+.lead b{color:var(--ivory);font-weight:500}
+
+/* VIDEO */
+.frame{position:relative;border-radius:20px;margin:30px auto 0;max-width:520px}
+.frame .video{border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(196,147,63,.28);aspect-ratio:16/9;width:100%;margin:0 auto}
+.frame .video video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.playhint{display:inline-flex;align-items:center;gap:.5rem;color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.playhint .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pp 1.6s ease infinite}
+@keyframes pp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--gold);color:#141018;font-weight:600;font-size:19px;padding:1.15rem 1.5rem;border-radius:16px;cursor:pointer;border:0;width:100%;max-width:450px;box-shadow:0 14px 30px -12px rgba(196,147,63,.5);transition:transform .25s var(--ease),filter .25s;line-height:1.2}
+.btn:hover{filter:brightness(1.06);transform:translateY(-3px)}
+.btn .arw{transition:transform .25s var(--ease)}.btn:hover .arw{transform:translateX(5px)}
+.trust{font-size:16px;color:var(--tx-2);display:inline-flex;align-items:center;gap:.5rem;text-align:center;line-height:1.4}
+
+.hair{height:1px;background:linear-gradient(to right,transparent,var(--gold-line),transparent);border:0;margin:44px 0}
+.sec-head{text-align:center;margin-bottom:24px}
+.sec-head .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sec-head h2{font-family:var(--sf);font-weight:500;font-size:clamp(25px,6vw,34px);margin-top:10px;line-height:1.15}
+.sec-head p{color:var(--tx-2);font-size:17px;margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.5}
+
+/* SITUACIONES */
+.sit{display:flex;flex-direction:column;gap:11px}
+.sitc{display:flex;gap:16px;align-items:center;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid rgba(196,147,63,.14);border-radius:16px;padding:20px 20px;box-shadow:0 12px 30px -22px rgba(0,0,0,.8);transition:border-color .3s,transform .3s var(--ease)}
+.sitc:hover{border-color:var(--gold-line);transform:translateX(4px)}
+.sitc .si{width:44px;height:44px;border-radius:12px;background:rgba(196,147,63,.12);border:1px solid rgba(196,147,63,.22);display:flex;align-items:center;justify-content:center;color:var(--gold);flex:none}
+.sitc span{font-size:18px;color:var(--ivory);line-height:1.4}
+.sitc span b{color:var(--gold);font-weight:500}
+.sitclose{font-family:var(--sf);font-style:italic;color:var(--tx-2);font-size:clamp(17px,4.4vw,20px);line-height:1.4;text-align:center;margin-top:26px;max-width:520px;margin-left:auto;margin-right:auto}
+.sitclose b{color:var(--ivory);font-weight:500;font-style:normal}
+
+/* METODO */
+.mov{display:flex;flex-direction:column;gap:12px}
+.movc{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid rgba(196,147,63,.14);border-radius:18px;padding:24px;box-shadow:0 14px 34px -24px rgba(0,0,0,.85);display:flex;gap:16px;align-items:flex-start;transition:border-color .3s,transform .3s var(--ease)}
+.movc:hover{border-color:var(--gold-line);transform:translateY(-3px)}
+.movc .num{font-family:var(--sf);font-size:30px;color:var(--gold);line-height:1;width:26px;flex:none;opacity:.85}
+.movc .t{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+.movc .q{font-family:var(--sf);font-style:italic;font-size:clamp(19px,4.8vw,22px);color:var(--ivory);line-height:1.35}
+
+/* AUTORIDAD */
+.auth{display:flex;flex-direction:column;gap:10px}
+.authr{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,rgba(196,147,63,.08),rgba(196,147,63,.03));border:1px solid rgba(196,147,63,.24);border-radius:14px;padding:17px 18px;box-shadow:0 12px 30px -24px rgba(0,0,0,.7)}
+.authr .ai{color:var(--gold);flex:none;width:26px;height:26px}
+.authr span{font-size:17px;color:var(--ivory);line-height:1.4}
+.authr span b{color:var(--gold);font-weight:500}
+.noes{text-align:center;font-family:var(--sf);font-style:italic;font-size:clamp(20px,5vw,25px);color:var(--ivory);margin-top:22px;line-height:1.4}
+.noes .gd{font-style:normal}
+
+/* calendario */
+.cal-wrap{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--gold-line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8);min-height:640px}
+.cal-wrap iframe{width:100%;min-height:640px;border:0;display:block}
+.priceline{text-align:center;font-size:16px;color:var(--grey);margin-top:20px;line-height:1.5;max-width:480px;margin-left:auto;margin-right:auto}
+.priceline b{color:var(--tx-2);font-weight:500}
+
+.rob{display:flex;gap:16px;align-items:center;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:20px;margin-top:20px}
+.rob img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--gold-line)}
+.rob .t{font-size:15.5px;color:var(--tx-2);line-height:1.5}
+.rob .t b{color:var(--ivory);font-weight:500;display:block;font-size:17px;margin-bottom:2px}
+
+.foot{text-align:center;padding:34px 0 100px}
+.foot img{height:38px;opacity:.72;margin:0 auto}
+.foot .lg{font-size:11px;color:var(--grey);letter-spacing:.18em;text-transform:uppercase;margin-top:16px}
+
+.swpp{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--navy-2) 72%,transparent);transform:translateY(120%);transition:transform .4s var(--ease)}
+.swpp.show{transform:translateY(0)}.swpp .btn{width:100%}
+@media(min-width:768px){.swpp{display:none}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stars{animation:none}}
+@media(max-width:640px){.hair{margin:36px 0}.cal-wrap,.cal-wrap iframe{min-height:600px}.btn{font-size:17px}}
+
+/* ===== MOBILE-FIRST KENSHO SENIOR ===== */
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding:12px 0 18px}
+  .frame{margin:0 auto;max-width:100%}
+  h1{font-size:clamp(30px,8.6vw,40px);line-height:1.08}
+  h2{font-size:clamp(24px,7vw,32px)}
+  .lead{font-size:clamp(16px,4.6vw,19px)}
+  .btn{width:100%;max-width:none;font-size:17px;padding:1.1rem 1.1rem}
+  .trust{font-size:13px;padding:0 6px}
+  .sec{padding:38px 0}
+  .hair{margin:32px 0}
+  .sitc{padding:15px 16px}.sitc span{font-size:16.5px}
+  .movc{padding:18px}.movc .num{font-size:26px;width:22px}.movc .q{font-size:18px}
+  .authr{padding:13px 14px}.authr span{font-size:16px}
+  .case{padding:26px 20px}.case .q{font-size:18px}
+  .cal-wrap,.cal-wrap iframe{min-height:600px;border-radius:16px}
+  .scar{font-size:11px;letter-spacing:.1em;text-align:center;line-height:1.3}
+  .rob{padding:18px}.rob img{width:58px;height:58px}
+  .foot{padding-bottom:110px}
+}
+@media(max-width:380px){
+  h1{font-size:clamp(27px,9vw,34px)}
+  .btn{font-size:16px}
+  .movc .q,.sitc span{font-size:14.5px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+
+/* ===== LAS 3 PREGUNTAS ===== */
+.q-caja{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--gold-line);border-radius:20px;padding:26px 18px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.q-paso{display:none}.q-paso.on{display:block;animation:qin .45s var(--ease)}
+@keyframes qin{from{transform:translateY(12px)}to{transform:none}}
+.q-n{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.q-n i{width:34px;height:3px;border-radius:3px;background:rgba(241,239,233,.16)}.q-n i.on{background:var(--gold)}
+.q-de{text-align:center;font-size:16px;color:var(--grey);margin-bottom:14px}
+.q-paso h3{font-family:var(--sf);font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.25;text-align:center;margin-bottom:18px;outline:none}
+.q-op{display:block;width:100%;text-align:left;font-family:var(--sn);font-size:17px;line-height:1.4;color:var(--ivory);background:rgba(241,239,233,.04);border:1px solid rgba(196,147,63,.28);border-radius:14px;padding:16px;margin-top:10px;cursor:pointer;min-height:56px;transition:border-color .2s,background .2s}
+.q-op:hover,.q-op:focus-visible{border-color:var(--gold);background:rgba(196,147,63,.1)}
+.q-op small{display:block;font-size:16px;color:var(--grey);margin-top:4px}
+.q-atras{display:block;margin:16px auto 0;background:none;border:0;color:var(--grey);font-family:var(--sn);font-size:16px;text-decoration:underline;cursor:pointer;padding:8px}
+.q-no{text-align:center}
+.q-no p{color:var(--tx-2);font-size:18px;line-height:1.55;margin-bottom:14px}
+.q-no .btn{margin-top:10px}
+.q-no iframe{width:100%;border:0;border-radius:14px;background:#fff;min-height:380px}
+.q-firme{text-align:center;font-size:17px;color:var(--tx-2);line-height:1.5;margin:0 auto 18px;max-width:480px}
+.q-firme b{color:var(--ivory);font-weight:500}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress" id="prog"></div>
+
+<div class="topbar"><div class="wrap row"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/ZvEe1VX5B2Fwixi5G6k9/media/67b0923e11feb97b00d0b754.png" alt="Kensho Consulting"></div></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+
+    <div class="brandline reveal">Para empresarios, gerentes y líderes corporativos</div>
+    <h1 class="reveal" style="transition-delay:.08s">Da tu siguiente salto con la certeza de <span class="it gd">quien no falla.</span></h1>
+    <p class="lead reveal" style="transition-delay:.12s">En 3 sesiones vas a tener claridad total sobre tu próximo movimiento — y a decidirlo sin dudar, con un método que ya llevó a decenas de líderes al nivel que buscaban.</p>
+
+    <div class="frame reveal" id="vframe" style="transition-delay:.16s">
+      <div class="playhint" style="justify-content:center;margin-bottom:12px"><span class="dot"></span> Mira el video · 90 segundos</div>
+      <div class="video"><video controls playsinline preload="metadata"><source src="https://assets.cdn.filesafe.space/ZvEe1VX5B2Fwixi5G6k9/media/6abb31b37ef452865a34421f.mp4#t=0.1" type="video/mp4"></video></div>
+    </div>
+
+    <div class="cta reveal" style="transition-delay:.16s">
+      <button class="btn" onclick="goCal()">Quiero mi sesión de claridad <svg class="ic arw" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="trust">45 minutos · Uno a uno con Roberto · Sin costo ni compromiso</p>
+    </div>
+  </div>
+</header>
+
+<hr class="hair reveal wrap" style="max-width:600px">
+
+<!-- SITUACIONES (el espejo) -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">¿Te reconoces?</div>
+      <h2>Tu próximo gran salto<br>empieza con una <span class="gd it">decisión.</span></h2>
+    </div>
+    <div class="sit reveal">
+      <div class="sitc"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M6 12l6-6 6 6"/></svg></span><span><b>Te ascendieron</b>, y el cargo te pide una versión distinta de ti.</span></div>
+      <div class="sitc"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M2 12h13M19 15l3-3-3-3M22 12H9"/></svg></span><span><b>Te trasladaron</b>, y tienes que reinventar tu lugar.</span></div>
+      <div class="sitc"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 10V8a4 4 0 0 1 4-4h2M14 4h2a4 4 0 0 1 4 4v2M20 14v2a4 4 0 0 1-4 4h-2M10 20H8a4 4 0 0 1-4-4v-2"/></svg></span><span><b>La inteligencia artificial</b> está cambiando tu rol, y no sabes hacia dónde moverte.</span></div>
+      <div class="sitc"><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg></span><span><b>Cierras una etapa larga</b>, y tienes que decidir qué sigue.</span></div>
+    </div>
+    <p class="sitclose reveal">En cualquiera de estos momentos, sales con una decisión clara, firme y tuya — y con la tranquilidad de que es la correcta.</p>
+  </div>
+</section>
+
+<hr class="hair reveal wrap" style="max-width:600px">
+
+<!-- METODO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">El método</div>
+      <h2>En 3 sesiones,<br>tu próximo <span class="gd it">nivel.</span></h2>
+    </div>
+    <div class="mov reveal">
+      <div class="movc"><div class="num">1</div><div><div class="t">Origen</div><div class="q">¿Qué de lo que fuiste ya no te sirve para lo que viene?</div></div></div>
+      <div class="movc"><div class="num">2</div><div><div class="t">Claridad</div><div class="q">¿Qué es verdad hoy, sin la historia que te cuentas?</div></div></div>
+      <div class="movc"><div class="num">3</div><div><div class="t">Dirección</div><div class="q">¿Quién quieres ser, no solo qué quieres hacer?</div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="hair reveal wrap" style="max-width:600px">
+
+<!-- AUTORIDAD -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">Por qué es distinto</div>
+      <h2>Claridad con <span class="gd it">evidencia.</span></h2>
+    </div>
+    <div class="auth reveal">
+      <div class="authr"><svg class="ai" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg><span><b>Diagnóstico psicométrico profesional.</b> Una base objetiva, no opiniones.</span></div>
+      <div class="authr"><svg class="ai" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><b>Evidencia escrita.</b> Un reporte por sesión y un reporte final.</span></div>
+      <div class="authr"><svg class="ai" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Confidencial.</b> Un espacio propio, sin la empresa de por medio.</span></div>
+    </div>
+    <p class="noes reveal">No es un curso. No es motivación. No es terapia.<br><span class="gd">Es un método, breve y estructurado.</span></p>
+  </div>
+</section>
+
+<hr class="hair reveal wrap" style="max-width:600px">
+
+<!-- CALENDARIO -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">Tu siguiente paso</div>
+      <h2>Reserva tu sesión de <span class="gd it">claridad.</span></h2>
+      <p>En 45 minutos, uno a uno con Roberto, vas a salir con claridad sobre tu próximo paso y con un plan para darlo. Sin costo. <b style="color:var(--ivory);font-weight:500">Los cupos de este mes están por cerrarse.</b></p>
+    </div>
+<div class="q-caja" id="quiz">
+<div class="q-paso on" data-clave="kensho_decision">
+<div class="q-n"><i class="on"></i><i></i><i></i></div><p class="q-de">Pregunta 1 de 3</p>
+<h3 tabindex="-1">¿Qué decisión quieres tomar?</h3>
+<button type="button" class="q-op" data-v="Me ascendieron y quiero estar a la altura">Me ascendieron y quiero estar a la altura</button>
+<button type="button" class="q-op" data-v="No sé si quedarme o dar el salto">No sé si quedarme o dar el salto</button>
+<button type="button" class="q-op" data-v="Logré mucho y quiero subir a otro nivel">Logré mucho y quiero subir a otro nivel</button>
+<button type="button" class="q-op" data-v="Quiero diseñar mi próxima etapa">Quiero diseñar mi próxima etapa</button>
+<button type="button" class="q-op" data-v="Todavía no tengo una decisión que tomar" data-no>Todavía no tengo una decisión que tomar<small>Esta llamada no es para ti</small></button>
+</div>
+<div class="q-paso" data-clave="kensho_plazo">
+<div class="q-n"><i class="on"></i><i class="on"></i><i></i></div><p class="q-de">Pregunta 2 de 3</p>
+<h3 tabindex="-1">¿Para cuándo necesitas decidirlo?</h3>
+<button type="button" class="q-op" data-v="En las próximas semanas">En las próximas semanas</button>
+<button type="button" class="q-op" data-v="En los próximos 3 meses">En los próximos 3 meses</button>
+<button type="button" class="q-op" data-v="No tengo apuro" data-no>No tengo apuro<small>Esta llamada no es para ti</small></button>
+<button type="button" class="q-atras">Volver a la anterior</button>
+</div>
+<div class="q-paso" data-clave="kensho_inversion">
+<div class="q-n"><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="q-de">Pregunta 3 de 3</p>
+<h3 tabindex="-1">Si en la sesión vemos que KENSHO Senior es para ti, la inversión es de US$750 o 3 pagos de US$250. ¿Es una posibilidad real para ti hoy?</h3>
+<button type="button" class="q-op" data-v="Sí, puedo invertirlo">Sí, puedo invertirlo</button>
+<button type="button" class="q-op" data-v="Sí, en 3 pagos">Sí, en 3 pagos</button>
+<button type="button" class="q-op" data-v="Sí, lo paga o lo aprueba mi empresa">Sí, lo paga o lo aprueba mi empresa</button>
+<button type="button" class="q-op" data-v="No estoy dispuesto a invertir en mí ahora" data-no>No estoy dispuesto a invertir en mí ahora<small>Esta llamada no es para ti</small></button>
+<button type="button" class="q-atras">Volver a la anterior</button>
+</div>
+<div class="q-paso q-no" id="salida">
+<h3 tabindex="-1">Hoy esta llamada no es para ti.</h3>
+<p>Gracias por responderme con sinceridad. Quiero que llegues a la sesión cuando de verdad te sirva.</p>
+<p>Mientras tanto, empieza por el capítulo 1 de mi libro <i>La decisión</i>. Es mi forma de acompañarte desde hoy.</p>
+<div id="salida-form"></div>
+<a class="btn" id="salida-btn" href="/la-decision-capitulo-1">Leer el capítulo 1</a>
+<button type="button" class="q-atras">Me equivoqué en una respuesta</button>
+</div>
+</div>
+<div id="calendario" hidden>
+<p class="q-firme">Elige un horario en el que <b>sí vas a estar</b>. Ese espacio queda reservado solo para ti.</p>
+<div class="cal-wrap" id="cal"></div>
+</div>
+
+    <p class="priceline reveal">La sesión es <b>sin costo</b>. Si decides avanzar, tu transformación se completa en solo 3 sesiones.</p>
+
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/ZvEe1VX5B2Fwixi5G6k9/media/67b0923e11feb97b00d0b754.png" alt="Kensho Consulting">
+    <p class="lg">© 2026 Roberto Páez · KENSHO Consulting</p>
+  </div>
+</footer>
+
+<div class="swpp" id="swpp">
+  <button class="btn" onclick="goCal()">Quiero mi sesión de claridad <svg class="ic arw" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  window.goCal=function(){trkCal();var a=document.getElementById('agenda');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14,rootMargin:'0px 0px -5% 0px'});reveals.forEach(function(el){io.observe(el);});}
+  var prog=document.getElementById('prog'),hero=document.querySelector('.hero'),swpp=document.getElementById('swpp');
+  function onScroll(){
+    var doc=document.documentElement,st=window.pageYOffset||doc.scrollTop,max=doc.scrollHeight-doc.clientHeight;
+    if(prog)prog.style.width=(max>0?(st/max*100):0)+'%';
+    if(hero){var hb=hero.getBoundingClientRect().bottom;var paso=hb<40&&document.getElementById('agenda').getBoundingClientRect().top>window.innerHeight*.75;if(swpp)swpp.classList.toggle('show',paso);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ── las 3 preguntas ─────────────────────────────────────────────
+     Las respuestas viajan al calendario en la dirección del widget; GHL las guarda en los campos
+     del contacto con esas claves (kensho_decision, kensho_plazo, kensho_inversion).
+     formNo: id del formulario de GHL «KENSHO · No calificado».
+     metaCalificada: evento propio a Meta, apagado hasta el visto bueno. */
+  var KS={calendario:'hM0ZZs4tDEf0DNRCL2DS',formNo:'',metaCalificada:false};
+  var pasos=[].slice.call(document.querySelectorAll('#quiz .q-paso[data-clave]'));
+  var salida=document.getElementById('salida'),quiz=document.getElementById('quiz'),calendario=document.getElementById('calendario');
+  var resp={},actual=0;
+  function ver(el){
+    [].forEach.call(quiz.children,function(p){p.classList.toggle('on',p===el)});
+    var t=el.querySelector('h3');if(t)t.focus({preventScroll:true});
+    var y=quiz.getBoundingClientRect().top;
+    if(y<70||y>window.innerHeight*.6)quiz.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function consulta(){
+    var p=new URLSearchParams();for(var k in resp)p.set(k,resp[k]);
+    new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|fbclid)/.test(k))p.set(k,v)});
+    return p.toString();
+  }
+  function abrirCalendario(){
+    quiz.hidden=true;calendario.hidden=false;
+    var f=document.createElement('iframe');
+    f.src='https://api.leadconnectorhq.com/widget/booking/'+KS.calendario+'?'+consulta();
+    f.id=KS.calendario+'_kensho';f.title='Agenda con Roberto';f.setAttribute('scrolling','no');f.setAttribute('allow','payment');
+    document.getElementById('cal').appendChild(f);
+    var sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(sc);
+    if(KS.metaCalificada)try{fbq('trackSingleCustom','862806975907599','AgendaCalificada')}catch(e){}
+    document.getElementById('agenda').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function salir(){
+    if(KS.formNo){
+      var caja=document.getElementById('salida-form');caja.innerHTML='';
+      document.getElementById('salida-btn').hidden=true;
+      var f=document.createElement('iframe');f.title='Recibe el capítulo 1';
+      f.src='https://api.leadconnectorhq.com/widget/form/'+KS.formNo+'?'+consulta();caja.appendChild(f);
+    }
+    ver(salida);
+  }
+  window.addEventListener('message',function(e){
+    if(KS.formNo&&salida.classList.contains('on')&&/leadconnectorhq|msgsndr/.test(e.origin)&&String(JSON.stringify(e.data)).indexOf('set-sticky-contacts')>-1)
+      setTimeout(function(){location.href='/la-decision-capitulo-1'},600);
+  });
+  quiz.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('q-atras')){if(!salida.classList.contains('on'))actual--;ver(pasos[actual]);return;}
+    if(!b.classList.contains('q-op'))return;
+    resp[pasos[actual].getAttribute('data-clave')]=b.getAttribute('data-v');
+    if(b.hasAttribute('data-no'))return salir();
+    if(actual<pasos.length-1){actual++;ver(pasos[actual]);}else abrirCalendario();
+  });
+
+  document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause();});},true);
+})();
+</script>
+</body>
+</html>

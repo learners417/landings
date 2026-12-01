@@ -220,3 +220,15 @@ todo lo que incluye la producción, un cronograma de ejemplo y las fechas 2027. 
   `noindex`, sin píxel. La ruta no es obvia a propósito: tiene números y nombres de sus prospectos.
   Paso «KENSHO · Mapa del negocio (privado)» `8d34fee3-ebd0-4081-8f12-a3a9e781b319` (clonado de la-decision-revision el 30 nov 2026);
   panel SEO con su título y descripción, sin imagen y con la metaetiqueta `robots: noindex, nofollow`.
+
+## KENSHO Senior (ropaez.com/kensho) · 3 preguntas antes del calendario (1 dic 2026)
+- `fijas/kensho.html` → `site/kensho.html` · la página de los anuncios de Roberto Páez (copia del bloque de GHL más las 3 preguntas).
+- El calendario «Entrevista de Diágnostico» se carga solo si pasa las 3. Cada «no» muestra la salida al capítulo 1.
+- Las respuestas viajan en la dirección del widget: `kensho_decision`, `kensho_plazo`, `kensho_inversion`
+  (en GHL: campos personalizados con esas claves, puestos en el formulario del calendario y en el de «no calificado»).
+- `KS`, al final de la página: `calendario`, `formNo` (formulario «KENSHO · No calificado») y `metaCalificada`
+  (evento «AgendaCalificada» a Meta, apagado hasta el visto bueno).
+- Sin píxel en `?rama=` ni fuera de ropaez.com.
+- **Pendiente en GHL:** hasta que el paso /kensho tenga solo la línea (`ghl-linea.html`), sigue en vivo el bloque anterior.
+  Antes de poner la línea: campos, `formNo`, etiquetas «agenda-calificada» / «no-calificado», pregunta de plata del
+  formulario del calendario y ramas del workflow «GUÍA PDF SEGÚN SITUACIÓN - Post agenda».
