@@ -319,7 +319,7 @@ img,video,iframe{max-width:100%}
 
 <script>
 (function(){
-  window.goCal=function(){trkCal();var a=document.getElementById('agenda');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});};
+  window.goCal=function(){trkCal();if(window.clarity)window.clarity('event','kensho_boton_agenda');var a=document.getElementById('agenda');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});};
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reveals=document.querySelectorAll('.reveal');
   if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in')});}
@@ -347,6 +347,11 @@ img,video,iframe{max-width:100%}
     var y=quiz.getBoundingClientRect().top;
     if(y<70||y>window.innerHeight*.6)quiz.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  /* Clarity (proyecto de Roberto, lo carga GHL): un evento por paso y etiquetas para filtrar grabaciones */
+  function medir(evento,clave,valor){
+    w_c('event',evento);if(clave)w_c('set',clave,valor);
+  }
+  function w_c(){if(window.clarity)try{window.clarity.apply(window,arguments)}catch(e){}}
   function consulta(){
     var p=new URLSearchParams();for(var k in resp)p.set(k,resp[k]);
     /* la decisión va también al campo que lee el workflow de la guía (clave del formulario del calendario) */
@@ -356,6 +361,7 @@ img,video,iframe{max-width:100%}
   }
   function abrirCalendario(){
     quiz.hidden=true;calendario.hidden=false;
+    medir('kensho_calendario_visto','kensho_resultado','califica');
     var f=document.createElement('iframe');
     f.src='https://api.leadconnectorhq.com/widget/booking/'+KS.calendario+'?'+consulta();
     f.id=KS.calendario+'_kensho';f.title='Agenda con Roberto';f.setAttribute('scrolling','no');f.setAttribute('allow','payment');
@@ -365,6 +371,7 @@ img,video,iframe{max-width:100%}
     document.getElementById('agenda').scrollIntoView({behavior:'smooth',block:'start'});
   }
   function salir(){
+    medir('kensho_salida_p'+(actual+1),'kensho_resultado','no_califica_p'+(actual+1));
     if(KS.formNo){
       var caja=document.getElementById('salida-form');caja.innerHTML='';
       document.getElementById('salida-btn').hidden=true;
@@ -382,11 +389,12 @@ img,video,iframe{max-width:100%}
     if(b.classList.contains('q-atras')){if(!salida.classList.contains('on'))actual--;ver(pasos[actual]);return;}
     if(!b.classList.contains('q-op'))return;
     resp[pasos[actual].getAttribute('data-clave')]=b.getAttribute('data-v');
+    medir('kensho_respondio_p'+(actual+1),pasos[actual].getAttribute('data-clave'),b.getAttribute('data-v'));
     if(b.hasAttribute('data-no'))return salir();
     if(actual<pasos.length-1){actual++;ver(pasos[actual]);}else abrirCalendario();
   });
 
-  document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause();});},true);
+  var vio={};document.addEventListener('play',function(e){if(!vio.v&&window.clarity){vio.v=1;window.clarity('event','kensho_video_play')}document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause();});},true);
 })();
 </script>
 </body>
