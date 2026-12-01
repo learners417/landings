@@ -224,11 +224,15 @@ todo lo que incluye la producción, un cronograma de ejemplo y las fechas 2027. 
 ## KENSHO Senior (ropaez.com/kensho) · 3 preguntas antes del calendario (1 dic 2026)
 - `fijas/kensho.html` → `site/kensho.html` · la página de los anuncios de Roberto Páez (copia del bloque de GHL más las 3 preguntas).
 - El calendario «Entrevista de Diágnostico» se carga solo si pasa las 3. Cada «no» muestra la salida al capítulo 1.
-- Las respuestas viajan en la dirección del widget: `kensho_decision`, `kensho_plazo`, `kensho_inversion`
-  (en GHL: campos personalizados con esas claves, puestos en el formulario del calendario y en el de «no calificado»).
-- `KS`, al final de la página: `calendario`, `formNo` (formulario «KENSHO · No calificado») y `metaCalificada`
+- Las respuestas viajan en la dirección del widget y del formulario: `kensho_decision`, `kensho_plazo`, `kensho_inversion`
+  (campos personalizados, ocultos en los dos formularios). La decisión va además a `botón_de_opción_1160d`, el campo
+  «¿Qué decisión quieres tomar?» (antes «¿Qué te motiva a agendar?»), oculto en el formulario del calendario y es el que
+  lee el workflow «GUÍA PDF SEGÚN SITUACIÓN». Si cambian las opciones 1 o 2, hay que revisar sus ramas.
+- Segunda barrera en «Formulario Octubre 26'»: la pregunta de plata, obligatoria, con regla «Descalificar» para el «No».
+- Formulario «KENSHO · No calificado» `bNj3ptKxnhFa6rnMJgYa` (nombre y correo, contacto fijo, lleva al capítulo 1).
+- Etiquetas: «agenda-calificada» es un paso del workflow de la guía; «no-calificado», el workflow «KENSHO · etiqueta no-calificado».
+- `KS`, al final de la página: `calendario`, `formNo` y `metaCalificada`
   (evento «AgendaCalificada» a Meta, apagado hasta el visto bueno).
 - Sin píxel en `?rama=` ni fuera de ropaez.com.
-- **Pendiente en GHL:** hasta que el paso /kensho tenga solo la línea (`ghl-linea.html`), sigue en vivo el bloque anterior.
-  Antes de poner la línea: campos, `formNo`, etiquetas «agenda-calificada» / «no-calificado», pregunta de plata del
-  formulario del calendario y ramas del workflow «GUÍA PDF SEGÚN SITUACIÓN - Post agenda».
+- En vivo desde el 1 dic 2026: el paso /kensho (editor `0rgHqmX9XL1unSfDqeUD`) lleva solo la línea.
+  El bloque anterior quedó en E:\Dev\_respaldos\kensho-bloque-ghl-2026-12-01.html.
