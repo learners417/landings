@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tu hora real · Clase en vivo con Javo Katz</title>
-<meta name="description" content="El número que cambia lo que cobras. Clase en vivo con Javo Katz, jueves 10 de diciembre a las 19:00 de Argentina.">
-<meta name="theme-color" content="#F4EEE3">
+<meta name="description" content="Clase en vivo: mis trucos con Claude y la IA para marcas personales de salud. Jueves 10 de diciembre, 19:00 de Argentina.">
+<meta name="theme-color" content="#1C3345">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Literata:ital,opsz,wght@1,7..72,500&display=swap">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    PAISAJE · la piel de Tu Clínica Digital (14 nov 2026)
@@ -749,139 +749,206 @@ if (!window.TCD.librosPorCorreo) window.TCD.pagos.obra = '';
 
 </script>
 <style>
-/* /clase v2 · un retrato grande, la fecha como entrada, material real (la app y los libros).
-   Letra grande (nada por debajo de 19 px), una idea por bloque, un solo botón: el del formulario. */
-.top{justify-content:center;position:static;height:64px}
-.col{width:min(100% - 36px,640px);margin-inline:auto}
+/* /clase v3 · el lenguaje del VSL: portada azul noche, botón dorado, la cresta, los casos y la historia.
+   Se vende cómo se siente el punto B. El registro se abre al toque, desde cualquier botón. */
+:root{--noche:#1C3345;--lago:#2B4E68;--crema:#F4EEE3;--claro:#FBF8F1;--t:#2B2724;--g:#5A534A;--doro:#E7C583;--doro2:#7A5F33}
+body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,sans-serif;overflow-x:hidden}
+.w{width:min(100% - 40px,640px);margin-inline:auto}
+.c-em{display:block;font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--doro)}
+.lomo{display:flex;height:6px}.lomo i{flex:1}
+.c-btn{display:block;width:100%;max-width:440px;margin:0 auto;border:0;border-radius:99px;background:var(--doro);color:var(--noche);font:800 21px/1.2 Manrope,sans-serif;padding:20px;text-align:center;cursor:pointer;box-shadow:0 16px 30px -16px rgba(231,197,131,.7)}
+.c-btn:active{transform:scale(.98)}
 /* portada */
-.h-retrato{position:relative;margin:0 10px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--lago);isolation:isolate}
-.h-retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.h-retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,28,34,.82) 0%,rgba(24,28,34,.45) 24%,rgba(24,28,34,0) 46%)}
-.h-retrato h1{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;color:#fff;font-size:clamp(66px,18.5vw,112px);font-weight:800;line-height:.92;letter-spacing:-.05em;text-shadow:0 2px 18px rgba(0,0,0,.28)}
-.bajada{margin-top:28px;font-size:clamp(26px,6.6vw,32px);font-weight:700;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
-.firma{margin-top:12px;font-size:21px;font-weight:600;color:var(--piedra)}
-/* la fecha, como una entrada */
-.entrada{margin-top:30px;border-radius:28px;background:var(--lago);color:#fff;overflow:hidden}
-.entrada .dia{padding:26px 24px 22px;font-size:clamp(38px,10vw,50px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
-.entrada .dia span{display:block;font-size:.6em;font-weight:700;letter-spacing:-.01em;opacity:.86;margin-top:6px}
-.entrada ul{margin:0 24px;padding:6px 0 18px;border-top:1px solid #C9A66B}
-.entrada li{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;padding:10px 0}
-.entrada li b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.entrada li span{font-size:20px;font-weight:600;line-height:1.3;opacity:.92}
-/* las tres cosas, con lo real a la vista */
-.bloque{padding-top:92px}
-.titulo{font-size:clamp(40px,10.5vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.042em;text-wrap:balance}
-.cosa{margin-top:56px}
-.cosa .n{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;color:var(--montana)}
-.cosa .n::after{content:"";flex:1;height:1px;background:var(--hilo)}
-.cosa p{margin-top:14px;font-size:clamp(28px,7.2vw,36px);font-weight:800;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
-.tres-min{margin-top:24px;display:flex;align-items:flex-end;justify-content:center;gap:16px;padding:34px 20px;border-radius:28px;background:var(--banda);color:var(--lago)}
-.tres-min b{font-size:clamp(140px,40vw,200px);font-weight:800;line-height:.74;letter-spacing:-.07em}
-.tres-min span{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:.9}
-.app{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding:12px max(24px,calc((100% - 628px) / 2)) 34px;scrollbar-width:none}
-.app::-webkit-scrollbar{display:none}
-.app img{flex:none;width:min(60vw,250px);height:auto;border-radius:30px;scroll-snap-align:center;border:6px solid #23201D;background:#23201D;box-shadow:0 22px 34px -18px rgba(35,32,29,.55)}
-.libros{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;padding:26px 16px;border-radius:28px;background:var(--banda)}
-.libros img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 14px 20px -12px rgba(20,18,16,.6)}
-@media (min-width:700px){ .libros{gap:20px;padding:34px 30px} }
-/* para quién: el segundo retrato */
-.paraquien{margin-top:96px;display:grid;gap:34px}
-.paraquien figure{margin:0 10px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--banda)}
-.paraquien img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.paraquien .quien{margin-top:16px;font-size:clamp(31px,8vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
-@media (min-width:700px){ .h-retrato,.paraquien figure{width:640px;margin-inline:auto} }
-/* el formulario */
-.reserva{margin-top:84px;margin-bottom:40px;background:var(--tarjeta);border-radius:30px;padding:26px 8px 18px;box-shadow:0 0 0 1px var(--linea),0 30px 50px -36px rgba(35,32,29,.5)}
-.reserva iframe{display:block;width:100%;height:570px;border:0;background:transparent}
-.reserva .alt{font-size:19px;margin:12px 12px 0}
-.cl-pie{text-align:center;font-size:19px;color:var(--piedra);padding:0 20px 44px}
-/* en la computadora la portada va en dos columnas: se ve todo de entrada */
-@media (min-width:1060px){
-  .portada2{width:min(100% - 96px,1120px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:0 64px;align-items:center}
-  .portada2 .h-retrato{grid-column:2;grid-row:1;width:500px;margin:0}
-  .portada2 .col{grid-column:1;grid-row:1;width:100%}
-  .portada2 .bajada{margin-top:0;font-size:46px;line-height:1.14}
-  .portada2 .firma{font-size:23px}
-  .h-retrato h1{font-size:96px}
+.c-hero{background:var(--noche);color:var(--claro);text-align:center;padding-top:20px}
+.c-marca{font-size:18px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--doro)}
+.c-cuando{display:inline-block;margin-top:20px;padding:9px 18px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(231,197,131,.6);font-size:18px;font-weight:800}
+.c-hero h1{margin-top:18px;font-size:clamp(40px,10.6vw,66px);font-weight:800;line-height:1.06;letter-spacing:-.038em;text-wrap:balance}
+.c-hero h1 .c-em{margin-top:4px}
+.c-sub{margin:18px auto 0;max-width:30em;font-size:21px;line-height:1.45;color:#D5E0E7}
+.c-sub b{color:#fff;font-weight:800}
+.c-hero .c-btn{margin-top:24px}
+.c-nota{margin-top:12px;font-size:18px;color:#BFCFD9}
+.c-foto{margin:26px auto 0;width:min(100% - 20px,640px);aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.c-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.c-cresta{display:block;width:100%;height:46px;margin-top:-34px;position:relative;fill:var(--crema)}
+/* secciones */
+.c-sec{padding:64px 0}
+.c-sec.claro{background:var(--claro)}
+.c-sec.noche{background:var(--noche);color:var(--claro)}
+.c-h2{font-size:clamp(36px,9.4vw,54px);font-weight:800;line-height:1.06;letter-spacing:-.036em;text-align:center;text-wrap:balance}
+.c-h2 .c-em{color:var(--lago)}
+.noche .c-h2 .c-em{color:var(--doro)}
+.c-sentir{display:grid;gap:14px;margin-top:34px}
+.c-sentir li{padding:24px 22px 24px 26px;border-radius:24px;background:var(--claro);border-left:6px solid var(--c);font-size:clamp(24px,6.2vw,30px);font-weight:800;line-height:1.22;letter-spacing:-.022em;text-wrap:balance;box-shadow:0 18px 30px -26px rgba(35,32,29,.55)}
+.c-revelo{display:grid;gap:16px;margin-top:34px}
+.c-revelo>div{padding:28px 24px;border-radius:26px;background:var(--crema)}
+.c-revelo b{display:block;font-size:clamp(27px,7vw,34px);font-weight:800;line-height:1.16;letter-spacing:-.028em;text-wrap:balance}
+.c-revelo p{margin-top:10px;color:var(--g);font-size:20px}
+.c-revelo .grande{background:var(--lago);color:#fff}
+.c-revelo .grande b{font-size:clamp(33px,8.6vw,42px)}
+.c-revelo .grande span{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:99px;background:var(--doro);color:var(--noche);font-size:18px;font-weight:800}
+.c-app{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding:8px max(24px,calc((100% - 628px)/2)) 28px;scrollbar-width:none}
+.c-app::-webkit-scrollbar{display:none}
+.c-app img{flex:none;width:min(52vw,230px);height:auto;border-radius:28px;scroll-snap-align:center;border:6px solid #23201D;background:#23201D;box-shadow:0 22px 34px -18px rgba(35,32,29,.55)}
+/* casos */
+.c-casos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px}
+.c-casos button{position:relative;aspect-ratio:9/14;padding:0;border:0;border-radius:16px;overflow:hidden;background:#d9cfbd;cursor:pointer}
+.c-casos img{width:100%;height:100%;object-fit:cover}
+.c-casos button::after{content:"▶";position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--doro);color:var(--noche);font-size:14px;line-height:34px;text-align:center}
+.c-pie-casos{margin-top:14px;text-align:center;font-size:18px;color:var(--g)}
+/* historia */
+.c-historia{text-align:center}
+.c-cara{width:min(64vw,300px);aspect-ratio:1/1;margin:0 auto 26px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--doro),0 0 0 10px rgba(231,197,131,.14)}
+.c-cara img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.c-historia p{margin-top:16px;font-size:21px;line-height:1.55;color:#D5E0E7}
+.c-historia .firma{margin-top:22px;font:italic 500 28px/1.35 Literata,serif;color:var(--doro)}
+.c-cifras{display:flex;justify-content:center;gap:34px;margin-top:30px}
+.c-cifras b{display:block;font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.c-cifras span{font-size:18px;color:#BFCFD9}
+/* cierre */
+.c-cierre{text-align:center}
+.c-horas{margin:26px auto 28px;max-width:440px;border-block:1px solid #C9A66B;padding:14px 0}
+.c-horas p{font-size:21px;font-weight:700;padding:5px 0}
+.c-horas p b{font-weight:800;margin-right:10px}
+.c-cierre .c-btn{background:var(--noche);color:#fff;box-shadow:none}
+.c-legal{padding:34px 0 130px;text-align:center;font-size:18px;line-height:1.55;color:var(--g)}
+.c-legal a{display:inline-block;margin:12px 10px 0;font-weight:700}
+/* barra fija del celular */
+.c-barra{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(28,51,69,.96);transform:translateY(110%);transition:transform .3s}
+.c-barra.on{transform:none}
+.c-barra .c-btn{padding:16px;box-shadow:none}
+/* el registro: sube desde abajo, ya cargado */
+.c-hoja{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;background:rgba(18,30,40,0);transition:background .25s,visibility 0s .3s}
+.c-hoja.on{visibility:visible;background:rgba(18,30,40,.72);transition:background .25s}
+.c-caja{width:min(100%,560px);max-height:94svh;overflow:auto;background:var(--claro);border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);padding:16px 8px calc(14px + env(safe-area-inset-bottom,0px))}
+.c-hoja.on .c-caja{transform:none}
+.c-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 14px 4px}
+.c-cab b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.c-cab small{display:block;margin-top:4px;font-size:18px;font-weight:700;color:var(--doro2)}
+.c-x{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--crema);font:700 26px/1 Manrope,sans-serif;cursor:pointer;color:var(--t)}
+.c-caja iframe{display:block;width:100%;height:560px;border:0;background:transparent}
+.c-alt{font-size:19px;padding:0 14px}
+@media (min-width:700px){ .c-hoja{align-items:center} .c-caja{border-radius:28px} .c-barra{display:none} }
+/* video de un caso */
+.c-visor{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(18,30,40,.94)}
+.c-visor.on{display:flex}
+.c-visor video{max-width:100%;max-height:86svh;border-radius:18px;background:#000}
+.c-visor button{position:absolute;top:14px;right:14px}
+@media (min-width:1000px){
+  .c-hero .w{width:min(100% - 48px,860px)}
+  .c-foto{width:620px;aspect-ratio:16/11}
+  .c-casos{grid-template-columns:repeat(6,1fr)}
+  .c-sec.ancha .w{width:min(100% - 96px,960px)}
 }
 </style>
 </head>
-<body class="vivo" data-pagina="clase">
-<header class="top">
-  <span class="marca"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</span>
+<body data-pagina="clase">
+<div class="lomo" aria-hidden="true"><i style="background:#2B4E68"></i><i style="background:#904932"></i><i style="background:#B48B3F"></i><i style="background:#46979E"></i><i style="background:#294637"></i></div>
+<header class="c-hero">
+  <div class="w">
+    <p class="c-marca">Tu Clínica Digital</p>
+    <p class="c-cuando">En vivo · Jueves 10 · 19:00 ARG</p>
+    <h1>Que tu consultorio siga andando <span class="c-em">aunque tú descanses.</span></h1>
+    <p class="c-sub">Te revelo en vivo <b>mis trucos con Claude y la IA para marcas personales de salud.</b> Para quienes atienden 1 a 1 hace años.</p>
+    <button type="button" class="c-btn" data-abrir>Quiero mi lugar</button>
+    <p class="c-nota">60 minutos en vivo, conmigo.</p>
+  </div>
+  <figure class="c-foto"><img data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high"></figure>
+  <svg class="c-cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
 </header>
+
 <main>
-  <section class="portada2">
-    <div class="h-retrato">
-      <img data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high">
-      <h1>Tu hora real</h1>
-    </div>
-    <div class="col">
-      <p class="bajada">El número que cambia lo que cobras.</p>
-      <p class="firma">Clase en vivo con Javo Katz.</p>
-      <div class="entrada">
-        <p class="dia">Jueves 10<span>de diciembre</span></p>
-        <ul>
-          <li><b>19:00</b><span>Argentina</span></li>
-          <li><b>17:00</b><span>Ecuador, Colombia y Perú</span></li>
-          <li><b>16:00</b><span>México</span></li>
-        </ul>
-      </div>
+  <section class="c-sec">
+    <div class="w">
+      <h2 class="c-h2">Así se siente <span class="c-em">del otro lado.</span></h2>
+      <ul class="c-sentir">
+        <li style="--c:#2B4E68">Eliges tus horarios y te queda semana para tu vida.</li>
+        <li style="--c:#904932">Te vas unos días y te vas con la cabeza tranquila.</li>
+        <li style="--c:#294637">Quien te escribe ya entiende lo que haces y por qué lo vale.</li>
+      </ul>
     </div>
   </section>
 
-  <section class="bloque" aria-labelledby="t-tres">
-    <div class="col">
-      <h2 class="titulo" id="t-tres">Te llevas tres cosas</h2>
-      <div class="cosa">
-        <span class="n">1</span>
-        <p>Tu hora real, calculada en 3 minutos.</p>
-        <div class="tres-min" aria-hidden="true"><b>3</b><span>minutos</span></div>
-      </div>
-      <div class="cosa">
-        <span class="n">2</span>
-        <p>Mi app por dentro: el camino de 90 días, día por día.</p>
+  <section class="c-sec claro">
+    <div class="w">
+      <h2 class="c-h2">Lo que te revelo <span class="c-em">en vivo.</span></h2>
+      <div class="c-revelo">
+        <div class="grande"><span>Claude + IA</span><b>Mis trucos para tu marca personal de salud.</b></div>
+        <div><b>Tu hora real, calculada en 3 minutos.</b><p>El número que cambia lo que cobras.</p></div>
+        <div><b>Mi app por dentro: el camino de 90 días, día por día.</b></div>
       </div>
     </div>
-    <div class="app" aria-label="Pantallas de la app">
+    <div class="c-app" aria-label="Pantallas de la app">
       <img data-repo="imgs/app/dia1.webp" alt="La app en el día 1 de 90" width="780" height="1688" loading="lazy">
       <img data-repo="imgs/app/dia10.webp" alt="La app en el día 10 de 90" width="780" height="1688" loading="lazy">
       <img data-repo="imgs/app/dia30.webp" alt="La app en el día 30 de 90" width="780" height="1688" loading="lazy">
       <img data-repo="imgs/app/dia38.webp" alt="La app en el día 38 de 90" width="780" height="1688" loading="lazy">
       <img data-repo="imgs/app/dia88.webp" alt="La app en el día 88 de 90" width="780" height="1688" loading="lazy">
     </div>
-    <div class="col">
-      <div class="cosa">
-        <span class="n">3</span>
-        <p>Mis 8 libros en la mano y el orden de los 5 sistemas.</p>
-        <div class="libros">
-          <img data-repo="imgs/tapas/sanadores-grande.webp" alt="Sanadores Libres" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/lago-grande.webp" alt="Lo que el lago te enseña" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/montana-grande.webp" alt="Lo que la montaña te enseña" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/viento-grande.webp" alt="Lo que el viento te enseña" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/rio-grande.webp" alt="Lo que el río te enseña" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/bosque-grande.webp" alt="Lo que el bosque te enseña" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/heroe-grande.webp" alt="Héroe descapado" width="480" height="720" loading="lazy">
-          <img data-repo="imgs/tapas/libertades-grande.webp" alt="Las 7 libertades fundamentales" width="480" height="720" loading="lazy">
-        </div>
+    <div class="w"><button type="button" class="c-btn" data-abrir>Quiero mi lugar</button></div>
+  </section>
+
+  <section class="c-sec ancha">
+    <div class="w">
+      <h2 class="c-h2">Algunos de nuestros <span class="c-em">casos de éxito.</span></h2>
+      <div class="c-casos">
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" aria-label="Ver el testimonio de Gastón"><img data-repo="imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt="" loading="lazy"></button>
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" aria-label="Ver el testimonio de Majo"><img data-repo="imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt="" loading="lazy"></button>
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" aria-label="Ver el testimonio de Rosana"><img data-repo="imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt="" loading="lazy"></button>
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" aria-label="Ver el testimonio de Ani"><img data-repo="imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt="" loading="lazy"></button>
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" aria-label="Ver un testimonio"><img data-repo="imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt="" loading="lazy"></button>
+        <button type="button" data-v="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" aria-label="Ver el testimonio de Alejandra"><img data-repo="imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt="" loading="lazy"></button>
       </div>
+      <p class="c-pie-casos">Toca cualquiera · Los resultados varían</p>
     </div>
   </section>
 
-  <section class="paraquien" aria-labelledby="t-quien">
-    <figure><img data-repo="imgs/clase/quien.webp" alt="Retrato de Javo Katz al aire libre" width="1024" height="1280" loading="lazy"></figure>
-    <div class="col">
-      <h2 class="titulo" id="t-quien">Para quién</h2>
-      <p class="quien">Profesionales que atienden uno a uno hace años.</p>
+  <section class="c-sec noche">
+    <div class="w c-historia">
+      <div class="c-cara"><img data-repo="imgs/clase/quien.webp" alt="Javo Katz al aire libre" width="1024" height="1280" loading="lazy"></div>
+      <h2 class="c-h2">Por qué <span class="c-em">hago esto.</span></h2>
+      <p>Vengo de una familia de sanadores. Crecí viendo cuánto daban a los demás y lo poco que les quedaba para ellos.</p>
+      <p>Hoy la IA puede hacerse cargo de gran parte de lo que les quita tiempo. No para reemplazar lo humano, sino para <b>devolverle su lugar</b>.</p>
+      <p class="firma">A eso me dedico: a que los sanadores sean libres.</p>
+      <div class="c-cifras"><div><b>+50</b><span>profesionales</span></div><div><b>+6</b><span>años</span></div><div><b>8</b><span>libros</span></div></div>
     </div>
   </section>
 
-  <section class="col reserva" id="lugar" aria-label="Inscripción a la clase">
-    <iframe id="f-clase" title="Quiero mi lugar"></iframe>
-    <p class="alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
+  <section class="c-sec c-cierre">
+    <div class="w">
+      <h2 class="c-h2">Jueves 10 de diciembre. <span class="c-em">Te espero en vivo.</span></h2>
+      <div class="c-horas">
+        <p><b>19:00</b>Argentina</p>
+        <p><b>17:00</b>Ecuador, Colombia y Perú</p>
+        <p><b>16:00</b>México</p>
+      </div>
+      <button type="button" class="c-btn" data-abrir>Quiero mi lugar</button>
+    </div>
   </section>
 </main>
-<footer class="cl-pie"><a class="enlace" href="/privacidad">Privacidad</a></footer>
+
+<footer class="c-legal">
+  <div class="w">
+    <p>Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos. Los testimonios son casos reales, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.</p>
+    <a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a>
+  </div>
+</footer>
+
+<div class="c-barra" id="c-barra"><button type="button" class="c-btn" data-abrir>Quiero mi lugar</button></div>
+
+<div class="c-hoja" id="c-hoja" role="dialog" aria-modal="true" aria-label="Inscripción a la clase">
+  <div class="c-caja">
+    <div class="c-cab">
+      <div><b>Quiero mi lugar</b><small>Jueves 10 · 19:00 Argentina</small></div>
+      <button type="button" class="c-x" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <iframe id="f-clase" title="Quiero mi lugar"></iframe>
+    <p class="c-alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
+  </div>
+</div>
+
+<div class="c-visor" id="c-visor"><video controls playsinline></video><button type="button" class="c-x" data-cerrar aria-label="Cerrar">×</button></div>
+
 <script>
 /* ═══════════════════════════════════════════════════════════════
    Lo que hacen todas las páginas: precios y links desde config.js,
@@ -1646,6 +1713,25 @@ function formSrc(id, dato) {
 
 </script>
 <script>
+/* el registro, la barra del celular y los videos */
+(function () {
+  var hoja = document.getElementById('c-hoja'), visor = document.getElementById('c-visor'), vid = visor.querySelector('video'), barra = document.getElementById('c-barra');
+  function fijar(si) { document.documentElement.style.overflow = si ? 'hidden' : ''; }
+  function cerrar() { hoja.classList.remove('on'); visor.classList.remove('on'); vid.pause(); vid.removeAttribute('src'); fijar(false); }
+  document.querySelectorAll('[data-abrir]').forEach(function (b) {
+    b.addEventListener('click', function () { hoja.classList.add('on'); fijar(true); if (window.pxc) pxc('AbreRegistro', { content_name: 'masterclass-dic' }); });
+  });
+  document.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', cerrar); });
+  hoja.addEventListener('click', function (e) { if (e.target === hoja) cerrar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  document.querySelectorAll('[data-v]').forEach(function (b) {
+    b.addEventListener('click', function () { vid.src = b.getAttribute('data-v'); visor.classList.add('on'); fijar(true); vid.play().catch(function () {}); });
+  });
+  function mirar() { barra.classList.toggle('on', window.scrollY > 520); }
+  window.addEventListener('scroll', mirar, { passive: true }); mirar();
+})();
+</script>
+<script>
 /* El formulario nativo de GHL «masterclass-dic», en iframe simple como las demás landings.
    GHL avisa del envío con set-sticky-contacts (el formulario tiene «Contacto fijo»). */
 (function () {
@@ -1667,7 +1753,7 @@ function formSrc(id, dato) {
   });
   ifr.src = src;
   document.getElementById('f-directo').href = src;
-  setTimeout(function () { if (!cargo) document.querySelector('.reserva .alt').hidden = false; }, 12000);
+  setTimeout(function () { if (!cargo) document.querySelector('.c-alt').hidden = false; }, 12000);
 })();
 </script>
 </body>
