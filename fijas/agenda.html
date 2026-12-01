@@ -302,6 +302,58 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
 .q-fuera{margin-top:12px;font-size:15px}.duda{display:block;margin-top:14px;font-size:15px}
 .ws-nav{display:flex;gap:10px;margin-top:16px}.ws-back{border:0;background:none;font:700 15px Manrope;cursor:pointer}
 .ws-go{flex:1;border:0;border-radius:99px;background:var(--lago);color:#fff;font:800 17px Manrope;padding:15px;cursor:pointer}.ws-go.wa{background:#2F5638}
+
+/* ── v2: detalles ── (solo transform y opacity; con «reducir movimiento» se apagan) */
+.avance{position:fixed;z-index:40;inset:0 0 auto;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2B4E68 0 20%,#904932 0 40%,#B08A3E 0 60%,#4A979B 0 80%,#2C4A38 0)}
+.hero h1{animation:sube .9s cubic-bezier(.2,.8,.2,1) both}.hero p#bajada{animation:aparece .9s .25s ease both}
+@keyframes sube{from{transform:translateY(18px)}}@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+.hero h1 em{background:linear-gradient(100deg,var(--oro) 35%,#FFF3D6 50%,var(--oro) 65%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 2.2s .7s ease both;padding-bottom:.08em}
+@keyframes brillo{from{background-position:0 0}}
+.cresta{display:block;width:100%;height:38px;background:var(--noche);fill:var(--papel);margin-bottom:-1px}
+.btn:not(.fija){position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,#ffffff73,transparent);transform:translateX(-140%) skewX(-18deg);animation:destello 5.5s 2s infinite;pointer-events:none}
+.fija{overflow:hidden}
+@keyframes destello{0%{transform:translateX(-140%) skewX(-18deg)}22%,100%{transform:translateX(420%) skewX(-18deg)}}
+.btn:active,.t:active{scale:.975}.btn,.t{transition:scale .15s,translate .35s,box-shadow .35s,opacity .55s,transform .55s}
+.cupos:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;animation:late 1.8s ease-in-out infinite}
+@keyframes late{50%{opacity:.25;transform:scale(.7)}}
+.js-v2 .grilla .t{opacity:0;transform:translateY(18px)}.js-v2 .grilla.vista .t{opacity:1;transform:none}
+.grilla .t:nth-child(3n+2){transition-delay:.09s}.grilla .t:nth-child(3n){transition-delay:.18s}
+@media(hover:hover){.t:hover{translate:0 -5px;box-shadow:0 14px 28px #0003}}
+.aro{display:block;width:188px;height:188px;margin:0 auto 18px;position:relative;border-radius:50%;padding:6px}
+.aro:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--oro),#E7C58322 30%,var(--oro) 55%,#E7C58322 80%,var(--oro));animation:gira 9s linear infinite}
+.aro .cara{position:relative;margin:0;border-color:var(--noche)}
+@keyframes gira{to{rotate:360deg}}
+.estante img{animation:flota 7s ease-in-out infinite alternate}.estante img:nth-child(even){animation-delay:-3.5s}
+@keyframes flota{to{translate:0 9px}}
+.sello{position:relative;border:0}.sello:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed var(--oro);animation:gira 24s linear infinite}
+details[open] p{animation:aparece .35s ease}
+/* ── WhatsApp ── */
+.habla{padding:44px 0 50px;background:var(--papel)}
+.chat{max-width:460px;margin:0 auto;background:var(--noche);border-radius:24px;padding:22px;color:#fff;box-shadow:0 22px 44px #1c334533}
+.chat-quien{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.chat-quien img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--oro)}
+.chat-quien b{display:block;line-height:1.2}.chat-quien span{font-size:13px;color:#BFD3C4}
+.chat-quien span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#57C97A;margin-right:6px}
+.globo{width:fit-content;max-width:88%;background:#fff;color:var(--tinta);border-radius:4px 18px 18px 18px;padding:11px 15px;margin-bottom:8px;font-size:16px;opacity:0;transform:translateY(12px) scale(.96);transform-origin:0 0}
+.chat.vista .globo{animation:globo .45s cubic-bezier(.2,.9,.3,1.2) forwards}.chat.vista .globo:nth-of-type(2){animation-delay:.9s}
+@keyframes globo{to{opacity:1;transform:none}}
+.wabtn{display:flex;gap:10px;justify-content:center;align-items:center;width:100%;border:0;border-radius:99px;background:#25D366;color:#08331A;font:800 17px Manrope,sans-serif;padding:16px;margin-top:14px;cursor:pointer}
+.wabtn svg,.waf svg{width:24px;height:24px;fill:currentColor;flex:none}
+.chat small{display:block;text-align:center;margin-top:10px;color:#AFC0CC;font-size:13px}
+.escriben{display:flex;justify-content:center;margin-top:26px}
+.escriben button{width:31%;max-width:150px;aspect-ratio:3/4;border:4px solid #fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 12px 24px #0003;margin:0 -4px;background:#fff}
+.escriben button:nth-child(1){rotate:-6deg}.escriben button:nth-child(2){translate:0 -8px;z-index:1}.escriben button:nth-child(3){rotate:6deg}
+.escriben img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rotulo{text-align:center;font-size:13px;color:var(--gris);margin-top:12px}
+#dlg img.cap-g{display:block;width:min(92vw,420px);max-height:82vh;object-fit:contain}
+.waf{position:fixed;z-index:21;right:14px;bottom:12px;width:58px;height:58px;border-radius:50%;border:0;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0005;cursor:pointer;transition:translate .35s,opacity .35s}
+.waf svg{width:30px;height:30px}.waf:not(.ver){translate:0 150%;opacity:0;pointer-events:none}
+.waf-msg{position:fixed;z-index:21;right:14px;bottom:80px;max-width:230px;background:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;font:700 14px/1.35 Manrope,sans-serif;box-shadow:0 10px 28px #0004;transition:opacity .35s,translate .35s}
+.waf-msg:not(.ver){opacity:0;translate:0 10px;pointer-events:none}
+.btn.fija{right:84px;width:auto}
+@media(min-width:640px){.btn.fija{right:84px;left:84px}}
+@media(prefers-reduced-motion:reduce){.js-v2 .grilla .t,.globo{opacity:1;transform:none}.hero h1 em{background:none;color:var(--oro)}}
 </style>
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
 </head>
@@ -319,6 +371,7 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
     <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video"><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-corta.webp" alt="Javo Katz en la nieve, en Bariloche" fetchpriority="high"><i class="play"></i><span>Toca para verlo con sonido</span></button>
   </div>
   <div style="padding:18px 20px 14px"><a class="btn" href="#agenda" data-cta="video">Agendar mi diagnóstico sin costo</a><p class="wa-p"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p></div>
+<svg class="cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
 </header>
 
 <section class="agenda" id="agenda"><div class="w">
@@ -335,6 +388,18 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
   <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Testimonio d7b4" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Testimonio f025" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button></div>
   <button type="button" class="btn mas" id="mas">Ver los 19 videos restantes</button>
   <p class="nota">Toca cualquiera · Los resultados varían</p>
+</div></section>
+
+<section class="habla" id="habla"><div class="w">
+  <div class="chat" id="chat">
+    <div class="chat-quien"><img loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_160/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt=""><div><b>Javo Katz</b><span>Te respondo personalmente</span></div></div>
+    <p class="globo">¿Prefieres hablarlo antes de agendar?</p>
+    <p class="globo">Respóndeme 5 preguntas y te escribo yo.</p>
+    <button type="button" class="wabtn" data-wa="tarjeta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.600.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200c-.1-.1-.3-.2-.5-.3Z"/></svg>Escribirle a Javo</button>
+    <small>Toma menos de un minuto</small>
+  </div>
+  <div class="escriben"><button type="button" class="cap" data-img="https://images.leadconnectorhq.com/image/f_webp/q_75/r_900/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d4ae2763b2eec24a678.jpeg" aria-label="Ampliar: Mensaje de un psicólogo sobre su primer mes cobrando con seguridad"><img loading="lazy" decoding="async" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_320/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6a3f2d4ae2763b2eec24a678.jpeg" alt="Mensaje de un psicólogo sobre su primer mes cobrando con seguridad"></button><button type="button" class="cap" data-img="https://images.leadconnectorhq.com/image/f_webp/q_75/r_900/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6790e3b22aa71a8f8b682154.jpeg" aria-label="Ampliar: Mensaje de un cliente"><img loading="lazy" decoding="async" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_320/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6790e3b22aa71a8f8b682154.jpeg" alt="Mensaje de un cliente"></button><button type="button" class="cap" data-img="https://images.leadconnectorhq.com/image/f_webp/q_75/r_900/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8080cfc76856ca1136421.jpeg" aria-label="Ampliar: Mensaje de un cliente"><img loading="lazy" decoding="async" src="https://images.leadconnectorhq.com/image/f_webp/q_75/r_320/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/67a8080cfc76856ca1136421.jpeg" alt="Mensaje de un cliente"></button></div>
+  <p class="rotulo">Lo que me escriben · toca para leer</p>
 </div></section>
 
 <section class="ruta" id="ruta"><div class="w">
@@ -365,7 +430,7 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
 <section class="javo">
   <div class="estante" aria-hidden="true"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-grande.webp" alt=""><img class="app" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia5.webp" alt=""></div>
   <div class="w rv">
-    <img class="cara" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="Javo Katz en Bariloche">
+    <span class="aro"><img class="cara" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="Javo Katz en Bariloche"></span>
     <h2>Por qué hago esto.</h2>
     <p>Vengo de una familia de sanadores que trabajaba cansada y sin tiempo. A los 8 años perdí a mi papá y aprendí que el tiempo no vuelve.</p>
     <div class="cifras"><div><b data-n="50">+50</b><span>profesionales</span></div><div><b data-n="6">+6</b><span>años</span></div><div><b data-n="8">8</b><span>libros</span></div></div>
@@ -378,6 +443,7 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
   <details><summary>¿Qué pasa en el diagnóstico?</summary><p>Son 45 minutos, tú y yo, por videollamada. Miramos tu caso, te muestro cómo se aplican los 5 sistemas y te vas con tu plan de acción escrito.</p></details>
   <details><summary>¿Sirve para mi profesión?</summary><p>Sí, si atiendes personas 1 a 1 hace años: coaches, terapeutas, médicos, nutricionistas, entrenadores y consultores.</p></details>
   <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la manejamos nosotros: tú te grabas y atiendes.</p></details>
+  <p class="wa-p">¿Te quedó otra duda? <button type="button" class="wa-link" data-wa="faq">Pregúntame por WhatsApp</button></p>
 </div></section>
 
 <section class="cierre"><div class="w">
@@ -389,6 +455,9 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
 </div></section>
 
 <a class="btn fija" id="fija" href="#agenda" data-cta="barra">Elegir mi horario</a>
+<div class="avance" id="avance" aria-hidden="true"></div>
+<p class="waf-msg" id="wafmsg">¿Dudas antes de agendar? Escríbeme, te respondo yo.</p>
+<button type="button" class="waf" id="waf" data-wa="flotante" aria-label="Escribir a Javo por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.600.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200c-.1-.1-.3-.2-.5-.3Z"/></svg></button>
 <dialog id="dlg"><button aria-label="Cerrar">×</button><video controls playsinline></video><div id="tvyt"></div></dialog>
 
 <div class="ws" id="ws" role="dialog" aria-modal="true" aria-labelledby="ws-t" hidden>
@@ -413,10 +482,6 @@ dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38
 
 const $=s=>document.querySelector(s);
 const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
-if(new URLSearchParams(location.search).get('t')==='b'){
-  $('#titular').innerHTML='5 sistemas con IA para generar <em>10.000 USD al mes</em>';
-  $('#bajada').textContent='Con solo 10 consultantes y sin volverte viral. Para quienes atienden 1 a 1 hace años.';
-}
 /* video: la portada tapa el reproductor; al tocar, empieza de cero y con sonido */
 (function(){
   var caja=$('#vsl'),b=$('#vsl-son'),el=caja.querySelector('wistia-player'),api=null;
@@ -630,5 +695,32 @@ addEventListener('message',function(e){
   if(!/leadconnectorhq|msgsndr/.test(e.origin||'')||typeof e.data!=='string'||e.data.indexOf('highlevel.setHeight')<0)return;
   try{var h=JSON.parse(e.data)[1].height,f=document.querySelector('#cal iframe');if(f&&h>300)f.style.minHeight=h+'px';}catch(x){}
 });
+</script>
+<script>
+/* v2: detalles al bajar y botón flotante de WhatsApp */
+(function(){
+  var d=document,q=function(s){return d.querySelector(s);};
+  var barra=q('#avance'),waf=q('#waf'),msg=q('#wafmsg'),hero=q('.hero'),cal=q('#cal'),cierre=q('.cierre'),pend=false,avisado=false;
+  function pinta(){pend=false;
+    var max=d.documentElement.scrollHeight-innerHeight;barra.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    var c=cal.getBoundingClientRect(),enCal=c.top<innerHeight*.75&&c.bottom>innerHeight*.25;
+    var ver=hero.getBoundingClientRect().bottom<innerHeight*.35&&!enCal&&cierre.getBoundingClientRect().top>innerHeight*.5;
+    waf.classList.toggle('ver',ver);if(!ver)msg.classList.remove('ver');}
+  addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(pinta);}},{passive:true});pinta();
+  msg.addEventListener('click',function(){msg.classList.remove('ver');waf.click();});
+  waf.addEventListener('click',function(){msg.classList.remove('ver');});
+  if(!('IntersectionObserver' in window))return;
+  d.documentElement.classList.add('js-v2');
+  function alVer(el,fn,t){if(!el)return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn();}},{threshold:t||.15});o.observe(el);}
+  alVer(q('#grilla'),function(){q('#grilla').classList.add('vista');},.05);
+  alVer(q('#chat'),function(){q('#chat').classList.add('vista');},.35);
+  /* el globito del botón aparece una sola vez, al llegar a los cinco sistemas */
+  alVer(q('#ruta'),function(){if(avisado)return;avisado=true;setTimeout(function(){if(waf.classList.contains('ver')){msg.classList.add('ver');setTimeout(function(){msg.classList.remove('ver');},7000);}},900);},.3);
+  /* los mensajes que me escriben se amplían */
+  var dlg=q('#dlg');
+  d.querySelectorAll('.escriben .cap').forEach(function(b){b.addEventListener('click',function(){
+    var v=dlg.querySelector('video');v.style.display='none';q('#tvyt').innerHTML='<img class="cap-g" src="'+b.getAttribute('data-img')+'" alt="">';dlg.showModal();
+  });});
+})();
 </script>
 </body></html>
