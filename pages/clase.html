@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu hora real · Clase en vivo con Javo Katz</title>
+<meta name="description" content="El número que cambia lo que cobras. Clase en vivo con Javo Katz, jueves 10 de diciembre a las 19:00 de Argentina.">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>/*PAISAJE_CSS*/</style>
+<style>
+/* /clase · una idea por bloque, letra grande (nada por debajo de 19 px), un solo botón: el del formulario */
+.top{justify-content:center;position:static}
+.cl{width:min(100% - 40px,620px);margin-inline:auto;display:grid;gap:64px;padding:8px 0 88px}
+.cl-hero{display:grid;gap:24px}
+.cl-foto{border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:var(--banda)}
+.cl-foto img{width:100%;height:100%;object-fit:cover}
+.cl h1{font-size:clamp(56px,15vw,92px)}
+.cl .bajada{font-size:clamp(23px,5.6vw,28px);font-weight:600;line-height:1.35;color:var(--tinta)}
+.fecha{border-block:1px solid var(--hilo);padding:24px 0;display:grid;gap:12px}
+.fecha .dia{font-size:clamp(28px,7.4vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.03em}
+.fecha ul{display:grid;gap:4px;font-size:21px;font-weight:700;line-height:1.45}
+.fecha li span{color:var(--piedra);font-weight:600}
+.cl h2{font-size:clamp(32px,8.4vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.034em;margin-bottom:22px}
+.tres{display:grid;gap:16px;counter-reset:t}
+.tres li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:24px 22px;border-radius:24px;background:var(--tarjeta);font-size:22px;font-weight:600;line-height:1.4}
+.tres li::before{content:counter(t);font-size:40px;font-weight:800;line-height:1;color:var(--lago);border-bottom:1px solid var(--hilo);padding-bottom:8px;min-width:30px;text-align:center}
+.quien{font-size:clamp(24px,6vw,30px);font-weight:600;line-height:1.35}
+.reserva{background:var(--tarjeta);border-radius:28px;padding:22px 10px 26px;box-shadow:0 0 0 1px var(--linea)}
+.reserva iframe{display:block;width:100%;height:640px;border:0;background:transparent}
+.reserva .nota{font-size:20px;font-weight:600;line-height:1.5;margin:14px 12px 0;padding-top:20px;border-top:1px solid var(--hilo)}
+.reserva .alt{font-size:19px;margin:12px 12px 0}
+.cl-pie{text-align:center;font-size:19px;color:var(--piedra);padding:0 20px 40px}
+</style>
+</head>
+<body class="vivo" data-pagina="clase">
+<header class="top">
+  <span class="marca"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</span>
+</header>
+<main class="cl">
+  <section class="cl-hero">
+    <figure class="cl-foto"><img data-repo="imgs/clase/javo.webp" alt="Javo Katz con un mate junto a un lago de la Patagonia" width="1200" height="1200" fetchpriority="high"></figure>
+    <h1 class="h1">Tu hora real</h1>
+    <p class="bajada">El número que cambia lo que cobras. Clase en vivo con Javo Katz.</p>
+    <div class="fecha">
+      <p class="dia">Jueves 10 de diciembre</p>
+      <ul>
+        <li>19:00 <span>Argentina</span></li>
+        <li>17:00 <span>Ecuador, Colombia y Perú</span></li>
+        <li>16:00 <span>México</span></li>
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="t-tres">
+    <h2 id="t-tres">Te llevas tres cosas</h2>
+    <ol class="tres">
+      <li>Tu hora real, calculada en 3 minutos.</li>
+      <li>Mi app por dentro: el camino de 90 días, día por día.</li>
+      <li>Mis 8 libros en la mano y el orden de los 5 sistemas.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="t-quien">
+    <h2 id="t-quien">Para quién</h2>
+    <p class="quien">Profesionales que atienden uno a uno hace años.</p>
+  </section>
+  <section class="reserva" id="lugar" aria-label="Inscripción a la clase">
+    <iframe id="f-clase" title="Quiero mi lugar"></iframe>
+    <p class="alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
+    <p class="nota">Quienes se inscriben tienen un precio especial del 10 al 13 de diciembre: los 8 libros por 7&nbsp;USD. Con la app, 47&nbsp;USD.</p>
+  </section>
+</main>
+<footer class="cl-pie"><a class="enlace" href="/privacidad">Privacidad</a></footer>
+<script>/*PAISAJE_JS*/</script>
+<script>
+/* El formulario nativo de GHL «masterclass-dic», en iframe simple como las demás landings.
+   GHL avisa del envío con set-sticky-contacts (el formulario tiene «Contacto fijo»). */
+(function () {
+  var ID = 'FORM_ID_PENDIENTE';
+  var ifr = document.getElementById('f-clase'), cargo = false, listo = false;
+  var q = [];
+  try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); }); } catch (e) {}
+  var src = 'https://api.leadconnectorhq.com/widget/form/' + ID + (q.length ? '?' + q.join('&') : '');
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!Array.isArray(d) || e.source !== ifr.contentWindow) return;
+    if (d[0] === 'highlevel.setHeight' && d[1] && d[1].height) { cargo = true; ifr.style.height = (d[1].height + 6) + 'px'; }
+    if (d[0] === 'iframeLoaded' || d[0] === 'fetch-sticky-contacts' || d[0] === 'fetch-query-params') cargo = true;
+    if (d[0] === 'set-sticky-contacts' && !listo) {
+      listo = true;
+      if (window.px) px('Lead', { content_name: 'masterclass-dic' });
+      setTimeout(function () { location.assign('/gracias-clase' + location.search); }, 900);
+    }
+  });
+  ifr.src = src;
+  document.getElementById('f-directo').href = src;
+  setTimeout(function () { if (!cargo) document.querySelector('.reserva .alt').hidden = false; }, 12000);
+})();
+</script>
+</body>
+</html>
