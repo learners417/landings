@@ -12,61 +12,134 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
 <style>/*PAISAJE_CSS*/</style>
 <style>
-/* /clase · una idea por bloque, letra grande (nada por debajo de 19 px), un solo botón: el del formulario */
-.top{justify-content:center;position:static}
-.cl{width:min(100% - 40px,620px);margin-inline:auto;display:grid;gap:64px;padding:8px 0 88px}
-.cl-hero{display:grid;gap:24px}
-.cl-foto{border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:var(--banda)}
-.cl-foto img{width:100%;height:100%;object-fit:cover}
-.cl h1{font-size:clamp(56px,15vw,92px)}
-.cl .bajada{font-size:clamp(23px,5.6vw,28px);font-weight:600;line-height:1.35;color:var(--tinta)}
-.fecha{border-block:1px solid var(--hilo);padding:24px 0;display:grid;gap:12px}
-.fecha .dia{font-size:clamp(28px,7.4vw,36px);font-weight:800;line-height:1.12;letter-spacing:-.03em}
-.fecha ul{display:grid;gap:4px;font-size:21px;font-weight:700;line-height:1.45}
-.fecha li span{color:var(--piedra);font-weight:600}
-.cl h2{font-size:clamp(32px,8.4vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.034em;margin-bottom:22px}
-.tres{display:grid;gap:16px;counter-reset:t}
-.tres li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:24px 22px;border-radius:24px;background:var(--tarjeta);font-size:22px;font-weight:600;line-height:1.4}
-.tres li::before{content:counter(t);font-size:40px;font-weight:800;line-height:1;color:var(--lago);border-bottom:1px solid var(--hilo);padding-bottom:8px;min-width:30px;text-align:center}
-.quien{font-size:clamp(24px,6vw,30px);font-weight:600;line-height:1.35}
-.reserva{background:var(--tarjeta);border-radius:28px;padding:22px 10px 26px;box-shadow:0 0 0 1px var(--linea)}
-.reserva iframe{display:block;width:100%;height:640px;border:0;background:transparent}
-.reserva .nota{font-size:20px;font-weight:600;line-height:1.5;margin:14px 12px 0;padding-top:20px;border-top:1px solid var(--hilo)}
+/* /clase v2 · un retrato grande, la fecha como entrada, material real (la app y los libros).
+   Letra grande (nada por debajo de 19 px), una idea por bloque, un solo botón: el del formulario. */
+.top{justify-content:center;position:static;height:64px}
+.col{width:min(100% - 36px,640px);margin-inline:auto}
+/* portada */
+.h-retrato{position:relative;margin:0 10px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--lago);isolation:isolate}
+.h-retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.h-retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,28,34,.82) 0%,rgba(24,28,34,.45) 24%,rgba(24,28,34,0) 46%)}
+.h-retrato h1{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;color:#fff;font-size:clamp(66px,18.5vw,112px);font-weight:800;line-height:.92;letter-spacing:-.05em;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.bajada{margin-top:28px;font-size:clamp(26px,6.6vw,32px);font-weight:700;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+.firma{margin-top:12px;font-size:21px;font-weight:600;color:var(--piedra)}
+/* la fecha, como una entrada */
+.entrada{margin-top:30px;border-radius:28px;background:var(--lago);color:#fff;overflow:hidden}
+.entrada .dia{padding:26px 24px 22px;font-size:clamp(38px,10vw,50px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.entrada .dia span{display:block;font-size:.6em;font-weight:700;letter-spacing:-.01em;opacity:.86;margin-top:6px}
+.entrada ul{margin:0 24px;padding:6px 0 18px;border-top:1px solid #C9A66B}
+.entrada li{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;padding:10px 0}
+.entrada li b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.entrada li span{font-size:20px;font-weight:600;line-height:1.3;opacity:.92}
+/* las tres cosas, con lo real a la vista */
+.bloque{padding-top:92px}
+.titulo{font-size:clamp(40px,10.5vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.042em;text-wrap:balance}
+.cosa{margin-top:56px}
+.cosa .n{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;color:var(--montana)}
+.cosa .n::after{content:"";flex:1;height:1px;background:var(--hilo)}
+.cosa p{margin-top:14px;font-size:clamp(28px,7.2vw,36px);font-weight:800;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+.tres-min{margin-top:24px;display:flex;align-items:flex-end;justify-content:center;gap:16px;padding:34px 20px;border-radius:28px;background:var(--banda);color:var(--lago)}
+.tres-min b{font-size:clamp(140px,40vw,200px);font-weight:800;line-height:.74;letter-spacing:-.07em}
+.tres-min span{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:.9}
+.app{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding:12px max(24px,calc((100% - 628px) / 2)) 34px;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.app img{flex:none;width:min(60vw,250px);height:auto;border-radius:30px;scroll-snap-align:center;border:6px solid #23201D;background:#23201D;box-shadow:0 22px 34px -18px rgba(35,32,29,.55)}
+.libros{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;padding:26px 16px;border-radius:28px;background:var(--banda)}
+.libros img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 14px 20px -12px rgba(20,18,16,.6)}
+@media (min-width:700px){ .libros{gap:20px;padding:34px 30px} }
+/* para quién: el segundo retrato */
+.paraquien{margin-top:96px;display:grid;gap:34px}
+.paraquien figure{margin:0 10px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--banda)}
+.paraquien img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.paraquien .quien{margin-top:16px;font-size:clamp(31px,8vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+@media (min-width:700px){ .h-retrato,.paraquien figure{width:640px;margin-inline:auto} }
+/* el formulario */
+.reserva{margin-top:84px;margin-bottom:40px;background:var(--tarjeta);border-radius:30px;padding:26px 8px 18px;box-shadow:0 0 0 1px var(--linea),0 30px 50px -36px rgba(35,32,29,.5)}
+.reserva iframe{display:block;width:100%;height:570px;border:0;background:transparent}
 .reserva .alt{font-size:19px;margin:12px 12px 0}
-.cl-pie{text-align:center;font-size:19px;color:var(--piedra);padding:0 20px 40px}
+.cl-pie{text-align:center;font-size:19px;color:var(--piedra);padding:0 20px 44px}
+/* en la computadora la portada va en dos columnas: se ve todo de entrada */
+@media (min-width:1060px){
+  .portada2{width:min(100% - 96px,1120px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:0 64px;align-items:center}
+  .portada2 .h-retrato{grid-column:2;grid-row:1;width:500px;margin:0}
+  .portada2 .col{grid-column:1;grid-row:1;width:100%}
+  .portada2 .bajada{margin-top:0;font-size:46px;line-height:1.14}
+  .portada2 .firma{font-size:23px}
+  .h-retrato h1{font-size:96px}
+}
 </style>
 </head>
 <body class="vivo" data-pagina="clase">
 <header class="top">
   <span class="marca"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</span>
 </header>
-<main class="cl">
-  <section class="cl-hero">
-    <figure class="cl-foto"><img data-repo="imgs/clase/javo.webp" alt="Javo Katz con un mate junto a un lago de la Patagonia" width="1200" height="1200" fetchpriority="high"></figure>
-    <h1 class="h1">Tu hora real</h1>
-    <p class="bajada">El número que cambia lo que cobras. Clase en vivo con Javo Katz.</p>
-    <div class="fecha">
-      <p class="dia">Jueves 10 de diciembre</p>
-      <ul>
-        <li>19:00 <span>Argentina</span></li>
-        <li>17:00 <span>Ecuador, Colombia y Perú</span></li>
-        <li>16:00 <span>México</span></li>
-      </ul>
+<main>
+  <section class="portada2">
+    <div class="h-retrato">
+      <img data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high">
+      <h1>Tu hora real</h1>
+    </div>
+    <div class="col">
+      <p class="bajada">El número que cambia lo que cobras.</p>
+      <p class="firma">Clase en vivo con Javo Katz.</p>
+      <div class="entrada">
+        <p class="dia">Jueves 10<span>de diciembre</span></p>
+        <ul>
+          <li><b>19:00</b><span>Argentina</span></li>
+          <li><b>17:00</b><span>Ecuador, Colombia y Perú</span></li>
+          <li><b>16:00</b><span>México</span></li>
+        </ul>
+      </div>
     </div>
   </section>
-  <section aria-labelledby="t-tres">
-    <h2 id="t-tres">Te llevas tres cosas</h2>
-    <ol class="tres">
-      <li>Tu hora real, calculada en 3 minutos.</li>
-      <li>Mi app por dentro: el camino de 90 días, día por día.</li>
-      <li>Mis 8 libros en la mano y el orden de los 5 sistemas.</li>
-    </ol>
+
+  <section class="bloque" aria-labelledby="t-tres">
+    <div class="col">
+      <h2 class="titulo" id="t-tres">Te llevas tres cosas</h2>
+      <div class="cosa">
+        <span class="n">1</span>
+        <p>Tu hora real, calculada en 3 minutos.</p>
+        <div class="tres-min" aria-hidden="true"><b>3</b><span>minutos</span></div>
+      </div>
+      <div class="cosa">
+        <span class="n">2</span>
+        <p>Mi app por dentro: el camino de 90 días, día por día.</p>
+      </div>
+    </div>
+    <div class="app" aria-label="Pantallas de la app">
+      <img data-repo="imgs/app/dia1.webp" alt="La app en el día 1 de 90" width="780" height="1688" loading="lazy">
+      <img data-repo="imgs/app/dia10.webp" alt="La app en el día 10 de 90" width="780" height="1688" loading="lazy">
+      <img data-repo="imgs/app/dia30.webp" alt="La app en el día 30 de 90" width="780" height="1688" loading="lazy">
+      <img data-repo="imgs/app/dia38.webp" alt="La app en el día 38 de 90" width="780" height="1688" loading="lazy">
+      <img data-repo="imgs/app/dia88.webp" alt="La app en el día 88 de 90" width="780" height="1688" loading="lazy">
+    </div>
+    <div class="col">
+      <div class="cosa">
+        <span class="n">3</span>
+        <p>Mis 8 libros en la mano y el orden de los 5 sistemas.</p>
+        <div class="libros">
+          <img data-repo="imgs/tapas/sanadores-grande.webp" alt="Sanadores Libres" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/lago-grande.webp" alt="Lo que el lago te enseña" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/montana-grande.webp" alt="Lo que la montaña te enseña" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/viento-grande.webp" alt="Lo que el viento te enseña" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/rio-grande.webp" alt="Lo que el río te enseña" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/bosque-grande.webp" alt="Lo que el bosque te enseña" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/heroe-grande.webp" alt="Héroe descapado" width="480" height="720" loading="lazy">
+          <img data-repo="imgs/tapas/libertades-grande.webp" alt="Las 7 libertades fundamentales" width="480" height="720" loading="lazy">
+        </div>
+      </div>
+    </div>
   </section>
-  <section aria-labelledby="t-quien">
-    <h2 id="t-quien">Para quién</h2>
-    <p class="quien">Profesionales que atienden uno a uno hace años.</p>
+
+  <section class="paraquien" aria-labelledby="t-quien">
+    <figure><img data-repo="imgs/clase/quien.webp" alt="Retrato de Javo Katz al aire libre" width="1024" height="1280" loading="lazy"></figure>
+    <div class="col">
+      <h2 class="titulo" id="t-quien">Para quién</h2>
+      <p class="quien">Profesionales que atienden uno a uno hace años.</p>
+    </div>
   </section>
-  <section class="reserva" id="lugar" aria-label="Inscripción a la clase">
+
+  <section class="col reserva" id="lugar" aria-label="Inscripción a la clase">
     <iframe id="f-clase" title="Quiero mi lugar"></iframe>
     <p class="alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
   </section>
