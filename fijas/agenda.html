@@ -128,8 +128,18 @@ fbq('track','PageView');
 fbq('track','ViewContent',{content_name:'vsl-instala-tu-clinica'});
 </script>
 
-<script src="https://fast.wistia.com/player.js" async></script>
-<script src="https://fast.wistia.com/embed/6756q87ti6.js" async type="module"></script>
+<script>
+/* el reproductor se pide con el primer toque o desplazamiento, o solo a los 2,5 s: así la portada se ve antes */
+(function(w,d){var listo=false;
+  function pide(){if(listo)return;listo=true;
+    [['https://fast.wistia.com/player.js',''],['https://fast.wistia.com/embed/6756q87ti6.js','module']].forEach(function(x){
+      var s=d.createElement('script');s.src=x[0];s.async=true;if(x[1])s.type=x[1];d.head.appendChild(s);});}
+  w.tcdVideo=pide;
+  ['pointerdown','touchstart','scroll','keydown'].forEach(function(e){w.addEventListener(e,pide,{once:true,passive:true});});
+  setTimeout(pide,700);
+})(window,document);
+</script>
+
 <style>
 :root{--papel:#F4EEE3;--claro:#FBF8F1;--tinta:#2B2724;--gris:#5A534A;--linea:#DCD2C1;--lago:#2B4E68;--noche:#1C3345;--terra:#904932;--oro:#E7C583;--oro2:#7A5F33}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -354,6 +364,31 @@ details[open] p{animation:aparece .35s ease}
 .btn.fija{right:84px;width:auto}
 @media(min-width:640px){.btn.fija{right:84px;left:84px}}
 @media(prefers-reduced-motion:reduce){.js-v2 .grilla .t,.globo{opacity:1;transform:none}.hero h1 em{background:none;color:var(--oro)}}
+
+/* ── v3: primera pantalla ── */
+.hero p#bajada{animation:sube .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.tapa picture{display:block;width:100%;height:100%}
+.video .tapa{inset:0 0 -2px}
+.tapa:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:22%;background:linear-gradient(var(--noche),transparent)}
+.tapa:after{inset:58% 0 0;background:linear-gradient(transparent,rgba(28,51,69,.55) 55%,var(--noche))}
+.tapa span.ver{position:absolute;z-index:2;inset:auto auto 16px 50%;translate:-50% 0;display:flex;align-items:center;gap:12px;white-space:nowrap;padding:7px 20px 7px 7px;border-radius:99px;background:rgba(18,34,47,.62);border:1px solid rgba(231,197,131,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px #0006;color:#fff;font:700 16px Manrope,sans-serif}
+.ver i{width:46px;height:46px;border-radius:50%;background:var(--oro);display:grid;place-items:center;flex:none}
+.ver i:before{content:"";border-left:15px solid var(--noche);border-block:9px solid transparent;margin-left:4px}
+.ver b{font-weight:700}
+.ver em{display:flex;align-items:center;gap:3px;height:18px}
+.ver s{width:3px;height:100%;border-radius:3px;background:var(--oro);transform:scaleY(.35);animation:onda3 1.1s ease-in-out infinite alternate}
+.ver s:nth-child(2){animation-delay:-.7s}.ver s:nth-child(3){animation-delay:-.35s}.ver s:nth-child(4){animation-delay:-.9s}
+@keyframes onda3{to{transform:scaleY(1)}}
+@media(max-width:359px){.ver em{display:none}}
+
+.video{aspect-ratio:16/9;max-height:none}
+.tapa:before{display:none}
+.tapa:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.6))}
+.tapa picture{transition:opacity .45s}
+.video.mudo .tapa{background:transparent}.video.mudo .tapa picture,.video.mudo .tapa:after{opacity:0}
+.tapa span.ver{bottom:8px;font-size:14px;gap:9px;padding:5px 14px 5px 5px}
+.ver i{width:34px;height:34px}.ver i:before{border-left-width:11px;border-block-width:7px;margin-left:3px}
+@media(min-width:700px){.tapa span.ver{bottom:18px;font-size:16px;padding:7px 20px 7px 7px}.ver i{width:46px;height:46px}}
 </style>
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
 </head>
@@ -367,8 +402,8 @@ details[open] p{animation:aparece .35s ease}
     <p id="bajada">Para quienes atienden 1 a 1 hace años. En 90 días instalamos 5 sistemas con IA, sin que tengas que volverte viral.</p>
   </div>
   <div class="video" id="vsl">
-    <wistia-player media-id="6756q87ti6" aspect="1.7777"></wistia-player>
-    <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video"><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-corta.webp" alt="Javo Katz en la nieve, en Bariloche" fetchpriority="high"><i class="play"></i><span>Toca para verlo con sonido</span></button>
+    <wistia-player media-id="6756q87ti6" aspect="1.7777" muted autoplay silent-autoplay="true" playsinline></wistia-player>
+    <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video con sonido"><picture><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-d.webp" alt="Javo Katz frente a una montaña nevada en Bariloche" fetchpriority="high" decoding="async"></picture><span class="ver"><i></i><b>Toca para escucharlo</b><em aria-hidden="true"><s></s><s></s><s></s><s></s></em></span></button>
   </div>
   <div style="padding:18px 20px 14px"><a class="btn" href="#agenda" data-cta="video">Agendar mi diagnóstico sin costo</a><p class="wa-p"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p></div>
 <svg class="cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
@@ -482,15 +517,24 @@ details[open] p{animation:aparece .35s ease}
 
 const $=s=>document.querySelector(s);
 const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
-/* video: la portada tapa el reproductor; al tocar, empieza de cero y con sonido */
+/* video: arranca solo y sin sonido; la portada se va cuando ya se está moviendo. Al tocar, empieza de cero con sonido.
+   Si el teléfono no deja arrancar solo (ahorro de batería), queda la portada y el toque lo reproduce. */
 (function(){
-  var caja=$('#vsl'),b=$('#vsl-son'),el=caja.querySelector('wistia-player'),api=null;
+  var caja=$('#vsl'),b=$('#vsl-son'),el=caja.querySelector('wistia-player'),api=null,tocado=false,intentos=0;
   window._wq=window._wq||[];window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
+  function nuevo(){return typeof el.play==='function'&&Number(el.duration)>0;}
+  function seguro(p){if(p&&p.catch)p.catch(function(){});}
+  var iv=setInterval(function(){try{
+    if(tocado||++intentos>100){clearInterval(iv);return;}
+    if(!nuevo())return;
+    if(Number(el.currentTime)>0.4){caja.classList.add('mudo');clearInterval(iv);return;}
+    if(el.state==='beforeplay'&&intentos%6===0){el.muted=true;seguro(el.play());}
+  }catch(e){}},200);
   b.addEventListener('click',function(){
-    caja.classList.add('on');var n=0;
+    tocado=true;if(window.tcdVideo)tcdVideo();caja.classList.add('on');var n=0;
     (function va(){
       try{
-        if(typeof el.play==='function'&&Number(el.duration)>0){el.muted=false;if(Number(el.volume)===0)el.volume=1;if(Number(el.currentTime)>0)el.currentTime=0;var p=el.play();if(p&&p.catch)p.catch(function(){});return;}
+        if(nuevo()){el.muted=false;if(Number(el.volume)===0)el.volume=1;if(Number(el.currentTime)>0)el.currentTime=0;seguro(el.play());return;}
         if(api){api.unmute();api.time(0);api.play();return;}
       }catch(e){}
       if(++n<80)setTimeout(va,150);
@@ -522,7 +566,7 @@ const S=[['Días 1 a 7','Tu reset','De cansado a con energía: ordenas mente, cu
  ['Días 85 a 90','Tu ecosistema','Doce semanas de contenido y tu plan para los próximos seis meses.','bosque']];
 const P=[[40,146],[170,112],[300,84],[430,60],[560,26]], F=[0,.27,.52,.76,1];
 $('#hitos').innerHTML=P.map(([x,y],i)=>`<g class="hito" tabindex="0" role="button" aria-label="Sistema ${i+1}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${i+1}</text></g>`).join('');
-$('#libros').innerHTML=S.map(s=>`<img src="${IMG+s[3]}-grande.webp" alt="Libro de ${s[1]}">`).join('');
+$('#libros').innerHTML=S.map(s=>`<img loading="lazy" decoding="async" src="${IMG+s[3]}-grande.webp" alt="Libro de ${s[1]}">`).join('');
 $('#barras').innerHTML=S.map((s,i)=>`<button aria-label="${s[1]}"><i></i></button>`).join('');
 let k=0,reloj,visible=false;
 function ir(n){k=(n+S.length)%S.length;const s=S[k];
