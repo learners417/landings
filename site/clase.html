@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tu hora real · Clase en vivo con Javo Katz</title>
-<meta name="description" content="Clase en vivo: los sistemas que instalamos en +50 profesionales de salud, con Claude y la IA. Jueves 10 de diciembre, 19:00 de Argentina.">
+<title>Clase gratuita en vivo · Tu hora real · Javo Katz</title>
+<meta name="description" content="Clase gratuita, en vivo y práctica: analizo 5 casos concretos y te muestro cómo se aplica a cada uno los 5 sistemas que instalamos en +50 profesionales de salud. Jueves 10 de diciembre, 19:00 de Argentina.">
 <meta name="theme-color" content="#1C3345">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -783,6 +783,19 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 .c-intro{margin:18px auto 0;max-width:28em;text-align:center;font-size:21px;line-height:1.5;color:var(--g)}
 .c-sentir small{display:block;margin-bottom:8px;font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .c-sentir p{margin-top:10px;font-size:20px;font-weight:500;line-height:1.45;letter-spacing:0;color:var(--g)}
+.c-pasos{display:grid;gap:14px;margin-top:30px;counter-reset:p}
+.c-pasos li{display:flex;gap:16px;align-items:flex-start;padding:22px 20px;border-radius:24px;background:var(--claro);box-shadow:0 18px 30px -26px rgba(35,32,29,.55)}
+.c-pasos b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--noche);color:var(--doro);display:grid;place-items:center;font-size:22px;font-weight:800}
+.c-pasos p{font-size:clamp(22px,5.8vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.c-pasos strong{font-weight:800}
+.c-h3{margin-top:46px;font-size:clamp(30px,7.8vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.034em;text-align:center;text-wrap:balance}
+.c-h3 .c-em{color:var(--lago)}
+.c-cinco{display:grid;gap:12px;margin-top:22px}
+.c-cinco li{padding:20px 22px 20px 24px;border-radius:22px;background:var(--claro);border-left:6px solid var(--c)}
+.c-cinco b{display:block;font-size:clamp(25px,6.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.c-cinco p{margin-top:6px;font-size:20px;line-height:1.4;color:var(--g)}
+.c-caso{padding:6px 14px 10px;font-size:20px;line-height:1.4}
+.c-caso b{font-weight:800}
 .c-revelo{display:grid;gap:16px;margin-top:34px}
 .c-revelo>div{padding:28px 24px;border-radius:26px;background:var(--crema)}
 .c-revelo b{display:block;font-size:clamp(27px,7vw,34px);font-weight:800;line-height:1.16;letter-spacing:-.028em;text-wrap:balance}
@@ -850,11 +863,11 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 <header class="c-hero">
   <div class="w">
     <p class="c-marca">Tu Clínica Digital</p>
-    <p class="c-cuando">En vivo · Jueves 10 · 19:00 ARG</p>
+    <p class="c-cuando">Clase gratuita y en vivo</p>
     <h1>Más ingresos. Más tiempo. <span class="c-em">Más energía.</span></h1>
-    <p class="c-sub">Te revelo en vivo <b>los sistemas que instalamos en +50 profesionales de salud</b> y cómo poner a Claude y la IA a trabajar por ti.</p>
+    <p class="c-sub">Es una clase <b>práctica</b>: analizo <b>5 casos concretos</b> y te muestro cómo se aplica a cada uno los <b>5 sistemas</b> que instalamos en +50 profesionales de salud, con Claude y la IA.</p>
     <button type="button" class="c-btn" data-abrir>Quiero mi lugar</button>
-    <p class="c-nota">60 minutos en vivo, conmigo.</p>
+    <p class="c-nota">Jueves 10 de diciembre · 19:00 Argentina<br>60 minutos en vivo, conmigo.</p>
   </div>
   <figure class="c-foto"><img data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high"></figure>
   <svg class="c-cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
@@ -862,6 +875,25 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 
 <main>
   <section class="c-sec">
+    <div class="w">
+      <h2 class="c-h2">Así es <span class="c-em">la clase.</span></h2>
+      <ol class="c-pasos">
+        <li><b>1</b><p><strong>Cuéntame tu caso</strong> en una línea al registrarte.</p></li>
+        <li><b>2</b><p><strong>Elijo 5 casos</strong>, uno para cada sistema, y los analizo en vivo.</p></li>
+        <li><b>3</b><p>Te muestro <strong>cómo se aplica cada sistema</strong> a un caso real, para que lo traduzcas al tuyo.</p></li>
+      </ol>
+      <h3 class="c-h3">Los 5 sistemas, <span class="c-em">aplicados en vivo.</span></h3>
+      <ul class="c-cinco">
+        <li style="--c:#2B4E68"><b>Tu reset</b><p>De cansado a con energía.</p></li>
+        <li style="--c:#904932"><b>Tu programa</b><p>De sesiones sueltas a un programa con nombre y enlace de pago.</p></li>
+        <li style="--c:#B48B3F"><b>Tu captación</b><p>Personas que no te conocen ven tu video y agendan contigo.</p></li>
+        <li style="--c:#46979E"><b>Tu propia app</b><p>Tus videos y planes con tu marca, sin el caos de WhatsApp.</p></li>
+        <li style="--c:#294637"><b>Tu ecosistema</b><p>Doce semanas de contenido y tu plan para seis meses.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="c-sec" style="padding-top:8px">
     <div class="w">
       <h2 class="c-h2">Todo lo que <span class="c-em">vas a ganar.</span></h2>
       <ul class="c-sentir">
@@ -878,7 +910,6 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
       <p class="c-intro">Puede hacer muchísimo más. Te muestro cómo ponerla a trabajar mientras tú atiendes o descansas.</p>
       <div class="c-revelo">
         <div class="grande"><span>Claude + IA</span><b>Mis trucos y automatizaciones para tu marca personal de salud.</b></div>
-        <div><b>Los sistemas que instalamos en +50 profesionales de salud.</b><p>Para facturar más con menos desgaste.</p></div>
         <div><b>Tu hora real, calculada en 3 minutos.</b><p>El número que cambia lo que cobras.</p></div>
         <div><b>Mi app por dentro: el camino de 90 días, día por día.</b></div>
       </div>
@@ -922,6 +953,7 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
   <section class="c-sec c-cierre">
     <div class="w">
       <h2 class="c-h2">Jueves 10 de diciembre. <span class="c-em">Te espero en vivo.</span></h2>
+      <p class="c-intro">Clase gratuita, práctica y con tu caso sobre la mesa.</p>
       <div class="c-horas">
         <p><b>19:00</b>Argentina</p>
         <p><b>17:00</b>Ecuador, Colombia y Perú</p>
@@ -944,9 +976,10 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 <div class="c-hoja" id="c-hoja" role="dialog" aria-modal="true" aria-label="Inscripción a la clase">
   <div class="c-caja">
     <div class="c-cab">
-      <div><b>Quiero mi lugar</b><small>Jueves 10 · 19:00 Argentina</small></div>
+      <div><b>Quiero mi lugar</b><small>Clase gratuita · Jueves 10 · 19:00 Argentina</small></div>
       <button type="button" class="c-x" data-cerrar aria-label="Cerrar">×</button>
     </div>
+    <p class="c-caso">Al final cuéntame tu caso en una línea. <b>Elijo 5 y los analizo en vivo.</b></p>
     <iframe id="f-clase" title="Quiero mi lugar"></iframe>
     <p class="c-alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
   </div>
