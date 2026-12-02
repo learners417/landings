@@ -484,7 +484,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <p class="lead rv d1x">Eso que venís imaginando hace tiempo ya tiene el primer paso dado. Dale play y mirá cómo se ve cuando sucede: tu gente, la montaña, el lago y vos haciendo solo lo tuyo.</p>
       <video class="rv d1x" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.mp4" poster="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.jpg" controls playsinline preload="metadata" aria-label="Resumen en video de un evento producido por Ailu en Bariloche" style="display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#000"></video>
       <p class="meta rv d1x" style="margin-top:14px">La confirmación y el link de la videollamada ya están en tu mail. Guardala en tu calendario.</p>
-      <a class="btn claro rv d2x" href="#numeros" data-cta="armar-cuenta" style="margin-top:22px">Hacé la cuenta de tu evento</a>
+      <a class="btn claro rv d2x" href="#numeros" data-cta="armar-cuenta" style="margin-top:22px">Mirá cuánto te puede quedar</a>
     </div>
   </div>
 </section>
@@ -554,51 +554,30 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </section>
 <section class="oscuro tramo-c" id="numeros" style="background:var(--noche-2)">
   <style>
-  .cx{max-width:760px;margin:0 auto}
-  .cx .barra{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:26px}
-  .cx .barra i{height:5px;border-radius:9px;background:rgba(247,246,243,.18);transition:background .3s}
-  .cx .barra i.on{background:var(--ciruela)}
-  .cx .paso-c[hidden]{display:none}
-  .cx .paso-c{animation:cx .35s ease both}
-  @keyframes cx{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-  .cx h3{margin-bottom:22px;text-align:center}
-  .cx .chips{justify-content:center}
-  .cx .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-  .cx .op{padding:0 0 14px;border-radius:18px;overflow:hidden;border:2px solid transparent;background:rgba(247,246,243,.07);color:var(--niebla);cursor:pointer;text-align:center;font:inherit}
-  .cx .op img{display:block;width:100%;height:150px;object-fit:cover;margin-bottom:12px}
-  .cx .op b{display:block;font-size:19px}
-  .cx .op span{display:block;font-size:15px;color:#BBA9C0;padding:4px 10px 0;line-height:1.4}
-  .cx .op[aria-pressed=true]{border-color:var(--ciruela);background:rgba(201,139,180,.18)}
-  .cx .fin{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(22px,4vw,40px);text-align:center;margin-top:26px}
-  .cx .cifra{display:block;font:380 clamp(48px,11vw,88px)/1 var(--serif);color:var(--vino);margin:6px 0 14px}
-  .cx .gente{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:20px 0 10px}
-  .cx .gente i{width:20px;height:20px;border-radius:50%;background:var(--coihue-claro);border:2px solid var(--coihue);transition:background .25s}
-  .cx .gente i.costo{background:var(--noche);border-color:var(--noche)}
-  .cx details{margin-top:20px;text-align:left}
-  .cx summary{cursor:pointer;font-weight:700;text-align:center}
-  .cx .renglon{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(31,26,33,.12)}
-  .cx .nav-c{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:28px}
-  .cx .nav-c>button:first-child{justify-self:start}
-  .cx .nav-c>button:last-child{justify-self:end}
-  .cx .vivo{text-align:center;font-size:14px;color:#BBA9C0;margin:0}
-  .cx .vivo b{display:block;font-size:20px;color:var(--blanco);white-space:nowrap}
-  .cx .nav-c button{white-space:nowrap}
-  @media(max-width:560px){.cx .ops{grid-template-columns:1fr}.cx .op{display:grid;grid-template-columns:112px 1fr;align-content:center;padding:0;text-align:left}.cx .op img{grid-row:span 2;height:104px;margin:0}.cx .op b{align-self:end;padding:0 12px}.cx .op span{align-self:start;padding:4px 12px 0}}
+  .tj{max-width:460px;margin:0 auto;text-align:center}
+  .tj .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
+  .tj .chip{padding-left:4px;padding-right:4px;white-space:nowrap;justify-content:center;font-size:14px}
+  .tj .hoja{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(22px,5vw,36px)}
+  .tj .renglon{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(31,26,33,.12)}
+  .tj .renglon b{white-space:nowrap}
+  .tj .ojo{margin-top:22px}
+  .tj .cifra{display:block;font:380 clamp(48px,13vw,76px)/1 var(--serif);color:var(--vino);margin-top:6px;white-space:nowrap}
   </style>
   <div class="caja">
     <div class="encabezado">
-      <h2 class="d2 balance rv">Armá tu evento <em>y mirá cuánto te queda.</em></h2>
-      <p class="lead rv d1x">Cuatro pasos cortos. Sacale una captura al resultado y traelo a la llamada.</p>
+      <h2 class="d2 balance rv">Mirá cuánto <em>te puede quedar.</em></h2>
+      <p class="lead rv d1x">Un evento de 3 noches, vendido a US$ 1.500 por persona.</p>
     </div>
-    <div class="cx" id="calc">
-      <div class="barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="paso-c"><h3 class="d3">¿Cuántos vienen?</h3><div class="campo"><label for="c-per">Personas <output id="o-per"></output></label><input type="range" id="c-per" min="5" max="30" step="1" value="12"></div><div class="campo"><div class="chips"><button type="button" class="chip" data-g="noches" data-v="2" aria-pressed="false">2 noches</button><button type="button" class="chip" data-g="noches" data-v="3" aria-pressed="true">3 noches</button><button type="button" class="chip" data-g="noches" data-v="4" aria-pressed="false">4 noches</button></div></div></div>
-      <div class="paso-c" hidden><h3 class="d3">¿Dónde duermen?</h3><div class="ops"><button type="button" class="op" data-g="nivel" data-v="140" aria-pressed="true"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_500/u_https://files.leadconnectorhq.com/file/69aedd54e041da34bec7e163/5.png" alt=""><b>Casa privada</b><span>Toda para tu grupo, con cocinera.</span></button><button type="button" class="op" data-g="nivel" data-v="220" aria-pressed="false"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_500/u_https://files.leadconnectorhq.com/file/679e3169e64e9664fb5e53d4/mar08825.jpg" alt=""><b>Premium en el lago</b><span>Casa o lodge con costa de lago.</span></button></div></div>
-      <div class="paso-c" hidden><h3 class="d3">¿Cómo viven el afuera?</h3><div class="ops"><button type="button" class="op" data-g="salida" data-v="39" aria-pressed="true"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_500/u_https://files.leadconnectorhq.com/file/6b08d12b6afbbd33f35705cb/agape-22.jpg" alt=""><b>Contemplar</b><span>Circuito Chico y Cerro Otto.</span></button><button type="button" class="op" data-g="salida" data-v="120" aria-pressed="false"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_500/u_https://files.leadconnectorhq.com/file/69aedd54248bef80f5fc1b05/7.png" alt=""><b>Navegar</b><span>Circuito Chico e Isla Victoria.</span></button><button type="button" class="op" data-g="salida" data-v="275" aria-pressed="false"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_500/u_https://files.leadconnectorhq.com/file/69aedd54b9be7089840ddafd/10.png" alt=""><b>Explorar</b><span>Circuito Chico, Isla Victoria y cabalgata.</span></button></div></div>
-      <div class="paso-c" hidden><h3 class="d3">¿A cuánto lo vendés?</h3><div class="campo"><label for="c-pre">Precio por persona <output id="o-pre"></output></label><input type="range" id="c-pre" min="600" max="4000" step="50" value="1500"></div><div class="fin" aria-live="polite"><p class="ojo">Te queda a vos</p><span class="cifra" id="r-que"></span><p id="r-pct"></p><div class="gente" id="r-gente" aria-hidden="true"></div><details><summary>Ver el detalle</summary><div id="r-det"></div></details></div></div>
-      <div class="nav-c"><button type="button" class="chip" id="b-atras">Atrás</button><p class="vivo" id="r-vivo">Te quedaría<b></b></p><button type="button" class="chip" id="b-sig">Siguiente</button></div>
+    <div class="tj rv" id="calc">
+      <div class="chips" role="group" aria-label="Tamaño del grupo"><button type="button" class="chip" data-per="8" aria-pressed="false">8 personas</button><button type="button" class="chip" data-per="12" aria-pressed="true">12 personas</button><button type="button" class="chip" data-per="20" aria-pressed="false">20 personas</button></div>
+      <div class="hoja" aria-live="polite">
+        <div class="renglon"><span>Vendés</span><b id="r-ven">US$ 18.000</b></div>
+        <div class="renglon"><span>Cuesta producirlo</span><b id="r-cos">US$ 8.337</b></div>
+        <p class="ojo">Te queda a vos</p>
+        <span class="cifra" id="r-que">US$ 9.663</span>
+      </div>
     </div>
-    <p class="meta rv" style="margin-top:26px;text-align:center">Son estimados para orientarte. En la llamada los ajustamos con presupuestos reales de tu fecha. El honorario es el 12 % del presupuesto del evento, desde US$ 1.200.</p>
+    <p class="meta rv" style="margin:22px auto 0;max-width:460px;text-align:center">Es un estimado con casa privada, comidas, traslados, salidas y mi honorario. En la llamada lo ajustamos a tu fecha.</p>
   </div>
 </section>
 <section class="caja tramo-c" id="incluye">
@@ -630,7 +609,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <div class="pasos">
       <div class="paso rv"><span class="n">1</span><h3 class="d4">Tu grupo</h3><p>Cuántas personas te siguen hoy y cuántas ya te pagan.</p></div>
       <div class="paso rv d1x"><span class="n">2</span><h3 class="d4">Tu fecha</h3><p>El mes que tenés en la cabeza. Más abajo están las fechas 2027.</p></div>
-      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante: el que probaste en la calculadora.</p></div>
+      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante. Una idea alcanza.</p></div>
     </div>
   </div>
 </section>
@@ -917,43 +896,18 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 })();
 </script>
 <script>
-/* ── la calculadora del retiro, de a un paso ── */
+/* ── la cuenta del retiro, en una tarjeta ── */
 (function(){
-  var $=function(i){return document.getElementById(i)}, raiz=$('calc');
-  var est={noches:3,nivel:140,salida:39}, paso=0, usada=false;
-  var pasos=raiz.querySelectorAll('.paso-c'), barra=raiz.querySelectorAll('.barra i');
-  function plata(n){return (n<0?'−':'')+'US$ '+Math.round(Math.abs(n)).toLocaleString('es-AR')}
-  function calc(){
-    var per=+$('c-per').value, pre=+$('c-pre').value;
-    var pro=per*est.noches*est.nivel, fij=800+100*est.noches, sal=per*est.salida, imp=.08*(pro+fij+sal), pres=pro+fij+sal+imp, hon=Math.max(1200,.12*pres);
-    var ven=per*pre, costo=pres+hon, que=ven-costo, eq=Math.ceil(costo/pre), i, g='';
-    $('o-per').textContent=per; $('o-pre').textContent=plata(pre);
-    $('r-que').textContent=plata(que); $('r-vivo').querySelector('b').textContent=plata(que);
-    $('r-pct').textContent=eq<per?'Con '+eq+' lugares cubrís todo. Los otros '+(per-eq)+' son tu ganancia.':(eq===per?'Necesitás vender los '+per+' lugares para cubrir todo.':'Con este precio no se cubre: probá subirlo.');
-    for(i=0;i<per;i++)g+='<i'+(i<eq?' class="costo"':'')+'></i>';
-    $('r-gente').innerHTML=g;
-    $('r-det').innerHTML=[['Lo que vendés',ven],['Alojamiento, comidas y traslados',-pro],['Experiencias en la naturaleza',-sal],['Sala, fotógrafo y detalles',-fij],['Imprevistos, 8 %',-imp],['Honorario de Experiencias Patagónicas',-hon]].map(function(r){return '<div class="renglon"><span>'+r[0]+'</span><b>'+plata(r[1])+'</b></div>'}).join('');
-  }
-  function ir(n){
-    paso=n;
-    [].forEach.call(pasos,function(x,i){x.hidden=i!==n});
-    [].forEach.call(barra,function(x,i){x.classList.toggle('on',i<=n)});
-    $('b-atras').style.visibility=n?'visible':'hidden';
-    $('b-sig').textContent=n===3?'De nuevo':'Siguiente';
-    $('r-vivo').style.visibility=n===3?'hidden':'visible';
-  }
-  function uso(){if(!usada){usada=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-retiro'});}}
-  ['c-per','c-pre'].forEach(function(i){$(i).addEventListener('input',function(){calc();uso();});});
-  [].forEach.call(raiz.querySelectorAll('[data-g]'),function(b){
+  var c=document.getElementById('calc'), usada=false;
+  var v={8:['12.000','6.354','5.646'],12:['18.000','8.337','9.663'],20:['30.000','12.435','17.565']};
+  [].forEach.call(c.querySelectorAll('[data-per]'),function(b){
     b.addEventListener('click',function(){
-      var k=b.getAttribute('data-g');
-      [].forEach.call(raiz.querySelectorAll('[data-g="'+k+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      est[k]=+b.getAttribute('data-v'); calc(); uso();
+      [].forEach.call(c.querySelectorAll('[data-per]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      var d=v[b.getAttribute('data-per')];
+      ['r-ven','r-cos','r-que'].forEach(function(i,k){document.getElementById(i).textContent='US$ '+d[k]});
+      if(!usada){usada=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-retiro'});}
     });
   });
-  $('b-sig').addEventListener('click',function(){ir(paso===3?0:paso+1);uso();});
-  $('b-atras').addEventListener('click',function(){ir(paso-1)});
-  calc(); ir(0);
 })();
 </script>
 </body>
