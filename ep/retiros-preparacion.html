@@ -41,76 +41,70 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     <div class="arriba" style="margin-bottom:0">
       <p class="ojo rv">Tu llamada está agendada</p>
       <h1 class="d1 balance rv">Listo. <em>Nos vemos en la llamada.</em></h1>
-      <p class="lead rv d1x">Te llegó la confirmación por mail, con el link de la videollamada: guardala en tu calendario. Ahora armá la cuenta de tu evento. Te lleva un minuto y en la llamada la ajustamos con los presupuestos reales de tu fecha.</p>
-      <a class="btn claro rv d2x" href="#numeros" data-cta="armar-cuenta" style="margin-top:26px">Armá la cuenta de tu evento</a>
+      <p class="lead rv d1x">Eso que venís imaginando hace tiempo ya tiene el primer paso dado. Dale play y mirá cómo se ve cuando sucede: tu gente, la montaña, el lago y vos haciendo solo lo tuyo.</p>
+      <video class="rv d1x" src="https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/6a809a85a6a03cda06aa203a.mp4#t=2" controls playsinline preload="metadata" aria-label="Resumen en video de un evento producido por Ailu en Bariloche" style="display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#000"></video>
+      <p class="meta rv d1x" style="margin-top:14px">La confirmación y el link de la videollamada ya están en tu mail. Guardala en tu calendario.</p>
+      <a class="btn claro rv d2x" href="#numeros" data-cta="armar-cuenta" style="margin-top:22px">Hacé la cuenta de tu evento</a>
     </div>
   </div>
 </section>
 
-<section class="oscuro tramo-c" id="numeros" style="background:var(--noche-2)">
-  <div class="caja">
-    <div class="encabezado">
-      <h2 class="d2 balance rv">La cuenta de tu evento, <em>en un minuto.</em></h2>
-      <p class="lead rv d1x">Mové cuántas personas vienen, a cuánto lo vendés y cuántas noches. Ves al instante cuánto te queda y con cuántos lugares cubrís todo. Sacale una captura al resultado y traelo a la llamada.</p>
-    </div>
-    <div class="calc rv">
-      <div class="mandos-c" id="calc">
-        <div class="campo"><label for="c-per">Personas en tu evento <output id="o-per">12</output></label><input type="range" id="c-per" min="5" max="30" step="1" value="12"></div>
-        <div class="campo"><label for="c-pre">Precio por persona <output id="o-pre">US$ 1.500</output></label><input type="range" id="c-pre" min="600" max="4000" step="50" value="1500"><small>Lo que le cobrás a cada participante por el evento completo.</small></div>
-        <div class="campo"><p class="rot" id="t-noc">Noches</p><div class="chips" role="group" aria-labelledby="t-noc" data-grupo="noches"><button type="button" class="chip" data-v="2" aria-pressed="false">2 noches</button><button type="button" class="chip" data-v="3" aria-pressed="true">3 noches</button><button type="button" class="chip" data-v="4" aria-pressed="false">4 noches</button></div></div>
-        <div class="campo"><p class="rot" id="t-niv">Alojamiento</p><div class="chips" role="group" aria-labelledby="t-niv" data-grupo="nivel"><button type="button" class="chip" data-v="170" aria-pressed="true">Casa privada</button><button type="button" class="chip" data-v="280" aria-pressed="false">Lodge u hotel boutique</button></div><small>Casa privada: una casa grande para todo el grupo, con cocinera y todas las comidas. Lodge u hotel boutique: habitaciones dobles con baño privado y restaurante propio.</small></div>
-        <div class="campo"><p class="rot" id="t-sal">Salidas</p><div class="chips" role="group" aria-labelledby="t-sal" data-grupo="salida"><button type="button" class="chip" data-v="0" aria-pressed="true">Circuito Chico</button><button type="button" class="chip" data-v="120" aria-pressed="false">+ Navegación</button><button type="button" class="chip" data-v="155" aria-pressed="false">+ Cabalgata</button></div><small>El Circuito Chico ya está incluido. Podés sumar la navegación a Isla Victoria y el Bosque de Arrayanes o una cabalgata con almuerzo.</small></div>
-      </div>
-      <div class="resultado" aria-live="polite">
-        <div class="renglon"><span>Lo que vendés<span class="nota" id="r-ven-n">12 lugares a US$ 1.500</span></span><b id="r-ven">US$ 18.000</b></div>
-        <div class="renglon menos"><span>Alojamiento, comidas, traslados y el Circuito Chico<span class="nota" id="r-pro-n">US$ 170 por persona y por noche</span></span><b id="r-pro">−US$ 6.120</b></div>
-        <div class="renglon menos" id="f-sal" hidden><span>Salida extra<span class="nota" id="r-sal-n"></span></span><b id="r-sal">−US$ 0</b></div>
-        <div class="renglon menos"><span>Sala, fotógrafo y detalles</span><b id="r-fij">−US$ 1.100</b></div>
-        <div class="renglon menos"><span>Imprevistos, 8 %</span><b id="r-imp">−US$ 578</b></div>
-        <div class="renglon menos"><span>Honorario de Experiencias Patagónicas<span class="nota">12 % del presupuesto, desde US$ 1.200</span></span><b id="r-hon">−US$ 1.200</b></div>
-        <div class="total">
-          <p class="ojo">Te queda a vos</p>
-          <span class="cifra" id="r-que">US$ 9.002</span>
-          <p id="r-pct">El 50 % de lo que vendés. Con 6 lugares ya cubriste todo.</p>
-          <p class="pista" id="r-pista"></p>
-        </div>
-      </div>
-    </div>
-    <p class="meta rv" style="margin-top:22px;max-width:56em">Costos de referencia para Bariloche, temporada 2026/2027. El honorario es el 12 % del presupuesto del evento, desde US$ 1.200.</p>
-    <div class="encabezado" style="margin-top:clamp(40px,5vw,72px)">
-      <h3 class="d3 balance rv">Lo que cuesta cada salida.</h3>
-      <p class="lead rv d1x">Valores al público de agencia en Bariloche, por persona, con entradas y tasas incluidas. Para grupos consigo tarifa.</p>
-    </div>
-    <ul class="lineas rv"><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Circuito Chico, medio día</b>: US$ 32 por persona.</span></li><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Teleférico del Cerro Otto, con traslado</b>: US$ 39 por persona.</span></li><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Velero por el Nahuel Huapi, 2 horas</b>: US$ 56 por persona.</span></li><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Cerro Tronador y Ventisquero Negro, día completo</b>: US$ 75 por persona.</span></li><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Isla Victoria y Bosque de Arrayanes, con traslado</b>: US$ 120 por persona.</span></li><li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Cabalgata con almuerzo</b>: US$ 155 por persona.</span></li></ul>
-    <p class="meta rv" style="margin-top:22px;max-width:56em">Lista de agosto de 2026, pasada a dólares al cambio oficial de noviembre.</p>
+<section class="caja tramo-c" id="historia">
+  <div class="encabezado">
+    <p class="ojo rv">Eventos que ya sucedieron</p>
+    <h2 class="d2 balance rv">Cuatro días que tu grupo <em>va a seguir contando.</em></h2>
+    <p class="lead rv d1x">Así puede ser el tuyo. El programa lo armamos con tu contenido.</p>
   </div>
-</section>
-
-<section class="papel tramo-c" id="traer">
-  <div class="caja">
-    <div class="encabezado">
-      <h2 class="d2 balance rv">Para la llamada, <em>traé esto.</em></h2>
-      <p class="lead rv d1x">Con esto salís de la llamada con un presupuesto estimado y una fecha posible.</p>
+  <div class="rv" style="margin-top:clamp(36px,6vw,72px)">
+    <p class="ojo">Día 1 · Llegan</p>
+    <h3 class="d3 balance">Aterrizan y bajan un cambio.</h3>
+    <p class="lead" style="max-width:40em">Los busco en el aeropuerto. La casa los espera con la mesa puesta y el lago en la ventana. Esa primera cena rompe el hielo sola.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4vw,18px);margin-top:20px">
+      <img src="F(69aedd54e041da34bec7e163/5.png,900)" alt="La casa con vista, lista para recibir" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(6b08d4463abd658855d65560/diseno-sin-titulo-1.png,900)" alt="La mesa larga preparada para el grupo" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(6b08d4465374a3433db4cd90/diseno-sin-titulo-1.png,900)" alt="Un plato de la cena" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
     </div>
-    <div class="pasos">
-      <div class="paso rv"><span class="n">1</span><h3 class="d4">Tu grupo</h3><p>Cuántas personas te siguen hoy y cuántas ya te pagan.</p></div>
-      <div class="paso rv d1x"><span class="n">2</span><h3 class="d4">Tu fecha</h3><p>El mes que tenés en la cabeza. Más abajo están las fechas 2027.</p></div>
-      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante: el que probaste en la calculadora.</p></div>
+  </div>
+  <div class="rv" style="margin-top:clamp(36px,6vw,72px)">
+    <p class="ojo">Día 2 · Tu contenido</p>
+    <h3 class="d3 balance">Vos en el centro. Nada que resolver.</h3>
+    <p class="lead" style="max-width:40em">Llegás a la sala y ya está armada. Das tu sesión mirando a tu gente, no al reloj ni al proveedor que falta.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4vw,18px);margin-top:20px">
+      <img src="F(679e3169e64e9664fb5e53d4/mar08825.jpg,900)" alt="La sala armada durante una sesión" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(6b08d12b6afbbd33f35705cb/agape-22.jpg,900)" alt="El grupo reunido a orillas del lago" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(6b08d4466afbbd33f3574552/diseno-sin-titulo-2.png,900)" alt="El almuerzo del grupo" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+    </div>
+  </div>
+  <div class="rv" style="margin-top:clamp(36px,6vw,72px)">
+    <p class="ojo">Día 3 · Afuera</p>
+    <h3 class="d3 balance">La Patagonia hace su parte.</h3>
+    <p class="lead" style="max-width:40em">Remar, cabalgar o caminar en la nieve. Es el día en que aparecen las conversaciones que en una sala no pasan.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4vw,18px);margin-top:20px">
+      <img src="F(69aedd54248bef80f5fc1b05/7.png,900)" alt="Kayak en un lago de Bariloche" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(69aedd54b9be7089840ddafd/10.png,900)" alt="Cabalgata por la estepa" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69aedd547c2702a36731059d.png" alt="El camino con la montaña nevada" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+    </div>
+  </div>
+  <div class="rv" style="margin-top:clamp(36px,6vw,72px)">
+    <p class="ojo">Día 4 · El cierre</p>
+    <h3 class="d3 balance">Se van distintos, y hablando de vos.</h3>
+    <p class="lead" style="max-width:40em">Fuego, abrazo y despedida. Lo que vivieron con vos es lo que van a contar cuando vuelvan.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4vw,18px);margin-top:20px">
+      <img src="F(6b08d44666f2f87a81f7a7d9/diseno-sin-titulo-3.png,900)" alt="El fogón de la última noche" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="F(6b08d12566f2f87a81f76e27/agape-11.jpg,900)" alt="El abrazo del grupo en el bosque" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
+      <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69aedd54b9be7085a60ddafe.png" alt="El desayuno al aire libre" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px">
     </div>
   </div>
 </section>
-
-
-
 <section class="papel tramo-c" id="testimonios">
   <div class="caja">
     <div class="encabezado">
-      <div class="pila"><p class="ojo rv">Lo que cuentan</p><h2 class="d2 balance rv">Mientras esperás la llamada, <em>escuchalos.</em></h2></div>
+      <div class="pila"><p class="ojo rv">Lo que cuentan</p><h2 class="d2 balance rv">Ellos ya lo vivieron, <em>escuchalos.</em></h2></div>
       <p class="lead rv d1x">Anfitriones y participantes de eventos que produje cuentan cómo fue.</p>
     </div>
     <div class="testis rv">
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186fb38ca5e57a3fe0b/gasti#t=0.1" data-nombre="gasti" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186bfc81f2b0f03f649/testimonio-jean-carlo#t=0.1" data-nombre="jean-carlo" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
+      <div><div class="marco"><iframe src="https://www.youtube.com/embed/XjtzlclCTqI?rel=0&amp;playsinline=1" title="Testimonio en video de un evento producido por Ailu en Bariloche" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
       <div><div class="marco"><video src="https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69b4c186fb38ca137ba3fe0a.mov#t=0.1" data-nombre="tercero" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a8c/img-5155.mov#t=0.1" data-nombre="testimonio-1" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
       <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1036afbbd33f357025e/img-5153.mov#t=0.1" data-nombre="testimonio-2" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en Bariloche"></video></div></div>
@@ -118,27 +112,55 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     </div>
   </div>
 </section>
-
-<section class="caja tramo-c" id="galeria">
-  <div class="encabezado">
-    <p class="ojo rv">Eventos producidos</p>
-    <h2 class="d2 balance rv">Así se vive <em>un evento conmigo.</em></h2>
+<section class="oscuro tramo-c" id="numeros" style="background:var(--noche-2)">
+  <style>
+  .cx{max-width:760px;margin:0 auto}
+  .cx .barra{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:26px}
+  .cx .barra i{height:5px;border-radius:9px;background:rgba(247,246,243,.18);transition:background .3s}
+  .cx .barra i.on{background:var(--ciruela)}
+  .cx .paso-c[hidden]{display:none}
+  .cx .paso-c{animation:cx .35s ease both}
+  @keyframes cx{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  .cx h3{margin-bottom:22px;text-align:center}
+  .cx .chips{justify-content:center}
+  .cx .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .cx .op{padding:0 0 14px;border-radius:18px;overflow:hidden;border:2px solid transparent;background:rgba(247,246,243,.07);color:var(--niebla);cursor:pointer;text-align:center;font:inherit}
+  .cx .op img{display:block;width:100%;height:150px;object-fit:cover;margin-bottom:12px}
+  .cx .op b{display:block;font-size:19px}
+  .cx .op span{display:block;font-size:15px;color:#BBA9C0;padding:4px 10px 0;line-height:1.4}
+  .cx .op[aria-pressed=true]{border-color:var(--ciruela);background:rgba(201,139,180,.18)}
+  .cx .fin{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(22px,4vw,40px);text-align:center;margin-top:26px}
+  .cx .cifra{display:block;font:380 clamp(48px,11vw,88px)/1 var(--serif);color:var(--vino);margin:6px 0 14px}
+  .cx .gente{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:20px 0 10px}
+  .cx .gente i{width:20px;height:20px;border-radius:50%;background:var(--coihue-claro);border:2px solid var(--coihue);transition:background .25s}
+  .cx .gente i.costo{background:var(--noche);border-color:var(--noche)}
+  .cx details{margin-top:20px;text-align:left}
+  .cx summary{cursor:pointer;font-weight:700;text-align:center}
+  .cx .renglon{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(31,26,33,.12)}
+  .cx .nav-c{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:28px}
+  .cx .nav-c>button:first-child{justify-self:start}
+  .cx .nav-c>button:last-child{justify-self:end}
+  .cx .vivo{text-align:center;font-size:14px;color:#BBA9C0;margin:0}
+  .cx .vivo b{display:block;font-size:20px;color:var(--blanco);white-space:nowrap}
+  .cx .nav-c button{white-space:nowrap}
+  @media(max-width:560px){.cx .ops{grid-template-columns:1fr}.cx .op{display:grid;grid-template-columns:112px 1fr;align-content:center;padding:0;text-align:left}.cx .op img{grid-row:span 2;height:104px;margin:0}.cx .op b{align-self:end;padding:0 12px}.cx .op span{align-self:start;padding:4px 12px 0}}
+  </style>
+  <div class="caja">
+    <div class="encabezado">
+      <h2 class="d2 balance rv">Armá tu evento <em>y mirá cuánto te queda.</em></h2>
+      <p class="lead rv d1x">Cuatro pasos cortos. Sacale una captura al resultado y traelo a la llamada.</p>
+    </div>
+    <div class="cx" id="calc">
+      <div class="barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="paso-c"><h3 class="d3">¿Cuántos vienen?</h3><div class="campo"><label for="c-per">Personas <output id="o-per"></output></label><input type="range" id="c-per" min="5" max="30" step="1" value="12"></div><div class="campo"><div class="chips"><button type="button" class="chip" data-g="noches" data-v="2" aria-pressed="false">2 noches</button><button type="button" class="chip" data-g="noches" data-v="3" aria-pressed="true">3 noches</button><button type="button" class="chip" data-g="noches" data-v="4" aria-pressed="false">4 noches</button></div></div></div>
+      <div class="paso-c" hidden><h3 class="d3">¿Dónde duermen?</h3><div class="ops"><button type="button" class="op" data-g="nivel" data-v="170" aria-pressed="true"><img src="F(69aedd54e041da34bec7e163/5.png,500)" alt=""><b>Casa privada</b><span>Toda para tu grupo, con cocinera.</span></button><button type="button" class="op" data-g="nivel" data-v="280" aria-pressed="false"><img src="F(679e3169e64e9664fb5e53d4/mar08825.jpg,500)" alt=""><b>Lodge boutique</b><span>Habitaciones dobles y restaurante.</span></button></div></div>
+      <div class="paso-c" hidden><h3 class="d3">¿Cómo viven el afuera?</h3><div class="ops"><button type="button" class="op" data-g="salida" data-v="39" aria-pressed="true"><img src="F(6b08d12b6afbbd33f35705cb/agape-22.jpg,500)" alt=""><b>Contemplar</b><span>Circuito Chico y Cerro Otto.</span></button><button type="button" class="op" data-g="salida" data-v="120" aria-pressed="false"><img src="F(69aedd54248bef80f5fc1b05/7.png,500)" alt=""><b>Navegar</b><span>Circuito Chico e Isla Victoria.</span></button><button type="button" class="op" data-g="salida" data-v="275" aria-pressed="false"><img src="F(69aedd54b9be7089840ddafd/10.png,500)" alt=""><b>Explorar</b><span>Circuito Chico, Isla Victoria y cabalgata.</span></button></div></div>
+      <div class="paso-c" hidden><h3 class="d3">¿A cuánto lo vendés?</h3><div class="campo"><label for="c-pre">Precio por persona <output id="o-pre"></output></label><input type="range" id="c-pre" min="600" max="4000" step="50" value="1500"></div><div class="fin" aria-live="polite"><p class="ojo">Te queda a vos</p><span class="cifra" id="r-que"></span><p id="r-pct"></p><div class="gente" id="r-gente" aria-hidden="true"></div><details><summary>Ver el detalle</summary><div id="r-det"></div></details></div></div>
+      <div class="nav-c"><button type="button" class="chip" id="b-atras">Atrás</button><p class="vivo" id="r-vivo">Te quedaría<b></b></p><button type="button" class="chip" id="b-sig">Siguiente</button></div>
+    </div>
+    <p class="meta rv" style="margin-top:26px;text-align:center">Son estimados para orientarte. En la llamada los ajustamos con presupuestos reales de tu fecha. El honorario es el 12 % del presupuesto del evento, desde US$ 1.200.</p>
   </div>
-  <div class="galeria">
-      <figure class="foto g-a rv"><img src="F(69aedd54b9be7089840ddafd/10.png,1400)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-b arco clip rv"><video src="https://files.leadconnectorhq.com/file/6b08d11d3abd658855d6172e/img-3153.mov" data-desde="1" muted playsinline loop preload="metadata" aria-label="Tres segundos de un evento producido por Ailu en Bariloche"></video></figure>
-      <figure class="foto g-c arco rv"><img src="F(69aedd547c27025850310598/4.png,900)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-d rv"><img src="F(69aedd54e041da34bec7e163/5.png,900)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-e rv"><img src="F(69aedd54248bef80f5fc1b05/7.png,900)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-i rv"><img src="F(6b08d44666f2f87a81f7a7d9/diseno-sin-titulo-3.png,1400)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-g arco clip rv"><video src="https://files.leadconnectorhq.com/file/6b08d4a467b603994b7be40b/diseno-sin-titulo.mp4" data-desde="1" muted playsinline loop preload="metadata" aria-label="Tres segundos de un evento producido por Ailu en Bariloche"></video></figure>
-      <figure class="foto g-f redonda rv"><img src="F(6b08d4463abd658855d65560/diseno-sin-titulo-1.png,900)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-h rv"><img src="F(6b08d4466afbbd33f3574552/diseno-sin-titulo-2.png,900)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-      <figure class="foto g-j rv"><img src="F(6b08d4465374a3433db4cd90/diseno-sin-titulo-1.png,1400)" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en Bariloche" loading="lazy"></figure>
-  </div>
-  <p class="meta rv" style="margin-top:22px">Fotos y videos de eventos producidos por Experiencias Patagónicas.</p>
 </section>
-
 <section class="caja tramo-c" id="incluye">
   <div class="encabezado">
     <h2 class="d2 balance rv">Todo lo que incluye <em>la producción.</em></h2>
@@ -159,22 +181,19 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Tu panel</b> para vender los lugares y cobrar en cuotas.</span></li>
   </ul>
 </section>
-
-<section class="oscuro tramo-c" id="cronograma">
+<section class="papel tramo-c" id="traer">
   <div class="caja">
     <div class="encabezado">
-      <h2 class="d2 balance rv">Un cronograma de ejemplo, <em>de cuatro días.</em></h2>
-      <p class="lead rv d1x">El tuyo lo armamos con tu contenido. Vos das tus sesiones; cada horario de alrededor lo coordino yo.</p>
+      <h2 class="d2 balance rv">Para la llamada, <em>traé esto.</em></h2>
+      <p class="lead rv d1x">Con esto salís de la llamada con un presupuesto estimado y una fecha posible.</p>
     </div>
-    <ol class="recorrido">
-      <li class="rv"><span class="cuando">Día 1 · Llegada</span><div><p>15:00 Traslados desde el aeropuerto, por tandas según los vuelos. 17:00 Check-in y habitaciones. 18:30 Bienvenida. 20:30 Cena de apertura.</p></div></li>
-      <li class="rv"><span class="cuando">Día 2 · Tu contenido</span><div><p>08:30 Desayuno. 10:00 Tu sesión de la mañana, con la sala armada. 13:00 Almuerzo. 15:30 Tu sesión de la tarde. 17:30 Coffee break. 20:30 Cena.</p></div></li>
-      <li class="rv"><span class="cuando">Día 3 · Afuera</span><div><p>08:30 Desayuno. 09:30 Tu sesión. 13:00 Almuerzo. 15:00 Salida del grupo: navegación por el Nahuel Huapi. 20:30 Cena de cierre.</p></div></li>
-      <li class="rv"><span class="cuando">Día 4 · Despedida</span><div><p>08:30 Desayuno. 09:30 Tu cierre: lo que cada uno se lleva. 12:30 Almuerzo. 14:00 Check-out y traslados al aeropuerto, según cada vuelo.</p></div></li>
-    </ol>
+    <div class="pasos">
+      <div class="paso rv"><span class="n">1</span><h3 class="d4">Tu grupo</h3><p>Cuántas personas te siguen hoy y cuántas ya te pagan.</p></div>
+      <div class="paso rv d1x"><span class="n">2</span><h3 class="d4">Tu fecha</h3><p>El mes que tenés en la cabeza. Más abajo están las fechas 2027.</p></div>
+      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante: el que probaste en la calculadora.</p></div>
+    </div>
   </div>
 </section>
-
 <section class="papel tramo-c" id="fechas">
   <div class="caja">
     <div class="encabezado">
@@ -202,6 +221,14 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     <p class="meta rv" style="margin-top:22px">El otoño y otras fechas, en la llamada.</p>
   </div>
 </section>
+<section class="oscuro tramo-c" id="cierre">
+  <div class="caja">
+    <div class="encabezado">
+      <h2 class="d2 balance rv">La próxima foto <em>puede ser de tu grupo.</em></h2>
+      <p class="lead rv d1x">Vení a la llamada con la idea como esté, aunque sea un borrador. Salís con un presupuesto estimado y una fecha posible.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="pie-sitio">
@@ -218,41 +245,43 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
 /*EP_JS*/
 </script>
 <script>
-/* ── la calculadora del retiro ── */
+/* ── la calculadora del retiro, de a un paso ── */
 (function(){
-  var $=function(i){return document.getElementById(i)};
-  var est={noches:3,nivel:170,salida:0};
-  function plata(n){return 'US$ '+Math.round(n).toLocaleString('es-AR')}
-  function cuenta(per,pre){
-    var pro=per*est.noches*est.nivel, fij=800+100*est.noches, sal=per*est.salida, imp=.08*(pro+fij+sal), pres=pro+fij+sal+imp, hon=Math.max(1200,.12*pres);
-    return {ven:per*pre,pro:pro,fij:fij,sal:sal,imp:imp,hon:hon,que:per*pre-pres-hon,costo:pres+hon};
-  }
+  var $=function(i){return document.getElementById(i)}, raiz=$('calc');
+  var est={noches:3,nivel:170,salida:39}, paso=0, usada=false;
+  var pasos=raiz.querySelectorAll('.paso-c'), barra=raiz.querySelectorAll('.barra i');
+  function plata(n){return (n<0?'−':'')+'US$ '+Math.round(Math.abs(n)).toLocaleString('es-AR')}
   function calc(){
-    var per=+$('c-per').value, pre=+$('c-pre').value, r=cuenta(per,pre);
+    var per=+$('c-per').value, pre=+$('c-pre').value;
+    var pro=per*est.noches*est.nivel, fij=800+100*est.noches, sal=per*est.salida, imp=.08*(pro+fij+sal), pres=pro+fij+sal+imp, hon=Math.max(1200,.12*pres);
+    var ven=per*pre, costo=pres+hon, que=ven-costo, eq=Math.ceil(costo/pre), i, g='';
     $('o-per').textContent=per; $('o-pre').textContent=plata(pre);
-    $('r-ven-n').textContent=per+' lugares a '+plata(pre);
-    $('r-pro-n').textContent=plata(est.nivel)+' por persona y por noche'; $('r-ven').textContent=plata(r.ven); $('r-pro').textContent='−'+plata(r.pro); $('r-fij').textContent='−'+plata(r.fij);
-    $('f-sal').hidden=!r.sal; $('r-sal').textContent='−'+plata(r.sal); $('r-sal-n').textContent=plata(est.salida)+' por persona'; $('r-imp').textContent='−'+plata(r.imp); $('r-hon').textContent='−'+plata(r.hon);
-    var q=$('r-que'); q.textContent=(r.que<0?'−':'')+plata(Math.abs(r.que)); var pct=r.ven?r.que/r.ven:0; q.classList.toggle('bajo',pct<.2);
-    var eq=Math.ceil(r.costo/pre); if(eq>per)eq=0;
-    $('r-pct').textContent=(r.que>0?'El '+Math.round(pct*100)+' % de lo que vendés. ':'')+(eq?'Con '+eq+(eq===1?' lugar':' lugares')+' ya cubriste todo.':'Con este precio no se cubre: subilo o pasá a Casa privada.');
-    var p=$('r-pista');
-    if(pct<.3){var sug=Math.ceil(r.costo/(per*.6)/50)*50; p.textContent='Con este precio te queda poco. A '+plata(sug)+' por persona te queda el 40 %.'; p.classList.add('ver');}
-    else p.classList.remove('ver');
+    $('r-que').textContent=plata(que); $('r-vivo').querySelector('b').textContent=plata(que);
+    $('r-pct').textContent=eq<per?'Con '+eq+' lugares cubrís todo. Los otros '+(per-eq)+' son tu ganancia.':(eq===per?'Necesitás vender los '+per+' lugares para cubrir todo.':'Con este precio no se cubre: probá subirlo.');
+    for(i=0;i<per;i++)g+='<i'+(i<eq?' class="costo"':'')+'></i>';
+    $('r-gente').innerHTML=g;
+    $('r-det').innerHTML=[['Lo que vendés',ven],['Alojamiento, comidas y traslados',-pro],['Experiencias en la naturaleza',-sal],['Sala, fotógrafo y detalles',-fij],['Imprevistos, 8 %',-imp],['Honorario de Experiencias Patagónicas',-hon]].map(function(r){return '<div class="renglon"><span>'+r[0]+'</span><b>'+plata(r[1])+'</b></div>'}).join('');
   }
-  var usada=false;
+  function ir(n){
+    paso=n;
+    [].forEach.call(pasos,function(x,i){x.hidden=i!==n});
+    [].forEach.call(barra,function(x,i){x.classList.toggle('on',i<=n)});
+    $('b-atras').style.visibility=n?'visible':'hidden';
+    $('b-sig').textContent=n===3?'De nuevo':'Siguiente';
+    $('r-vivo').style.visibility=n===3?'hidden':'visible';
+  }
   function uso(){if(!usada){usada=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-retiro'});}}
   ['c-per','c-pre'].forEach(function(i){$(i).addEventListener('input',function(){calc();uso();});});
-  [].forEach.call(document.querySelectorAll('[data-grupo]'),function(g){
-    var clave=g.getAttribute('data-grupo');
-    [].forEach.call(g.querySelectorAll('.chip'),function(b){
-      b.addEventListener('click',function(){
-        [].forEach.call(g.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-        est[clave]=+b.getAttribute('data-v'); calc(); uso();
-      });
+  [].forEach.call(raiz.querySelectorAll('[data-g]'),function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-g');
+      [].forEach.call(raiz.querySelectorAll('[data-g="'+k+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      est[k]=+b.getAttribute('data-v'); calc(); uso();
     });
   });
-  calc();
+  $('b-sig').addEventListener('click',function(){ir(paso===3?0:paso+1);uso();});
+  $('b-atras').addEventListener('click',function(){ir(paso-1)});
+  calc(); ir(0);
 })();
 </script>
 </body>
