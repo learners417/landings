@@ -26,7 +26,11 @@
   var ruta = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   /* Pasos clonados en GHL que heredan el TCD_PAGINA de su original: acá la ruta manda. */
   var RUTA_MANDA = { 'retiros-preparacion': 'retiros-preparacion' };
-  var pagina = RUTA_MANDA[ruta] || w.TCD_PAGINA || (ruta in ALIAS ? ALIAS[ruta] : ruta);
+  /* La raíz de cada dominio ajeno a tuclinica.digital: sin esto, su raíz mostraría el inicio de TCD
+     (pasó en ropaez.com del 1 al 3 dic 2026: los anuncios de Roberto caían en la página de Javo). */
+  var RAIZ = { 'ropaez.com': 'kensho' };
+  var dominio = location.hostname.replace(/^www\./, '').toLowerCase();
+  var pagina = RUTA_MANDA[ruta] || w.TCD_PAGINA || (ruta === '' && RAIZ[dominio]) || (ruta in ALIAS ? ALIAS[ruta] : ruta);
   var archivo = '/site/' + pagina + '.html';
   var FUENTES = [
     'https://cdn.jsdelivr.net/gh/' + REPO + '@' + rama + archivo,
