@@ -484,11 +484,19 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .modo .card b{display:block;font:420 clamp(28px,3vw,38px)/1.1 var(--serif);color:var(--vino);margin-bottom:8px}
 @media (max-width:760px){.modo{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+.cuenta{margin:18px 0 10px}.cuenta .ren{flex-direction:column;align-items:center;gap:2px;text-align:center}.cuenta .ren b{font-size:22px}.cuenta .tot{border:0;background:var(--coihue-claro);border-radius:16px;padding:16px;margin-top:10px;align-items:center}
+.cuenta .tot b{font:420 clamp(22px,5.6vw,32px)/1.2 var(--serif)}.cuenta small{color:var(--tinta-2)}
+.cuenta.ojo-r .tot{background:var(--vino-claro)}
+.arreglo{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--linea-fuerte);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px}
+.arreglo .btn{min-height:42px;padding:0 16px;font-size:15px;flex:none}
+.inc{text-align:left}.inc ul{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:16px}.inc li::before{content:"✓ ";color:var(--coihue);font-weight:800}
+#res details{text-align:left}#res summary{cursor:pointer;font-weight:700}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:640px){.dos{grid-template-columns:1fr}.trio{grid-template-columns:1fr!important}}
 .lst{list-style:none;padding:0;margin:14px 0 0;font-size:17px}.lst li{display:flex;gap:10px;padding:7px 0}
 .lst i{font-style:normal;font-weight:800;color:var(--coihue)}.lst i.no{color:var(--corte)}
 #cq .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 #cq .chip{min-height:78px;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.25}
+#cq .chip small{font-size:13px;font-weight:500;opacity:.8}
 #cq .chip em{font-style:normal;font-size:28px;line-height:1}
 #cq [data-g=noches] .chips{grid-template-columns:repeat(3,1fr)}
 .q output{color:var(--vino);font:420 34px/1 var(--serif);margin-left:6px}
@@ -532,9 +540,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <div class="pr"><span class="on">Tu grupo</span><span>La experiencia</span><span>Tus números</span></div>
   <div class="paso-q">
     <div class="q" data-g="tipo"><p>¿Qué querés hacer?</p><div class="chips"></div></div>
-    <div class="q"><label for="per">¿Cuántos vienen? <output id="o-per"></output></label><input type="range" id="per" min="5" max="30" value="12"></div>
+    <div class="q"><label for="per">¿Cuántos vienen? <output id="o-per"></output></label><input type="range" id="per" min="5" max="51" value="20"></div>
     <div class="q" data-g="primero"><p>¿Es tu primer evento presencial?</p><div class="chips"></div></div>
-    <div class="q" data-g="comunidad"><p>Tu comunidad hoy</p><div class="chips"></div></div>
+    <div class="q"><label for="ven">¿Cuántos cupos ya tenés vendidos? <output id="o-ven"></output></label><input type="range" id="ven" min="0" max="20" value="0"></div>
+    <div class="q" data-g="fecha"><p>¿Ya anunciaste el evento?</p><div class="chips"></div></div>
   </div>
   <div class="paso-q" hidden>
     <div class="q" data-g="cuando"><p>¿Para cuándo?</p><div class="chips"></div></div>
@@ -544,7 +553,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <div class="q" data-g="salida"><p>Salidas</p><div class="chips"></div></div>
   </div>
   <div class="paso-q" hidden>
-    <div class="q"><label for="pre">¿A cuánto venderías cada lugar? <output id="o-pre"></output></label><input type="range" id="pre" min="600" max="4000" step="50" value="1500"></div>
+    <div class="q"><label for="pre">¿A cuánto es cada lugar? (el que ya vendiste o pensás vender) <output id="o-pre"></output></label><input type="range" id="pre" min="500" max="4000" step="50" value="1000"></div>
     <div class="q"><label for="quiero">¿Qué querés que se lleve tu grupo? (opcional)</label><textarea id="quiero" rows="3"></textarea></div>
   </div>
   <div class="nv"><button type="button" class="btn sec" id="atras" hidden>Atrás</button><button type="button" class="btn" id="sig">Siguiente</button></div>
@@ -553,19 +562,27 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <div class="cw bloque" id="res" hidden aria-live="polite">
   <div class="card" style="text-align:center">
     <p class="ojo" id="r-tit"></p>
-    <span class="grande" id="r-cos"></span><p class="meta" id="r-pp"></p>
-    <div class="barra-n" aria-hidden="true"><i id="b-pro"></i><i id="b-hon"></i></div>
-    <div class="ren"><span><u class="p1"></u>Pagás directo a proveedores</span><b id="r-pro"></b></div>
-    <div class="ren"><span><u class="p2"></u>Mi honorario (US$ 1.400 + 14 %)</span><b id="r-hon"></b></div>
-    <div class="trio bloque">
-      <div><small>Vendés</small><b id="r-ven"></b></div>
-      <div class="v"><small>Te puede quedar</small><b id="r-que"></b><small id="r-mar"></small></div>
-      <div><small>Cubrís todo con</small><b id="r-eq"></b></div>
+    <h3 class="d3" id="r-estado" style="margin-top:10px"></h3>
+    <div class="cuenta">
+      <div class="ren"><span>Vendés <small id="r-lug"></small></span><b id="r-ven"></b></div>
+      <div class="ren"><span>Todo el evento, con mi producción</span><b id="r-cos"></b></div>
+      <div class="ren tot"><span>Te queda</span><b id="r-que"></b></div>
     </div>
+    <p class="meta" id="r-eq"></p>
+    <div id="r-arreglos"></div>
+    <div class="inc bloque"><p><b>En ese costo está todo:</b></p>
+      <ul><li>Alojamiento</li><li>Comidas</li><li>Traslados</li><li>Salidas con seguro</li><li>Sala armada</li><li>Fotógrafo</li><li>Plan B</li><li>Mi producción y mi presencia</li></ul>
+      <p class="meta">No incluye vuelos, tus impuestos ni las comisiones de cobro.</p></div>
+    <details class="bloque"><summary>Ver cómo se reparte el costo</summary>
+      <div class="barra-n" aria-hidden="true"><i id="b-pro"></i><i id="b-hon"></i></div>
+      <div class="ren"><span><u class="p1"></u>Pagás directo a proveedores</span><b id="r-pro"></b></div>
+      <div class="ren"><span><u class="p2"></u>Mi honorario (US$ 1.400 + 14 %)</span><b id="r-hon"></b></div>
+      <p class="meta" id="r-pp" style="margin-top:10px"></p>
+    </details>
   </div>
   <ul class="bloque" id="r-ideas"></ul>
   <p class="meta">Estimado en dólares (±10 %), con un 8 % de impuestos e imprevistos. Sin vuelos y antes de tus impuestos y comisiones de cobro.</p>
-  <div style="text-align:center;margin-top:24px"><a class="btn" href="#agenda" data-cta="resultado">Agendar para ajustar mis números</a></div>
+  <div style="text-align:center;margin-top:24px"><a class="btn" href="#agenda" data-cta="resultado">Agendar y hacerlo real</a><p class="meta" style="margin-top:10px">Este es un primer borrador. En 30 minutos buscamos la forma de que a tu grupo y a vos les cierre.</p></div>
 </div></section>
 
 <section class="agenda oscuro tramo-c" id="agenda"><div class="caja">
@@ -819,17 +836,18 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   var d=document,$=function(i){return d.getElementById(i);};
   var Q={tipo:[['Retiro','retiro'],['Mastermind','mastermind'],['Evento de comunidad','evento']],
     primero:[['Sí, el primero','si'],['Ya hice otros','no']],
-    comunidad:[['Ya me paga','paga'],['Me sigue, todavía no paga','sigue']],
+    fecha:[['Todavía no','no'],['Sí, ya lo anuncié','si']],
     cuando:[['Feb o mar 2027','verano'],['Jul a sep 2027','invierno'],['Otra fecha','otra'],['Todavía no sé','nose']],
-    noches:[['2',2],['3',3],['4',4]],aloj:[['Casa privada',140],['Lodge',220]],
+    noches:[['2',2],['3',3],['4',4]],aloj:[['Cabañas',125],['Casa privada',140],['Hostería',175],['Hotel boutique',220]],
     comida:[['En el alojamiento',0],['Con cenas afuera',30]],salida:[['Contemplar',39],['Navegar',120],['Explorar',275]]};
-  var I={tipo:['🌿','🧠','🤝'],aloj:['🏡','🏔️'],comida:['🍲','🍷'],salida:['👀','⛵','🥾']};
-  var el={noches:1},paso=0,usado=false,visto=false,resumen='';
+  var I={tipo:['🌿','🧠','🤝'],aloj:['🛖','🏡','🛎️','🏔️'],comida:['🍲','🍷'],salida:['👀','⛵','🥾']};
+  var D={aloj:['Varias cabañas cercanas, habitaciones compartidas','Una casa grande solo para tu grupo','Hotel chico con desayuno y atención','Categoría superior, junto al lago o la montaña']};
+  var el={noches:1,aloj:1},paso=0,usado=false,visto=false,resumen='';
   Object.keys(Q).forEach(function(g){
     if(el[g]===undefined)el[g]=0;
     var box=d.querySelector('[data-g='+g+'] .chips');
     Q[g].forEach(function(o,i){
-      var b=d.createElement('button');b.type='button';b.className='chip';b.innerHTML=(I[g]?'<em aria-hidden="true">'+I[g][i]+'</em>':'')+'<span>'+o[0]+'</span>';b.setAttribute('aria-pressed',i===el[g]);
+      var b=d.createElement('button');b.type='button';b.className='chip';b.innerHTML=(I[g]?'<em aria-hidden="true">'+I[g][i]+'</em>':'')+'<span>'+o[0]+'</span>'+(D[g]?'<small>'+D[g][i]+'</small>':'');b.setAttribute('aria-pressed',i===el[g]);
       b.onclick=function(){el[g]=i;[].forEach.call(box.children,function(x,k){x.setAttribute('aria-pressed',k===i);});cambio();};
       box.appendChild(b);
     });
@@ -839,32 +857,58 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   function r100(x){return Math.round(x/100)*100;}
   function rango(a,b){return 'US$ '+n(a)+' a '+n(b);}
   function calc(){
-    var p=+$('per').value,pre=+$('pre').value,no=v('noches');
-    $('o-per').textContent=p;$('o-pre').textContent='US$ '+n(pre);
+    var mas=+$('per').value>50,p=mas?50:+$('per').value,pre=+$('pre').value,no=v('noches');
+    $('o-per').textContent=mas?'+50':p;
+    $('ven').max=p;var vend=+$('ven').value;$('o-ven').textContent=vend+' de '+(mas?'+50':p);$('o-pre').textContent='US$ '+n(pre);
     var pro=p*no*(v('aloj')+v('comida'))+800+100*no+p*v('salida'),imp=.08*pro,pres=pro+imp,hon=1400+.14*pres,tot=pres+hon;
     var a=r100(tot*.9),b=r100(tot*1.1),ven=p*pre,eq=Math.ceil(b/pre);
-    $('r-tit').textContent='Tu '+Q.tipo[el.tipo][0].toLowerCase()+' de '+p+' personas y '+no+' noches cuesta';
+    $('r-tit').textContent='Tu '+Q.tipo[el.tipo][0].toLowerCase()+' de '+(mas?'más de 50':p)+' personas y '+no+' noches';
+    if(mas)$('r-tit').textContent+=' (desde)';
     $('r-cos').textContent=rango(a,b);$('r-pp').textContent=rango(a/p,b/p)+' por persona';
     $('r-pro').textContent='US$ '+n(pres);$('b-pro').style.width=(pres/tot*100)+'%';$('b-hon').style.width=(hon/tot*100)+'%';$('r-hon').textContent='US$ '+n(hon);$('r-ven').textContent='US$ '+n(ven);
-    var q1=ven-b,q2=ven-a;
-    $('r-que').textContent=q1>0?rango(q1,q2):'Revisemos el precio';
-    $('r-mar').textContent=q1>0?'margen '+Math.round(q1/ven*100)+' a '+Math.round(q2/ven*100)+' %':'';
-    $('r-eq').textContent=eq+' de '+p+' lugares';
+    $('r-lug').textContent='('+p+' lugares a US$ '+n(pre)+')';
+    var q1=ven-b,q2=ven-a,sano=q1>=.2*ven,justo=!sano&&q2>0;
+    $('r-estado').textContent=sano?'Tu evento cierra.':justo?'Cierra, pero muy justo.':'Así como está, todavía no cierra.';
+    var queda=q1>=0?rango(q1,q2):q2>0?'hasta US$ '+n(q2):'Faltan US$ '+n(-q2)+' a '+n(-q1);
+    $('r-que').textContent=queda;
+    d.querySelector('.cuenta').className='cuenta'+(sano?'':' ojo-r');
+    var equi=eq<=p?'Con '+eq+' de '+p+' lugares vendidos ya cubrís todo.':'A este precio no se cubre ni vendiendo los '+p+' lugares.';
+    $('r-eq').textContent=equi;
+    arreglos(sano,p,pre,no,b);
     var ideas=[];
+    if(mas)ideas.push('Con más de 50 personas calculo sobre 50 como piso y lo armo a medida en la llamada.');
     ideas.push({retiro:'Un retiro anda muy bien entre 12 y 20 personas.',mastermind:'Un mastermind anda muy bien entre 6 y 14 personas, con sala y servicio propios.',evento:'Para tu comunidad armamos el cronograma alrededor de lo que querés que viva.'}[v('tipo')]);
     if(v('primero')==='si')ideas.push('Es tu primero: fijamos juntos la fecha límite de inscripción según tu punto de equilibrio.');
-    if(v('comunidad')==='sigue')ideas.push('Si tu comunidad todavía no te paga, conviene validar el precio antes de reservar. Lo vemos en la llamada.');
+    ideas.push(vend===0?'Todavía no vendiste cupos: validemos precio y fecha antes de reservar.':vend>=eq?'Ya vendiste US$ '+n(vend*pre)+' ('+vend+' cupos): cubrís el costo estimado.':'Ya vendiste US$ '+n(vend*pre)+' ('+vend+' cupos): te faltan '+(eq-vend)+' cupos para cubrir el costo estimado.');
     if(v('cuando')==='invierno')ideas.push('En invierno el plan B pesa más: cada salida lleva su alternativa armada.');
     if(v('cuando')==='verano')ideas.push('Febrero y marzo se piden temprano: conviene cerrar alojamiento con anticipación.');
     $('r-ideas').innerHTML=ideas.map(function(t){return '<li>'+t+'</li>';}).join('');
-    resumen=['Mi calculadora: '+$('r-tit').textContent+' '+rango(a,b),
+    resumen=['Mi calculadora: '+$('r-tit').textContent+'. Cuesta '+rango(a,b),
       'Alojamiento: '+Q.aloj[el.aloj][0]+'. Comidas: '+Q.comida[el.comida][0]+'. Salidas: '+Q.salida[el.salida][0],
-      'Fecha: '+Q.cuando[el.cuando][0]+'. Precio por lugar: US$ '+n(pre)+'. '+Q.primero[el.primero][0]+'. '+Q.comunidad[el.comunidad][0],
+      'Fecha: '+Q.cuando[el.cuando][0]+'. Precio por lugar: US$ '+n(pre)+'. '+Q.primero[el.primero][0]+'. '+'Cupos vendidos: '+vend+' de '+(mas?'más de 50':p)+' (US$ '+n(vend*pre)+' ya vendido). Evento anunciado: '+Q.fecha[el.fecha][0],
       $('quiero').value.trim()].filter(Boolean).join('\n').trim();
+  }
+  function costo(p,no,al,co,sa){var pr=(p*no*(al+co)+800+100*no+p*sa)*1.08;return pr+1400+.14*pr;}
+  function elegir(g,i){d.querySelectorAll('[data-g='+g+'] .chip')[i].click();}
+  function poner(id,val){$(id).value=val;$(id).dispatchEvent(new Event('input'));}
+  function arreglos(sano,p,pre,no,b){
+    var box=$('r-arreglos');box.innerHTML='';
+    if(sano)return;
+    function fila(texto,accion){
+      var f=d.createElement('div');f.className='arreglo';f.innerHTML='<span>'+texto+'</span>';
+      var bt=d.createElement('button');bt.type='button';bt.className='btn sec';bt.textContent='Probar';bt.onclick=accion;f.appendChild(bt);box.appendChild(f);
+    }
+    var t=d.createElement('p');t.style.marginTop='18px';t.innerHTML='<b>Se puede dar vuelta. Probá:</b>';box.appendChild(t);
+    var ideal=Math.ceil(b/(.75*p)/50)*50;
+    if(ideal>pre&&ideal<=4000)fila('Cobrar <b>US$ '+n(ideal)+'</b> por lugar',function(){poner('pre',ideal);});
+    var simple=r100(costo(p,no,Math.min(v('aloj'),140),0,39)*1.1);
+    if(simple<b){var q=p*pre-simple;fila('Casa privada, comidas en casa y salidas simples: '+(q>0?'te quedan desde <b>US$ '+n(q)+'</b>':'el costo baja a <b>US$ '+n(simple)+'</b>'),function(){if(v('aloj')>140)elegir('aloj',1);elegir('comida',0);elegir('salida',0);});}
+    for(var k=p+1;k<=50;k++){if(k*pre-r100(costo(k,no,v('aloj'),v('comida'),v('salida'))*1.1)>=.2*k*pre){(function(k){fila('Sumar grupo: con <b>'+k+' personas</b> cierra bien',function(){poner('per',k);});})(k);break;}}
+    if(no>2)fila('Hacerlo de <b>'+(no-1)+' noches</b>',function(){elegir('noches',no-3);});
   }
   function uso(){if(!usado){usado=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-lead'});}}
   function cambio(){uso();calc();}
-  ['per','pre','quiero'].forEach(function(i){$(i).addEventListener('input',cambio);});
+  ['per','ven','pre','quiero'].forEach(function(i){$(i).addEventListener('input',cambio);});
   var pasos=d.querySelectorAll('.paso-q');
   function ir(i){
     paso=i;[].forEach.call(pasos,function(x,k){x.hidden=k!==i;});
