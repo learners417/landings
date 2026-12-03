@@ -206,5 +206,64 @@ b,strong,summary,.d4{font-weight:600}
   });
 })();
 </script>
+<style>
+.wsp{position:fixed;right:14px;bottom:84px;z-index:60;width:54px;height:54px;border-radius:50%;border:0;background:#25D366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -12px rgba(36,20,42,.6)}
+.wsp svg{width:30px;height:30px}
+@media (min-width:761px){.wsp{bottom:22px;right:22px}}
+.wsp-p{position:fixed;inset:0;z-index:70;background:rgba(36,20,42,.5);display:grid;align-items:end}
+.wsp-p[hidden]{display:none}
+.wsp-p .hoja{background:var(--papel);border-radius:24px 24px 0 0;padding:22px 20px 24px;max-width:520px;width:100%;margin:0 auto;max-height:92vh;overflow:auto}
+@media (min-width:761px){.wsp-p{align-items:center}.wsp-p .hoja{border-radius:24px}}
+.wsp-p h3{font:600 21px/1.25 var(--sans);margin:0 34px 4px 0;font-variation-settings:normal}
+.wsp-p .sub{margin:0 0 6px;font-size:16px;color:var(--tinta-2)}
+.wsp-p .x{position:absolute;right:14px;top:12px;width:40px;height:40px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--tinta);cursor:pointer}
+.wsp-p .hoja{position:relative}
+.wsp-p .preg{font:600 16px/1.3 var(--sans);margin:16px 0 8px}
+.wsp-p .ops{display:flex;flex-wrap:wrap;gap:8px}
+.wsp-p .ops button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linea-fuerte,#cfc6cc);background:#fff;color:var(--tinta);font:500 16px/1 var(--sans);cursor:pointer}
+.wsp-p .ops button[aria-pressed=true]{background:var(--noche);border-color:var(--noche);color:var(--hueso)}
+.wsp-p .ir{width:100%;margin-top:20px}
+.wsp-p .ir[disabled]{opacity:.45;cursor:not-allowed}
+</style>
+<button type="button" class="wsp" id="wsp" aria-label="Escribirle a Ailu por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.700-2c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-4-.6-5.600-1.600l-.4-.2-4 1.200 1.200-3.800-.3-.4a10.300 10.300 0 0 1-1.700-5.700C5.200 9.900 10 5.200 16 5.200s10.800 4.700 10.800 10.600S22 26.300 16 26.300zm6-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.500-.6c.2-.2.2-.3.300-.5.100-.2.100-.4 0-.6l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.500c.2.200 2.400 3.700 5.900 5.100.8.400 1.500.6 2 .700.8.300 1.600.200 2.200.100.7-.1 2-.8 2.300-1.600.3-.8.300-1.400.200-1.600-.1-.1-.3-.2-.6-.4z"/></svg></button>
+<div class="wsp-p" id="wsp-p" hidden role="dialog" aria-modal="true" aria-labelledby="wsp-t">
+  <div class="hoja">
+    <button type="button" class="x" aria-label="Cerrar">×</button>
+    <h3 id="wsp-t">Contame de tu evento</h3>
+    <p class="sub">Tres toques y me escribís con tu consulta armada.</p>
+    <p class="preg">¿Qué querés hacer?</p>
+    <div class="ops" data-k="Evento"><button type="button">Retiro</button><button type="button">Mastermind</button><button type="button">Evento de mi comunidad</button></div>
+    <p class="preg">¿Cuántas personas?</p>
+    <div class="ops" data-k="Personas"><button type="button">5 a 10</button><button type="button">10 a 20</button><button type="button">Más de 20</button></div>
+    <p class="preg">¿Para cuándo?</p>
+    <div class="ops" data-k="Fecha"><button type="button">Feb o mar 2027</button><button type="button">Jul a sep 2027</button><button type="button">Otra fecha</button></div>
+    <button type="button" class="btn ir" disabled>Elegí las tres para seguir</button>
+  </div>
+</div>
+<script>
+(function(){
+  var NUM='5492241546268', b=document.getElementById('wsp'), p=document.getElementById('wsp-p'); if(!b||!p) return;
+  var ir=p.querySelector('.ir'), r={};
+  function cerrar(){p.hidden=true;}
+  b.addEventListener('click',function(){p.hidden=false; if(window.EP)EP.evento('WhatsAppAbre',{},true);});
+  p.querySelector('.x').addEventListener('click',cerrar);
+  p.addEventListener('click',function(e){ if(e.target===p) cerrar(); });
+  [].forEach.call(p.querySelectorAll('.ops'),function(g){
+    g.addEventListener('click',function(e){
+      var t=e.target; if(t.tagName!=='BUTTON') return;
+      [].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+      r[g.getAttribute('data-k')]=t.textContent;
+      if(Object.keys(r).length===3){ ir.disabled=false; ir.textContent='Enviar por WhatsApp'; }
+    });
+  });
+  ir.addEventListener('click',function(){
+    if(ir.disabled) return;
+    var m=['Hola Ailu, quiero producir un evento en la Patagonia.','Evento: '+r.Evento,'Personas: '+r.Personas,'Fecha: '+r.Fecha].join(String.fromCharCode(10));
+    if(window.EP)EP.evento('Contact',{content_name:'whatsapp-retiros'});
+    window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(m),'_blank');
+    cerrar();
+  });
+})();
+</script>
 </body>
 </html>
