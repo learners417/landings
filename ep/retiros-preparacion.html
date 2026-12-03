@@ -36,19 +36,125 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
 </header>
 
 <main id="inicio">
-<section class="oscuro heroe" data-barra-desde>
+<section class="oscuro heroe hp" data-barra-desde>
+  <style>
+  .hp{position:relative;overflow:hidden;padding-block:clamp(56px,9vw,120px);text-align:center}
+  .hp>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;pointer-events:none}
+  .hp>.caja{position:relative}
+  .hp ol{list-style:none;padding:0;margin:28px auto;max-width:420px;text-align:left}
+  .hp li{padding:10px 0;border-bottom:1px solid rgba(247,246,243,.2)}
+  </style>
+  <video src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.mp4" poster="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="caja">
-    <div class="arriba" style="margin-bottom:0">
-      <p class="ojo rv">Tu llamada está agendada</p>
-      <h1 class="d1 balance rv">Listo. <em>Nos vemos en la llamada.</em></h1>
-      <p class="lead rv d1x">Eso que venís imaginando hace tiempo ya tiene el primer paso dado. Dale play y mirá cómo se ve cuando sucede: tu gente, la montaña, el lago y vos haciendo solo lo tuyo.</p>
-      <video class="rv d1x" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.mp4" poster="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/ep/recap-evento.jpg" controls playsinline preload="metadata" aria-label="Resumen en video de un evento producido por Ailu en Bariloche" style="display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#000"></video>
-      <p class="meta rv d1x" style="margin-top:14px">La confirmación y el link de la videollamada ya están en tu mail. Guardala en tu calendario.</p>
-      <a class="btn claro rv d2x" href="#numeros" data-cta="armar-cuenta" style="margin-top:22px">Mirá cuánto te puede quedar</a>
-    </div>
+    <p class="ojo">Tu llamada está agendada</p>
+    <h1 class="d2 balance">Falta un paso: <em>confirmá y mandame tus números.</em></h1>
+    <p class="lead" style="margin:20px auto 0">Así llego con tu caso estudiado y en 30 minutos hablamos de algo concreto.</p>
+    <ol><li><b>1.</b> Armá tu presupuesto preliminar.</li><li><b>2.</b> Envialo por WhatsApp y confirmá que venís.</li><li><b>3.</b> Entrá a la videollamada con el link de tu mail.</li></ol>
+    <a class="btn claro" href="#calculadora" data-cta="armar-cuenta">Armar mi presupuesto</a>
+    <p style="margin-top:16px"><a href="https://wa.me/5492241546268?text=Hola%20Ailu%2C%20confirmo%20que%20voy%20a%20la%20llamada." target="_blank" rel="noopener" data-cta="confirmar-solo">Solo confirmar que voy</a></p>
   </div>
 </section>
 
+<style>
+.cw{max-width:660px;margin:0 auto}
+.card{background:var(--blanco);color:var(--tinta);border:1px solid var(--linea);border-radius:26px;padding:clamp(20px,4.5vw,40px)}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:24px;font-size:14px;font-weight:700;color:var(--tinta-2)}
+.pr span{border-top:4px solid var(--linea);padding-top:8px}.pr span.on{border-color:var(--vino);color:var(--vino)}
+.q{margin-top:24px}.q:first-child{margin-top:0}.q>p,.q>label{display:block;font-weight:750;font-size:18px;margin-bottom:10px}
+.card .chips{display:flex;flex-wrap:wrap;gap:8px}
+.card input[type=range]{width:100%;height:6px;margin:10px 0;background:var(--linea-fuerte);border-radius:99px;accent-color:var(--vino)}
+.card textarea{width:100%;font:inherit;font-size:17px;border:1.5px solid var(--linea-fuerte);border-radius:14px;padding:12px}
+.nv{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.nv .btn:last-child{margin-left:auto}
+.ren{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea)}.ren b{white-space:nowrap;text-align:right}
+.card .ojo::before{display:none}
+.grande{display:block;font:380 clamp(30px,7.6vw,52px)/1.1 var(--serif);color:var(--vino);margin:6px 0 4px}
+.bloque{margin-top:30px}
+.modo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.modo .card b{display:block;font:420 clamp(28px,3vw,38px)/1.1 var(--serif);color:var(--vino);margin-bottom:8px}
+@media (max-width:760px){.modo{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:640px){.dos{grid-template-columns:1fr}.trio{grid-template-columns:1fr!important}}
+.lst{list-style:none;padding:0;margin:14px 0 0;font-size:17px}.lst li{display:flex;gap:10px;padding:7px 0}
+.lst i{font-style:normal;font-weight:800;color:var(--coihue)}.lst i.no{color:var(--corte)}
+#cq .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#cq .chip{min-height:78px;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.25}
+#cq .chip em{font-style:normal;font-size:28px;line-height:1}
+#cq [data-g=noches] .chips{grid-template-columns:repeat(3,1fr)}
+.q output{color:var(--vino);font:420 34px/1 var(--serif);margin-left:6px}
+.barra-n{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:22px 0 8px}
+.barra-n i,.ren u{display:block;background:var(--uva)}#b-hon,.ren u.p2{background:var(--ciruela)}
+.ren{text-align:left}.ren u{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio>div{border:1px solid var(--linea);border-radius:18px;padding:14px 8px}
+.trio small{display:block;font-size:14px;color:var(--tinta-2)}.trio b{display:block;font:420 24px/1.25 var(--serif);margin:4px 0}
+.trio .v{background:var(--coihue-claro);border-color:transparent}
+</style>
+<section class="caja tramo-c" id="calculadora"><div style="text-align:center;margin-bottom:28px"><h2 class="d2 balance">Llegá a la llamada <em>con tus números.</em></h2></div>
+<div class="cw card claro" id="cq">
+  <div class="pr"><span class="on">Tu grupo</span><span>La experiencia</span><span>Tus números</span></div>
+  <div class="paso-q">
+    <div class="q" data-g="tipo"><p>¿Qué querés hacer?</p><div class="chips"></div></div>
+    <div class="q"><label for="per">¿Cuántos vienen? <output id="o-per"></output></label><input type="range" id="per" min="5" max="30" value="12"></div>
+    <div class="q" data-g="primero"><p>¿Es tu primer evento presencial?</p><div class="chips"></div></div>
+    <div class="q" data-g="comunidad"><p>Tu comunidad hoy</p><div class="chips"></div></div>
+  </div>
+  <div class="paso-q" hidden>
+    <div class="q" data-g="cuando"><p>¿Para cuándo?</p><div class="chips"></div></div>
+    <div class="q" data-g="noches"><p>Noches</p><div class="chips"></div></div>
+    <div class="q" data-g="aloj"><p>Alojamiento</p><div class="chips"></div></div>
+    <div class="q" data-g="comida"><p>Comidas</p><div class="chips"></div></div>
+    <div class="q" data-g="salida"><p>Salidas</p><div class="chips"></div></div>
+  </div>
+  <div class="paso-q" hidden>
+    <div class="q"><label for="pre">¿A cuánto venderías cada lugar? <output id="o-pre"></output></label><input type="range" id="pre" min="600" max="4000" step="50" value="1500"></div>
+    <div class="q"><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" style="width:100%;font:inherit;padding:12px;border:1.5px solid var(--linea-fuerte);border-radius:14px"></div>
+    <div class="q"><label for="quiero">¿Qué querés que se lleve tu grupo? (opcional)</label><textarea id="quiero" rows="3"></textarea></div>
+  </div>
+  <div class="nv"><button type="button" class="btn sec" id="atras" hidden>Atrás</button><button type="button" class="btn" id="sig">Siguiente</button></div>
+</div>
+
+<div class="cw bloque" id="res" hidden aria-live="polite">
+  <div class="card" style="text-align:center">
+    <p class="ojo" id="r-tit"></p>
+    <span class="grande" id="r-cos"></span><p class="meta" id="r-pp"></p>
+    <div class="barra-n" aria-hidden="true"><i id="b-pro"></i><i id="b-hon"></i></div>
+    <div class="ren"><span><u class="p1"></u>Pagás directo a proveedores</span><b id="r-pro"></b></div>
+    <div class="ren"><span><u class="p2"></u>Mi honorario (US$ 1.400 + 14 %)</span><b id="r-hon"></b></div>
+    <div class="trio bloque">
+      <div><small>Vendés</small><b id="r-ven"></b></div>
+      <div class="v"><small>Te puede quedar</small><b id="r-que"></b><small id="r-mar"></small></div>
+      <div><small>Cubrís todo con</small><b id="r-eq"></b></div>
+    </div>
+  </div>
+  <ul class="bloque" id="r-ideas"></ul>
+  <p class="meta">Estimado en dólares (±10 %), con un 8 % de impuestos e imprevistos. Sin vuelos y antes de tus impuestos y comisiones de cobro.</p>
+  <div style="text-align:center;margin-top:24px"><a class="btn" id="enviar" target="_blank" rel="noopener" href="#">Confirmar y enviar a Ailu por WhatsApp</a>
+  <p class="meta" style="margin-top:10px">Se abre WhatsApp con tus respuestas ya escritas. Tocá enviar.</p></div>
+</div></section>
+<section class="oscuro tramo-c" id="llamada"><div class="caja">
+  <h2 class="d2 balance" style="text-align:center;margin-bottom:36px">Por qué conviene <em>que no faltes.</em></h2>
+  <div class="rejilla r3">
+    <div><h3 class="d4">Tus números revisados</h3><p>Miro tu presupuesto antes y lo ajustamos a tu fecha y tu grupo.</p></div>
+    <div><h3 class="d4">Un presupuesto estimado</h3><p>Salís sabiendo cuánto cuesta, cuánto te puede quedar y cuántos lugares tenés que vender.</p></div>
+    <div><h3 class="d4">Una fecha posible</h3><p>Produzco un evento por semana: en la llamada vemos qué semana puede ser la tuya.</p></div>
+  </div>
+</div></section>
+<section class="papel tramo-c"><div class="caja">
+  <h2 class="d3 balance" style="text-align:center;margin-bottom:28px">Cómo trabajo: <em>sin letra chica.</em></h2>
+  <div class="card cw" style="text-align:center">
+    <p class="ojo">Mi honorario por evento</p>
+    <span class="grande">US$ 1.400 + 14 %</span>
+    <p>del presupuesto del evento. A más personas y más volumen, más trabajo, equipo, software, contactos y tiempo mío.</p>
+  </div>
+  <div class="card cw bloque">
+    <h3 class="d4">Los pagos los hacés vos, directo</h3>
+    <p>Con tu tarjeta o por transferencia: vuelos y hoteles a cada empresa, las casas a sus dueños. Yo no gestiono el dinero.</p>
+  </div>
+  <div class="dos cw bloque">
+    <div class="card"><h3 class="d4">Incluye</h3><ul class="lst"><li><i class="si">✓</i><span>Alojamiento: busco, comparo y coordino</span></li><li><i class="si">✓</i><span>Comidas y menú de cada persona</span></li><li><i class="si">✓</i><span>Traslados al aeropuerto y a cada salida</span></li><li><i class="si">✓</i><span>Salidas con guía habilitado y su seguro</span></li><li><i class="si">✓</i><span>Sala armada para tu contenido</span></li><li><i class="si">✓</i><span>Fotógrafo y plan B por clima</span></li><li><i class="si">✓</i><span>Presupuesto cerrado con tu punto de equilibrio</span></li><li><i class="si">✓</i><span>Yo en tu evento, de la llegada a la despedida</span></li></ul></div>
+    <div class="card"><h3 class="d4">No incluye</h3><ul class="lst"><li><i class="no">✕</i><span>El costo de alojamiento, comidas, traslados, salidas y proveedores: lo pagás vos</span></li><li><i class="no">✕</i><span>Los vuelos</span></li><li><i class="no">✕</i><span>Manejar tu dinero: no cobro ni pago por vos</span></li><li><i class="no">✕</i><span>Vender los lugares a tu comunidad</span></li><li><i class="no">✕</i><span>Tu contenido y tus sesiones</span></li></ul></div>
+  </div>
+</div></section>
 <section class="caja tramo-c" id="historia">
   <div class="encabezado">
     <p class="ojo rv">Eventos que ya sucedieron</p>
@@ -112,54 +218,10 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     </div>
   </div>
 </section>
-<section class="oscuro tramo-c" id="numeros" style="background:var(--noche-2)">
-  <style>
-  .tj{max-width:460px;margin:0 auto;text-align:center}
-  .tj .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
-  .tj .chip{padding-left:4px;padding-right:4px;white-space:nowrap;justify-content:center;font-size:14px}
-  .tj .hoja{background:var(--papel);color:var(--tinta);border-radius:24px;padding:clamp(22px,5vw,36px)}
-  .tj .renglon{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(31,26,33,.12)}
-  .tj .renglon b{white-space:nowrap}
-  .tj .ojo{margin-top:22px}
-  .tj .cifra{display:block;font:380 clamp(48px,13vw,76px)/1 var(--serif);color:var(--vino);margin-top:6px;white-space:nowrap}
-  </style>
-  <div class="caja">
-    <div class="encabezado">
-      <h2 class="d2 balance rv">Mirá cuánto <em>te puede quedar.</em></h2>
-      <p class="lead rv d1x">Un evento de 3 noches, vendido a US$ 1.500 por persona.</p>
-    </div>
-    <div class="tj rv" id="calc">
-      <div class="chips" role="group" aria-label="Tamaño del grupo"><button type="button" class="chip" data-per="8" aria-pressed="false">8 personas</button><button type="button" class="chip" data-per="12" aria-pressed="true">12 personas</button><button type="button" class="chip" data-per="20" aria-pressed="false">20 personas</button></div>
-      <div class="hoja" aria-live="polite">
-        <div class="renglon"><span>Vendés</span><b id="r-ven">US$ 18.000</b></div>
-        <div class="renglon"><span>Cuesta producirlo</span><b id="r-cos">US$ 9.536</b></div>
-        <p class="ojo">Te queda a vos</p>
-        <span class="cifra" id="r-que">US$ 8.464</span>
-      </div>
-    </div>
-    <p class="meta rv" style="margin:22px auto 0;max-width:460px;text-align:center">Es un estimado con casa privada, comidas, traslados, salidas y mi honorario. En la llamada lo ajustamos a tu fecha.</p>
-  </div>
-</section>
-<section class="caja tramo-c" id="incluye">
-  <div class="encabezado">
-    <h2 class="d2 balance rv">Todo lo que incluye <em>la producción.</em></h2>
-    <p class="lead rv d1x">Cada evento se arma a la medida de tu grupo. Esto es lo que resuelvo en todos.</p>
-  </div>
-  <ul class="listado rv">
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Alojamiento</b> para todo el grupo, con las habitaciones asignadas antes de llegar.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Catering completo:</b> desayuno, almuerzo, coffee break y cena, con el menú de cada persona.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Traslados</b> desde y hacia el aeropuerto, según el vuelo de cada uno.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Traslados internos</b> a cada salida y a cada cena afuera.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Sala</b> armada con sonido, pantalla y lo que pida tu contenido.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Salidas</b> con guía habilitado: navegación por el Nahuel Huapi, caminata o cabalgata.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Seguro</b> de cada actividad.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Plan B</b> de cada día, por clima.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Fotógrafo</b> durante el evento.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Coordinación en el lugar:</b> estoy yo, de la llegada a la despedida.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Presupuesto claro</b> de cada proveedor; vos le pagás directo.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Tu panel</b> para vender y seguir tus lugares.</span></li>
-  </ul>
-</section>
+
+
+<section class="caja tramo-c" id="preguntas"><div class="encabezado"><h2 class="d2 balance">Antes de la llamada, <em>por si te preguntás.</em></h2></div>
+<div class="faq"><details><summary>¿Y si no lleno todos los lugares?</summary><p>Fijamos juntos la fecha límite de inscripción con tu punto de equilibrio calculado, y los proveedores se reservan con cancelación sin cargo hasta 45 días antes.</p></details><details><summary>¿A quién le pago el resto?</summary><p>Vos pagás directo, con tu tarjeta o por transferencia: vuelos y hoteles a cada empresa y las casas a sus dueños. Yo no gestiono el dinero.</p></details><details><summary>¿Qué pasa si llueve o nieva?</summary><p>Cada día tiene su plan B armado antes de que llegues: otra salida, otra sala u otra mesa. En la Patagonia el clima es parte del cronograma.</p></details></div></section>
 <section class="papel tramo-c" id="traer">
   <div class="caja">
     <div class="encabezado">
@@ -169,7 +231,7 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
     <div class="pasos">
       <div class="paso rv"><span class="n">1</span><h3 class="d4">Tu grupo</h3><p>Cuántas personas te siguen hoy y cuántas ya te pagan.</p></div>
       <div class="paso rv d1x"><span class="n">2</span><h3 class="d4">Tu fecha</h3><p>El mes que tenés en la cabeza. Más abajo están las fechas 2027.</p></div>
-      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante. Una idea alcanza.</p></div>
+      <div class="paso rv d2x"><span class="n">3</span><h3 class="d4">Tu precio</h3><p>Cuánto le cobrarías a cada participante, y el presupuesto que me mandaste.</p></div>
     </div>
   </div>
 </section>
@@ -223,19 +285,75 @@ fbq('trackSingle','2031253547512073','ViewContent',{content_name:'retiros-prepar
 <script>
 /*EP_JS*/
 </script>
+
 <script>
-/* ── la cuenta del retiro, en una tarjeta ── */
 (function(){
-  var c=document.getElementById('calc'), usada=false;
-  var v={8:['12.000','7.275','4.725'],12:['18.000','9.536','8.464'],20:['30.000','14.057','15.943']};
-  [].forEach.call(c.querySelectorAll('[data-per]'),function(b){
-    b.addEventListener('click',function(){
-      [].forEach.call(c.querySelectorAll('[data-per]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      var d=v[b.getAttribute('data-per')];
-      ['r-ven','r-cos','r-que'].forEach(function(i,k){document.getElementById(i).textContent='US$ '+d[k]});
-      if(!usada){usada=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-retiro'});}
+  var d=document,$=function(i){return d.getElementById(i);};
+  var Q={tipo:[['Retiro','retiro'],['Mastermind','mastermind'],['Evento de comunidad','evento']],
+    primero:[['Sí, el primero','si'],['Ya hice otros','no']],
+    comunidad:[['Ya me paga','paga'],['Me sigue, todavía no paga','sigue']],
+    cuando:[['Feb o mar 2027','verano'],['Jul a sep 2027','invierno'],['Otra fecha','otra'],['Todavía no sé','nose']],
+    noches:[['2',2],['3',3],['4',4]],aloj:[['Casa privada',140],['Lodge',220]],
+    comida:[['En el alojamiento',0],['Con cenas afuera',30]],salida:[['Contemplar',39],['Navegar',120],['Explorar',275]]};
+  var I={tipo:['🌿','🧠','🤝'],aloj:['🏡','🏔️'],comida:['🍲','🍷'],salida:['👀','⛵','🥾']};
+  var el={noches:1},paso=0,usado=false,visto=false,resumen='';
+  Object.keys(Q).forEach(function(g){
+    if(el[g]===undefined)el[g]=0;
+    var box=d.querySelector('[data-g='+g+'] .chips');
+    Q[g].forEach(function(o,i){
+      var b=d.createElement('button');b.type='button';b.className='chip';b.innerHTML=(I[g]?'<em aria-hidden="true">'+I[g][i]+'</em>':'')+'<span>'+o[0]+'</span>';b.setAttribute('aria-pressed',i===el[g]);
+      b.onclick=function(){el[g]=i;[].forEach.call(box.children,function(x,k){x.setAttribute('aria-pressed',k===i);});cambio();};
+      box.appendChild(b);
     });
   });
+  function v(g){return Q[g][el[g]][1];}
+  function n(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g,'.');}
+  function r100(x){return Math.round(x/100)*100;}
+  function rango(a,b){return 'US$ '+n(a)+' a '+n(b);}
+  function calc(){
+    var p=+$('per').value,pre=+$('pre').value,no=v('noches');
+    $('o-per').textContent=p;$('o-pre').textContent='US$ '+n(pre);
+    var pro=p*no*(v('aloj')+v('comida'))+800+100*no+p*v('salida'),imp=.08*pro,pres=pro+imp,hon=1400+.14*pres,tot=pres+hon;
+    var a=r100(tot*.9),b=r100(tot*1.1),ven=p*pre,eq=Math.ceil(b/pre);
+    $('r-tit').textContent='Tu '+Q.tipo[el.tipo][0].toLowerCase()+' de '+p+' personas y '+no+' noches cuesta';
+    $('r-cos').textContent=rango(a,b);$('r-pp').textContent=rango(a/p,b/p)+' por persona';
+    $('r-pro').textContent='US$ '+n(pres);$('b-pro').style.width=(pres/tot*100)+'%';$('b-hon').style.width=(hon/tot*100)+'%';$('r-hon').textContent='US$ '+n(hon);$('r-ven').textContent='US$ '+n(ven);
+    var q1=ven-b,q2=ven-a;
+    $('r-que').textContent=q1>0?rango(q1,q2):'Revisemos el precio';
+    $('r-mar').textContent=q1>0?'margen '+Math.round(q1/ven*100)+' a '+Math.round(q2/ven*100)+' %':'';
+    $('r-eq').textContent=eq+' de '+p+' lugares';
+    var ideas=[];
+    ideas.push({retiro:'Un retiro anda muy bien entre 12 y 20 personas.',mastermind:'Un mastermind anda muy bien entre 6 y 14 personas, con sala y servicio propios.',evento:'Para tu comunidad armamos el cronograma alrededor de lo que querés que viva.'}[v('tipo')]);
+    if(v('primero')==='si')ideas.push('Es tu primero: fijamos juntos la fecha límite de inscripción según tu punto de equilibrio.');
+    if(v('comunidad')==='sigue')ideas.push('Si tu comunidad todavía no te paga, conviene validar el precio antes de reservar. Lo vemos en la llamada.');
+    if(v('cuando')==='invierno')ideas.push('En invierno el plan B pesa más: cada salida lleva su alternativa armada.');
+    if(v('cuando')==='verano')ideas.push('Febrero y marzo se piden temprano: conviene cerrar alojamiento con anticipación.');
+    $('r-ideas').innerHTML=ideas.map(function(t){return '<li>'+t+'</li>';}).join('');
+    resumen=['Hola Ailu, confirmo que voy a la llamada.','Soy '+($('nombre').value.trim()||'(sin nombre)')+'. Te paso mi presupuesto preliminar:','Mi calculadora: '+$('r-tit').textContent+' '+rango(a,b),
+      'Alojamiento: '+Q.aloj[el.aloj][0]+'. Comidas: '+Q.comida[el.comida][0]+'. Salidas: '+Q.salida[el.salida][0],
+      'Fecha: '+Q.cuando[el.cuando][0]+'. Precio por lugar: US$ '+n(pre)+'. '+Q.primero[el.primero][0]+'. '+Q.comunidad[el.comunidad][0],
+      'Proveedores: US$ '+n(pres)+'. Honorario: US$ '+n(hon),'Vendería: US$ '+n(ven)+'. Me quedaría: '+$('r-que').textContent+'. Equilibrio: '+$('r-eq').textContent,$('quiero').value.trim()?'Quiero que mi grupo se lleve: '+$('quiero').value.trim():''].filter(Boolean).join('\n');
+    $('enviar').href='https://wa.me/5492241546268?text='+encodeURIComponent(resumen);
+  }
+  function uso(){if(!usado){usado=true;if(window.EP)EP.evento('CustomizeProduct',{content_name:'calculadora-preparacion'});}}
+  function cambio(){uso();calc();}
+  ['per','pre','quiero','nombre'].forEach(function(i){$(i).addEventListener('input',cambio);});
+  var pasos=d.querySelectorAll('.paso-q');
+  function ir(i){
+    paso=i;[].forEach.call(pasos,function(x,k){x.hidden=k!==i;});
+    [].forEach.call(d.querySelectorAll('.pr span'),function(x,k){x.className=k<=i?'on':'';});
+    $('atras').hidden=i===0;$('sig').textContent=i===2?'Ver mis números':'Siguiente';
+  }
+  function bajar(e){e.scrollIntoView({block:'start'});window.scrollBy(0,-90);}
+  $('atras').onclick=function(){ir(paso-1);bajar($('cq'));};
+  $('sig').onclick=function(){
+    uso();
+    if(paso<2){ir(paso+1);bajar($('cq'));return;}
+    calc();$('res').hidden=false;bajar($('res'));
+    if(!visto){visto=true;if(window.EP)EP.evento('CalculadoraResultado',{},true);}
+  };
+  $('enviar').addEventListener('click',function(){calc();if(window.EP)EP.evento('Contact',{content_name:'presupuesto-preliminar'});});
+  calc();
 })();
 </script>
 </body>
