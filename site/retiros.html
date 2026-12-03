@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fast.wistia.com">
 <link rel="preconnect" href="https://images.leadconnectorhq.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sora:wght@300..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2031253547512073');
@@ -466,14 +466,56 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tres p{font-size:20px;font-weight:700;line-height:1.3}
 @media (max-width:760px){.tres{grid-template-columns:1fr}.ruta>li{grid-template-columns:52px minmax(0,1fr)}.ruta .nodo{width:52px;height:52px}.ruta>li::before{left:25px;top:56px}}
 </style>
-<style>.heroe .sellos{color:var(--tinta)}.heroe{padding-block:28px 40px}.agenda .d2{color:var(--tinta)}.agenda .d2 em{color:var(--vino)}.foto{background:var(--arena)}</style>
+<style id="marca-nueva">
+:root{--sans:"Sora",system-ui,sans-serif;--violeta:#C09CF0;--lima:#DDEB6B;--hueso:#F7F6F3;--golpe:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+body{font-weight:300}
+b,strong,summary,.d4{font-weight:600}
+.d2,.golpe{font-family:var(--golpe);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.005em;font-variation-settings:normal;font-size:clamp(50px,13vw,92px);color:var(--tinta)}
+.d2 em,.golpe em{display:block;font-family:var(--serif);font-style:italic;font-weight:420;text-transform:none;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:.78em;line-height:1.02;color:var(--uva);margin-top:.08em}
+.ojo{font:700 14px/1.3 var(--sans);letter-spacing:.14em;color:var(--uva)}
+.ojo::before{width:46px;height:2px}
+.btn{background:var(--lima);border-color:var(--lima);color:var(--noche);font-weight:700;box-shadow:0 16px 34px -18px rgba(36,20,42,.6)}
+.btn:hover{background:#D3E255;border-color:#D3E255}
+.nav .btn{background:var(--noche);border-color:var(--noche);color:var(--hueso);box-shadow:none}
+.foto{background:var(--arena)}
+/* portada limpia: texto sobre fondo claro, el video es la imagen */
+.heroe{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,72px);background:var(--papel)}
+.heroe .arriba{justify-items:start;text-align:left;gap:14px;margin-bottom:24px}
+.heroe .golpe{font-size:clamp(58px,16vw,132px);max-width:none}
+.heroe .golpe em{font-size:.6em}
+.heroe .lead{max-width:26em;color:var(--tinta-2);font-size:19px}
+.heroe .vsl{box-shadow:0 30px 60px -34px rgba(36,20,42,.55)}
+.heroe .abajo{justify-items:stretch;gap:14px;margin-top:22px}
+.heroe .abajo .btn{min-height:64px;font-size:17px;white-space:nowrap;padding-inline:16px}
+.heroe .nota{margin:0;text-align:center;font-size:16px;color:var(--tinta-2)}
+.lead{font-size:19px;line-height:1.55}
+.agenda .d2{color:var(--tinta)}.agenda .d2 em{color:var(--uva)}
+.cal{box-shadow:0 30px 70px -40px rgba(36,20,42,.45)}
+/* testimonios: muchos y chicos; al tocar uno, crece dentro de la grilla */
+.testis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:8px!important;overflow:visible!important;margin-right:0!important;padding:0!important}
+.testis>div{position:relative;cursor:pointer;transition:transform .25s ease}
+.testis .marco{border-radius:14px;position:relative}
+.testis .marco img{display:block;width:100%;height:100%;object-fit:cover}
+.testis>div:not(.activo) .marco::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--hueso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2324142A' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 8px 22px -8px rgba(0,0,0,.6)}
+.testis>div.activo{grid-column:span 2;grid-row:span 2}
+.testis>div.activo .marco{box-shadow:0 26px 60px -30px rgba(36,20,42,.7)}
+@media (min-width:761px){.testis{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:980px;margin-inline:auto!important}}
+/* cinta de fotos */
+.cinta{overflow:hidden;margin-inline:calc(-1*var(--margen));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cinta .pista{display:flex;gap:10px;width:max-content;animation:cinta 46s linear infinite}
+.cinta img{height:clamp(170px,46vw,300px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;flex:none}
+@keyframes cinta{to{transform:translateX(calc(-50% - 5px))}}
+@media (prefers-reduced-motion:reduce){.cinta{overflow-x:auto}.cinta .pista{animation:none}}
+.paso .n{font-family:var(--golpe);font-weight:800;font-variation-settings:normal;color:var(--uva);font-size:72px}
+.paso{border-color:var(--uva)}
+</style>
 </head>
 <body>
 <header class="nav">
   <div class="caja">
     <a class="marca" href="#inicio" aria-label="Experiencias Patagónicas, inicio">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 52 22 22l10 14 8-10 20 26z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M32 36 38 28" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
-      <span>Experiencias Patagónicas<small>la Patagonia · producción de retiros y eventos</small></span>
+      <span>Experiencias Patagónicas<small>Patagonia · producción de retiros y eventos</small></span>
     </a>
     <nav class="links" aria-label="Secciones"><a href="#testimonios">Lo que cuentan</a><a href="#preguntas">Preguntas</a></nav>
     <a class="btn chico" href="#agenda" data-cta="barra">Hablar con Ailu</a>
@@ -484,14 +526,14 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <section class="heroe" id="video" data-barra-desde>
   <div class="caja">
     <div class="arriba">
-      <p class="ojo rv">Para mentores, terapeutas, coaches y nutricionistas con una comunidad que los sigue</p>
-      <h1 class="d1 balance rv">El retiro que venís soñando, <em>producido completo en la Patagonia.</em></h1>
-      <p class="lead rv d1x">Yo resuelvo toda la logística. Vos traés a tu comunidad y das tu contenido.</p>
+      <p class="ojo">Retiros y masterminds</p>
+      <h1 class="golpe">Tu retiro en la Patagonia, <em>producido completo.</em></h1>
+      <p class="lead">Yo resuelvo toda la logística. Vos traés a tu comunidad y das tu contenido.</p>
     </div>
-    <div class="vsl rv" data-wistia="kbqjv6ofp3" aria-label="Video de Ailu: cómo produce un evento en la Patagonia"></div>
+    <div class="vsl" data-wistia="kbqjv6ofp3" aria-label="Video de Ailu: cómo produce un evento en la Patagonia"></div>
     <div class="abajo">
-      <a class="btn rv" href="#agenda" data-cta="portada">Agendá 30 minutos con Ailu</a>
-      <div class="sellos rv d1x"><span class="sello">Desde 5 personas</span><span class="sello">Presupuesto cerrado antes de vender</span><span class="sello">Quedan 3 fechas antes de abril</span></div>
+      <a class="btn" href="#agenda" data-cta="portada">Agendá 30 minutos con Ailu →</a>
+      <p class="nota">Desde 5 personas · Presupuesto cerrado antes de vender</p>
     </div>
   </div>
 </section>
@@ -512,15 +554,15 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <div class="caja">
     <div class="encabezado">
       <div class="pila"><p class="ojo rv">Lo que cuentan</p><h2 class="d2 balance rv">Lo vivieron <em>en la Patagonia.</em></h2></div>
-      <p class="lead rv d1x">Anfitriones y participantes de eventos que produje cuentan cómo fue.</p>
+      <p class="lead rv d1x">Tocá uno para escucharlo.</p>
     </div>
-    <div class="testis rv">
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186fb38ca5e57a3fe0b/gasti#t=0.1" data-nombre="gasti" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
-      <div><div class="marco"><iframe src="https://www.youtube.com/embed/XjtzlclCTqI?rel=0&amp;playsinline=1" title="Testimonio en video de un evento producido por Ailu en la Patagonia" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
-      <div><div class="marco"><video src="https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69b4c186fb38ca137ba3fe0a.mov#t=0.1" data-nombre="tercero" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a8c/img-5155.mov#t=0.1" data-nombre="testimonio-1" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1036afbbd33f357025e/img-5153.mov#t=0.1" data-nombre="testimonio-2" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
-      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a92/img-5154.mov#t=0.1" data-nombre="testimonio-3" controls playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
+    <div class="testis">
+      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/69b4c186fb38ca5e57a3fe0b/gasti#t=0.1" data-nombre="gasti" playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
+      <div><div class="marco"><img src="https://i.ytimg.com/vi/XjtzlclCTqI/hqdefault.jpg" alt="Testimonio en video de un evento producido por Ailu" loading="lazy" data-yt="XjtzlclCTqI"></div></div>
+      <div><div class="marco"><video src="https://assets.cdn.filesafe.space/Z2vTNR3p0cXAApYeIzF5/media/69b4c186fb38ca137ba3fe0a.mov#t=0.1" data-nombre="tercero" playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
+      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a8c/img-5155.mov#t=0.1" data-nombre="testimonio-1" playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
+      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1036afbbd33f357025e/img-5153.mov#t=0.1" data-nombre="testimonio-2" playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
+      <div><div class="marco"><video src="https://files.leadconnectorhq.com/file/6b08d1032683f7092ee42a92/img-5154.mov#t=0.1" data-nombre="testimonio-3" playsinline preload="metadata" aria-label="Testimonio en video de un evento producido por Ailu en la Patagonia"></video></div></div>
     </div>
   </div>
 </section>
@@ -531,16 +573,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <p class="ojo rv">Eventos producidos</p>
     <h2 class="d2 balance rv">Así se vive <em>un evento conmigo.</em></h2>
   </div>
-  <div class="galeria" style="grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr))">
-      <figure class="foto rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/69aedd547c27025850310598/4.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en la Patagonia" loading="lazy"></figure>
-      <figure class="foto rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/69aedd54e041da34bec7e163/5.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en la Patagonia" loading="lazy"></figure>
-      <figure class="foto rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://files.leadconnectorhq.com/file/69aedd54248bef80f5fc1b05/7.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en la Patagonia" loading="lazy"></figure>
-      <figure class="foto rv"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1400/u_https://files.leadconnectorhq.com/file/6b08d44666f2f87a81f7a7d9/diseno-sin-titulo-3.png" sizes="(max-width:760px) 100vw, 50vw" alt="Un momento de un evento producido por Ailu en la Patagonia" loading="lazy"></figure>
-  </div>
-  <p class="meta rv" style="margin-top:22px">Fotos y videos de eventos producidos por Experiencias Patagónicas.</p>
+  <div class="cinta" aria-label="Fotos de eventos producidos por Experiencias Patagónicas"><div class="pista"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/6b08d12b6afbbd33f35705cb/agape-22.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54248bef80f5fc1b05/7.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/679e3169e64e9664fb5e53d4/mar08825.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/6b08d12566f2f87a81f76e27/agape-11.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54b9be7089840ddafd/10.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/67926597ee8c8454185b3df9/mar04096.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54e041da34bec7e163/5.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd547c27025850310598/4.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/6b08d12b6afbbd33f35705cb/agape-22.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54248bef80f5fc1b05/7.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/679e3169e64e9664fb5e53d4/mar08825.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/6b08d12566f2f87a81f76e27/agape-11.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54b9be7089840ddafd/10.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/67926597ee8c8454185b3df9/mar04096.jpg" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd54e041da34bec7e163/5.png" alt="" loading="lazy"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/69aedd547c27025850310598/4.png" alt="" loading="lazy"></div></div>
 </section>
 
-<div class="sena rv" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 52 22 22l10 14 8-10 20 26z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 36 38 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div>
 <span id="programa"></span>
 
 
@@ -821,6 +856,27 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   videos.forEach(function (v) {
     v.addEventListener('play', function () { videos.forEach(function (x) { if (x !== v) x.pause(); }); });
     v.addEventListener('play', function () { evento('Testimonio', { cual: v.getAttribute('data-nombre') || '' }, true); }, { once: true });
+  });
+})();
+</script>
+<script>
+/* testimonios: al tocar uno crece dentro de la grilla y suena; los demás se achican */
+(function(){
+  var caja=document.querySelector('.testis'); if(!caja) return;
+  var its=[].slice.call(caja.children);
+  function abrir(d){
+    its.forEach(function(x){ if(x!==d){ x.classList.remove('activo'); var v=x.querySelector('video'); if(v){v.pause();v.controls=false;} var f=x.querySelector('iframe'); if(f){ var id=f.getAttribute('data-yt'); f.outerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" data-yt="'+id+'">'; } } });
+    d.classList.add('activo');
+  }
+  its.forEach(function(d){
+    d.addEventListener('click',function(){
+      if(d.classList.contains('activo')) return;
+      abrir(d);
+      var v=d.querySelector('video'), i=d.querySelector('img[data-yt]');
+      if(v){ v.controls=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      else if(i){ var id=i.getAttribute('data-yt'); i.outerHTML='<iframe data-yt="'+id+'" src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="Testimonio en video" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; if(window.EP)EP.evento('Testimonio',{cual:'youtube'},true); }
+      setTimeout(function(){ d.scrollIntoView({block:'nearest',behavior:'smooth'}); },260);
+    });
   });
 })();
 </script>
