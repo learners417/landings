@@ -572,9 +572,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <div class="chips" role="group" aria-label="Tamaño del grupo"><button type="button" class="chip" data-per="8" aria-pressed="false">8 personas</button><button type="button" class="chip" data-per="12" aria-pressed="true">12 personas</button><button type="button" class="chip" data-per="20" aria-pressed="false">20 personas</button></div>
       <div class="hoja" aria-live="polite">
         <div class="renglon"><span>Vendés</span><b id="r-ven">US$ 18.000</b></div>
-        <div class="renglon"><span>Cuesta producirlo</span><b id="r-cos">US$ 8.337</b></div>
+        <div class="renglon"><span>Cuesta producirlo</span><b id="r-cos">US$ 9.536</b></div>
         <p class="ojo">Te queda a vos</p>
-        <span class="cifra" id="r-que">US$ 9.663</span>
+        <span class="cifra" id="r-que">US$ 8.464</span>
       </div>
     </div>
     <p class="meta rv" style="margin:22px auto 0;max-width:460px;text-align:center">Es un estimado con casa privada, comidas, traslados, salidas y mi honorario. En la llamada lo ajustamos a tu fecha.</p>
@@ -596,8 +596,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Plan B</b> de cada día, por clima.</span></li>
     <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Fotógrafo</b> durante el evento.</span></li>
     <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Coordinación en el lugar:</b> estoy yo, de la llegada a la despedida.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Pago y rendición</b> a cada proveedor, con su factura.</span></li>
-    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Tu panel</b> para vender los lugares y cobrar en cuotas.</span></li>
+    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Presupuesto claro</b> de cada proveedor; vos le pagás directo.</span></li>
+    <li><span class="tilde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Tu panel</b> para vender y seguir tus lugares.</span></li>
   </ul>
 </section>
 <section class="papel tramo-c" id="traer">
@@ -899,7 +899,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 /* ── la cuenta del retiro, en una tarjeta ── */
 (function(){
   var c=document.getElementById('calc'), usada=false;
-  var v={8:['12.000','6.354','5.646'],12:['18.000','8.337','9.663'],20:['30.000','12.435','17.565']};
+  var v={8:['12.000','7.275','4.725'],12:['18.000','9.536','8.464'],20:['30.000','14.057','15.943']};
   [].forEach.call(c.querySelectorAll('[data-per]'),function(b){
     b.addEventListener('click',function(){
       [].forEach.call(c.querySelectorAll('[data-per]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
