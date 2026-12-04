@@ -1,7 +1,7 @@
 # Correos del low ticket · diseño marca v3 · estado al 4 dic 2026
 
 **Diseño aprobado por Javo el 4 dic** (hoja `E:\Dev\landings\_qa\hoja-correos.jpg`). Subido a `main` (commit 03de135).
-**En GHL no cambió nada:** el editor de los flujos rompe el diseño y falta el sí de Javo para la otra vía.
+**En GHL:** solo «Tu hora real» usa ya el diseño nuevo; los otros 12 correos siguen con el anterior.
 
 ## Hecho
 - 13 correos con la plantilla nueva en `ghl/correos/html/`: `obra-entrega`, 7 `h-*`, 5 `e-*`. El diseño anterior está en
@@ -47,8 +47,10 @@
   Se relee con el `previewUrl` de `GET /emails/builder?locationId=…`.
 
 ## Falta
-1. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
-   Cambia un flujo publicado: pedir el sí de Javo. Sin ver todavía si la acción la respeta al enviar.
+1. **`h-phr` ya está en el flujo «Herramientas · entrega»** (4 dic, con el sí de Javo): acción en «Seleccione la plantilla
+   existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente iguales; flujo guardado y publicado,
+   comprobado al recargar. Para volver atrás: «Redacción rápida» y el cuerpo de la copia. Falta ver un envío real
+   del flujo. Sin comprobar si un cambio posterior en la plantilla llega a la acción sin elegirla de nuevo.
 2. Envío de prueba de `h-phr` **enviado el 4 dic** a la dirección personal que dio Javo; GHL lo marca «delivered».
    Javo la vio en su correo: «Se ve bien». Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
    remitente `javo@tuclinica.digital`, no el de los flujos. El correo de trabajo de Javo está marcado como inválido
