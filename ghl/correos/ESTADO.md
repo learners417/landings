@@ -49,8 +49,10 @@
 ## Falta
 1. **`h-phr` ya está en el flujo «Herramientas · entrega»** (4 dic, con el sí de Javo): acción en «Seleccione la plantilla
    existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente iguales; flujo guardado y publicado,
-   comprobado al recargar. Para volver atrás: «Redacción rápida» y el cuerpo de la copia. Falta ver un envío real
-   del flujo. Sin comprobar si un cambio posterior en la plantilla llega a la acción sin elegirla de nuevo.
+   comprobado al recargar. **Envío real del flujo probado el 4 dic** (API `POST /contacts/{id}/workflow/{flujo}` con el
+   campo «Herramienta» = phr en el contacto personal de Javo, vaciado después): entregado, diseño completo, nombre
+   rellenado. GHL lo muestra con remitente `javo@tuclinica.digital` aunque la acción tiene el de notificaciones.
+   Para volver atrás: «Redacción rápida» y el cuerpo de la copia. Sin comprobar si un cambio posterior en la plantilla llega a la acción sin elegirla de nuevo.
 2. Envío de prueba de `h-phr` **enviado el 4 dic** a la dirección personal que dio Javo; GHL lo marca «delivered».
    Javo la vio en su correo: «Se ve bien». Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
    remitente `javo@tuclinica.digital`, no el de los flujos. El correo de trabajo de Javo está marcado como inválido
