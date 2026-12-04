@@ -1,7 +1,7 @@
 # Correos del low ticket · diseño marca v3 · estado al 4 dic 2026
 
-**Javo aprobó el diseño el 4 dic** sobre la hoja `E:\Dev\landings\_qa\hoja-correos.jpg`. Nada cargado en GHL. Nada publicado:
-en `landings` no hay commit ni push de este trabajo (el repo es público).
+**Diseño aprobado por Javo el 4 dic** (hoja `E:\Dev\landings\_qa\hoja-correos.jpg`). Subido a `main` (commit 03de135).
+**En GHL no cambió nada:** el editor de los flujos rompe el diseño y falta el sí de Javo para la otra vía.
 
 ## Hecho
 - 13 correos con la plantilla nueva en `ghl/correos/html/`: `obra-entrega`, 7 `h-*`, 5 `e-*`. El diseño anterior está en
@@ -21,17 +21,32 @@ en `landings` no hay commit ni push de este trabajo (el repo es público).
 - Se unen con espacio duro el número y su unidad y las dos últimas palabras de cada párrafo.
 - Sin textura de grano en el fondo: con el modo oscuro de Gmail el texto puede quedar ilegible sobre una imagen.
 
+## Probado en GHL el 4 dic (sin guardar nada)
+- **«Redacción rápida» rompe el diseño** (probado con `h-phr`): borra `<head>`, `<style>`, el modo oscuro, las letras web
+  y el código de Outlook; deja todo en negrita, links azules y el botón ilegible. Comparación:
+  `E:\Dev\landings\_qa\comparacion-h-phr-ghl.png`. La acción se canceló y quedó como estaba.
+- **Copia de los 13 cuerpos actuales:** `E:\Dev\respaldo-correos-ghl-2026-12-04\` (fuera del repo, link de Drive tapado).
+- Texto y links de GHL iguales a los nuevos en 11. `obra-entrega`: solo el link de Drive (esperado).
+- **`h-recursos` difiere:** GHL dice «las seis herramientas y mis avisos, en un solo lugar»; el nuevo dice «…el aula y el
+  vivo de los jueves a las 19:00…». Preguntar a Javo antes de pegar (la vista previa en GHL aún dice «Los jueves a las
+  19:00, en vivo»).
+- **Imágenes: jsDelivr no es confiable para este repo.** Pesa más de 50 MB y a ratos responde 403
+  («Package size exceeded»); pasó con 5 de las 13, en `@main` o por commit. GitHub directo respondió 13 de 13.
+  Resolver el alojamiento antes de cargar nada (propuesta: biblioteca de medios de GHL).
+
 ## Falta
-1. ~~El sí de Javo.~~ Hecho (4 dic).
-2. **Antes de pegar en GHL:** commit y push de `imgs/correo/` y `ghl/correos/` a `main`. Sin eso las imágenes no
-   cargan (las rutas son `cdn.jsdelivr.net/gh/learners417/landings@main/imgs/correo/…`).
-3. **Probar un solo correo en GHL primero.** El editor de los flujos cambió la letra de los correos al guardar el 9 nov;
-   no se sabe si respeta tablas, estilos y el bloque `<head>`. Ver en la vista de código y con un envío de prueba. Si lo
-   rompe: crear cada correo como plantilla de código en Marketing → Correos y elegirla en la acción del flujo.
-4. Pegar los 13, uno por uno, desde Chrome. En `obra-entrega`, reemplazar el marcador por el link de la carpeta que ya
-   está en el correo actual de GHL (copiarlo antes de borrar el contenido).
-5. Sin ver: Gmail, Apple Mail y Outlook reales. Las capturas son de Chrome; el modo oscuro automático de Gmail y el
-   Outlook de escritorio no se pueden simular ahí.
+1. Sí de Javo a la vía de **plantilla de código** (Marketing → Correos, elegida en la acción con «Seleccione la
+   plantilla existente»). Probar primero solo `h-phr`; la API de plantillas de GHL (clave del `.env`) puede servir, sin probar.
+2. Alojar las imágenes en un lugar estable y cambiar la ruta en `armar.py`.
+3. Decidir la frase de `h-recursos`.
+4. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
+5. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
+   toma del correo actual de GHL y nunca se escribe en el repo ni en archivos.
+6. Sin ver: Gmail, Apple Mail y Outlook reales.
+
+## Cómo se copia el código en el constructor
+Abrir el correo, agrandar el panel, bajar, botón `</>`, `ctrl+a`, `ctrl+c`, cerrar con «Cancelar» (los dos). Cada flujo
+tarda 2 a 3 minutos en cargar.
 
 ## Visto por Javo al aprobar (sigue así)
 - La entrega muestra las tapas nuevas, pero los PDF de la carpeta de Drive todavía tienen las viejas.
