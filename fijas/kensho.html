@@ -170,6 +170,18 @@ img,video,iframe{max-width:100%}
 .antes{list-style:none;margin:0 auto 20px;padding:16px 18px;max-width:520px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--gold-line);border-radius:18px;display:grid;gap:12px}
 .antes li{font-size:17px;line-height:1.5;color:var(--tx-2)}
 .antes b{display:block;color:var(--gold-soft);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.quien{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--gold-line);border-radius:18px;padding:22px 20px;display:grid;gap:14px}
+.quien p{font-size:17px;line-height:1.55;color:var(--tx-2)}
+.quien p b{color:var(--ivory);font-weight:500}
+.quien .cita{font-family:var(--sf);font-style:italic;font-size:clamp(19px,4.8vw,22px);color:var(--gold-soft);line-height:1.35;text-align:center;margin-top:4px}
+.dudas{max-width:520px;margin:34px auto 0}
+.dudas h3{font-family:var(--sf);font-weight:500;font-size:22px;text-align:center;color:var(--ivory);margin-bottom:8px}
+.dudas details{border-bottom:1px solid var(--gold-line)}
+.dudas summary{list-style:none;cursor:pointer;position:relative;padding:16px 34px 16px 0;font-size:17px;color:var(--ivory);line-height:1.35}
+.dudas summary::-webkit-details-marker{display:none}
+.dudas summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:23px;color:var(--gold)}
+.dudas details[open] summary:after{content:"–"}
+.dudas details p{padding:0 0 16px;font-size:16px;line-height:1.55;color:var(--tx-2)}
 .q-otro{text-align:center;font-size:16px;line-height:1.5;color:var(--grey);margin:18px auto 0;max-width:480px}
 .q-otro a{color:var(--gold-soft)}
 [hidden]{display:none!important}
@@ -188,7 +200,7 @@ img,video,iframe{max-width:100%}
 
     <div class="brandline reveal">Para empresarios, gerentes y líderes corporativos</div>
     <h1 class="reveal" style="transition-delay:.08s">Decide tu próxima etapa profesional <span class="it gd">en 6 semanas.</span></h1>
-    <p class="lead reveal" style="transition-delay:.12s">Sales con la decisión tomada, por escrito, y un plan concreto para el primer paso. KENSHO Senior: 3 sesiones 1 a 1 con Roberto.</p>
+    <p class="lead reveal" style="transition-delay:.12s">¿Te ascendieron, te trasladaron o cierras una etapa larga? En 3 sesiones 1 a 1 con Roberto sales con la decisión tomada, por escrito, y un plan concreto para el primer paso.</p>
 
     <div class="frame reveal" id="vframe" style="transition-delay:.16s">
       <div class="playhint" style="justify-content:center;margin-bottom:12px"><span class="dot"></span> Mira el video · 2 minutos</div>
@@ -258,6 +270,23 @@ img,video,iframe{max-width:100%}
 
 <hr class="hair reveal wrap" style="max-width:600px">
 
+<!-- QUIEN -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">Quién te acompaña</div>
+      <h2>Roberto <span class="gd it">Páez.</span></h2>
+    </div>
+    <div class="quien reveal">
+      <p>Pasó <b>más de 30 años en el mundo corporativo</b>. Hoy acompaña a ejecutivos, gerentes y líderes de Ecuador y Perú en las decisiones que definen una carrera.</p>
+      <p>Creó KENSHO Senior, su proceso uno a uno para las transiciones del liderazgo maduro, y es autor de <i>El Viaje de Martín</i> y <i>La decisión</i>.</p>
+      <p class="cita">«Las transiciones no esperan. Tu claridad tampoco debería.»</p>
+    </div>
+  </div>
+</section>
+
+<hr class="hair reveal wrap" style="max-width:600px">
+
 <!-- CALENDARIO -->
 <section id="agenda">
   <div class="wrap">
@@ -314,6 +343,14 @@ img,video,iframe{max-width:100%}
 </div>
 
     <p class="priceline reveal">La sesión <b>no tiene costo</b>. Si decides entrar, el programa son 3 sesiones 1 a 1 en 6 semanas.</p>
+
+    <div class="dudas reveal">
+      <h3>Antes de reservar</h3>
+      <details><summary>¿Qué pasa en la sesión de claridad?</summary><p>Son 45 minutos en línea, uno a uno con Roberto. Revisan tu situación y ven si KENSHO Senior es para ti.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>La sesión de claridad no tiene costo. El programa cuesta US$750 o 3 pagos de US$250, y solo si decides entrar.</p></details>
+      <details><summary>¿Qué recibo en el programa?</summary><p>3 sesiones 1 a 1 en 6 semanas, un diagnóstico psicométrico profesional, un reporte escrito por sesión y un reporte final.</p></details>
+      <details><summary>¿Se entera mi empresa?</summary><p>No. Es un espacio confidencial y tuyo, sin la empresa de por medio.</p></details>
+    </div>
 
   </div>
 </section>
