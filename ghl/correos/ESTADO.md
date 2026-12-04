@@ -51,7 +51,7 @@
   existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente sin tocar; los dos flujos guardados,
   publicados y **revisados los 10 recargando la página** (cada acción muestra su plantilla vinculada).
 - `h-recursos` («Herramientas · Ya estás adentro (marca v3)») puesto después y revisado recargando. Asunto,
-  preencabezado y remitente sin tocar: el preencabezado todavía dice «Los jueves a las 19:00, en vivo.».
+  preencabezado y remitente sin tocar en ese paso (el preencabezado se cambió después, ver abajo).
 - `obra-entrega`, con el sí de Javo: plantilla «Entrega · Tus 8 libros (marca v3)» puesta en «Tu nuevo precio · entrega»
   y revisada recargando. El link de Drive se pasó del correo anterior a la plantilla solo en memoria; no está en el
   repo ni en archivos. La plantilla tiene `previewUrl` abierta (Javo lo aceptó). Si cambia la carpeta, cambiar la
@@ -66,12 +66,12 @@
   visto bien en su correo el envío de prueba anterior.
 - Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
 
+- Preencabezado de «Ya estás adentro» cambiado el 4 dic (con el sí de Javo) a «Las seis herramientas y mis avisos.»;
+  flujo guardado y revisado recargando (asunto, remitente y plantilla vinculada iguales).
+
 ## Falta
-1. Preencabezado de «Ya estás adentro» («Herramientas · entrega», paso del mismo nombre): sigue «Los jueves a las 19:00,
-   en vivo.». Javo aprobó el 4 dic cambiarlo por «Las seis herramientas y mis avisos.»; no se llegó a hacer porque
-   Chrome dejó de responder. No se tocó nada.
-2. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
-3. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
+1. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
+2. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
 
 ## Cómo se copia el código en el constructor
 Abrir el correo, agrandar el panel, bajar, botón `</>`, `ctrl+a`, `ctrl+c`, cerrar con «Cancelar» (los dos). Cada flujo
