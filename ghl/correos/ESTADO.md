@@ -34,14 +34,26 @@
   («Package size exceeded»); pasó con 5 de las 13, en `@main` o por commit. GitHub directo respondió 13 de 13.
   Resolver el alojamiento antes de cargar nada (propuesta: biblioteca de medios de GHL).
 
+## La plantilla de código sí respeta el diseño (4 dic, con el sí de Javo)
+- Creada en GHL: **«Herramientas · Tu hora real (marca v3)»**, id `6b1301658a683cd754c9ed17`. No está puesta en ningún
+  flujo.
+- Conserva `<head>`, `<style>`, modo oscuro, letras web y tablas. GHL solo suma arreglos de color de links para Outlook.
+  Captura local igual a la aprobada: `E:\Dev\landings\_qa\comparacion-h-phr-plantilla.png`.
+- Se crea por API con la clave del `.env`, sin Chrome (cabecera `Version: 2021-07-28`):
+  `POST /emails/builder` `{locationId, type:"html", title, name}` y después `POST /emails/builder/data`
+  `{locationId, templateId, updatedBy, dnd:{elements:[],attrs:{},templateSettings:{}}, html, editorType:"html"}`.
+  Se relee con el `previewUrl` de `GET /emails/builder?locationId=…`.
+
 ## Falta
-1. Sí de Javo a la vía de **plantilla de código** (Marketing → Correos, elegida en la acción con «Seleccione la
-   plantilla existente»). Probar primero solo `h-phr`; la API de plantillas de GHL (clave del `.env`) puede servir, sin probar.
-2. Alojar las imágenes en un lugar estable y cambiar la ruta en `armar.py`.
-3. Decidir la frase de `h-recursos`.
-4. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
+1. Alojar las imágenes en un lugar estable, cambiar la ruta en `armar.py` y volver a guardar la plantilla (propuesta:
+   biblioteca de medios de GHL; pedir antes el sí de Javo).
+2. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
+   Cambia un flujo publicado: pedir el sí de Javo. Sin ver todavía si la acción la respeta al enviar.
+3. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
+4. Decidir la frase de `h-recursos`.
 5. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
-   toma del correo actual de GHL y nunca se escribe en el repo ni en archivos.
+   toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo: una plantilla con ese link tiene
+   `previewUrl` abierta; decidirlo con Javo antes de crearla.
 6. Sin ver: Gmail, Apple Mail y Outlook reales.
 
 ## Cómo se copia el código en el constructor
