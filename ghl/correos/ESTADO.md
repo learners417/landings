@@ -50,7 +50,7 @@
 1. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
    Cambia un flujo publicado: pedir el sí de Javo. Sin ver todavía si la acción la respeta al enviar.
 2. Envío de prueba de `h-phr` **enviado el 4 dic** a la dirección personal que dio Javo; GHL lo marca «delivered».
-   Falta que Javo lo mire. Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
+   Javo la vio en su correo: «Se ve bien». Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
    remitente `javo@tuclinica.digital`, no el de los flujos. El correo de trabajo de Javo está marcado como inválido
    en GHL (sus envíos fallan desde al menos el 15 nov).
 3. Decidir la frase de `h-recursos`.
