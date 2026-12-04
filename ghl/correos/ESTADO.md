@@ -56,6 +56,8 @@
   y revisada recargando. El link de Drive se pasó del correo anterior a la plantilla solo en memoria; no está en el
   repo ni en archivos. La plantilla tiene `previewUrl` abierta (Javo lo aceptó). Si cambia la carpeta, cambiar la
   plantilla y volver a elegirla en la acción. Asunto, preencabezado y remitente sin tocar.
+- Prueba de la entrega (4 dic, por la API de conversaciones, sin el flujo): Javo la recibió y confirmó que «Abrir mis 8
+  libros» abre la carpeta. Para repetirla no inscribir un contacto en ese flujo: da el alta, avisa al equipo y etiqueta.
 - Plantillas en Marketing → Correos: «Herramientas · <asunto> (marca v3)» y «Lista de espera · <lista> (marca v3)».
   Las de espera comparten asunto, así que se nombran por la lista (se renombra con `PATCH /emails/builder/{id}`).
 - **Envío real de `h-phr` probado:** entregado, diseño completo, nombre rellenado (API
@@ -65,12 +67,9 @@
 - Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
 
 ## Falta
-1. Prueba de la entrega enviada el 4 dic al correo personal de Javo (por la API de conversaciones, sin el flujo): GHL la
-   da por entregada. Falta que Javo confirme que «Abrir mis 8 libros» abre la carpeta. No inscribir un contacto en ese
-   flujo para probar: también da el alta, avisa al equipo y etiqueta.
-2. Preencabezado de «Ya estás adentro» en la acción del flujo: sigue nombrando el vivo de los jueves.
-3. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
-4. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
+1. Preencabezado de «Ya estás adentro» en la acción del flujo: sigue nombrando el vivo de los jueves.
+2. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
+3. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
 
 ## Cómo se copia el código en el constructor
 Abrir el correo, agrandar el panel, bajar, botón `</>`, `ctrl+a`, `ctrl+c`, cerrar con «Cancelar» (los dos). Cada flujo
