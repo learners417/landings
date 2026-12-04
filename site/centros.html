@@ -310,7 +310,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .bajo-boton{font-size:15px;font-weight:700;color:#A9BECF;margin-top:16px;max-width:28em}
 .escenario{position:relative;padding:0 0 34% 0}
 .escenario .mac{width:84%;margin-left:auto;margin-right:4%}
-.escenario>.fono{position:absolute;left:0;bottom:0;width:31%;transform:rotate(-4deg)}
 .indice{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(232,199,134,.45);margin-top:clamp(44px,6vw,72px)}
 @media(min-width:700px){.indice{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.indice{grid-template-columns:repeat(6,1fr)}}
@@ -336,8 +335,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .barras>div{display:grid;grid-template-columns:6cqw 1fr;align-items:center;gap:1.5cqw}
 .barras small{font-size:2.4cqw;font-weight:800;color:var(--gris)}
 .barras i{display:block;height:3cqw;border-radius:3cqw;background:linear-gradient(90deg,var(--lago) var(--v),#E7DECD var(--v))}
-.fono{background:linear-gradient(160deg,#454A52,#101215);border-radius:34px;padding:8px;box-shadow:0 40px 60px -28px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.18)}
-.fono>img{width:100%;height:auto;border-radius:27px}
 .chat{background:#EFE8DB;border-radius:27px;min-height:178cqw;padding:7cqw 5cqw;display:flex;flex-direction:column;gap:3cqw}
 .chico .chat{min-height:150cqw}
 .chat-cab{display:flex;justify-content:space-between;align-items:center;font-size:6.4cqw;border-bottom:1px solid var(--linea);padding-bottom:3cqw;margin-bottom:1cqw}
@@ -392,9 +389,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .duo.chats>.chico{transform:rotate(-4deg);opacity:.92;margin-bottom:8%}
 
 /* el dolor */
-.golpes{list-style:none;margin-top:34px;border-top:1px solid var(--oro)}
-.golpes li{font-size:clamp(24px,2vw + 17px,38px);font-weight:800;letter-spacing:-.025em;line-height:1.2;padding:18px 0;border-bottom:1px solid var(--linea)}
-.golpes b{color:var(--tierra)}
 #piedra .semana{margin-top:56px}
 .lectura.tres strong{font-size:clamp(36px,3vw + 20px,54px)}
 @media(min-width:700px){.lectura.tres{grid-template-columns:1fr 1.15fr 1fr}}
@@ -407,26 +401,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 
 .sec.fondo{background:radial-gradient(90% 70% at 50% 0,#234560 0,#12263A 70%),var(--hondo);color:var(--papel)}
 .sec.fondo .bajada{color:#C9D7E2}
-.circulo{list-style:none;counter-reset:c;display:grid;gap:34px;margin-top:48px}
-.circulo li{counter-increment:c;position:relative;border:1px solid rgba(232,199,134,.5);border-radius:12px;padding:22px 20px;background:rgba(255,255,255,.04)}
-.circulo li::before{content:counter(c);display:block;font-size:15px;font-weight:800;color:var(--oro-claro);margin-bottom:6px}
-.circulo li::after{content:"";position:absolute;left:50%;bottom:-25px;width:11px;height:11px;border:solid var(--oro-claro);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
-.circulo li:last-child::after{display:none}
-.circulo b{font-size:21px;line-height:1.3;display:block}
-@media(min-width:940px){
-  .circulo{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
-  .circulo li::after{left:auto;right:-21px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}
-}
-.vuelta{margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--oro-claro);font-size:clamp(24px,2vw + 17px,36px);font-weight:800;color:var(--oro-claro)}
-.intentos{display:grid;gap:18px;margin-top:44px}
-@media(min-width:760px){.intentos{grid-template-columns:1fr 1fr;gap:24px}}
-.intentos>div{background:var(--papel) var(--grano);border-radius:12px;padding:28px 24px;box-shadow:0 26px 40px -34px rgba(35,32,29,.6)}
-.intentos h3{font-size:24px;text-decoration:line-through;text-decoration-color:var(--tierra);text-decoration-thickness:3px}
-.intentos p{margin-top:10px}
-.remate{font-size:clamp(23px,1.6vw + 17px,34px);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:38px;max-width:20em}
-.quiere ul{list-style:none;margin-top:34px;display:grid;gap:14px}
-.quiere li{font-size:clamp(21px,1.4vw + 17px,30px);font-weight:800;line-height:1.3;letter-spacing:-.02em;padding-left:22px;border-left:4px solid var(--oro)}
-
 /* los 6 sistemas */
 .sis-intro{padding-top:clamp(20px,3vw,40px);padding-bottom:20px}
 .sis{padding:clamp(56px,7vw,104px) 0;border-top:1px solid rgba(180,139,63,.45);scroll-margin-top:60px}
@@ -439,26 +413,10 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .sis-num span{font-size:15px;font-weight:800;color:var(--oro-texto)}
 .sis.oscuro .sis-num span{color:var(--oro-claro)}
 .sis h3{font-size:clamp(32px,2.4vw + 20px,48px);letter-spacing:-.035em;margin-top:18px}
-.ad{display:grid;gap:10px;margin:26px 0 6px}
-.ad>div{border-radius:10px;padding:16px 18px}
-.ad b{display:block;font-size:14px;font-weight:800;margin-bottom:2px}
-.ad p{font-weight:700;line-height:1.45}
-.antes{background:rgba(144,73,50,.1);box-shadow:inset 3px 0 0 var(--tierra)}
-.antes b{color:var(--tierra)}
-.despues{background:rgba(47,86,56,.12);box-shadow:inset 3px 0 0 var(--tilda)}
-.despues b{color:var(--tilda)}
-.sis.oscuro .antes{background:rgba(226,150,120,.14);box-shadow:inset 3px 0 0 #E29678}
-.sis.oscuro .antes b{color:#EFAF98}
-.sis.oscuro .despues{background:rgba(150,205,160,.14);box-shadow:inset 3px 0 0 #96CDA0}
-.sis.oscuro .despues b{color:#B4DFBC}
 .sis.oscuro .tildes li::before{border-color:var(--oro-claro)}
 .sis-mock{min-width:0;width:100%;max-width:560px;margin:0 auto}
 .sis-mock>.papel{max-width:380px;margin:0 auto}
 
-.nunca{list-style:none;margin:36px 0 44px}
-.nunca li{position:relative;font-size:clamp(21px,1.4vw + 17px,30px);font-weight:800;line-height:1.3;padding:20px 0 20px 44px;border-bottom:1px solid rgba(232,199,134,.35)}
-.nunca li::before,.nunca li::after{content:"";position:absolute;left:4px;top:34px;width:22px;height:3px;border-radius:2px;background:#E29678;transform:rotate(45deg)}
-.nunca li::after{transform:rotate(-45deg)}
 .matriz{width:100%;border-collapse:collapse;margin-top:36px;font-size:clamp(13px,.6vw + 11px,16px);table-layout:fixed}
 .matriz th,.matriz td{padding:14px 4px;border-bottom:1px solid var(--linea);text-align:center;color:var(--gris);vertical-align:middle;overflow-wrap:anywhere}
 .matriz thead th{font-weight:800;color:var(--tinta)}
@@ -494,6 +452,151 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .para+details{margin-top:40px;border-top:1px solid var(--linea)}
 @media(max-width:560px){.duo{grid-template-columns:1fr}.duo>.real{max-width:220px;margin:0 auto}.duo>.papel{transform:none}.duo.chats{grid-template-columns:1fr 1.1fr}}
 
+/* sexta vuelta: venta directa. La solución primero; portada centrada como lanzamiento de producto */
+.centro{text-align:center;margin-left:auto!important;margin-right:auto!important}
+.lujo h2{font-size:clamp(36px,4vw + 18px,68px);letter-spacing:-.045em;line-height:1.02}
+.heroe{position:relative;background:radial-gradient(70% 46% at 50% 68%,#3C6A8C 0,rgba(60,106,140,0) 70%),linear-gradient(180deg,#0C1C2B,#12263A 55%,#173049);color:var(--papel);padding:clamp(48px,7vw,104px) 0 0;overflow:hidden;text-align:center}
+.heroe-texto{max-width:940px}
+.heroe .para-quien{color:var(--oro-claro);max-width:none;margin:0 auto 20px;letter-spacing:.01em}
+.heroe h1{font-size:clamp(42px,5.2vw + 22px,86px);letter-spacing:-.052em;line-height:.99;max-width:11.6em;margin:0 auto;background:linear-gradient(180deg,#FFFDF8 30%,#CFDCE6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.heroe .bajada{color:#C9D7E2;margin:24px auto 0;max-width:28em;font-size:clamp(19px,.8vw + 16px,24px)}
+.heroe .btn{margin-top:34px;min-height:62px;font-size:19px}
+.heroe .bajo-boton{margin:18px auto 0}
+.escenario{position:relative;max-width:1060px!important;padding-top:clamp(48px,6vw,80px)!important;padding-bottom:clamp(56px,7vw,96px)!important}
+.escenario .mac{width:74%;margin:0 auto}
+.aviso-flota{position:absolute;background:rgba(250,248,244,.94);color:var(--tinta);border-radius:16px;padding:12px 18px;text-align:left;box-shadow:0 24px 44px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.8);font-size:15px;line-height:1.35}
+.aviso-flota b{display:block;font-weight:800}
+.aviso-flota span{color:var(--gris);font-size:14px;font-weight:700}
+.aviso-flota span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3F7A50;margin-right:7px}
+.f1{right:1%;top:2%}.f2{right:1%;bottom:2%}
+@media(max-width:720px){.escenario .mac{width:90%}.escenario>.fono{position:relative;left:auto;bottom:auto;width:62%;margin:-12% auto 0;display:block;transform:rotate(-3deg)}.aviso-flota{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .escenario .mac{animation:sube .9s var(--e) both}
+  .escenario>.iphone{animation:sube 1s .15s var(--e) both}
+  .aviso-flota{animation:sube .7s var(--e) both;animation-delay:.6s}.f2{animation-delay:.85s}.f3{animation-delay:1.1s}
+  @keyframes sube{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+}
+/* tablero con más cuerpo */
+.ui{display:grid;grid-template-columns:17% minmax(0,1fr);background:var(--claro) var(--grano);border-radius:.8cqw;overflow:hidden}
+.ui aside{background:#12263A;color:#9FB6C8;padding:2.4cqw 1.6cqw;display:flex;flex-direction:column;gap:1.8cqw}
+.ui aside .lomos{height:3cqw;gap:.35cqw;margin-bottom:1.4cqw}
+.ui aside .lomos i{width:.8cqw;height:100%}
+.ui aside b{font-size:2cqw;font-weight:700;padding:.8cqw 1cqw;border-radius:1cqw}
+.ui aside b.on{background:rgba(255,255,255,.12);color:#fff}
+.ui-main{padding:2.6cqw 3cqw 3cqw}
+.ui-cab{display:flex;justify-content:space-between;align-items:center;font-size:3cqw}
+.ui .ej-sello{font-size:clamp(8px,1.8cqw,12px)}
+.ui .kpis{grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-top:2cqw}
+.ui .kpis>div{background:#fff;padding:1.6cqw}
+.ui .kpis small{font-size:1.75cqw}
+.ui .kpis strong{font-size:4.4cqw}
+.ui-dos{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4cqw;margin-top:1.4cqw}
+.ui-caja{background:#fff;border:1px solid var(--linea);border-radius:1.4cqw;padding:1.8cqw}
+.ui-caja>small{display:block;font-size:1.9cqw;font-weight:800;color:var(--gris)}
+.ui .barras{margin-top:1.8cqw;gap:1.3cqw}
+.ui .barras>div{grid-template-columns:4.4cqw 1fr}
+.ui .barras small{font-size:1.8cqw}
+.ui .barras i{height:2.1cqw}
+.dona{width:13cqw;height:13cqw;margin:1.6cqw auto;border-radius:50%;background:conic-gradient(var(--lago) 0 46%,var(--oro) 46% 78%,#8FA9BC 78% 100%);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%)}
+.ui-caja ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.4cqw 1.4cqw;font-size:1.6cqw;font-weight:700;color:var(--gris)}
+.ui-caja li::before{content:"";display:inline-block;width:1.1cqw;height:1.1cqw;border-radius:50%;background:var(--lago);margin-right:.5cqw}
+.ui-caja li:nth-child(2)::before{background:var(--oro)}.ui-caja li:nth-child(3)::before{background:#8FA9BC}
+/* lo que vas a tener */
+.logros{list-style:none;display:grid;gap:16px;margin-top:52px}
+@media(min-width:700px){.logros{grid-template-columns:repeat(6,1fr)}.logros li{grid-column:span 3}}
+@media(min-width:1000px){.logros .l1,.logros .l6{grid-column:span 2}.logros .l2,.logros .l5{grid-column:span 4}.logros .l3,.logros .l4{grid-column:span 3}}
+.logros a{display:flex;flex-direction:column;justify-content:space-between;gap:44px;height:100%;text-decoration:none;border-radius:22px;padding:30px 28px;background:linear-gradient(170deg,#fff,#F4EEE3);box-shadow:0 0 0 1px rgba(180,139,63,.28),0 30px 50px -40px rgba(18,38,58,.55);transition:transform .25s var(--e)}
+.logros a:hover{transform:translateY(-3px)}
+.logros span{font-size:14px;font-weight:800;color:var(--oro-texto)}
+.logros b{font-size:clamp(23px,1.1vw + 18px,32px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+.logros .l2 a,.logros .l3 a{background:linear-gradient(160deg,#2B4E68,#12263A);color:var(--papel)}
+.logros .l2 span,.logros .l3 span{color:var(--oro-claro)}
+/* todo lo que te llevas */
+.recibo{max-width:640px;margin:48px auto 0;background:var(--claro) var(--grano);color:var(--tinta);border-radius:24px;padding:34px 22px;box-shadow:0 60px 90px -50px rgba(0,0,0,.75),0 0 0 1px var(--oro),0 0 0 7px rgba(180,139,63,.18)}
+@media(min-width:700px){.recibo{padding:48px 52px}}
+.recibo-t{font-weight:800;font-size:19px;padding-bottom:14px;border-bottom:2px solid var(--lago);text-align:center}
+.pila-valor{list-style:none;counter-reset:v}
+.pila-valor li{counter-increment:v;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linea)}
+.pila-valor li::before{content:counter(v);width:30px;height:30px;border-radius:50%;background:var(--lago);color:var(--claro);display:grid;place-content:center;font-weight:800;font-size:14px}
+.pila-valor span{font-weight:800;font-size:20px;letter-spacing:-.015em}
+.pila-valor em{font-style:normal;font-weight:700;font-size:14px;color:var(--gris);white-space:nowrap}
+.recibo-sub{font-weight:800;font-size:15px;color:var(--oro-texto);margin-top:26px}
+.recibo .btn{margin-top:32px}
+.recibo-pie{text-align:center;font-size:15px;font-weight:700;color:var(--gris);margin-top:16px}
+/* cómo se resuelve */
+.sis-intro{text-align:center;padding-top:clamp(64px,8vw,112px);padding-bottom:40px}
+.sis-intro .bajada{margin-left:auto;margin-right:auto}
+.sis h3{font-size:clamp(30px,2.2vw + 20px,46px);line-height:1.08;text-wrap:balance}
+.sis .tildes{margin-top:26px}
+.sis-num span{font-size:16px}
+.poder{margin-top:26px;border-radius:14px;padding:18px 20px;background:rgba(180,139,63,.14);font-weight:700;box-shadow:inset 0 0 0 1px rgba(180,139,63,.4)}
+.poder b{display:block;font-size:14px;font-weight:800;color:var(--oro-texto)}
+.sis.oscuro .poder b{color:var(--oro-claro)}
+.escena-prod{min-width:0;width:100%;max-width:600px;margin:0 auto;border-radius:28px;padding:clamp(22px,4vw,48px) clamp(16px,3vw,36px);background:radial-gradient(90% 80% at 30% 15%,#fff 0,#EDE5D6 75%);box-shadow:inset 0 0 0 1px rgba(180,139,63,.3),0 40px 60px -48px rgba(18,38,58,.6)}
+.sis.oscuro .escena-prod{background:radial-gradient(90% 80% at 50% 20%,rgba(111,155,188,.35) 0,rgba(255,255,255,.03) 75%);box-shadow:inset 0 0 0 1px rgba(232,199,134,.3)}
+.escena-prod>.papel{max-width:380px;margin:0 auto}
+.linea{container-type:inline-size;background:var(--claro) var(--grano);color:var(--tinta);border-radius:14px;padding:18px 16px;box-shadow:0 30px 44px -28px rgba(18,38,58,.6),0 0 0 1px var(--linea);text-align:left;line-height:1.3}
+.linea-cab{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;font-weight:800;border-bottom:2px solid var(--lago);padding-bottom:10px;flex-wrap:wrap}
+.linea ol{list-style:none}
+.linea li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.linea li b{font-size:13.5px;font-weight:800}
+.linea li span{grid-column:1;font-size:12.5px;color:var(--gris)}
+.linea li em{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F1E4C6;color:var(--oro-texto)}
+.linea li.ok em{background:#DDEBDD;color:var(--tilda)}
+#diferencia h2{margin-bottom:8px}
+.al-pie+.btn{margin:28px auto 0}
+
+/* celular: canto de titanio, marco fino, isla, botones y pantalla con interfaz completa */
+.iphone{container-type:inline-size;position:relative;width:100%;line-height:1.3;text-align:left;color:var(--tinta)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:1.6%;border-radius:3px;background:linear-gradient(90deg,#6E6A64,#C9C3B8,#6E6A64)}
+.iphone::before{left:-1%;top:17%;height:15%;box-shadow:none}
+.iphone::after{right:-1%;top:23%;height:10%}
+.marco{position:relative;padding:3.4cqw;border-radius:17cqw;background:#08090B;box-shadow:0 0 0 .5cqw #8F897F,0 0 0 1.1cqw #D6D0C4,0 0 0 1.5cqw #5F5A53,0 9cqw 14cqw -4cqw rgba(0,0,0,.55),0 22cqw 34cqw -14cqw rgba(0,0,0,.6)}
+.pantalla{position:relative;aspect-ratio:780/1688;border-radius:13.8cqw;overflow:hidden;background:#EDE7DB}
+.pantalla>img{width:100%;height:100%;object-fit:cover}
+.pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.05) 26%,transparent 26.2%);pointer-events:none}
+.isla{position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;transform:translateX(-50%);border-radius:99px;background:#050506;z-index:3}
+.chat-p{display:flex;flex-direction:column;background:#EFE9DD}
+.estado-bar{display:flex;justify-content:space-between;align-items:center;padding:3.6cqw 7cqw 2cqw;font-size:4.4cqw;background:#FBF9F5}
+.estado-bar svg{width:15cqw;stroke:var(--tinta);fill:none;display:block}
+.estado-bar .lleno{fill:var(--tinta);stroke:none}
+.app-cab{display:flex;align-items:center;gap:2.4cqw;padding:3cqw 4cqw 3cqw;background:#FBF9F5;border-bottom:1px solid #DDD4C3}
+.volver-i{width:2.8cqw;height:2.8cqw;border:solid var(--lago);border-width:0 0 .8cqw .8cqw;transform:rotate(45deg);flex:none}
+.avatar{width:10.5cqw;height:10.5cqw;border-radius:50%;background:#fff;display:grid;place-content:center;box-shadow:inset 0 0 0 1px #DDD4C3;flex:none}
+.avatar .lomos{height:5cqw;gap:.5cqw}
+.avatar .lomos i{width:1cqw;height:100%}
+.app-cab p{flex:1;min-width:0;white-space:nowrap}
+.app-cab b{display:block;font-size:4.8cqw;font-weight:800}
+.app-cab small{display:block;font-size:3.5cqw;color:#3F7A50;font-weight:700}
+.chat-p .ej-sello{font-size:3.4cqw;flex:none}
+.hilo-chat{flex:1;display:flex;flex-direction:column;gap:2.2cqw;padding:3cqw 4cqw;min-height:0}
+.dia-chat{align-self:center;font-size:3.4cqw;font-weight:800;color:var(--gris);background:#FBF9F5;border-radius:99px;padding:.8cqw 3cqw}
+.hilo-chat>p{font-size:4.7cqw;font-weight:600;line-height:1.32;border-radius:4.6cqw;padding:2.4cqw 3.4cqw;max-width:82%;box-shadow:0 .4cqw 1cqw rgba(35,32,29,.1)}
+.hilo-chat>p em{display:block;font-style:normal;font-size:3cqw;font-weight:700;opacity:.55;text-align:right;margin-top:.4cqw}
+.hilo-chat .el{align-self:flex-start;background:#fff;border-bottom-left-radius:1.2cqw}
+.hilo-chat .yo{align-self:flex-end;background:linear-gradient(160deg,#35607F,#254862);color:#FDFBF7;border-bottom-right-radius:1.2cqw}
+.cita{display:flex;gap:3cqw;align-items:center;margin-top:auto;background:#FBF9F5;border-radius:4.6cqw;padding:3cqw;box-shadow:0 2cqw 5cqw -2cqw rgba(35,32,29,.4),inset 0 0 0 1px #DDD4C3}
+.cal{display:grid;justify-items:center;min-width:17cqw;border-radius:3cqw;background:var(--hondo,#12263A);color:#fff;padding:1.6cqw 2cqw}
+.cal small{font-size:3cqw;font-weight:800;color:var(--oro-claro)}
+.cal b{font-size:4.8cqw;font-weight:800}
+.cita p b{display:block;font-size:4.6cqw;font-weight:800;color:var(--tilda)}
+.cita p small{display:block;font-size:3.8cqw;font-weight:700;color:var(--gris)}
+.escribir{display:flex;gap:2.4cqw;align-items:center;padding:2.4cqw 4cqw 1cqw;background:#FBF9F5}
+.escribir span{flex:1;border:1px solid #DDD4C3;border-radius:99px;padding:1.8cqw 4cqw;font-size:4cqw;color:#9A917F;background:#fff}
+.escribir i{width:9cqw;height:9cqw;border-radius:50%;background:var(--lago);flex:none}
+.casa{display:block;height:5cqw;background:#FBF9F5;position:relative;flex:none}
+.casa::after{content:"";position:absolute;left:50%;bottom:1.4cqw;width:34cqw;height:1.2cqw;transform:translateX(-50%);border-radius:99px;background:#23201D}
+.escenario>.iphone{position:absolute;left:2%;bottom:4%;width:20%;transform:rotate(-4deg);z-index:2}
+@media(max-width:720px){.escenario>.iphone{position:relative;left:auto;bottom:auto;width:60%;margin:-2% auto 0;transform:none}}
+.duo>.real .iphone,.duo.chats>.iphone{max-width:290px;margin:0 auto}
+@media(max-width:560px){.duo.chats{grid-template-columns:1fr}.duo.chats>.iphone{width:78%}}
+/* computadora: marco de aluminio, cámara y base con muesca */
+.mac-tapa{position:relative;background:#0A0B0D;border-radius:2.6cqw 2.6cqw 0 0;padding:2.3cqw 1.5cqw 1.8cqw;box-shadow:0 0 0 .28cqw #A8A297,0 0 0 .5cqw #5F5A53,0 5cqw 9cqw -3cqw rgba(0,0,0,.65)}
+.mac-tapa::before{content:"";position:absolute;left:50%;top:.8cqw;width:.8cqw;height:.8cqw;margin-left:-.4cqw;border-radius:50%;background:#2A3440}
+.mac-tapa::after{content:"";position:absolute;inset:2.3cqw 1.5cqw 1.8cqw;background:linear-gradient(112deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.03) 34%,transparent 34.2%);pointer-events:none}
+.mac-base{position:relative;height:2.3cqw;margin:0 -4.500cqw;background:linear-gradient(180deg,#F1EDE4 0,#C6C0B4 28%,#8C867C 78%,#5F5A53 100%);border-radius:.3cqw .3cqw 3.4cqw 3.4cqw/.3cqw .3cqw 2cqw 2cqw;box-shadow:0 5cqw 6cqw -3cqw rgba(0,0,0,.6)}
+.mac-base::before{content:"";position:absolute;left:50%;top:0;width:15cqw;height:.9cqw;transform:translateX(-50%);border-radius:0 0 1.4cqw 1.4cqw;background:linear-gradient(180deg,#8C867C,#B9B3A7)}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
@@ -508,52 +611,214 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
   <div class="hilo" aria-hidden="true"><i></i><b></b><svg viewBox="0 0 13 15"><path d="M3 1v13"/><path d="M3.5 1.5l8 3-8 3z"/></svg></div>
 </div>
 
-<header class="portada-noche" id="arriba">
-  <div class="w ancho">
-    <div class="pn-texto">
-      <p class="para-quien">Para quien dirige un centro de salud o bienestar de 3 a 15 profesionales y todavía atiende.</p>
-      <h1>Pagas un equipo. El centro sigue viviendo de tus horas.</h1>
-      <p class="bajada">En 90 días instalo 6 sistemas para que las consultas lleguen al centro, agenden con tu equipo y tengan seguimiento.</p>
-      <a class="btn oro" href="#agenda">Agendar llamada de 30 minutos</a>
-      <p class="bajo-boton">Garantizo todo lo que depende de mí. Los 2 primeros centros reciben el Chequeo sin costo.</p>
-    </div>
-    <div class="escenario">
-      <div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
+<header class="heroe" id="arriba">
+  <div class="w heroe-texto">
+    <p class="para-quien">Para centros de salud y bienestar de 3 a 15 profesionales.</p>
+    <h1>Tu centro vendiendo y agendando sin pasar todo por ti.</h1>
+    <p class="bajada">En 90 días te instalo 6 sistemas y entreno a tu equipo. Tú decides 1 hora por semana.</p>
+    <a class="btn oro al-medio" href="#agenda">Quiero esto en mi centro</a>
+    <p class="bajo-boton">Llamada de 30 minutos. Si el día 90 falta algo, sigo sin costo extra.</p>
+  </div>
+  <div class="w ancho escenario">
+    <div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
   <div class="mac-tapa">
-    <div class="tab">
-      <div class="tab-cab"><b>Tablero del centro</b><span class="ej-sello">Ejemplo</span></div>
-      <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div></div>
-      <div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div>
+    <div class="ui">
+      <aside><span class="lomos"><i></i><i></i><i></i><i></i><i></i></span><b class="on">Hoy</b><b>Agenda</b><b>Consultas</b><b>Equipo</b><b>Fichas</b></aside>
+      <div class="ui-main">
+        <div class="ui-cab"><b>Tu centro, esta semana</b><span class="ej-sello">Ejemplo</span></div>
+        <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div><div><small>Vuelven</small><strong>41 %</strong></div></div>
+        <div class="ui-dos">
+          <div class="ui-caja"><small>Agenda por profesional</small><div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div></div>
+          <div class="ui-caja"><small>De dónde llegan</small><div class="dona"></div><ul><li>Página</li><li>Video</li><li>Derivación</li></ul></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="mac-base"></div>
 </div>
-      <div class="fono" role="img" aria-label="Ejemplo de una consulta con respuesta y seguimiento">
-  <div class="chat">
-    <div class="chat-cab"><b>Tu centro</b><span class="ej-sello">Ejemplo</span></div>
-    <p class="el">Hola, quiero una consulta. ¿Cómo es?</p>
-    <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.</p>
-    <p class="el">Perfecto.</p>
-    <p class="yo">Hay martes 10:00 o jueves 17:30.</p>
-    <p class="el">Jueves.</p>
-    <p class="estado ok">Agendado con tu equipo</p>
-  </div>
+    <div class="iphone" role="img" aria-label="Ejemplo de una consulta respondida y agendada">
+  <div class="marco"><div class="pantalla chat-p">
+    <span class="isla"></span>
+    <div class="estado-bar"><b>9:41</b><svg viewBox="0 0 46 12" aria-hidden="true"><path d="M1 11V8M5 11V6M9 11V4M13 11V1" stroke-width="2.4"/><rect x="22" y="1" width="20" height="10" rx="3" fill="none" stroke-width="1.2"/><rect x="24" y="3" width="14" height="6" rx="1.4" class="lleno"/><path d="M44 4.500v3" stroke-width="1.6"/></svg></div>
+    <div class="app-cab"><i class="volver-i"></i><span class="avatar"><span class="lomos"><i></i><i></i><i></i><i></i><i></i></span></span><p><b>Tu centro</b><small>en línea</small></p><span class="ej-sello">Ejemplo</span></div>
+    <div class="hilo-chat">
+      <span class="dia-chat">Hoy</span>
+      <p class="el">Hola, quiero una consulta. ¿Cómo es?<em>10:02</em></p>
+      <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.<em>10:03 ✓✓</em></p>
+      <p class="el">Perfecto.<em>10:05</em></p>
+      <p class="yo">Hay martes 10:00 o jueves 17:30.<em>10:06 ✓✓</em></p>
+      <p class="el">Jueves.<em>10:08</em></p>
+      <div class="cita"><span class="cal"><small>JUE</small><b>17:30</b></span><p><b>Cita agendada</b><small>Con tu equipo</small></p></div>
+    </div>
+    <div class="escribir"><span>Mensaje</span><i></i></div>
+    <span class="casa"></span>
+  </div></div>
 </div>
+    <div class="aviso-flota f1" aria-hidden="true"><b>Consulta nueva</b><span>Respondida</span></div>
+    <div class="aviso-flota f2" aria-hidden="true"><b>Jueves 17:30</b><span>Agendado con tu equipo</span></div>
+  </div>
+</header>
+
+<section class="sec claro" id="logras">
+  <div class="w ancho">
+    <h2 class="centro">Lo que vas a tener funcionando.</h2>
+    <ul class="logros"><li class="l1"><a href="#s1"><span>Precios y protocolo · día 10</span><b>Todo tu equipo atiende y cobra de la misma forma.</b></a></li><li class="l2"><a href="#s2"><span>Programas · día 25</span><b>Vendes programas completos, con comienzo, final y precio.</b></a></li><li class="l3"><a href="#s3"><span>Consultas · día 60</span><b>Las consultas llegan al centro y eligen horario con tu equipo.</b></a></li><li class="l4"><a href="#s4"><span>Seguimiento · día 60</span><b>Cada consulta recibe respuesta y un próximo paso.</b></a></li><li class="l5"><a href="#s5"><span>Fichas y tablero · día 80</span><b>Diriges tu centro mirando una pantalla.</b></a></li><li class="l6"><a href="#s6"><span>Plan de 180 días · día 90</span><b>Sales con los próximos seis meses decididos.</b></a></li></ul>
+  </div>
+</section>
+
+<section class="sec fondo" id="oferta">
+  <div class="w">
+    <h2 class="centro">Todo lo que te llevas.</h2>
+    <div class="recibo">
+      <p class="recibo-t">Instalación de centro · 90 días</p>
+      <ol class="pila-valor"><li><span>Precios y protocolo</span><em>día 10</em></li><li><span>Programas</span><em>día 25</em></li><li><span>Consultas</span><em>día 60</em></li><li><span>Seguimiento</span><em>día 60</em></li><li><span>Fichas y tablero</span><em>día 80</em></li><li><span>Plan de 180 días</span><em>día 90</em></li></ol>
+      <p class="recibo-sub">Y además</p>
+      <ul class="tildes">
+        <li>1 reunión de dirección por semana conmigo.</li>
+        <li>1 sesión en grupo por semana para tus profesionales.</li>
+        <li>2 entrenamientos para recepción.</li>
+        <li>La app y sus entrenadores para armar cada programa.</li>
+        <li>Todo queda a nombre de tu centro.</li>
+        <li>Garantía por escrito de todo lo que depende de mí.</li>
+      </ul>
+      <a class="btn oro al-medio" href="#agenda">Quiero esto en mi centro</a>
+      <p class="recibo-pie">Entra un centro nuevo por mes. Los 2 primeros reciben el Chequeo sin costo.</p>
     </div>
   </div>
-  <nav class="w ancho" aria-label="Los 6 sistemas"><ol class="indice"><li><a href="#s1"><b>1</b><span>Precios y protocolo</span><em>día 10</em></a></li><li><a href="#s2"><b>2</b><span>Programas</span><em>día 25</em></a></li><li><a href="#s3"><b>3</b><span>Consultas</span><em>día 60</em></a></li><li><a href="#s4"><b>4</b><span>Seguimiento</span><em>día 60</em></a></li><li><a href="#s5"><b>5</b><span>Fichas y tablero</span><em>día 80</em></a></li><li><a href="#s6"><b>6</b><span>Plan de 180 días</span><em>día 90</em></a></li></ol></nav>
-</header>
+</section>
+
+<section id="instalamos">
+  <div class="w sis-intro">
+    <h2 class="centro">Así te lo resuelvo.</h2>
+    <p class="bajada">Seis sistemas. Qué hacemos y qué vas a poder hacer con cada uno.</p>
+  </div>
+<article class="sis" id="s1">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>1</b><span>Precios y protocolo. Listo el día 10</span></p>
+      <h3>Todo tu equipo atiende y cobra de la misma forma.</h3>
+      <ul class="tildes"><li>Medimos las horas de cada profesional y consultorio.</li><li>Escribimos el protocolo de atención del centro.</li><li>Dejamos precios nuevos.</li></ul>
+      <p class="poder"><b>Vas a poder</b> sumar un profesional y que atienda como se atiende en tu centro.</p>
+    </div>
+    <div class="escena-prod"><div class="duo"><div class="papel" role="img" aria-label="Ejemplo de protocolo y precios">
+  <div class="papel-cab"><b>Protocolo del centro</b><span class="ej-sello">Ejemplo</span></div>
+  <ol><li>Primera consulta</li><li>Plan de la persona</li><li>Seguimiento</li><li>Cierre</li><li>Qué se mide</li></ol>
+  <div class="precios"><p><span>Programa A</span><em>[precio]</em></p><p><span>Programa B</span><em>[precio]</em></p><p><span>Consulta</span><em>[precio]</em></p></div>
+</div><figure class="real"><div class="iphone"><div class="marco"><div class="pantalla"><span class="isla"></span><img data-repo="imgs/app/dia4.webp" alt="Pantalla de la app: tu protocolo" width="780" height="1688" loading="lazy"></div></div></div><figcaption>Pantalla real de la app.</figcaption></figure></div></div>
+  </div>
+</article>
+<article class="sis" id="s2">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>2</b><span>Programas. Listo el día 25</span></p>
+      <h3>Vendes programas completos, con comienzo, final y precio.</h3>
+      <ul class="tildes"><li>Un programa por especialidad.</li><li>La oferta de cada uno en una página.</li><li>Cada profesional lo arma con un entrenador de la app.</li></ul>
+      <p class="poder"><b>Vas a poder</b> ofrecer un camino entero desde la primera consulta.</p>
+    </div>
+    <div class="escena-prod"><div class="pila" role="img" aria-label="Ejemplo de programas por especialidad">
+  <div class="prog"><small>Nutrición</small><b>Programa de 3 meses</b><span>Citas, seguimiento y cierre</span><em>[precio]</em></div>
+  <div class="prog"><small>Kinesiología</small><b>Programa de 8 semanas</b><span>Sesiones, ejercicios y control</span><em>[precio]</em></div>
+  <div class="prog"><small>Psicología</small><b>Programa de 12 semanas</b><span>Encuentros y objetivos</span><em>[precio]</em></div>
+  <span class="ej-sello">Ejemplo</span>
+</div></div></div>
+  </div>
+</article>
+<article class="sis oscuro" id="s3">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>3</b><span>Consultas. Listo el día 60</span></p>
+      <h3>Las consultas llegan al centro y eligen horario con tu equipo.</h3>
+      <ul class="tildes"><li>La página y el video de tu centro.</li><li>Una agenda que pregunta antes de dar el turno.</li><li>Publicidad desde la primera venta de un programa.</li></ul>
+      <p class="poder"><b>Vas a poder</b> mostrar un solo enlace y que cada persona caiga con quien corresponde.</p>
+    </div>
+    <div class="escena-prod"><div class="ventana" role="img" aria-label="Ejemplo de página del centro con agenda">
+  <div class="vent-cab"><i></i><i></i><i></i><span>tucentro.com</span></div>
+  <div class="vent-cuerpo">
+    <div class="video"><b>▶</b><span>Video del centro</span></div>
+    <div class="form"><b>¿Qué quieres resolver?</b><p><span class="on">Alimentación</span><span>Dolor</span><span>Otro</span></p><b>¿Qué días puedes?</b><p><span>Lun a mié</span><span class="on">Jue y vie</span></p><em>Ver horarios</em></div>
+  </div>
+  <span class="ej-sello">Ejemplo</span>
+</div></div></div>
+  </div>
+</article>
+<article class="sis" id="s4">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>4</b><span>Seguimiento. Listo el día 60</span></p>
+      <h3>Cada consulta recibe respuesta y un próximo paso.</h3>
+      <ul class="tildes"><li>El guion para una consulta nueva.</li><li>El seguimiento a quien no agendó, en marcha.</li><li>Dos entrenamientos para recepción.</li></ul>
+      <p class="poder"><b>Vas a poder</b> abrir el día sabiendo a quién escribir.</p>
+    </div>
+    <div class="escena-prod"><div class="duo chats"><div class="linea" role="img" aria-label="Ejemplo de seguimiento de una consulta">
+  <div class="linea-cab"><b>Seguimiento de hoy</b><span class="ej-sello">Ejemplo</span></div>
+  <ol><li class="ok"><b>Consulta nueva</b><span>Respondida con el guion</span><em>Hecho</em></li><li class="ok"><b>Preguntó y no agendó</b><span>Mensaje del día 2</span><em>Hecho</em></li><li><b>Faltó a su cita</b><span>Reprogramar</span><em>Hoy</em></li><li><b>Terminó su programa</b><span>Proponer lo que sigue</span><em>Hoy</em></li></ol>
+</div><div class="iphone" role="img" aria-label="Ejemplo de una consulta respondida y agendada">
+  <div class="marco"><div class="pantalla chat-p">
+    <span class="isla"></span>
+    <div class="estado-bar"><b>9:41</b><svg viewBox="0 0 46 12" aria-hidden="true"><path d="M1 11V8M5 11V6M9 11V4M13 11V1" stroke-width="2.4"/><rect x="22" y="1" width="20" height="10" rx="3" fill="none" stroke-width="1.2"/><rect x="24" y="3" width="14" height="6" rx="1.4" class="lleno"/><path d="M44 4.500v3" stroke-width="1.6"/></svg></div>
+    <div class="app-cab"><i class="volver-i"></i><span class="avatar"><span class="lomos"><i></i><i></i><i></i><i></i><i></i></span></span><p><b>Tu centro</b><small>en línea</small></p><span class="ej-sello">Ejemplo</span></div>
+    <div class="hilo-chat">
+      <span class="dia-chat">Hoy</span>
+      <p class="el">Hola, quiero una consulta. ¿Cómo es?<em>10:02</em></p>
+      <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.<em>10:03 ✓✓</em></p>
+      <p class="el">Perfecto.<em>10:05</em></p>
+      <p class="yo">Hay martes 10:00 o jueves 17:30.<em>10:06 ✓✓</em></p>
+      <p class="el">Jueves.<em>10:08</em></p>
+      <div class="cita"><span class="cal"><small>JUE</small><b>17:30</b></span><p><b>Cita agendada</b><small>Con tu equipo</small></p></div>
+    </div>
+    <div class="escribir"><span>Mensaje</span><i></i></div>
+    <span class="casa"></span>
+  </div></div>
+</div></div></div>
+  </div>
+</article>
+<article class="sis oscuro" id="s5">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>5</b><span>Fichas y tablero. Listo el día 80</span></p>
+      <h3>Diriges tu centro mirando una pantalla.</h3>
+      <ul class="tildes"><li>Fichas, protocolos y portal para tus consultantes.</li><li>Un usuario por profesional y uno para recepción.</li><li>El tablero, con totales y sin datos de salud.</li></ul>
+      <p class="poder"><b>Vas a poder</b> decidir cada lunes con números.</p>
+    </div>
+    <div class="escena-prod"><div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
+  <div class="mac-tapa">
+    <div class="ui">
+      <aside><span class="lomos"><i></i><i></i><i></i><i></i><i></i></span><b class="on">Hoy</b><b>Agenda</b><b>Consultas</b><b>Equipo</b><b>Fichas</b></aside>
+      <div class="ui-main">
+        <div class="ui-cab"><b>Tu centro, esta semana</b><span class="ej-sello">Ejemplo</span></div>
+        <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div><div><small>Vuelven</small><strong>41 %</strong></div></div>
+        <div class="ui-dos">
+          <div class="ui-caja"><small>Agenda por profesional</small><div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div></div>
+          <div class="ui-caja"><small>De dónde llegan</small><div class="dona"></div><ul><li>Página</li><li>Video</li><li>Derivación</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mac-base"></div>
+</div></div>
+  </div>
+</article>
+<article class="sis" id="s6">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>6</b><span>Plan de 180 días. Listo el día 90</span></p>
+      <h3>Sales con los próximos seis meses decididos.</h3>
+      <ul class="tildes"><li>El contenido y la marca del centro.</li><li>La lista de quién puede derivarte consultantes.</li><li>El plan firmado por ti.</li></ul>
+      <p class="poder"><b>Vas a poder</b> dar a cada quien su tarea del mes.</p>
+    </div>
+    <div class="escena-prod"><div class="duo"><div class="papel plan6" role="img" aria-label="Ejemplo de plan de 180 días">
+  <div class="papel-cab"><b>Plan de 180 días</b><span class="ej-sello">Ejemplo</span></div>
+  <ul><li><b>Mes 1</b><i style="--a:0%;--w:34%"></i></li><li><b>Mes 2</b><i style="--a:12%;--w:42%"></i></li><li><b>Mes 3</b><i style="--a:26%;--w:38%"></i></li><li><b>Mes 4</b><i style="--a:40%;--w:36%"></i></li><li><b>Mes 5</b><i style="--a:52%;--w:34%"></i></li><li><b>Mes 6</b><i style="--a:64%;--w:36%"></i></li></ul>
+  <p>Contenido · marca · quién te deriva</p>
+</div><figure class="real"><div class="iphone"><div class="marco"><div class="pantalla"><span class="isla"></span><img data-repo="imgs/app/dia88.webp" alt="Pantalla de la app: tu plan de 180 días" width="780" height="1688" loading="lazy"></div></div></div><figcaption>Pantalla real de la app.</figcaption></figure></div></div>
+  </div>
+</article>
+</section>
 
 <section class="sec claro" id="piedra">
   <div class="w">
-    <h2>El mes empieza y los costos ya están corriendo.</h2>
-    <ul class="golpes">
-      <li>El alquiler se paga.</li>
-      <li>Recepción se paga.</li>
-      <li>El consultorio vacío se paga.</li>
-      <li>La hora que tu equipo no atiende, <b>no vuelve.</b></li>
-    </ul>
-    <p class="bajada">Y lo tapas de la única forma que tienes a mano: atendiendo más tú.</p>
+    <h2 class="centro">Mira cuánta agenda tienes para llenar.</h2>
+    <p class="bajada centro">Mueve las barras hasta que se parezca a tu centro.</p>
   </div>
   <div class="w ancho">
     <div class="semana" aria-label="La semana de tu centro">
@@ -570,195 +835,24 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
         <div class="tabla">
           <div class="fila dias" aria-hidden="true"><b></b><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div>
           <div id="filas" aria-hidden="true"></div>
-          <div class="clave" aria-hidden="true"><span><i class="mia"></i>Tus horas</span><span><i></i>Horas del equipo</span><span><i class="libre"></i>Libres</span></div>
+          <div class="clave" aria-hidden="true"><span><i class="mia"></i>Tus horas</span><span><i></i>Horas del equipo</span><span><i class="libre"></i>Para llenar</span></div>
         </div>
       </div>
       <div class="lectura tres" aria-live="polite">
-        <div class="hueco-h"><strong id="r-libres">206 h</strong><p>libres cada mes.</p></div>
-        <div class="hueco-h"><strong id="r-dinero">8.240</strong><p>USD al mes valen esas horas.</p></div>
+        <div class="hueco-h"><strong id="r-libres">206 h</strong><p>por mes para llenar.</p></div>
+        <div class="hueco-h"><strong id="r-dinero">8.240</strong><p>USD al mes de agenda disponible.</p></div>
         <div class="tuyo"><strong id="r-tuyas">3 de 10</strong><p>horas atendidas son tuyas.</p></div>
       </div>
-      <p class="anual">En 12 meses: <b><span id="r-anio">98.880</span> USD</b> en horas que ya no vuelven.</p>
+      <p class="anual">En 12 meses: <b><span id="r-anio">98.880</span> USD</b> de agenda disponible.</p>
     </div>
-    <p class="al-pie">Es el tamaño del hueco con tus números. No es lo que vas a ganar. No se guarda ni se envía.</p>
+    <p class="al-pie">Es la agenda disponible con tus números, no una promesa de venta. No se guarda ni se envía.</p>
+    <a class="btn oro al-medio" href="#agenda">Quiero esto en mi centro</a>
   </div>
 </section>
 
-<section class="sec fondo" id="circulo">
-  <div class="w ancho">
-    <h2>El círculo que no te deja salir.</h2>
-    <ol class="circulo">
-      <li><b>Piden turno contigo.</b></li>
-      <li><b>Atiendes más.</b></li>
-      <li><b>No queda tiempo para dirigir.</b></li>
-      <li><b>Tu equipo no se llena.</b></li>
-      <li><b>Pagas horas vacías.</b></li>
-    </ol>
-    <p class="vuelta">Y vuelta a empezar.</p>
-    <p class="bajada">Llegaste a dirigir por ser buen profesional. Dirigir un centro es otro oficio.</p>
-  </div>
-</section>
-
-<section class="sec claro" id="intentos">
-  <div class="w ancho">
-    <h2>Lo que ya probaste, y por qué sigue igual.</h2>
-    <div class="intentos">
-      <div><h3>Una agencia</h3><p>Te trae mensajes. Preguntan el precio y desaparecen, o piden turno contigo.</p></div>
-      <div><h3>Un programa de agenda</h3><p>Ordena los turnos que ya tienes. No llena los que faltan.</p></div>
-      <div><h3>Alguien de marketing</h3><p>Publica. Lo que entra, nadie lo sigue.</p></div>
-      <div><h3>Sumar profesionales</h3><p>Más sueldos y más consultorios. Las consultas siguen pidiendo por ti.</p></div>
-    </div>
-    <p class="remate">Cada intento arregla una parte. El resto queda igual.</p>
-  </div>
-</section>
-
-<section class="sec quiere" id="quieres">
+<section class="sec" id="diferencia">
   <div class="w">
-    <h2>El centro que quieres.</h2>
-    <ul>
-      <li>Se llena sin depender de tu agenda.</li>
-      <li>Sabes tus números cada lunes.</li>
-      <li>Tienes tiempo para dirigir, o atiendes solo lo que eliges.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="instalamos">
-  <div class="w sis-intro">
-    <h2>Los 6 sistemas que instalo en tu centro.</h2>
-    <p class="bajada">De cada uno: cómo es antes, cómo queda después y qué recibes.</p>
-  </div>
-<article class="sis " id="s1">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>1</b><span>Listo el día 10</span></p>
-      <h3>Precios y protocolo</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Cada quien atiende y cobra a su manera.</p></div><div class="despues"><b>Después</b><p>Todo el equipo trabaja con el mismo protocolo y precios escritos.</p></div></div>
-      <ul class="tildes"><li>Las horas reales de cada profesional y consultorio.</li><li>El protocolo de atención del centro.</li><li>Precios nuevos.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="duo"><div class="papel" role="img" aria-label="Ejemplo de protocolo y precios">
-  <div class="papel-cab"><b>Protocolo del centro</b><span class="ej-sello">Ejemplo</span></div>
-  <ol><li>Primera consulta</li><li>Plan de la persona</li><li>Seguimiento</li><li>Cierre</li><li>Qué se mide</li></ol>
-  <div class="precios"><p><span>Programa A</span><em>[precio]</em></p><p><span>Programa B</span><em>[precio]</em></p><p><span>Consulta</span><em>[precio]</em></p></div>
-</div><figure class="real"><div class="fono"><img data-repo="imgs/app/dia4.webp" alt="Pantalla de la app: tu protocolo" width="780" height="1688" loading="lazy"></div><figcaption>Pantalla real de la app: el protocolo.</figcaption></figure></div></div>
-  </div>
-</article>
-<article class="sis " id="s2">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>2</b><span>Listo el día 25</span></p>
-      <h3>Programas</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Se venden citas sueltas. Cada visita se decide de nuevo.</p></div><div class="despues"><b>Después</b><p>Cada especialidad ofrece un programa con comienzo, final y precio.</p></div></div>
-      <ul class="tildes"><li>Un programa por especialidad.</li><li>La oferta de cada uno en una página.</li><li>Cada profesional lo arma con un entrenador de la app.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="pila" role="img" aria-label="Ejemplo de programas por especialidad">
-  <div class="prog"><small>Nutrición</small><b>Programa de 3 meses</b><span>Citas, seguimiento y cierre</span><em>[precio]</em></div>
-  <div class="prog"><small>Kinesiología</small><b>Programa de 8 semanas</b><span>Sesiones, ejercicios y control</span><em>[precio]</em></div>
-  <div class="prog"><small>Psicología</small><b>Programa de 12 semanas</b><span>Encuentros y objetivos</span><em>[precio]</em></div>
-  <span class="ej-sello">Ejemplo</span>
-</div></div>
-  </div>
-</article>
-<article class="sis oscuro" id="s3">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>3</b><span>Listo el día 60</span></p>
-      <h3>Consultas</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Quien llega pregunta por ti.</p></div><div class="despues"><b>Después</b><p>Llega al centro, responde unas preguntas y elige horario con el equipo.</p></div></div>
-      <ul class="tildes"><li>La página y el video del centro.</li><li>Una agenda que pregunta antes de dar el turno.</li><li>Publicidad solo desde la primera venta de un programa.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="ventana" role="img" aria-label="Ejemplo de página del centro con agenda">
-  <div class="vent-cab"><i></i><i></i><i></i><span>tucentro.com</span></div>
-  <div class="vent-cuerpo">
-    <div class="video"><b>▶</b><span>Video del centro</span></div>
-    <div class="form"><b>¿Qué quieres resolver?</b><p><span class="on">Alimentación</span><span>Dolor</span><span>Otro</span></p><b>¿Qué días puedes?</b><p><span>Lun a mié</span><span class="on">Jue y vie</span></p><em>Ver horarios</em></div>
-  </div>
-  <span class="ej-sello">Ejemplo</span>
-</div></div>
-  </div>
-</article>
-<article class="sis " id="s4">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>4</b><span>Listo el día 60</span></p>
-      <h3>Seguimiento</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Si nadie se acuerda de escribir, la consulta se pierde.</p></div><div class="despues"><b>Después</b><p>Recepción sabe qué decir y a quién volver a escribir cada día.</p></div></div>
-      <ul class="tildes"><li>Guion para una consulta nueva.</li><li>Seguimiento a quien no agendó, en marcha.</li><li>Dos entrenamientos de recepción.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="duo chats"><div class="fono chico" role="img" aria-label="Ejemplo de una consulta sin respuesta">
-  <div class="chat">
-    <div class="chat-cab"><b>Hoy</b><span class="ej-sello">Ejemplo</span></div>
-    <p class="el">Hola, ¿cuánto sale?</p>
-    <p class="el">¿Hay turno con quien dirige?</p>
-    <p class="estado mal">Sin respuesta hace 2 días</p>
-  </div>
-</div><div class="fono" role="img" aria-label="Ejemplo de una consulta con respuesta y seguimiento">
-  <div class="chat">
-    <div class="chat-cab"><b>Tu centro</b><span class="ej-sello">Ejemplo</span></div>
-    <p class="el">Hola, quiero una consulta. ¿Cómo es?</p>
-    <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.</p>
-    <p class="el">Perfecto.</p>
-    <p class="yo">Hay martes 10:00 o jueves 17:30.</p>
-    <p class="el">Jueves.</p>
-    <p class="estado ok">Agendado con tu equipo</p>
-  </div>
-</div></div></div>
-  </div>
-</article>
-<article class="sis oscuro" id="s5">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>5</b><span>Listo el día 80</span></p>
-      <h3>Fichas y tablero</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Tus números están en tu cabeza y en planillas.</p></div><div class="despues"><b>Después</b><p>Abres una pantalla cada lunes y decides con tus números.</p></div></div>
-      <ul class="tildes"><li>Fichas, protocolos y portal para tus consultantes.</li><li>Un usuario por profesional y uno para recepción.</li><li>Tablero con totales: nunca datos de salud.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
-  <div class="mac-tapa">
-    <div class="tab">
-      <div class="tab-cab"><b>Tablero del centro</b><span class="ej-sello">Ejemplo</span></div>
-      <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div></div>
-      <div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div>
-    </div>
-  </div>
-  <div class="mac-base"></div>
-</div></div>
-  </div>
-</article>
-<article class="sis " id="s6">
-  <div class="w ancho">
-    <div class="sis-texto">
-      <p class="sis-num"><b>6</b><span>Listo el día 90</span></p>
-      <h3>Plan de 180 días</h3>
-      <div class="ad"><div class="antes"><b>Antes</b><p>Lo que sigue se decide sobre la marcha.</p></div><div class="despues"><b>Después</b><p>Sabes qué se hace en cada uno de los próximos seis meses.</p></div></div>
-      <ul class="tildes"><li>Contenido y marca del centro.</li><li>Quién puede derivarte consultantes.</li><li>Un plan firmado por ti.</li></ul>
-    </div>
-    <div class="sis-mock"><div class="duo"><div class="papel plan6" role="img" aria-label="Ejemplo de plan de 180 días">
-  <div class="papel-cab"><b>Plan de 180 días</b><span class="ej-sello">Ejemplo</span></div>
-  <ul><li><b>Mes 1</b><i style="--a:0%;--w:34%"></i></li><li><b>Mes 2</b><i style="--a:12%;--w:42%"></i></li><li><b>Mes 3</b><i style="--a:26%;--w:38%"></i></li><li><b>Mes 4</b><i style="--a:40%;--w:36%"></i></li><li><b>Mes 5</b><i style="--a:52%;--w:34%"></i></li><li><b>Mes 6</b><i style="--a:64%;--w:36%"></i></li></ul>
-  <p>Contenido · marca · quién te deriva</p>
-</div><figure class="real"><div class="fono"><img data-repo="imgs/app/dia88.webp" alt="Pantalla de la app: tu plan de 180 días" width="780" height="1688" loading="lazy"></div><figcaption>Pantalla real de la app: el plan.</figcaption></figure></div></div>
-  </div>
-</article>
-</section>
-
-<section class="sec fondo" id="nunca">
-  <div class="w">
-    <h2>Nunca más.</h2>
-    <ul class="nunca">
-      <li>Preguntar quién le contestó a esa persona.</li>
-      <li>Explicar de memoria cuánto sale cada cosa.</li>
-      <li>Vender citas sueltas porque no hay otra cosa armada.</li>
-      <li>Cerrar el mes sin saber qué dejó cada profesional.</li>
-      <li>Ser la única persona que sabe cómo se atiende aquí.</li>
-    </ul>
-    <a class="btn oro" href="#agenda">Agendar llamada de 30 minutos</a>
-  </div>
-</section>
-
-<section class="sec claro" id="diferencia">
-  <div class="w">
-    <h2>Compara antes de decidir.</h2>
+    <h2 class="centro">Por qué esto lo resuelve entero.</h2>
     <table class="matriz">
       <thead><tr><th scope="col"><span class="sr">Qué hace</span></th><th scope="col">Agencia</th><th scope="col">Agenda</th><th scope="col">Consul&shy;tora</th><th scope="col">Esto</th></tr></thead>
       <tbody>
@@ -774,19 +868,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
   </div>
 </section>
 
-<section class="sec" id="partes">
-  <div class="w ancho">
-    <h2>Quién hace qué.</h2>
-    <dl class="partes">
-      <div><dt>Yo y mi equipo</dt><dd><b>Instalamos</b>Página, agenda, sistema y tablero. Entrenamos a tu equipo.</dd></div>
-      <div><dt>Tú</dt><dd><b>1 h por semana</b>Decides oferta, precios y quién hace qué.</dd></div>
-      <div><dt>Cada profesional</dt><dd><b>1 sesión por semana</b>En grupo. Arma su programa.</dd></div>
-      <div><dt>Recepción</dt><dd><b>2 entrenamientos</b>Consulta nueva y seguimiento.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec fondo" id="oferta">
+<section class="sec fondo" id="garantia">
   <div class="w">
     <div class="certificado">
       <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><text><textPath href="#sello-c" textLength="276" lengthAdjust="spacing">GARANTÍA POR ESCRITO ·</textPath></text><text class="n" x="60" y="66" text-anchor="middle">90</text><text class="u" x="60" y="81" text-anchor="middle">días</text></svg>
@@ -801,7 +883,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       <p class="rubrica">JAVO KATZ</p>
     </div>
     <p class="cupo">Entra un centro nuevo por mes.</p>
-    <a class="btn oro al-medio" href="#agenda">Agendar llamada de 30 minutos</a>
+    <a class="btn oro al-medio" href="#agenda">Quiero esto en mi centro</a>
   </div>
 </section>
 
@@ -860,7 +942,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 
 <section class="noche" id="agenda">
   <div class="w">
-    <h2>Qué pasa si agendas.</h2>
+    <h2>Empieza en 3 pasos.</h2>
     <ol class="camino">
       <li><b>Llamada, 30 min</b><span>Sales sabiendo si es para tu centro y en qué rango de precio está.</span></li>
       <li><b>Chequeo, 2 semanas</b><span>Recibes un informe con los números de tu centro. Es tuyo, instales o no.</span></li>
@@ -920,7 +1002,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
   </div>
 </section>
 
-<a class="btn fija fuera" href="#agenda">Agendar llamada de 30 minutos</a>
+<a class="btn fija fuera" href="#agenda">Quiero esto en mi centro</a>
 <script>
 /* Páginas de centros (borrador). No manda datos a ningún lado: sin píxel, sin Clarity, sin envíos.
    Lo que se escribe o se mueve queda en la pantalla de quien mira. */
