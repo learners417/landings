@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tu llamada está agendada · Tu Clínica Digital</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F4EEE3">
+<meta name="theme-color" content="#F1EBE0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -21,38 +21,72 @@
   <div class="hilo" aria-hidden="true"><i></i><b></b><svg viewBox="0 0 13 15"><path d="M3 1v13"/><path d="M3.5 1.5l8 3-8 3z"/></svg></div>
 </div>
 
-<header class="cabecera al-centro" id="arriba">
-  <div class="w">
-    <svg class="listo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500"/><path d="M7 12.500l3.500 3.500L17 9"/></svg>
-    <h1>Tu llamada está agendada.</h1>
-    <p class="bajada">30 minutos por videollamada para mirar tu centro. El día, la hora y el enlace te llegan por correo.</p>
+<header class="cabecera" id="arriba">
+  <div class="w ancho">
+    <div class="dos">
+      <div>
+        <svg class="listo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500"/><path d="M7 12.500l3.500 3.500L17 9"/></svg>
+        <h1>Tu llamada está agendada.</h1>
+        <p class="bajada">Nos vemos 30 minutos por videollamada para mirar tu centro. El día, la hora y el enlace te llegan por correo.</p>
+        <a class="btn" href="#traer">Preparar mis cuatro datos</a>
+      </div>
+      <figure class="retrato">
+        <img data-repo="imgs/clase/javo.webp" alt="Javo Katz con un mate frente al lago" width="1200" height="1200">
+        <figcaption>Te recibo yo.</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
 <section class="sec claro" id="traer">
   <div class="w">
-    <div class="al-centro">
-      <h2>Trae estos cuatro datos.</h2>
-      <p class="bajada">Márcalos a medida que los tengas. Si no sabes uno exacto, trae tu mejor cálculo y dilo.</p>
+    <h2>Trae estos cuatro datos.</h2>
+    <p class="bajada">Anótalos aquí a medida que los consigas. Si no sabes uno exacto, trae tu mejor cálculo y dilo.</p>
+    <div class="ficha">
+      <label class="renglon">
+        <span><b>Tamaño de tu equipo</b><small>Cuántos profesionales atienden, contigo.</small></span>
+        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Profesionales que atienden"><em>atienden</em></span>
+      </label>
+      <label class="renglon">
+        <span><b>Agenda ocupada</b><small>De las horas que podrían atenderse en una semana, cuántas se usan.</small></span>
+        <span class="casilla"><input type="number" min="0" max="100" inputmode="numeric" placeholder="—" data-nombre="Agenda ocupada (%)"><em>%</em></span>
+      </label>
+      <label class="renglon">
+        <span><b>Ausencias</b><small>Citas que se pierden porque la persona no llega o cancela tarde.</small></span>
+        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Ausencias por semana"><em>por semana</em></span>
+      </label>
+      <label class="renglon">
+        <span><b>Consultas nuevas</b><small>Personas que preguntan por primera vez, por cualquier vía.</small></span>
+        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Consultas nuevas por mes"><em>por mes</em></span>
+      </label>
     </div>
-    <ul class="traer">
-      <li><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.800 3.500 5.500"/></svg><span><b>Tamaño de tu equipo</b><small>Cuántos profesionales atienden y quién más trabaja contigo.</small></span><input type="checkbox"></label></li>
-      <li><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.500 2.500L16 13"/></svg><span><b>Agenda ocupada</b><small>De las horas que podrían atenderse en una semana, cuántas se usan.</small></span><input type="checkbox"></label></li>
-      <li><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9.500 13l5 5M14.500 13l-5 5"/></svg><span><b>Ausencias</b><small>Cuántas citas se pierden porque la persona no llega o cancela tarde.</small></span><input type="checkbox"></label></li>
-      <li><label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.500 10.500h5"/></svg><span><b>Consultas nuevas por mes</b><small>Personas que preguntan por primera vez, por cualquier vía.</small></span><input type="checkbox"></label></li>
-    </ul>
-    <p class="cuenta" role="status">Tienes 0 de 4 a mano.</p>
-    <div class="graba entra">
+    <div class="ficha-pie">
+      <p class="cuenta" role="status">Llevas 0 de 4.</p>
+      <button type="button" class="btn linea" id="copiar-ficha">Copiar mi ficha</button>
+    </div>
+    <p class="nota">Lo que escribes no se envía ni se guarda. Cópialo antes de cerrar la página.</p>
+    <div class="graba">
       <i aria-hidden="true"></i>
       <p><b>La llamada se graba.</b> No menciones nombres de consultantes ni datos de salud: con números en conjunto alcanza.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="camino">
-  <div class="w ancho al-centro">
-    <h2>Qué viene después.</h2>
-    <ol class="hitos" style="text-align:left">
+<section class="sec" id="minutos">
+  <div class="w ancho">
+    <h2>Así son los 30 minutos.</h2>
+    <ol class="minutos">
+      <li><time>0 a 10</time><b>Tu centro hoy</b><span>Quiénes atienden y qué pasa por ti.</span></li>
+      <li><time>10 a 20</time><b>Tus números</b><span>Los cuatro datos que anotaste.</span></li>
+      <li><time>20 a 30</time><b>Qué sigue</b><span>Si tiene sentido seguir, o no.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec claro" id="camino">
+  <div class="w ancho">
+    <h2>Si seguimos, este es el camino.</h2>
+    <ol class="hitos">
       <li><h3>La llamada</h3><p>30 minutos. Vemos si tiene sentido seguir.</p></li>
       <li><h3>El Chequeo</h3><p>Medimos los números de tu centro, sin fichas ni datos de salud.</p></li>
       <li><h3>Tu informe</h3><p>Lo revisamos juntos. Es de tu centro, sigas o no.</p></li>
@@ -62,16 +96,16 @@
   </div>
 </section>
 
-<section class="sec claro" id="preguntas">
+<section class="sec" id="preguntas">
   <div class="w">
-    <h2 class="al-centro">Antes de la llamada</h2>
+    <h2>Antes de la llamada</h2>
     <details><summary>¿Quién conviene que esté?</summary><p>Quien decide en tu centro. Si decides con otras personas, súmalas a la llamada.</p></details>
     <details><summary>¿Tengo que preparar algo más?</summary><p>No. Los cuatro datos, un lugar tranquilo, cámara y buen sonido.</p></details>
     <details><summary>¿Y si necesito cambiar el horario?</summary><p>Usa el correo de confirmación. <span class="falta">[Enlace para mover la cita: sale del calendario, pendiente]</span></p></details>
   </div>
 </section>
 
-<section class="noche al-centro">
+<section class="noche">
   <div class="w">
     <h2>Nos vemos en la llamada.</h2>
     <p class="bajada">Ese horario queda reservado para tu centro. Si algo cambia, avisa y se lo damos a otro.</p>
