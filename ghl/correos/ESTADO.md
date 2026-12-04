@@ -1,7 +1,8 @@
 # Correos del low ticket · diseño marca v3 · estado al 4 dic 2026
 
 **Diseño aprobado por Javo el 4 dic** (hoja `E:\Dev\landings\_qa\hoja-correos.jpg`). Subido a `main` (commit 03de135).
-**En GHL:** solo «Tu hora real» usa ya el diseño nuevo; los otros 12 correos siguen con el anterior.
+**En GHL:** 11 correos ya usan el diseño nuevo (6 de herramientas y 5 de lista de espera). Faltan `h-recursos` y
+`obra-entrega`.
 
 ## Hecho
 - 13 correos con la plantilla nueva en `ghl/correos/html/`: `obra-entrega`, 7 `h-*`, 5 `e-*`. El diseño anterior está en
@@ -46,26 +47,28 @@
   `{locationId, templateId, updatedBy, dnd:{elements:[],attrs:{},templateSettings:{}}, html, editorType:"html"}`.
   Se relee con el `previewUrl` de `GET /emails/builder?locationId=…`.
 
+## Hecho en los flujos (4 dic, con el sí de Javo)
+- Además de `h-phr`: `h-guiadeprecios`, `h-impostor`, `h-generador-caja`, `h-creatuprotocolo`, `h-automatizar`
+  («Herramientas · entrega») y las 5 `e-*` («Lista de espera · primer correo»). Cada una en «Seleccione la plantilla
+  existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente sin tocar; los dos flujos guardados,
+  publicados y **revisados los 10 recargando la página** (cada acción muestra su plantilla vinculada).
+- Plantillas en Marketing → Correos: «Herramientas · <asunto> (marca v3)» y «Lista de espera · <lista> (marca v3)».
+  Las de espera comparten asunto, así que se nombran por la lista (se renombra con `PATCH /emails/builder/{id}`).
+- **Envío real de `h-phr` probado:** entregado, diseño completo, nombre rellenado (API
+  `POST /contacts/{id}/workflow/{flujo}` con «Herramienta» = phr en el contacto personal de Javo, vaciado después).
+  GHL lo muestra con remitente `javo@tuclinica.digital` aunque la acción tiene el de notificaciones. Javo ya había
+  visto bien en su correo el envío de prueba anterior.
+- Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
+
 ## Falta
-1. **`h-phr` ya está en el flujo «Herramientas · entrega»** (4 dic, con el sí de Javo): acción en «Seleccione la plantilla
-   existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente iguales; flujo guardado y publicado,
-   comprobado al recargar. **Envío real del flujo probado el 4 dic** (API `POST /contacts/{id}/workflow/{flujo}` con el
-   campo «Herramienta» = phr en el contacto personal de Javo, vaciado después): entregado, diseño completo, nombre
-   rellenado. GHL lo muestra con remitente `javo@tuclinica.digital` aunque la acción tiene el de notificaciones.
-   Para volver atrás: «Redacción rápida» y el cuerpo de la copia. Sin comprobar si un cambio posterior en la plantilla llega a la acción sin elegirla de nuevo.
-2. Envío de prueba de `h-phr` **enviado el 4 dic** a la dirección personal que dio Javo; GHL lo marca «delivered».
-   Javo la vio en su correo: «Se ve bien». Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
-   remitente `javo@tuclinica.digital`, no el de los flujos. El correo de trabajo de Javo está marcado como inválido
-   en GHL (sus envíos fallan desde al menos el 15 nov).
-3. **Frase de `h-recursos` decidida el 4 dic: sin el vivo** («las seis herramientas y mis avisos, en un solo lugar»), como en
-   GHL. La vista previa del flujo, que aún dice «Los jueves a las 19:00, en vivo», pasa a «Las seis herramientas y mis avisos,
-   en un solo lugar.» al cargar el correo. El cambio vive en `CAMBIOS` de `armar.py`.
-   **4 dic ~16:40 ART:** ya existen en GHL 10 plantillas «(marca v3)» (las 5 herramientas restantes y las 5 de lista de
-   espera), con texto y links idénticos a `html/`. Faltan `h-recursos` y `obra-entrega`, y enchufarlas en sus flujos.
-4. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
-   toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo: una plantilla con ese link tiene
-   `previewUrl` abierta; decidirlo con Javo antes de crearla.
-5. Sin ver: Gmail, Apple Mail y Outlook reales.
+1. `h-recursos`: **frase decidida el 4 dic: sin el vivo** («las seis herramientas y mis avisos, en un solo lugar»), como
+   en GHL; el cambio vive en `CAMBIOS` de `armar.py`. Plantilla creada con el sí de Javo: «Herramientas · Ya estás
+   adentro (marca v3)», id `6b131f70b4829ec8183a68ed`, texto y links iguales a `html/`. Falta ponerla en el flujo y
+   cambiar ahí la vista previa («Los jueves a las 19:00, en vivo») por «Las seis herramientas y mis avisos, en un solo lugar.»
+2. `obra-entrega`: el link de Drive se toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo:
+   una plantilla con ese link tiene `previewUrl` abierta; decidirlo con Javo antes de crearla.
+3. Sin ver: Apple Mail y Outlook. Los 10 nuevos no se probaron con un envío real.
+4. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
 
 ## Cómo se copia el código en el constructor
 Abrir el correo, agrandar el panel, bajar, botón `</>`, `ctrl+a`, `ctrl+c`, cerrar con «Cancelar» (los dos). Cada flujo
