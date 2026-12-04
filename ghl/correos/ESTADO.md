@@ -9,7 +9,9 @@
 - Texto, links y campos de GHL iguales a los anteriores (lo comprueba `armar.py` en cada armado). El marcador del link
   de Drive se conserva; el link real vive solo en GHL.
 - Plantilla: `ghl/correos/plantilla-correo.html`. Armado: `python -X utf8 ghl/correos/armar.py`.
-- Imágenes (JPG y PNG): `imgs/correo/`, con `python -X utf8 ghl/correos/imagenes.py`.
+- Imágenes (JPG y PNG): `imgs/correo/`, con `python -X utf8 ghl/correos/imagenes.py`. Los correos las toman de la
+  biblioteca de medios de GHL (carpeta «Correos low ticket v3»): `python -X utf8 ghl/correos/subir-imagenes.py` las
+  sube y anota las direcciones en `imagenes-ghl.json`, que lee `armar.py`.
 - Hoja: `node _qa/capturas-correo.mjs` y `python -X utf8 _qa/hoja-correo.py` (celular 390 px, claro y oscuro).
 
 ## Decisiones de diseño (cambiar en `armar.py`)
@@ -30,9 +32,9 @@
 - **`h-recursos` difiere:** GHL dice «las seis herramientas y mis avisos, en un solo lugar»; el nuevo dice «…el aula y el
   vivo de los jueves a las 19:00…». Preguntar a Javo antes de pegar (la vista previa en GHL aún dice «Los jueves a las
   19:00, en vivo»).
-- **Imágenes: jsDelivr no es confiable para este repo.** Pesa más de 50 MB y a ratos responde 403
-  («Package size exceeded»); pasó con 5 de las 13, en `@main` o por commit. GitHub directo respondió 13 de 13.
-  Resolver el alojamiento antes de cargar nada (propuesta: biblioteca de medios de GHL).
+- **Imágenes: resuelto el 4 dic** con el sí de Javo. jsDelivr daba 403 a ratos (el repo pesa más de 50 MB), así que
+  las 13 se subieron a GHL y respondieron 13 de 13, iguales al archivo local. La plantilla de «Tu hora real» ya usa
+  esas direcciones.
 
 ## La plantilla de código sí respeta el diseño (4 dic, con el sí de Javo)
 - Creada en GHL: **«Herramientas · Tu hora real (marca v3)»**, id `6b1301658a683cd754c9ed17`. No está puesta en ningún
@@ -45,16 +47,14 @@
   Se relee con el `previewUrl` de `GET /emails/builder?locationId=…`.
 
 ## Falta
-1. Alojar las imágenes en un lugar estable, cambiar la ruta en `armar.py` y volver a guardar la plantilla (propuesta:
-   biblioteca de medios de GHL; pedir antes el sí de Javo).
-2. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
+1. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
    Cambia un flujo publicado: pedir el sí de Javo. Sin ver todavía si la acción la respeta al enviar.
-3. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
-4. Decidir la frase de `h-recursos`.
-5. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
+2. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
+3. Decidir la frase de `h-recursos`.
+4. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
    toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo: una plantilla con ese link tiene
    `previewUrl` abierta; decidirlo con Javo antes de crearla.
-6. Sin ver: Gmail, Apple Mail y Outlook reales.
+5. Sin ver: Gmail, Apple Mail y Outlook reales.
 
 ## Cómo se copia el código en el constructor
 Abrir el correo, agrandar el panel, bajar, botón `</>`, `ctrl+a`, `ctrl+c`, cerrar con «Cancelar» (los dos). Cada flujo

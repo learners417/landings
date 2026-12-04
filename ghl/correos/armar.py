@@ -6,7 +6,8 @@ import html, json, os, re, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
 BASE = '405bd24'  # última versión con el diseño anterior
-IMGS = 'https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/correo/'
+# direcciones en la biblioteca de medios de GHL (las anota subir-imagenes.py)
+IMGS = json.load(open(os.path.join(AQUI, 'imagenes-ghl.json'), encoding='utf-8'))
 
 PAPEL, TINTA, CREMA = '#F4EEE3', '#2B2724', '#F1EBE0'
 # libro: (color de tokens.json, texto sobre el color)
@@ -60,8 +61,8 @@ def contraste(a, b):
 
 
 def img(archivo, ancho, alt, extra=''):
-    return ('<img src="%s%s" width="%d" alt="%s" border="0" style="display:block;width:%dpx;max-width:100%%;'
-            'height:auto;border:0;%s">' % (IMGS, archivo, ancho, html.escape(alt), ancho, extra))
+    return ('<img src="%s" width="%d" alt="%s" border="0" style="display:block;width:%dpx;max-width:100%%;'
+            'height:auto;border:0;%s">' % (IMGS[archivo]['url'], ancho, html.escape(alt), ancho, extra))
 
 
 def cabecera(que):
