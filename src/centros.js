@@ -1,13 +1,13 @@
-/* Páginas de centros (borrador). No manda datos a ningún lado: sin píxel, sin Clarity, sin envíos.
-   Lo que se escribe o se mueve queda en la pantalla de quien mira. */
+/* Páginas de centros. Sin píxel ni Clarity todavía. Lo que se escribe o se mueve queda en la pantalla
+   de quien mira; la reserva la maneja el calendario de GHL. */
 (function (d, w) {
   var $ = function (s) { return d.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
 
-  /* /chequeo: ?vista=fundador | pagado | equipo. Sin nada, se ven las dos versiones (para revisar). */
+  /* /chequeo: sin nada se ve la versión pagada; ?vista=fundador muestra la del centro fundador. */
   if (d.body.hasAttribute('data-vista')) {
     var v = new URLSearchParams(w.location.search).get('vista');
-    if (v === 'fundador' || v === 'pagado' || v === 'equipo') d.body.setAttribute('data-vista', v);
+    if (v === 'fundador' || v === 'pagado') d.body.setAttribute('data-vista', v);
   }
 
   /* las fotos salen del repo: en local por ruta, publicada por jsDelivr */
@@ -76,7 +76,17 @@
     pinta();
   }
 
-  /* el filtro de la llamada, una pregunta por vez (vista previa: en GHL pasa a ser el calendario) */
+  /* el filtro de la llamada, una pregunta por vez; al terminar aparece el calendario */
+  var abierto = false;
+  var abreCalendario = function () {
+    var m = $('#calendario iframe');
+    if (abierto || !m) return;
+    abierto = true;
+    m.src = m.getAttribute('data-src');
+    var s = d.createElement('script');
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    d.body.appendChild(s);
+  };
   var f = $('#filtro');
   if (f) {
     var pasos = $$('#filtro fieldset'), barras = $$('.avance i'), actual = 0;
@@ -92,6 +102,7 @@
       $('#sale-grande').hidden = !(actual === 0 && eqv === 'mas');
       $('#sale-decide').hidden = !(fin && valor('decide') === 'otra');
       $('#calendario').hidden = !fin;
+      if (fin) abreCalendario();
       $('#volver').hidden = actual === 0;
       var seguir = $('#seguir');
       seguir.hidden = fin || fuera;
@@ -129,10 +140,6 @@
       }).join('\n'));
     });
   }
-
-  /* el enlace del formulario para el equipo */
-  var eqb = $('#copiar-equipo');
-  if (eqb) eqb.addEventListener('click', function () { copiar(this, w.location.origin + w.location.pathname + '?vista=equipo'); });
 
   alBajar();
 })(document, window);

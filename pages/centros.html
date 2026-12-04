@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Para centros de salud con equipo · Tu Clínica Digital</title>
 <meta name="description" content="Para quien dirige un centro de 3 a 15 profesionales y todavía atiende. Instalación en 90 días. Llamada de 30 minutos.">
-<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F1EBE0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,7 +113,7 @@
     <div class="escena-prod"><div class="duo"><div class="papel" role="img" aria-label="Ejemplo de protocolo y precios">
   <div class="papel-cab"><b>Protocolo del centro</b><span class="ej-sello">Ejemplo</span></div>
   <ol><li>Primera consulta</li><li>Plan de la persona</li><li>Seguimiento</li><li>Cierre</li><li>Qué se mide</li></ol>
-  <div class="precios"><p><span>Programa A</span><em>[precio]</em></p><p><span>Programa B</span><em>[precio]</em></p><p><span>Consulta</span><em>[precio]</em></p></div>
+  <div class="precios"><p><span>Programa A</span><em class="tapado"></em></p><p><span>Programa B</span><em class="tapado"></em></p><p><span>Consulta</span><em class="tapado"></em></p></div>
 </div><figure class="real"><div class="iphone"><div class="marco"><div class="pantalla"><span class="isla"></span><img data-repo="imgs/app/dia4.webp" alt="Pantalla de la app: tu protocolo" width="780" height="1688" loading="lazy"></div></div></div><figcaption>Pantalla real de la app.</figcaption></figure></div></div>
   </div>
 </article>
@@ -127,9 +126,9 @@
       <p class="poder"><b>Vas a poder</b> ofrecer un camino entero desde la primera consulta.</p>
     </div>
     <div class="escena-prod"><div class="pila" role="img" aria-label="Ejemplo de programas por especialidad">
-  <div class="prog"><small>Nutrición</small><b>Programa de 3 meses</b><span>Citas, seguimiento y cierre</span><em>[precio]</em></div>
-  <div class="prog"><small>Kinesiología</small><b>Programa de 8 semanas</b><span>Sesiones, ejercicios y control</span><em>[precio]</em></div>
-  <div class="prog"><small>Psicología</small><b>Programa de 12 semanas</b><span>Encuentros y objetivos</span><em>[precio]</em></div>
+  <div class="prog"><small>Nutrición</small><b>Programa de 3 meses</b><span>Citas, seguimiento y cierre</span><em class="tapado"></em></div>
+  <div class="prog"><small>Kinesiología</small><b>Programa de 8 semanas</b><span>Sesiones, ejercicios y control</span><em class="tapado"></em></div>
+  <div class="prog"><small>Psicología</small><b>Programa de 12 semanas</b><span>Encuentros y objetivos</span><em class="tapado"></em></div>
   <span class="ej-sello">Ejemplo</span>
 </div></div></div>
   </div>
@@ -316,10 +315,6 @@
         </dl>
       </div>
     </div>
-    <div class="caso">
-      <h3>[Primer caso de centro: pendiente]</h3>
-      <p class="nota">Todavía no hay un centro completo medido. Cuando exista, aquí van sus números de antes y después y las palabras de quien lo dirige.</p>
-    </div>
   </div>
 </section>
 
@@ -394,9 +389,8 @@
         <p class="aviso" id="sale-grande" hidden>Por ahora no trabajamos con centros de más de 15 profesionales ni con varias sedes.</p>
         <p class="aviso" id="sale-decide" hidden>Suma a esa persona a la llamada: así se habla una sola vez.</p>
         <div class="calendario" id="calendario" hidden>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>
-          <p class="falta">[Calendario «Llamada de centro» · 30 minutos · pendiente de crear]</p>
-          <p class="nota">Aquí se elige día y hora. La llamada se graba.</p>
+          <p class="nota">Elige día y hora. La llamada dura 30 minutos y se graba.</p>
+          <iframe title="Calendario para agendar tu llamada" data-src="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr" id="tkpCZBdxgaSeP5Y4oJPr_centros" scrolling="no"></iframe>
         </div>
         <div class="paso-botones">
           <button type="button" class="btn" id="seguir">Seguir</button>

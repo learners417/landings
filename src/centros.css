@@ -607,4 +607,8 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .lujo .noche{background:radial-gradient(90% 70% at 50% 0,#234560 0,#12263A 70%),#12263A}
 .lujo .canje h3{font-size:26px}
 
+/* publicación: precio tapado en las maquetas y el calendario real */
+em.tapado{display:inline-block;width:3.4em;height:.65em;border-radius:99px;background:currentColor;opacity:.28;vertical-align:middle}
+#calendario{border:0;padding:0;text-align:left}
+#calendario iframe{width:100%;min-height:760px;border:0;border-radius:12px;background:#fff;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

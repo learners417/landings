@@ -619,6 +619,10 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .lujo .noche{background:radial-gradient(90% 70% at 50% 0,#234560 0,#12263A 70%),#12263A}
 .lujo .canje h3{font-size:26px}
 
+/* publicación: precio tapado en las maquetas y el calendario real */
+em.tapado{display:inline-block;width:3.4em;height:.65em;border-radius:99px;background:currentColor;opacity:.28;vertical-align:middle}
+#calendario{border:0;padding:0;text-align:left}
+#calendario iframe{width:100%;min-height:760px;border:0;border-radius:12px;background:#fff;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
@@ -713,7 +717,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
     <h2>Dudas rápidas</h2>
     <details><summary>¿Quién conviene que esté?</summary><p>Quien decide en tu centro. Si decides con otras personas, súmalas a la llamada.</p></details>
     <details><summary>¿Tengo que preparar algo más?</summary><p>No. Los cuatro datos, un lugar tranquilo, cámara y buen sonido.</p></details>
-    <details><summary>¿Y si necesito cambiar el horario?</summary><p>Usa el correo de confirmación. <span class="falta">[Enlace para mover la cita: sale del calendario, pendiente]</span></p></details>
+    <details><summary>¿Y si necesito cambiar el horario?</summary><p><a href="https://wa.me/5492944217689?text=Hola%20Javo%2C%20necesito%20cambiar%20el%20horario%20de%20la%20llamada%20de%20mi%20centro.">Escríbeme por WhatsApp</a> y la movemos.</p></details>
   </div>
 </section>
 
@@ -730,16 +734,16 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 </section>
 
 <script>
-/* Páginas de centros (borrador). No manda datos a ningún lado: sin píxel, sin Clarity, sin envíos.
-   Lo que se escribe o se mueve queda en la pantalla de quien mira. */
+/* Páginas de centros. Sin píxel ni Clarity todavía. Lo que se escribe o se mueve queda en la pantalla
+   de quien mira; la reserva la maneja el calendario de GHL. */
 (function (d, w) {
   var $ = function (s) { return d.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
 
-  /* /chequeo: ?vista=fundador | pagado | equipo. Sin nada, se ven las dos versiones (para revisar). */
+  /* /chequeo: sin nada se ve la versión pagada; ?vista=fundador muestra la del centro fundador. */
   if (d.body.hasAttribute('data-vista')) {
     var v = new URLSearchParams(w.location.search).get('vista');
-    if (v === 'fundador' || v === 'pagado' || v === 'equipo') d.body.setAttribute('data-vista', v);
+    if (v === 'fundador' || v === 'pagado') d.body.setAttribute('data-vista', v);
   }
 
   /* las fotos salen del repo: en local por ruta, publicada por jsDelivr */
@@ -808,7 +812,17 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
     pinta();
   }
 
-  /* el filtro de la llamada, una pregunta por vez (vista previa: en GHL pasa a ser el calendario) */
+  /* el filtro de la llamada, una pregunta por vez; al terminar aparece el calendario */
+  var abierto = false;
+  var abreCalendario = function () {
+    var m = $('#calendario iframe');
+    if (abierto || !m) return;
+    abierto = true;
+    m.src = m.getAttribute('data-src');
+    var s = d.createElement('script');
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    d.body.appendChild(s);
+  };
   var f = $('#filtro');
   if (f) {
     var pasos = $$('#filtro fieldset'), barras = $$('.avance i'), actual = 0;
@@ -824,6 +838,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       $('#sale-grande').hidden = !(actual === 0 && eqv === 'mas');
       $('#sale-decide').hidden = !(fin && valor('decide') === 'otra');
       $('#calendario').hidden = !fin;
+      if (fin) abreCalendario();
       $('#volver').hidden = actual === 0;
       var seguir = $('#seguir');
       seguir.hidden = fin || fuera;
@@ -861,10 +876,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       }).join('\n'));
     });
   }
-
-  /* el enlace del formulario para el equipo */
-  var eqb = $('#copiar-equipo');
-  if (eqb) eqb.addEventListener('click', function () { copiar(this, w.location.origin + w.location.pathname + '?vista=equipo'); });
 
   alBajar();
 })(document, window);

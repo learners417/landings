@@ -619,11 +619,15 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .lujo .noche{background:radial-gradient(90% 70% at 50% 0,#234560 0,#12263A 70%),#12263A}
 .lujo .canje h3{font-size:26px}
 
+/* publicación: precio tapado en las maquetas y el calendario real */
+em.tapado{display:inline-block;width:3.4em;height:.65em;border-radius:99px;background:currentColor;opacity:.28;vertical-align:middle}
+#calendario{border:0;padding:0;text-align:left}
+#calendario iframe{width:100%;min-height:760px;border:0;border-radius:12px;background:#fff;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
-<body class="lujo" data-vista="ambas">
+<body class="lujo" data-vista="pagado">
 
 <div class="barra">
   <div class="w">
@@ -643,23 +647,23 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       </div>
       <div class="informe" aria-label="Formato del informe, sin datos">
         <div class="pagina">
-          <header><span>Informe de [tu centro]</span><span class="falta">[fecha]</span></header>
+          <header><span>Informe de tu centro</span></header>
           <dl>
-            <div><dt>Agenda ocupada<span>¿Cuántas horas disponibles se usan?</span></dt><dd>[ % ]</dd></div>
-            <div><dt>Ausencias<span>¿Cuántas citas se pierden?</span></dt><dd>[ % ]</dd></div>
-            <div><dt>Consultas que agendan<span>De quienes preguntan, ¿cuántos toman turno?</span></dt><dd>[ % ]</dd></div>
-            <div><dt>Tratamientos terminados<span>¿Cuántos terminan lo que empezaron?</span></dt><dd>[ % ]</dd></div>
-            <div><dt>Quienes vuelven<span>¿Cuántos regresan después del primer tratamiento?</span></dt><dd>[ % ]</dd></div>
-            <div><dt>Cuánto deja cada persona<span>En promedio, cada consultante.</span></dt><dd>[ USD ]</dd></div>
+            <div><dt>Agenda ocupada<span>¿Cuántas horas disponibles se usan?</span></dt><dd>%</dd></div>
+            <div><dt>Ausencias<span>¿Cuántas citas se pierden?</span></dt><dd>%</dd></div>
+            <div><dt>Consultas que agendan<span>De quienes preguntan, ¿cuántos toman turno?</span></dt><dd>%</dd></div>
+            <div><dt>Tratamientos terminados<span>¿Cuántos terminan lo que empezaron?</span></dt><dd>%</dd></div>
+            <div><dt>Quienes vuelven<span>¿Cuántos regresan después del primer tratamiento?</span></dt><dd>%</dd></div>
+            <div><dt>Cuánto deja cada persona<span>En promedio, cada consultante.</span></dt><dd>USD</dd></div>
           </dl>
           <div class="final">
-            <p>Dónde más se pierde<span>[3 puntos, por medir]</span></p>
-            <p>Qué hacer en 90 días<span>[sale del informe]</span></p>
+            <p>Dónde más se pierde<span>3 puntos</span></p>
+            <p>Qué hacer en 90 días<span>un plan</span></p>
           </div>
         </div>
       </div>
     </div>
-    <p class="al-pie">Así es el formato. <span class="falta">[Ejemplo con números reales: pendiente del primer Chequeo]</span> Todo se mide sobre el conjunto, nunca sobre una persona.</p>
+    <p class="al-pie">Así es el formato. Todo se mide sobre el conjunto, nunca sobre una persona.</p>
   </div>
 </header>
 
@@ -693,7 +697,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
   <div class="w ancho">
     <h2>Cinco pasos, dos semanas.</h2>
     <ol class="hitos">
-      <li><h3>Acuerdo de datos</h3><p>Se firma antes del primer acceso. <span class="falta">[Texto del acuerdo: pendiente]</span></p><p class="quienes">Tú y nosotros</p></li>
+      <li><h3>Acuerdo de datos</h3><p>Se firma antes del primer acceso.</p><p class="quienes">Tú y nosotros</p></li>
       <li><h3>Formulario al equipo</h3><p>Cada quien responde por su parte, sin nombres de consultantes.</p><p class="quienes">Tu equipo</p></li>
       <li><h3>Números agregados</h3><p>Entregas totales: agenda, ausencias, consultas y ventas.</p><p class="quienes">Tú</p></li>
       <li><h3>Charla con recepción</h3><p>Para ver qué pasa desde que alguien pregunta.</p><p class="quienes">Recepción y nosotros</p></li>
@@ -723,7 +727,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
         </ul>
         <div class="pie-caja">
           <p class="nota">Hay 2 cupos: los 2 primeros centros.</p>
-          <button type="button" class="btn" disabled>[Confirmar como fundador · pendiente]</button>
+          <a class="btn oro" href="https://wa.me/5492944217689?text=Hola%20Javo%2C%20quiero%20confirmar%20mi%20centro%20como%20fundador%20para%20el%20Chequeo.">Confirmar por WhatsApp</a>
         </div>
       </div>
       <div class="caja solo-pagado">
@@ -736,34 +740,9 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
           <li>Si no instalas, el informe igual es de tu centro.</li>
         </ul>
         <div class="pie-caja">
-          <button type="button" class="btn" disabled>[Link de pago · pendiente]</button>
+          <a class="btn oro" href="https://wa.me/5492944217689?text=Hola%20Javo%2C%20quiero%20el%20Chequeo%20de%20mi%20centro.%20%C2%BFC%C3%B3mo%20hago%20el%20pago%3F">Pedirlo por WhatsApp</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="equipo">
-  <div class="w">
-    <div class="al-centro solo-director">
-      <h2>El formulario para tu equipo.</h2>
-      <p class="bajada">Compártelo con cada profesional después de firmar el acuerdo de datos. Su enlace no muestra precios.</p>
-      <div class="enlace-equipo"><code>tuclinica.digital/chequeo?vista=equipo</code><button type="button" class="btn linea" id="copiar-equipo">Copiar enlace</button></div>
-    </div>
-    <div class="al-centro solo-equipo">
-      <h2>Chequeo del centro: tu parte.</h2>
-      <p class="bajada">Responde sobre tu propio trabajo. Con un cálculo aproximado alcanza.</p>
-    </div>
-    <div class="hoja" style="border:1px solid var(--linea)">
-      <p class="aviso" style="margin:0 0 24px">No escribas nombres, fichas ni datos de salud de consultantes.</p>
-      <label class="campo">¿Cuál es tu especialidad o tu tarea en el centro?<input type="text" disabled></label>
-      <label class="campo">En una semana normal, ¿cuántas horas tienes disponibles para atender?<input type="number" disabled></label>
-      <label class="campo">De esas horas, ¿cuántas se ocupan?<input type="number" disabled></label>
-      <label class="campo">¿Cuántas citas se pierden por semana, más o menos?<input type="number" disabled></label>
-      <label class="campo">De quienes empiezan contigo, ¿cuántos de cada diez terminan?<input type="number" disabled></label>
-      <label class="campo">¿En qué momento se traba el trabajo?<textarea rows="2" disabled></textarea></label>
-      <button type="button" class="btn al-medio" disabled>[Enviar · formulario pendiente de crear]</button>
-      <p class="nota al-centro"><span class="falta">Preguntas propuestas, por aprobar. Todavía no se guarda ni se envía nada.</span></p>
     </div>
   </div>
 </section>
@@ -773,8 +752,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
     <h2>Preguntas</h2>
     <details><summary>¿Qué recibo al final?</summary><p>Un informe con tus seis números, los 3 puntos donde más se pierde y qué hacer en 90 días. Es de tu centro aunque no instales nada.</p></details>
     <details><summary>¿Van a ver fichas de consultantes?</summary><p>No. Nunca pedimos fichas ni datos de salud. Trabajamos con totales.</p></details>
-    <details><summary>¿Cuánto tiempo le pide a mi equipo?</summary><p>Un formulario por profesional y una charla con recepción. <span class="falta">[Minutos por persona: por medir]</span></p></details>
-    <details><summary>¿Desde cuándo cuentan las dos semanas?</summary><p><span class="falta">[Por confirmar: la propuesta es desde que están el acuerdo firmado y los números del centro.]</span></p></details>
+    <details><summary>¿Cuánto tiempo le pide a mi equipo?</summary><p>Un formulario por profesional y una charla con recepción.</p></details>
     <details class="solo-pagado"><summary>¿Los 2.500 USD se descuentan?</summary><p>Sí, si después instalas en tu centro.</p></details>
   </div>
 </section>
@@ -784,8 +762,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
     <h2 class="no-equipo">Primero, los números de tu centro.</h2>
     <p class="bajada no-equipo">Con el informe en la mano se decide mejor, instales o no.</p>
     <a class="btn no-equipo" href="#oferta" style="margin-top:30px">Volver a las condiciones</a>
-    <h2 class="solo-equipo">Gracias por tu parte.</h2>
-    <p class="bajada solo-equipo">Lo que respondes se usa solo en el Chequeo de este centro.</p>
     <span class="firma">JAVO KATZ</span>
     <footer class="pie">
       <p>Tu Clínica Digital es operada por Learners LLC · 30 N Gould St Ste N, Sheridan, WY 82801, USA · comunidad@learners-legacy.com</p>
@@ -795,16 +771,16 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 </section>
 
 <script>
-/* Páginas de centros (borrador). No manda datos a ningún lado: sin píxel, sin Clarity, sin envíos.
-   Lo que se escribe o se mueve queda en la pantalla de quien mira. */
+/* Páginas de centros. Sin píxel ni Clarity todavía. Lo que se escribe o se mueve queda en la pantalla
+   de quien mira; la reserva la maneja el calendario de GHL. */
 (function (d, w) {
   var $ = function (s) { return d.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
 
-  /* /chequeo: ?vista=fundador | pagado | equipo. Sin nada, se ven las dos versiones (para revisar). */
+  /* /chequeo: sin nada se ve la versión pagada; ?vista=fundador muestra la del centro fundador. */
   if (d.body.hasAttribute('data-vista')) {
     var v = new URLSearchParams(w.location.search).get('vista');
-    if (v === 'fundador' || v === 'pagado' || v === 'equipo') d.body.setAttribute('data-vista', v);
+    if (v === 'fundador' || v === 'pagado') d.body.setAttribute('data-vista', v);
   }
 
   /* las fotos salen del repo: en local por ruta, publicada por jsDelivr */
@@ -873,7 +849,17 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
     pinta();
   }
 
-  /* el filtro de la llamada, una pregunta por vez (vista previa: en GHL pasa a ser el calendario) */
+  /* el filtro de la llamada, una pregunta por vez; al terminar aparece el calendario */
+  var abierto = false;
+  var abreCalendario = function () {
+    var m = $('#calendario iframe');
+    if (abierto || !m) return;
+    abierto = true;
+    m.src = m.getAttribute('data-src');
+    var s = d.createElement('script');
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    d.body.appendChild(s);
+  };
   var f = $('#filtro');
   if (f) {
     var pasos = $$('#filtro fieldset'), barras = $$('.avance i'), actual = 0;
@@ -889,6 +875,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       $('#sale-grande').hidden = !(actual === 0 && eqv === 'mas');
       $('#sale-decide').hidden = !(fin && valor('decide') === 'otra');
       $('#calendario').hidden = !fin;
+      if (fin) abreCalendario();
       $('#volver').hidden = actual === 0;
       var seguir = $('#seguir');
       seguir.hidden = fin || fuera;
@@ -926,10 +913,6 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       }).join('\n'));
     });
   }
-
-  /* el enlace del formulario para el equipo */
-  var eqb = $('#copiar-equipo');
-  if (eqb) eqb.addEventListener('click', function () { copiar(this, w.location.origin + w.location.pathname + '?vista=equipo'); });
 
   alBajar();
 })(document, window);
