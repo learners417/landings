@@ -176,7 +176,7 @@
     } catch (e3) {}
   }
 
-  /* ── el video de Ailu: arranca mudo al verse; con el botón vuelve al inicio con sonido ── */
+  /* ── el video de Ailén: arranca mudo al verse; con el botón vuelve al inicio con sonido ── */
   $$('[data-vsl]').forEach(function (caja) {
     var v = caja.querySelector('video'), b = caja.querySelector('.sonido'), activo = false;
     if (!v) return;
