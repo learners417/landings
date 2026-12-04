@@ -49,7 +49,9 @@
 ## Falta
 1. Elegir la plantilla en la acción del flujo con «Seleccione la plantilla existente», sin tocar asunto ni remitente.
    Cambia un flujo publicado: pedir el sí de Javo. Sin ver todavía si la acción la respeta al enviar.
-2. Envío de prueba de `h-phr`: pedir antes el sí de Javo y la dirección.
+2. Envío de prueba de `h-phr`: Javo dijo que sí el 4 dic, pero **no salió**: GHL marca como inválido el correo de
+   trabajo que se probó (sus envíos fallan desde al menos el 15 nov). Pedirle otra dirección. Se envía por API:
+   `POST /conversations/messages` (`Version: 2021-04-15`, necesita un contacto) con el HTML de la plantilla.
 3. Decidir la frase de `h-recursos`.
 4. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
    toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo: una plantilla con ese link tiene
