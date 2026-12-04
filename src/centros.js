@@ -36,7 +36,7 @@
   /* la semana de tu centro: solo aritmética con los números que pone quien mira */
   var sem = $('.semana');
   if (sem) {
-    var n = $('#m-equipo'), h = $('#m-horas'), tu = $('#m-tuya'), eq = $('#m-resto'), filas = $('#filas');
+    var val = $('#m-valor'), n = $('#m-equipo'), h = $('#m-horas'), tu = $('#m-tuya'), eq = $('#m-resto'), filas = $('#filas');
     /* cada fila tiene 20 bloques; el orden en que se llenan es fijo, para que los huecos no salten */
     var orden = function (f) {
       var a = [], i;
@@ -62,7 +62,10 @@
       $('#v-horas').textContent = H + ' h';
       $('#v-tuya').textContent = tu.value + ' %';
       $('#v-resto').textContent = eq.value + ' %';
-      $('#r-libres').textContent = Math.round(libres * 52 / 12) + ' h';
+      var alMes = Math.round(libres * 52 / 12);
+      $('#r-libres').textContent = alMes + ' h';
+      $('#v-valor').textContent = val.value + ' USD';
+      $('#r-dinero').textContent = String(alMes * val.value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       var parte = mias + resto > 0 ? mias / (mias + resto) : 0, diez = Math.round(parte * 10);
       $('#r-tuyas').textContent = parte > 0 && diez === 0 ? 'menos de 1' : diez + ' de 10';
     };
@@ -70,15 +73,6 @@
     sem.classList.add('llena');
     pinta();
   }
-
-  /* «¿te pasa esto?»: cuenta lo que marca quien mira */
-  var casos = $$('.pasa input'), marcadas = $('.marcadas');
-  casos.forEach(function (c) {
-    c.addEventListener('change', function () {
-      var x = casos.filter(function (i) { return i.checked; }).length;
-      marcadas.textContent = x ? 'Marcaste ' + x + ' de ' + casos.length + '. Esto es lo que ordena la instalación.' : '';
-    });
-  });
 
   /* el filtro de la llamada, una pregunta por vez (vista previa: en GHL pasa a ser el calendario) */
   var f = $('#filtro');
