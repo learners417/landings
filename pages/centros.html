@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Para centros de salud con equipo · Tu Clínica Digital</title>
-<meta name="description" content="Para quien fundó y dirige un centro de 3 a 15 profesionales. Llamada de 30 minutos.">
+<meta name="description" content="Para quien dirige un centro de 3 a 15 profesionales y todavía atiende. Instalación en 90 días. Llamada de 30 minutos.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F1EBE0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
 <div class="barra">
   <div class="w">
     <a class="marca" href="#arriba"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</a>
-    <a class="btn" href="#agenda">Agendar la llamada</a>
+    <a class="btn" href="#agenda">Agendar llamada</a>
   </div>
   <div class="hilo" aria-hidden="true"><i></i><b></b><svg viewBox="0 0 13 15"><path d="M3 1v13"/><path d="M3.5 1.5l8 3-8 3z"/></svg></div>
 </div>
@@ -25,55 +25,159 @@
 <header class="cabecera" id="arriba">
   <div class="w ancho">
     <div class="portada">
-    <h1>Un centro no vende turnos: vende llegar a un resultado, con un equipo detrás.</h1>
-    <div>
-    <p class="bajada">Si lo fundaste, lo diriges y todavía atiendes: en 90 días instalamos cinco sistemas para que tu centro no dependa solo de tu agenda.</p>
-    <a class="btn" href="#agenda">Agendar la llamada de 30 minutos</a>
+      <div>
+        <p class="para-quien">Para quien dirige un centro de 3 a 15 profesionales y todavía atiende.</p>
+        <h1>Tu agenda está llena. La de tu equipo, no.</h1>
+        <p class="bajada">En 90 días instalamos en tu centro la forma de vender, agendar y hacer seguimiento, para que no todo dependa de ti.</p>
+        <a class="btn" href="#agenda">Agendar llamada de 30 minutos</a>
+        <a class="enlace" href="#instalamos">Ver qué se instala</a>
+      </div>
+      <aside class="resumen" aria-labelledby="resumen-t">
+        <h2 id="resumen-t">En 20 segundos</h2>
+        <dl>
+          <div><dt>Qué es</dt><dd>Una instalación en cinco pasos, en tu centro y con tu equipo.</dd></div>
+          <div><dt>Cuánto dura</dt><dd>90 días.</dd></div>
+          <div><dt>Qué te queda</dt><dd>Programas con precio, agenda, seguimiento y un tablero con tus números.</dd></div>
+          <div><dt>Tu tiempo</dt><dd>Una reunión de 1 hora por semana.</dd></div>
+          <div><dt>La garantía</dt><dd>Si el día 90 no está instalado, seguimos sin costo extra.</dd></div>
+        </dl>
+      </aside>
     </div>
-    </div>
+  </div>
+</header>
 
+<section class="sec claro" id="tu-centro">
+  <div class="w">
+    <h2>¿Te pasa esto?</h2>
+    <p class="bajada">Toca las que reconozcas.</p>
+    <div class="pasa">
+      <label><input type="checkbox"><span>Piden turno <b>contigo</b>, y el resto del equipo tiene horas libres.</span></label>
+      <label><input type="checkbox"><span>Alguien pregunta por mensaje, no agenda y <b>nadie le vuelve a escribir</b>.</span></label>
+      <label><input type="checkbox"><span>Si paras una semana, <b>el centro factura menos</b>.</span></label>
+    </div>
+    <p class="marcadas" role="status"></p>
+  </div>
+  <div class="w ancho">
     <div class="semana" aria-labelledby="semana-t">
       <header>
-        <h3 id="semana-t">La semana de tu centro</h3>
-        <p>Es un ejemplo. Muévelo hasta que se parezca al tuyo.</p>
+        <h3 id="semana-t">Míralo en horas</h3>
+        <p>Mueve las barras hasta que se parezca a tu centro.</p>
       </header>
       <div class="cuerpo">
         <div class="mandos">
-          <div class="mando"><label for="m-equipo">Profesionales que atienden, contigo <output id="v-equipo">5</output></label><input id="m-equipo" type="range" min="3" max="15" value="5"></div>
-          <div class="mando"><label for="m-horas">Horas disponibles de cada uno por semana <output id="v-horas">25 h</output></label><input id="m-horas" type="range" min="10" max="45" value="25"></div>
-          <div class="mando"><label for="m-tuya">Cuánto de tu agenda se ocupa <output id="v-tuya">90 %</output></label><input id="m-tuya" type="range" min="0" max="100" step="5" value="90"></div>
-          <div class="mando"><label for="m-resto">Cuánto de la agenda del resto se ocupa <output id="v-resto">55 %</output></label><input id="m-resto" type="range" min="0" max="100" step="5" value="55"></div>
+          <div class="mando"><label for="m-equipo">Profesionales, contigo <output id="v-equipo">5</output></label><input id="m-equipo" type="range" min="3" max="15" value="5"></div>
+          <div class="mando"><label for="m-tuya">Tu agenda ocupada <output id="v-tuya">90 %</output></label><input id="m-tuya" type="range" min="0" max="100" step="5" value="90"></div>
+          <div class="mando"><label for="m-resto">La del resto del equipo <output id="v-resto">55 %</output></label><input id="m-resto" type="range" min="0" max="100" step="5" value="55"></div>
+          <details class="ajuste"><summary>Cambiar las horas de cada uno</summary>
+            <div class="mando"><label for="m-horas">Horas por semana <output id="v-horas">25 h</output></label><input id="m-horas" type="range" min="10" max="45" value="25"></div>
+          </details>
         </div>
         <div class="tabla">
           <div class="fila dias" aria-hidden="true"><b></b><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div>
           <div id="filas" aria-hidden="true"></div>
-          <div class="clave" aria-hidden="true"><span><i class="mia"></i>Tus horas</span><span><i></i>Horas del equipo</span><span><i class="libre"></i>Sin ocupar</span></div>
+          <div class="clave" aria-hidden="true"><span><i class="mia"></i>Tus horas</span><span><i></i>Horas del equipo</span><span><i class="libre"></i>Libres</span></div>
         </div>
       </div>
       <div class="lectura" aria-live="polite">
-        <div class="hueco-h"><strong id="r-libres">206 h</strong><p>disponibles quedan sin ocupar cada mes.</p></div>
-        <div class="tuyo"><strong id="r-tuyas">3 de 10</strong><p>horas atendidas en tu centro son tuyas. Si paras, se van contigo.</p></div>
+        <div class="hueco-h"><strong id="r-libres">206 h</strong><p>libres cada mes en tu centro.</p></div>
+        <div class="tuyo"><strong id="r-tuyas">3 de 10</strong><p>horas atendidas son tuyas.</p></div>
       </div>
     </div>
-    <p class="al-pie">Es una cuenta con los números que pongas, no un diagnóstico. Nada se guarda ni se envía. En el Chequeo se miden de verdad.</p>
+    <p class="al-pie">Es un ejemplo: una cuenta con los números que pongas. No se guarda ni se envía.</p>
   </div>
-</header>
+</section>
 
-<section class="sec claro" id="tu-dia">
-  <div class="w ancho">
-    <div class="escena">
-      <div>
-        <h2>Un martes cualquiera en tu centro.</h2>
-        <p class="remate">No es falta de ganas. Es que casi todo pasa por una sola persona.</p>
-      </div>
-      <ol class="horas">
-        <li><time>8:30</time><p>Llegas a atender y recepción ya te espera con dos preguntas.</p></li>
-        <li><time>11:00</time><p>Un consultorio está vacío. Se paga igual.</p></li>
-        <li><time>14:00</time><p>Alguien pregunta por mensaje cuánto sale. Contesta quien puede, cuando puede.</p></li>
-        <li><time>18:00</time><p>Una persona dejó el tratamiento por la mitad. Nadie la llamó.</p></li>
-        <li><time>21:30</time><p>Ya en tu casa, haces las cuentas y piensas qué publicar.</p></li>
-      </ol>
+<section class="sec" id="instalamos">
+  <div class="w">
+    <h2>Qué queda instalado en 90 días.</h2>
+    <p class="bajada">Cinco pasos, en orden. Cada uno deja algo que puedes ver y usar.</p>
+    <ol class="plan">
+      <li>
+        <time>Días 1 a 10</time>
+        <h3>Ordenamos números y precios</h3>
+        <p class="queda">Te queda: una misma forma de atender y precios nuevos.</p>
+        <details><summary>Qué hacemos</summary><ul><li>Medimos las horas de cada profesional y de cada consultorio.</li><li>Escribimos el protocolo que usa todo el equipo.</li></ul></details>
+      </li>
+      <li>
+        <time>Días 11 a 25</time>
+        <h3>Armamos los programas</h3>
+        <p class="queda">Te queda: un programa por especialidad, con su precio.</p>
+        <p class="ej">Ejemplo: en lugar de vender una consulta de nutrición, un programa de 3 meses con sus citas y su seguimiento.</p>
+        <details><summary>Qué hacemos</summary><ul><li>Cada profesional arma su programa con un entrenador de la app.</li><li>Tú apruebas el método y los precios.</li><li>Cada oferta cabe en una página.</li></ul></details>
+      </li>
+      <li>
+        <time>Días 26 a 60</time>
+        <h3>Hacemos que las consultas lleguen al centro</h3>
+        <p class="queda">Te queda: video, página, agenda que pregunta antes de dar turno y recepción entrenada.</p>
+        <details><summary>Qué hacemos</summary><ul><li>Guion para quien responde.</li><li>Seguimiento a quien preguntó y no agendó.</li><li>La primera venta de un programa. La publicidad empieza solo después.</li></ul></details>
+      </li>
+      <li>
+        <time>Días 40 a 80</time>
+        <h3>Ponemos el sistema de todos los días</h3>
+        <p class="queda">Te queda: fichas, protocolos, un portal para cada consultante y el tablero, a nombre de tu centro.</p>
+        <details><summary>Qué hacemos</summary><ul><li>Instalamos El Consultorio y Mi Clínica Digital.</li><li>Un usuario por profesional y uno para recepción.</li></ul></details>
+      </li>
+      <li>
+        <time>Días 81 a 90</time>
+        <h3>Dejamos armado lo que sigue</h3>
+        <p class="queda">Te queda: un plan para los 6 meses siguientes.</p>
+        <details><summary>Qué hacemos</summary><ul><li>Contenido y marca del centro.</li><li>Quién puede derivar consultantes a tu centro.</li></ul></details>
+      </li>
+    </ol>
+    <div class="caja">
+      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><text><textPath href="#sello-c" textLength="276" lengthAdjust="spacing">GARANTÍA DE ENTREGABLES ·</textPath></text><text class="n" x="60" y="66" text-anchor="middle">90</text><text class="u" x="60" y="81" text-anchor="middle">días</text></svg>
+      <h3>La garantía</h3>
+      <p class="grande">Si el día 90 falta instalar alguno de los cinco, seguimos sin costo extra.</p>
+      <p class="nota">Se garantiza lo que entregamos. No se garantiza una cifra de ventas.</p>
     </div>
+  </div>
+</section>
+
+<section class="sec claro" id="tablero">
+  <div class="w ancho">
+    <div class="dos">
+      <div>
+        <h2>Cada lunes, cinco números.</h2>
+        <p class="bajada">Hoy los calculas a mano, o no los tienes. Con el tablero abres una pantalla y sabes cómo va tu centro.</p>
+        <p class="nota">Solo totales. Nunca datos de salud.</p>
+      </div>
+      <div class="informe" aria-label="Formato del tablero, sin datos">
+        <div class="pagina">
+          <header><span>Tablero de [tu centro]</span><span class="falta">[semana]</span></header>
+          <dl>
+            <div><dt>Agenda ocupada<span>De cada profesional.</span></dt><dd>[ % ]</dd></div>
+            <div><dt>Ausencias<span>Quienes no llegaron.</span></dt><dd>[ % ]</dd></div>
+            <div><dt>Consultas nuevas<span>Y de dónde vienen.</span></dt><dd>[ n.º ]</dd></div>
+            <div><dt>Quienes vuelven<span>Después de su primer programa.</span></dt><dd>[ % ]</dd></div>
+            <div><dt>Cuánto deja cada persona<span>En promedio.</span></dt><dd>[ USD ]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tiempo">
+  <div class="w">
+    <h2>Qué le pide a cada quien.</h2>
+    <dl class="tiempo">
+      <div><dt>Tú</dt><dd><b>1 hora por semana.</b> Decides oferta, precios y quién hace qué.</dd></div>
+      <div><dt>Cada profesional</dt><dd><b>1 sesión en grupo por semana.</b> Arma su programa.</dd></div>
+      <div><dt>Recepción</dt><dd><b>2 entrenamientos.</b> Cómo responder una consulta nueva y cómo hacer seguimiento.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec claro" id="diferencia">
+  <div class="w">
+    <h2>En qué se diferencia.</h2>
+    <dl class="compara">
+      <div><dt>Una agencia</dt><dd>Trae consultas. Lo que pasa después queda igual.</dd></div>
+      <div><dt>Un programa de agenda</dt><dd>Ordena turnos. No vende.</dd></div>
+      <div><dt>Una consultora</dt><dd>Entrega un informe. No instala.</dd></div>
+      <div class="esta"><dt>Esta instalación</dt><dd>Deja todo armado y funcionando en tu centro, con tu equipo entrenado.</dd></div>
+    </dl>
+    <p class="nota">¿Ya tienes agencia, agenda o alguien de marketing? Pueden seguir y sumarse.</p>
   </div>
 </section>
 
@@ -86,8 +190,8 @@
       </figure>
       <div class="quien-texto">
         <h2>Con quién vas a hablar.</h2>
-        <p>Soy Javo Katz. Vengo de una familia de sanadores y crecí viéndolos trabajar con mucho sacrificio, cansados y sin tiempo.</p>
-        <p>Hace más de seis años acompaño a profesionales que atienden 1 a 1, para que ganen más y tengan tiempo para los suyos. Un centro es la misma pregunta, con un equipo en el medio.</p>
+        <p>Soy Javo Katz. Vengo de una familia de sanadores y los vi trabajar cansados y sin tiempo.</p>
+        <p>Hace más de seis años acompaño a profesionales que atienden 1 a 1, para que ganen más y tengan tiempo para los suyos.</p>
         <dl class="cifras">
           <div><dt>profesionales acompañados</dt><dd>+50</dd></div>
           <div><dt>años en esto</dt><dd>+6</dd></div>
@@ -97,82 +201,45 @@
     </div>
     <div class="caso">
       <h3>[Primer caso de centro: pendiente]</h3>
-      <dl>
-        <div><dt>Centro y tamaño del equipo</dt><dd>[por medir]</dd></div>
-        <div><dt>Agenda ocupada, antes y después</dt><dd>[por medir]</dd></div>
-        <div><dt>Ausencias, antes y después</dt><dd>[por medir]</dd></div>
-        <div><dt>En palabras de quien lo dirige</dt><dd>[testimonio]</dd></div>
-      </dl>
-      <p class="nota">Todavía no hay un caso medido de un centro completo. Se publica cuando exista, con sus números.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec claro" id="sistemas">
-  <div class="w ancho">
-    <h2>En 90 días, cinco sistemas.</h2>
-    <p class="bajada">Se instalan con tu equipo, en este orden.</p>
-    <ol class="sistemas">
-      <li><h3>Reset</h3><p class="hoy">Los números del centro están en tu cabeza.</p><p class="queda">Tu punto de partida y el valor de cada hora, a la vista.</p></li>
-      <li><h3>Programas</h3><p class="hoy">Se venden citas sueltas.</p><p class="queda">Programas con nombre y precio, que tu equipo puede entregar.</p></li>
-      <li><h3>Captación</h3><p class="hoy">Las consultas llegan preguntando por ti.</p><p class="queda">Video, anuncios y agenda para que las consultas lleguen al centro.</p></li>
-      <li><h3>Sistema</h3><p class="hoy">El seguimiento depende de quién se acuerde.</p><p class="queda">La app y los pasos de cada día, con tu marca: seguimiento, recordatorios y quién hace qué.</p></li>
-      <li><h3>Ecosistema</h3><p class="hoy">El contenido sale cuando queda tiempo.</p><p class="queda">Contenido y un plan para los seis meses que siguen, con tu equipo adentro.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="oferta">
-  <div class="w">
-    <h2>Instalación de centro</h2>
-    <p class="bajada">La instalamos en 90 días. Te entregamos lo que se puede ver y usar.</p>
-    <div class="caja">
-      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><text><textPath href="#sello-c" textLength="276" lengthAdjust="spacing">GARANTÍA DE ENTREGABLES ·</textPath></text><text class="n" x="60" y="66" text-anchor="middle">90</text><text class="u" x="60" y="81" text-anchor="middle">días</text></svg>
-      <h3>Lo que queda en tu centro</h3>
-      <ul class="tildes">
-        <li>Los cinco sistemas instalados: reset, programas, captación, sistema y ecosistema.</li>
-        <li>Tu equipo sabiendo qué parte hace cada quien.</li>
-        <li>Los números de partida de tu centro, para comparar después.</li>
-      </ul>
-      <p class="garantia"><b>Garantía de entregables</b>Si el día 90 los cinco sistemas no están instalados, seguimos sin costo extra. Se garantiza lo que entregamos, no un resultado.</p>
-    </div>
-    <div class="para">
-      <div>
-        <h3>Es para ti si</h3>
-        <ul class="tildes">
-          <li>Fundaste y diriges un centro de 3 a 15 profesionales.</li>
-          <li>Todavía atiendes.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>No es para</h3>
-        <ul class="tildes no">
-          <li>Centros que abren de cero.</li>
-          <li>Más de 15 profesionales o varias sedes.</li>
-          <li>Quien busca solo anuncios o solo un programa de agenda.</li>
-        </ul>
-      </div>
+      <p class="nota">Todavía no hay un centro completo medido. Cuando exista, aquí van sus números de antes y después y las palabras de quien lo dirige.</p>
     </div>
   </div>
 </section>
 
 <section class="sec claro" id="preguntas">
   <div class="w">
-    <h2>Antes de agendar</h2>
-    <details><summary>Ya probé una agencia.</summary><p>Una agencia suele ocuparse de traer consultas. Aquí se trabaja también lo que pasa después: qué se ofrece, quién responde, quién hace el seguimiento y cómo se mide. Eso queda dentro de tu centro.</p></details>
-    <details><summary>Ya tengo un programa de agenda.</summary><p>Sigue sirviendo. Un programa de agenda ordena las citas; no decide qué programas vende tu centro ni cómo llega una persona a su primera consulta. En la llamada vemos qué ya tienes resuelto.</p></details>
-    <details><summary>Ya tengo a alguien de marketing.</summary><p>Mejor: puede ser parte de la instalación. Los cinco sistemas incluyen cosas que no son marketing, y quien ya lo hace en tu centro trabaja con ellos.</p></details>
-    <details><summary>¿Qué pasa después de la llamada?</summary><p>Si tiene sentido, el paso siguiente es el Chequeo de tu centro: sus números en un informe. La propuesta llega solo si el informe muestra que hay algo que instalar.</p></details>
+    <h2>¿Es para tu centro?</h2>
+    <div class="para">
+      <div>
+        <h3>Sí, si</h3>
+        <ul class="tildes">
+          <li>Fundaste y diriges un centro de salud o bienestar.</li>
+          <li>Atienden de 3 a 15 profesionales.</li>
+          <li>Todavía atiendes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>No, si</h3>
+        <ul class="tildes no">
+          <li>El centro abre de cero.</li>
+          <li>Son más de 15 profesionales o varias sedes.</li>
+          <li>Buscas solo anuncios o solo una agenda.</li>
+        </ul>
+      </div>
+    </div>
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu equipo. El rango te lo digo en la llamada.</p></details>
+    <details><summary>¿Tengo que dejar de atender?</summary><p>No. Sigues atendiendo.</p></details>
+    <details><summary>¿Quién hace el trabajo?</summary><p>La instalación la hacemos nosotros. Cada profesional arma su programa y recepción aprende su parte.</p></details>
   </div>
 </section>
 
 <section class="noche" id="agenda">
   <div class="w">
-    <h2>Hablemos de tu centro 30 minutos.</h2>
-    <ol class="minutos">
-      <li><time>0 a 10</time><b>Tu centro hoy</b><span>Quiénes atienden y qué pasa por ti.</span></li>
-      <li><time>10 a 20</time><b>Tus números</b><span>Agenda, ausencias y consultas nuevas.</span></li>
-      <li><time>20 a 30</time><b>Qué sigue</b><span>Si tiene sentido seguir, o no.</span></li>
+    <h2>Primer paso: 30 minutos.</h2>
+    <ol class="camino">
+      <li><b>La llamada</b><span>Vemos tu centro y si tiene sentido seguir.</span></li>
+      <li><b>El Chequeo</b><span>Un informe con los números de tu centro.</span></li>
+      <li><b>La propuesta</b><span>Solo si hay algo que instalar.</span></li>
     </ol>
     <div class="hoja">
       <form id="filtro" novalidate>
@@ -228,7 +295,7 @@
   </div>
 </section>
 
-<a class="btn fija fuera" href="#agenda">Agendar la llamada</a>
+<a class="btn fija fuera" href="#agenda">Agendar llamada de 30 minutos</a>
 <script>/*CENTROS_JS*/</script>
 </body>
 </html>

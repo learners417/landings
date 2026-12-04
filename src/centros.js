@@ -71,6 +71,15 @@
     pinta();
   }
 
+  /* «¿te pasa esto?»: cuenta lo que marca quien mira */
+  var casos = $$('.pasa input'), marcadas = $('.marcadas');
+  casos.forEach(function (c) {
+    c.addEventListener('change', function () {
+      var x = casos.filter(function (i) { return i.checked; }).length;
+      marcadas.textContent = x ? 'Marcaste ' + x + ' de ' + casos.length + '. Esto es lo que ordena la instalación.' : '';
+    });
+  });
+
   /* el filtro de la llamada, una pregunta por vez (vista previa: en GHL pasa a ser el calendario) */
   var f = $('#filtro');
   if (f) {
