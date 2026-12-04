@@ -67,7 +67,9 @@
 - Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
 
 ## Falta
-1. Preencabezado de «Ya estás adentro» en la acción del flujo: sigue nombrando el vivo de los jueves.
+1. Preencabezado de «Ya estás adentro» («Herramientas · entrega», paso del mismo nombre): sigue «Los jueves a las 19:00,
+   en vivo.». Javo aprobó el 4 dic cambiarlo por «Las seis herramientas y mis avisos.»; no se llegó a hacer porque
+   Chrome dejó de responder. No se tocó nada.
 2. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
 3. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
 
