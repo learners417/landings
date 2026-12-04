@@ -46,9 +46,22 @@ def asuntos():
     return a
 
 
+# Cambios de texto decididos por Javo después de BASE: (texto viejo, texto nuevo)
+CAMBIOS = {
+    # 4 dic 2026: sin el vivo de los jueves, como dice el correo que hoy está en GHL
+    'h-recursos': [('las seis herramientas, el aula y el vivo de los jueves a las 19:00 (hora de Argentina), '
+                    'donde traes tu caso y te vas con un plan.',
+                    'las seis herramientas y mis avisos, en un solo lugar.')],
+}
+
+
 def anterior(nombre):
-    return subprocess.run(['git', '-C', RAIZ, 'show', '%s:ghl/correos/html/%s.html' % (BASE, nombre)],
-                          capture_output=True, check=True).stdout.decode('utf-8')
+    s = subprocess.run(['git', '-C', RAIZ, 'show', '%s:ghl/correos/html/%s.html' % (BASE, nombre)],
+                       capture_output=True, check=True).stdout.decode('utf-8')
+    for viejo, nuevo in CAMBIOS.get(nombre, []):
+        assert s.count(viejo) == 1, nombre + ': no encuentro el texto a cambiar'
+        s = s.replace(viejo, nuevo)
+    return s
 
 
 def contraste(a, b):

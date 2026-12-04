@@ -57,7 +57,11 @@
    Javo la vio en su correo: «Se ve bien». Salió por API (`POST /conversations/messages`, `Version: 2021-04-15`) y GHL puso de
    remitente `javo@tuclinica.digital`, no el de los flujos. El correo de trabajo de Javo está marcado como inválido
    en GHL (sus envíos fallan desde al menos el 15 nov).
-3. Decidir la frase de `h-recursos`.
+3. **Frase de `h-recursos` decidida el 4 dic: sin el vivo** («las seis herramientas y mis avisos, en un solo lugar»), como en
+   GHL. La vista previa del flujo, que aún dice «Los jueves a las 19:00, en vivo», pasa a «Las seis herramientas y mis avisos,
+   en un solo lugar.» al cargar el correo. El cambio vive en `CAMBIOS` de `armar.py`.
+   **4 dic ~16:40 ART:** ya existen en GHL 10 plantillas «(marca v3)» (las 5 herramientas restantes y las 5 de lista de
+   espera), con texto y links idénticos a `html/`. Faltan `h-recursos` y `obra-entrega`, y enchufarlas en sus flujos.
 4. Con su sí, los otros 12, uno por uno, sin tocar asunto, remitente ni lógica. En `obra-entrega` el link de Drive se
    toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo: una plantilla con ese link tiene
    `previewUrl` abierta; decidirlo con Javo antes de crearla.
