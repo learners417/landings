@@ -65,8 +65,9 @@
 - Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
 
 ## Falta
-1. La entrega no se probó con un envío real. No inscribir un contacto en ese flujo para probar: también da el alta,
-   avisa al equipo y etiqueta.
+1. Prueba de la entrega enviada el 4 dic al correo personal de Javo (por la API de conversaciones, sin el flujo): GHL la
+   da por entregada. Falta que Javo confirme que «Abrir mis 8 libros» abre la carpeta. No inscribir un contacto en ese
+   flujo para probar: también da el alta, avisa al equipo y etiqueta.
 2. Preencabezado de «Ya estás adentro» en la acción del flujo: sigue nombrando el vivo de los jueves.
 3. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
 4. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
