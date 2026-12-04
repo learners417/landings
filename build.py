@@ -16,6 +16,7 @@ def imgs(s):
 css=open('src/base.css').read(); cfg=open('src/config.js').read(); js=open('src/base.js').read(); cla=open('src/clarity.js').read()
 ecss=open('src/edicion.css').read(); ejs=open('src/edicion.js').read(); estante=open('src/estante.html').read()
 pcss=open('src/paisaje.css').read(); vcss=open('src/vivo.css').read(); vjs=open('src/vivo.js').read(); pjs=open('src/paisaje.js').read()   # la piel Paisaje (14 nov 2026)
+ocss=open('src/organico.css').read(); ojs=open('src/organico.js').read()   # la piel orgánica de los libros (dic 2026): solo las páginas que la piden
 cabeza='<script>\n'+cfg+'\n</script>\n<script>\n'+cla+'\n</script>'
 # Paisaje vivo sobre la Edición (16 nov 2026): lo que se mira pasa a Manrope y las versalitas a letra normal.
 # Cormorant queda solo para lo que se cita (frases, poemas, dedicatorias, la firma).
@@ -71,7 +72,8 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
     else:
         s=s.replace('<style>/*BASE_CSS*/</style>','<style>\n'+css+'\n</style>\n'+cabeza,1)
         s=s.replace('<script>/*BASE_JS*/</script>',imgs(s)+'\n<script>\n'+js+'\n</script>',1)
-    assert '/*BASE' not in s and '/*EDICION' not in s and '/*PAISAJE' not in s, f
+    s=s.replace('<style>/*ORGANICO_CSS*/</style>','<style>\n'+ocss+'\n</style>',1).replace('<script>/*ORGANICO_JS*/</script>','<script>\n'+ojs+'\n</script>',1)
+    assert '/*ORGANICO' not in s and '/*BASE' not in s and '/*EDICION' not in s and '/*PAISAJE' not in s, f
     open('dist/%s.html'%f,'w').write(s)
     print(f, len(s))
 
