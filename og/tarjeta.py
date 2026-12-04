@@ -1,29 +1,37 @@
-"""Tarjetas para compartir (og:image, 1200 x 630) con la piel Paisaje vivo.
-Aprobadas por Javo el 17 nov 2026 (muestra: inicio, libros y capitulo-lago).
+"""Tarjetas para compartir (og:image, 1200 x 630) con el manual de marca v3 y la piel orgánica (dic 2026).
+Papel con grano, un color de libro por tarjeta, hilo de oro, tapas finales (imgs/tapas4) enteras y el medallón
+que build.py (ORG) nombra para la página. Las que ORG marca con «tcd:» titulan en Manrope; los libros, en Literata.
 
-Una vez:   cd og && npm i @fontsource/manrope@5 @fontsource/literata@5
-Armar:     python3 og/tarjeta.py            (todas, en imgs/og/)
-           python3 og/tarjeta.py imgs/og libros phr   (solo esas)
-Después: subir a main y, si la imagen es nueva, cargar su URL en el panel SEO de GHL
+Dibuja con el Chrome sin ventana que ya esté en la máquina (el de Remotion o el instalado); las letras
+vienen de Google Fonts, como en las páginas. No hay nada que instalar (OG_CHROME=ruta para elegir otro).
+Armar:     python -X utf8 og/tarjeta.py                      (todas, en imgs/og/, menos las CONGELADAS)
+           python -X utf8 og/tarjeta.py imgs/og libros phr   (solo esas)
+Las que ya llevan una tapa van sin medallón: repetía el dibujo y sumaba un segundo aro (decidido por Javo, dic 2026).
+Después: subir a main, purgar jsDelivr y, si la imagen es nueva, cargar su URL en el panel SEO de GHL
 (Imágenes): https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/og/<clave>.jpg
 """
-import sys, os, html, pathlib, tempfile
-from playwright.sync_api import sync_playwright
+import sys, os, re, ast, html, glob, pathlib, tempfile, subprocess
 from PIL import Image
 
 AQUI = pathlib.Path(__file__).resolve().parent
 REPO = AQUI.parent
-FUENTES = AQUI / 'node_modules/@fontsource'
-RECORTES = pathlib.Path(tempfile.mkdtemp(prefix='og-'))
-# las ilustraciones de La Cima y del mastermind salen de las tapas (sin el título ni la firma)
-for _k, _caja in {'montana': (0, 280, 480, 650), 'bosque': (0, 300, 480, 650)}.items():
-    Image.open(REPO / f'imgs/tapas/{_k}-grande.webp').convert('RGB').crop(_caja).save(RECORTES / f'{_k}.png')
+LETRAS = ('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800'
+          '&family=Literata:ital,wght@0,600;1,400&display=block')
 
+# la misma lista que usa el armado: qué medallón lleva cada página y cuál es de marca TCD
+ORG = ast.literal_eval(re.search(r'^ORG=(\{.*?\})\s*$', (REPO / 'build.py').read_text(encoding='utf-8'), re.S | re.M).group(1))
+# el grano de la piel orgánica, tal cual
+GRANO = re.search(r'--grano:url\("([^"]+)"\)', (REPO / 'src/organico.css').read_text(encoding='utf-8')).group(1)
+PAGINA_DE = {'para-empezar': 'recursos'}   # la tarjeta y la página tienen otro nombre
+CONGELADAS = {'preparacion'}               # embudo de Instalación (campaña activa): solo si se pide por su nombre
+
+# tokens.json del manual de marca v3
 COL = {
-    'lago': '#2B4E68', 'lago2': '#213D52', 'montana': '#904932', 'viento': '#B48B3F', 'rio': '#46979E',
-    'bosque': '#294637', 'sanadores': '#3F5450', 'tinta': '#23201D', 'papel': '#F4EEE3', 'papel2': '#E6DCCB',
-    'cima': '#9C4F35', 'raices': '#2C4D3D',
+    'sanadores': '#3F5450', 'lago': '#2B4E68', 'montana': '#904932', 'viento': '#B48B3F', 'rio': '#46979E',
+    'bosque': '#294637', 'heroe': '#B56851', 'libertades': '#8A5049', 'noche': '#1C3345',
+    'papel': '#F4EEE3', 'tinta': '#2B2724', 'crema': '#F1EBE0', 'oro': '#A8875A', 'oro_texto': '#7A5F33',
 }
+CON_TINTA = {'viento', 'rio'}              # colores claros: lo escrito encima va en tinta
 
 def uri(p):
     return pathlib.Path(p).as_uri()
@@ -34,28 +42,35 @@ def img(rel):
 def telefono(dia):
     return f'<div class="tel"><img src="{img("imgs/app/" + dia + ".webp")}" alt=""></div>'
 
-def tapas(*claves):
-    caps = ''.join(f'<img class="tapa t{i}" src="{img("imgs/tapas/" + c + "-grande.webp")}" alt="">' for i, c in enumerate(claves))
-    return f'<div class="tapas n{len(claves)}">{caps}</div>'
+def tapa(k):
+    return f'<img class="tapa" src="{img("imgs/tapas4/" + k + "-grande.webp")}" alt="">'
 
-def sur():
-    fila = lambda ks: ''.join(f'<img src="{img("imgs/tapas/" + k + "-grande.webp")}" alt="">' for k in ks)
-    return f'<div class="sur"><div>{fila(("lago", "montana", "viento"))}</div><div>{fila(("rio", "bosque"))}</div></div>'
+def estante(clase, *filas):
+    return f'<div class="estante {clase}">' + ''.join('<div>' + ''.join(tapa(k) for k in f) + '</div>' for f in filas) + '</div>'
+
+def una(k):
+    return f'<div class="una">{tapa(k)}</div>'
 
 def obra():
-    return f'<div class="obra"><img src="{img("imgs/img/obra.webp")}" alt=""></div>'
+    return estante('ocho', ('sanadores', 'heroe', 'libertades'), ('lago', 'montana', 'viento'), ('rio', 'bosque'))
+
+def sur():
+    return estante('cinco', ('lago', 'montana', 'viento'), ('rio', 'bosque'))
 
 def numeral(n, txt):
-    return f'<div class="num"><b>{n}</b><span>{html.escape(txt)}</span></div>'
+    return f'<div class="num"><b>{n}</b><span>{texto(txt)}</span></div>'
 
 def cita(txt):
-    return f'<div class="cita">{html.escape(txt)}</div>'
+    return f'<div class="cita">{texto(txt)}</div>'
 
-def lomos_grandes():
-    return '<div class="grandes">' + ''.join(f'<i style="background:{COL[k]}"></i>' for k in ('lago', 'montana', 'viento', 'rio', 'bosque')) + '</div>'
+def medalla_grande():
+    return 'MEDALLA'                       # el medallón de la página es el objeto de la tarjeta
 
-def recorte(k):
-    return f'<div class="rec"><img src="{uri(RECORTES / (k + ".png"))}" alt=""></div>'
+def texto(s):
+    s = html.escape(s)
+    s = re.sub(r'(\d) (?=[a-záéíóú])', '\\1\u00a0', s)                  # el número no se separa de su unidad
+    s = re.sub(r' (\S{1,9})$', '\u00a0\\1', s)                          # ninguna palabra corta sola al final
+    return s
 
 LIBRO = {'sanadores': 'Sanadores Libres', 'lago': 'Lo que el lago te enseña', 'montana': 'Lo que la montaña te enseña',
          'viento': 'Lo que el viento te enseña', 'rio': 'Lo que el río te enseña', 'bosque': 'Lo que el bosque te enseña',
@@ -65,114 +80,161 @@ T = {}
 def t(clave, titulo, bajada, color, objeto, marca=None):
     T[clave] = dict(titulo=titulo, bajada=bajada, color=color, objeto=objeto, marca=marca)
 
-t('inicio', 'Ganas bien.\nEl problema es lo que te cuesta ganarlo.', 'En 90 días, tu programa y el sistema que lo vende.', 'lago', telefono('dia88'))
+t('inicio', 'Ganas bien.\nEl problema\nes lo que te\ncuesta ganarlo.', 'En 90 días, tu programa y el sistema que lo vende.', 'bosque', telefono('dia88'))
 t('para-empezar', 'Empieza hoy, con tus números.', 'Seis herramientas con resultado en minutos.', 'lago', telefono('dia1'))
 t('preparacion', 'Espera: te falta un paso.', 'Mira este video antes de tu diagnóstico.', 'montana', telefono('dia10'))
 t('herramienta', 'Tus herramientas.', 'Tu precio, tus mensajes, tu protocolo y tu hora real.', 'lago', telefono('dia5'))
 t('phr', 'Cuánto vale tu hora real.', 'Lo que te queda por cada hora que de verdad trabajas.', 'lago', telefono('dia5'))
 t('generador-caja', 'Los consultantes que ya tienes valen más.', 'Los 5 mensajes para volver a hablarles esta semana.', 'viento', telefono('dia30'))
-t('automatizar', 'Un consultorio que funciona aunque tú pares.', 'Qué herramienta resuelve cada hora de gestión.', 'rio', telefono('dia38'))
+t('automatizar', 'Un consultorio\nque funciona\naunque tú pares.', 'Qué herramienta resuelve cada hora de gestión.', 'rio', telefono('dia38'))
 t('creatuprotocolo', 'Vende el resultado.', 'Las 3 cosas que tiene un protocolo que se vende.', 'lago', telefono('dia4'))
 t('guiadeprecios', 'Un precio sano es parte del cuidado.', 'Lo que sostiene tu precio y los 3 pasos para subirlo.', 'lago', telefono('dia5'))
 t('impostor', 'Es un meme, y se cambia.', '«¿Quién soy yo para cobrar esto?» Los 3 patrones y tu primer movimiento.', 'lago', telefono('dia3'))
-t('libros', 'Los 8 libros de Javo Katz', 'Y los primeros cinco días de mi app.', 'papel2', obra())
-t('capitulos', '¿Por cuál libro empiezas?', 'El primer capítulo de cada libro, para leer aquí mismo.', 'papel2', obra())
+t('libros', 'Los 8 libros de Javo Katz', 'Y los primeros cinco días de mi app.', 'noche', obra())
+t('capitulos', '¿Por cuál libro empiezas?', 'El primer capítulo de cada libro, para leer aquí mismo.', 'noche', obra())
 for k in ('sanadores', 'lago', 'montana', 'viento', 'rio', 'bosque', 'libertades'):
-    t('capitulo-' + k, LIBRO[k], 'Lee el primer capítulo, aquí mismo.', 'papel2', tapas(k))
-t('capitulo-heroe', 'Héroe descapado', 'Lee la apertura, aquí mismo.', 'papel2', tapas('heroe'))
-t('lo-que-el-sur-te-ensena', 'Lo que el sur te enseña.', 'Cinco paisajes de la Patagonia. 33 lecciones en cada uno.', 'papel2', sur())
-t('heroe-descapado', 'Héroe descapado.', '84 días para salir del agotamiento sin parar tu negocio.', 'papel2', tapas('heroe'))
+    t('capitulo-' + k, LIBRO[k].replace(' te enseña', '\nte enseña').replace(' fundamentales', '\nfundamentales'), 'Lee el primer capítulo, aquí mismo.', k, una(k))
+t('capitulo-heroe', 'Héroe descapado', 'Lee la apertura, aquí mismo.', 'heroe', una('heroe'))
+t('lo-que-el-sur-te-ensena', 'Lo que el sur te enseña.', 'Cinco paisajes de la Patagonia. 33 lecciones en cada uno.', 'noche', sur())
+t('heroe-descapado', 'Héroe descapado.', '84 días para salir del agotamiento sin parar tu negocio.', 'heroe', una('heroe'))
 t('materias-pendientes', 'Materias pendientes.', 'Lo que la escuela no te enseñó a propósito.', 'montana', numeral('7', 'materias, un libro por materia'))
 t('intangibles', 'Intangibles.', 'Los grandes maestros, llevados al día a día de quien emprende.', 'bosque', cita('Lo que no se toca pero te toca.'))
-t('clinica-del-lider', 'Rinde más.\nVive mejor.', 'Una clínica digital para dueños y directores.', 'lago2', numeral('12', 'semanas, con tu equipo detrás'), marca='Javo Katz')
-t('camino', '90 días.\nDel lago al bosque.', 'Cinco estaciones. En cada una instalas un sistema.', 'papel2', lomos_grandes())
-t('la-cima', '4 días en Bariloche.', 'Del 17 al 20 de diciembre. Las cinco estaciones, en persona.', 'cima', recorte('montana'))
-t('mastermind', 'A la mesa con los más comprometidos.', 'Una mesa chica, por invitación.', 'raices', recorte('bosque'))
-t('prensa', 'Javo Katz.', 'Mentor, autor de ocho libros y fundador de Tu Clínica Digital.', 'papel2', obra())
+t('clinica-del-lider', 'Rinde más.\nVive mejor.', 'Una clínica digital para dueños y directores.', 'noche', numeral('12', 'semanas, con tu equipo detrás'), marca='Javo Katz')
+t('camino', '90 días.\nDel lago al bosque.', 'Cinco estaciones. En cada una instalas un sistema.', 'lago', medalla_grande())
+t('la-cima', '4 días en Bariloche.', 'Del 17 al 20 de diciembre. Las cinco estaciones, en persona.', 'noche', medalla_grande())
+t('mastermind', 'A la mesa con los más comprometidos.', 'Una mesa chica, por invitación.', 'montana', medalla_grande())
+t('prensa', 'Javo Katz.', 'Mentor, autor de ocho libros y fundador de Tu Clínica Digital.', 'noche', obra())
 for clave, nombre, libro in (('libro-umbral', 'El umbral', 'sanadores'), ('libro-audio', 'Regrabar', 'sanadores'),
                              ('libro-lago', 'La orilla', 'lago'), ('libro-montana', 'La ruta', 'montana'),
                              ('libro-viento', 'Planear', 'viento'), ('libro-rio', 'El cauce', 'rio'),
                              ('libro-bosque', 'Los anillos', 'bosque')):
-    t(clave, nombre, 'La meditación de ' + LIBRO[libro] + '.', 'papel2', tapas(libro))
+    t(clave, nombre, 'La meditación de\n' + LIBRO[libro] + '.', libro, una(libro))
+
+def de_org(clave):
+    """(es de marca TCD, medallón o '')"""
+    v = ORG.get(PAGINA_DE.get(clave, clave))
+    if v is None:                          # preparacion: no está en la piel, es de TCD
+        return True, ''
+    return (True, v[4:]) if v.startswith('tcd:') else (False, v)
 
 CSS = """
-@font-face{font-family:M;src:url(%(m8)s) format('woff2');font-weight:800}
-@font-face{font-family:M;src:url(%(m7)s) format('woff2');font-weight:700}
-@font-face{font-family:L;src:url(%(l4)s) format('woff2');font-weight:400}
-@font-face{font-family:L;src:url(%(l4i)s) format('woff2');font-weight:400;font-style:italic}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden;background:%(papel)s}
-.c{position:relative;width:1200px;height:630px;padding:62px 0 62px 68px;display:flex;gap:56px}
-.izq{flex:1;display:flex;flex-direction:column;min-width:0}
-.marca{display:flex;align-items:center;gap:16px;font:800 34px/1 M;color:%(tinta)s;letter-spacing:-.01em}
-.lomos{display:inline-flex;gap:5px;height:40px}
-.lomos i{width:10px;border-radius:3px}
-h1{margin-top:auto;font:800 74px/1.03 M;letter-spacing:-.028em;color:%(tinta)s;text-wrap:balance}
-p{margin-top:26px;font:400 36px/1.3 L;color:#5A534C;text-wrap:balance}
-.hilo{width:120px;height:1px;background:#A8875A;margin-top:34px}
-.der{position:relative;flex:none;width:452px;height:630px;margin:-62px 0;padding:62px 62px 62px 0}
-.panel{position:relative;width:100%%;height:100%%;border-radius:32px;overflow:hidden;background:var(--c)}
-.tel{position:absolute;left:50%%;bottom:-150px;transform:translateX(-50%%);width:268px;padding:10px;border-radius:44px;background:%(tinta)s;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+.c{position:relative;width:1200px;height:630px;display:flex;gap:52px;padding:40px 40px 40px 68px;background-image:var(--grano)}
+.izq{flex:1;display:flex;flex-direction:column;min-width:0;padding-top:14px}
+.marca{display:flex;align-items:center;gap:14px;font:800 30px/1 Manrope;color:%(tinta)s;letter-spacing:-.01em}
+.lomos{display:inline-flex;gap:4px;height:34px}
+.lomos i{width:8px;border-radius:3px}
+.sello{width:118px;height:118px;border-radius:50%%;margin-top:26px}
+.texto{margin-top:auto}
+h1{font:800 72px/1.04 Manrope;letter-spacing:-.028em;color:%(tinta)s;text-wrap:balance}
+.libro{font-variant-numeric:lining-nums}
+.libro h1{font-family:Literata;font-weight:600;letter-spacing:-.022em;line-height:1.07}
+p{margin-top:20px;font:600 30px/1.34 Manrope;color:%(tinta)s;opacity:.78;text-wrap:balance}
+.hilo{position:relative;height:1px;background:%(oro)s;margin-top:30px}
+.hilo i{position:absolute;left:118px;top:-4px;width:9px;height:9px;border-radius:50%%;background:%(papel)s;box-shadow:0 0 0 1px %(oro)s}
+.firma{height:42px;padding-top:20px;font:600 19px/1 Literata;letter-spacing:.3em;color:%(oro_texto)s}
+.panel{position:relative;flex:none;width:468px;height:550px;border-radius:28px;overflow:hidden;background:var(--c) var(--grano);color:var(--s)}
+.tel{position:absolute;left:50%%;bottom:-120px;transform:translateX(-50%%);width:272px;padding:10px;border-radius:44px;background:%(tinta)s;box-shadow:0 18px 34px rgba(0,0,0,.26)}
 .tel img{display:block;width:100%%;border-radius:34px}
-.tapas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.tapa{position:absolute;border-radius:6px;box-shadow:0 22px 44px rgba(0,0,0,.32)}
-.n1 .t0{height:392px}
-.obra{position:absolute;inset:34px 30px;display:flex;align-items:center;justify-content:center}
-.obra img{max-width:100%%;max-height:100%%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18))}
-.sur{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.sur div{display:flex;gap:14px}
-.sur img{height:178px;border-radius:5px;box-shadow:0 14px 26px rgba(0,0,0,.24)}
-.num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:%(papel)s;text-align:center;padding:0 40px}
-.num b{font:800 230px/.9 M;letter-spacing:-.04em}
-.num span{margin-top:26px;padding-top:24px;border-top:1px solid #A8875A;font:400 34px/1.25 L;text-wrap:balance}
-.cita{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 46px;color:%(papel)s;font:italic 400 52px/1.2 L;text-align:center;text-wrap:balance}
-.grandes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px}
-.grandes i{width:46px;height:330px;border-radius:12px}
-.rec img{position:absolute;left:50%%;bottom:0;height:100%%;transform:translateX(-50%%)}
+.tapa{display:block;width:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(241,235,224,.22),0 16px 30px rgba(0,0,0,.34)}
+.una,.estante,.num,.cita,.grande{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.una .tapa{height:468px}
+.estante div{display:flex;gap:16px}
+.estante{gap:16px}
+.ocho .tapa{height:158px}
+.cinco .tapa{height:204px}
+.num{text-align:center;padding:0 40px}
+.num b{font:800 230px/.9 Manrope;letter-spacing:-.04em}
+.libro .num b{font-family:Literata;font-weight:600}
+.num span{margin-top:26px;padding-top:24px;border-top:1px solid %(oro)s;font:600 31px/1.3 Manrope;text-wrap:balance}
+.cita{padding:0 46px;font:italic 400 54px/1.22 Literata;text-align:center;text-wrap:balance}
+.grande img{width:404px;height:404px;border-radius:50%%;box-shadow:0 16px 30px rgba(0,0,0,.26)}
 """
 
-AJUSTE = """document.fonts.ready.then(function(){var h=document.querySelector('h1'),m=document.querySelector('.marca'),t=74;
-while(t>50&&h.getBoundingClientRect().top-m.getBoundingClientRect().bottom<56){t-=2;h.style.fontSize=t+'px'}
-document.body.setAttribute('data-listo',t)})"""
+# achica el título hasta que respire y deja anotado en el body lo que se comprueba después
+AJUSTE = """window.addEventListener('load',function(){
+Promise.all(['800 72px Manrope','600 30px Manrope','600 72px Literata','italic 400 54px Literata'].map(function(f){return document.fonts.load(f)}))
+.then(function(fs){var h=document.querySelector('h1'),x=document.querySelector('.texto'),
+a=document.querySelector('.sello')||document.querySelector('.marca'),t=72;
+var n=h.querySelectorAll('br').length;
+function partido(){return n&&Math.round(h.offsetHeight/parseFloat(getComputedStyle(h).lineHeight))>n+1}
+while(t>44&&(partido()||x.getBoundingClientRect().top-a.getBoundingClientRect().bottom<26)){t-=2;h.style.fontSize=t+'px'}
+var b=document.body;b.dataset.letras=fs.every(function(f){return f.length})?'si':'no';
+b.dataset.rotas=[].filter.call(document.images,function(i){return !i.naturalWidth}).length;
+b.dataset.alto=innerWidth+'x'+innerHeight;b.dataset.listo=t})})"""
 
-def pagina(t):
-    m = FUENTES / 'manrope/files'
-    l = FUENTES / 'literata/files'
-    css = CSS % dict(
-        m8=uri(m / 'manrope-latin-800-normal.woff2'), m7=uri(m / 'manrope-latin-700-normal.woff2'),
-        l4=uri(l / 'literata-latin-400-normal.woff2'), l4i=uri(l / 'literata-latin-400-italic.woff2'),
-        papel=COL['papel'], tinta=COL['tinta'])
-    if t['marca']:
-        marca = html.escape(t['marca'])
+def lineas(s):
+    return '<br>'.join(texto(x) for x in s.split('\n'))
+
+def pagina(clave):
+    d = T[clave]
+    es_tcd, medallon = de_org(clave)
+    css = CSS % COL
+    css = ':root{--grano:url("%s")}' % GRANO + css
+    if d['marca']:
+        marca = html.escape(d['marca'])
     else:
         lomos = ''.join(f'<i style="background:{COL[k]}"></i>' for k in ('lago', 'montana', 'viento', 'rio', 'bosque'))
         marca = f'<span class="lomos">{lomos}</span>Tu Clínica Digital'
-    titulo = html.escape(t['titulo']).replace('\n', '<br>')
-    return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head>
-<body><div class="c"><div class="izq">
-<div class="marca">{marca}</div>
-<h1>{titulo}</h1>
-<p>{html.escape(t['bajada'])}</p>
-<div class="hilo"></div>
-</div><div class="der"><div class="panel" style="--c:{COL[t['color']]}">{t['objeto']}</div></div></div><script>{AJUSTE}</script></body></html>"""
+    sello, objeto = '', d['objeto']
+    if medallon:
+        src = img(f'imgs/organico/{medallon}.webp')
+        if objeto == 'MEDALLA':
+            objeto = f'<div class="grande"><img src="{src}" alt=""></div>'
+        elif 'class="tapa"' not in objeto:   # la tapa ya trae el dibujo y su aro
+            sello = f'<img class="sello" src="{src}" alt="">'
+    # donde la marca o el título ya dicen su nombre, la firma no se repite
+    firma = '' if d['marca'] or 'Javo Katz' in d['titulo'] else 'JAVO KATZ'
+    titulo = lineas(d['titulo'])
+    sobre = COL['tinta'] if d['color'] in CON_TINTA else COL['crema']
+    return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="{LETRAS}"><style>{css}</style></head>
+<body class="{'tcd' if es_tcd else 'libro'}"><div class="c"><div class="izq">
+<div class="marca">{marca}</div>{sello}
+<div class="texto"><h1>{titulo}</h1>
+<p>{lineas(d['bajada'])}</p></div>
+<div class="hilo"><i></i></div><div class="firma">{firma}</div>
+</div><div class="panel" style="--c:{COL[d['color']]};--s:{sobre}">{objeto}</div></div><script>{AJUSTE}</script></body></html>"""
+
+def navegador():
+    casa = os.environ.get('LOCALAPPDATA', '')
+    rutas = [os.environ.get('OG_CHROME')]
+    rutas += glob.glob('E:/Videos/node_modules/.remotion/chrome-headless-shell/win64/*/chrome-headless-shell.exe')
+    rutas += glob.glob(casa + '/ms-playwright/chromium_headless_shell-*/*/*headless*shell*')
+    rutas += ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+    for r in rutas:
+        if r and os.path.exists(r):
+            return r
+    sys.exit('No encuentro Chrome: indica la ruta en OG_CHROME')
 
 def main():
-    salida = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / 'imgs/og'
+    salida = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO / 'imgs/og'
     salida.mkdir(parents=True, exist_ok=True)
-    claves = sys.argv[2:] or list(T)
+    claves = sys.argv[2:] or [k for k in T if k not in CONGELADAS]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix='og-html-'))
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(viewport={'width': 1200, 'height': 630}, device_scale_factor=1)
-        for k in claves:
-            f = tmp / f'{k}.html'
-            f.write_text(pagina(T[k]), encoding='utf-8')
-            pg.goto(f.as_uri()); pg.wait_for_selector('body[data-listo]'); pg.wait_for_timeout(150)
-            png = tmp / f'{k}.png'
-            pg.screenshot(path=str(png))
-            Image.open(png).convert('RGB').save(salida / f'{k}.jpg', quality=86, optimize=True, progressive=True)
-            print(k, os.path.getsize(salida / f'{k}.jpg') // 1024, 'KB', 'título', pg.evaluate("document.body.dataset.listo"))
-        b.close()
+    base = [navegador(), '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+            '--window-size=1200,630', '--allow-file-access-from-files', '--virtual-time-budget=12000',
+            f'--user-data-dir={tmp / "perfil"}']
+    mal, chicos = [], []
+    for k in claves:
+        f = tmp / f'{k}.html'; png = tmp / f'{k}.png'
+        f.write_text(pagina(k), encoding='utf-8')
+        dom = subprocess.run(base + [f'--screenshot={png}', '--dump-dom', f.as_uri()], capture_output=True, timeout=90).stdout.decode('utf-8', 'replace')
+        dato = dict(re.findall(r'data-(letras|rotas|alto|listo)="([^"]*)"', dom.split('<body', 1)[-1].split('>', 1)[0]))
+        if not png.exists():   # algunos Chrome no hacen las dos cosas a la vez
+            subprocess.run(base + [f'--screenshot={png}', f.as_uri()], capture_output=True, timeout=90)
+        if dato.get('letras') != 'si' or dato.get('rotas') != '0' or dato.get('alto') != '1200x630':
+            mal.append(f'{k} {dato}')
+        elif int(dato['listo']) <= 52:
+            chicos.append(f"{k} {dato['listo']}px")
+        im = Image.open(png).convert('RGB')
+        assert im.size == (1200, 630), (k, im.size)
+        im.save(salida / f'{k}.jpg', quality=86, optimize=True, progressive=True)
+    pesos = [os.path.getsize(salida / f'{k}.jpg') // 1024 for k in claves]
+    print(len(claves), 'tarjetas en', salida, f'· {min(pesos)}-{max(pesos)} KB')
+    print('título chico:', ', '.join(chicos) or 'ninguno')
+    if mal:
+        sys.exit('REVISAR (letras, imágenes o tamaño):\n' + '\n'.join(mal))
 
 if __name__ == '__main__':
     main()

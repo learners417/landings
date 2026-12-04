@@ -102,8 +102,9 @@ Ubicación `SImzaMApYvtVV8UzvlgD`. Para abrir un paso:
 ## Imagen al compartir (17 nov 2026, aprobada por Javo)
 Google, WhatsApp e Instagram no corren el cargador: leen solo el panel SEO de GHL (título, descripción e imagen).
 Cada página pública tiene su tarjeta de 1200 × 630 en `imgs/og/<clave>.jpg`: la marca de cinco lomos, la frase de la
-página y su objeto (la app, las tapas o el libro), en la piel Paisaje vivo. Se arman con `python3 og/tarjeta.py`
-(una vez: `cd og && npm i @fontsource/manrope@5 @fontsource/literata@5`). Su URL va en el panel SEO del paso, en Imágenes:
+página y su objeto (la app, las tapas o el medallón), con el manual de marca v3 (aprobado por Javo
+el 4 dic 2026; las tarjetas con tapa van sin medallón). Se arman con `python -X utf8 og/tarjeta.py` (usa el Chrome sin ventana de la máquina
+y Google Fonts; no se instala nada). `preparacion` no sale salvo que se pida por su nombre. Su URL va en el panel SEO del paso, en Imágenes:
 `https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/og/<clave>.jpg`. /instala-tu-clinica conserva su foto.
 En vivo desde el 17 nov 2026 (revisado página por página): 39 rutas con su tarjeta, una sola `og:image` cada una.
 /modelodenegocio usa la de guiadeprecios, /recursos-gratuitos la de para-empezar, /preparacion-h la de preparacion y
