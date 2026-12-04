@@ -65,7 +65,9 @@
       var alMes = Math.round(libres * 52 / 12);
       $('#r-libres').textContent = alMes + ' h';
       $('#v-valor').textContent = val.value + ' USD';
-      $('#r-dinero').textContent = String(alMes * val.value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      var miles = function (x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+      $('#r-dinero').textContent = miles(alMes * val.value);
+      var anio = $('#r-anio'); if (anio) anio.textContent = miles(alMes * val.value * 12);
       var parte = mias + resto > 0 ? mias / (mias + resto) : 0, diez = Math.round(parte * 10);
       $('#r-tuyas').textContent = parte > 0 && diez === 0 ? 'menos de 1' : diez + ' de 10';
     };

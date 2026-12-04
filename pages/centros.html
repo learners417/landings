@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>/*CENTROS_CSS*/</style>
 </head>
-<body>
+<body class="lujo">
 
 <div class="barra">
   <div class="w">
@@ -22,36 +22,52 @@
   <div class="hilo" aria-hidden="true"><i></i><b></b><svg viewBox="0 0 13 15"><path d="M3 1v13"/><path d="M3.5 1.5l8 3-8 3z"/></svg></div>
 </div>
 
-<header class="cabecera" id="arriba">
+<header class="portada-noche" id="arriba">
   <div class="w ancho">
-    <div class="portada">
-      <div>
-        <p class="para-quien">Para quien dirige un centro de salud o bienestar de 3 a 15 profesionales y todavía atiende.</p>
-        <h1>Que las consultas agenden con tu equipo, no solo contigo.</h1>
-        <p class="bajada">En 90 días instalamos en tu centro 6 cosas concretas. Si el día 90 falta una, seguimos sin costo extra.</p>
-        <a class="btn" href="#agenda">Agendar llamada de 30 minutos</a>
-        <p class="bajo-boton">Los 2 primeros centros reciben el Chequeo sin costo.</p>
-      </div>
-      <aside class="resumen" aria-labelledby="resumen-t">
-        <h2 id="resumen-t">Lo que queda instalado</h2>
-        <ol class="corta">
-          <li><span>Protocolo y precios del centro</span><b>día 10</b></li>
-          <li><span>Un programa por especialidad</span><b>día 25</b></li>
-          <li><span>Página, video y agenda con filtro</span><b>día 60</b></li>
-          <li><span>Recepción entrenada y seguimiento</span><b>día 60</b></li>
-          <li><span>Sistema del centro y tablero</span><b>día 80</b></li>
-          <li><span>Plan de 180 días</span><b>día 90</b></li>
-        </ol>
-        <p class="tu-tiempo">Tu tiempo: <b>1 hora por semana.</b></p>
-      </aside>
+    <div class="pn-texto">
+      <p class="para-quien">Para quien dirige un centro de salud o bienestar de 3 a 15 profesionales y todavía atiende.</p>
+      <h1>Pagas un equipo. El centro sigue viviendo de tus horas.</h1>
+      <p class="bajada">En 90 días instalo 6 sistemas para que las consultas lleguen al centro, agenden con tu equipo y tengan seguimiento.</p>
+      <a class="btn oro" href="#agenda">Agendar llamada de 30 minutos</a>
+      <p class="bajo-boton">Garantizo todo lo que depende de mí. Los 2 primeros centros reciben el Chequeo sin costo.</p>
+    </div>
+    <div class="escenario">
+      <div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
+  <div class="mac-tapa">
+    <div class="tab">
+      <div class="tab-cab"><b>Tablero del centro</b><span class="ej-sello">Ejemplo</span></div>
+      <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div></div>
+      <div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div>
     </div>
   </div>
+  <div class="mac-base"></div>
+</div>
+      <div class="fono" role="img" aria-label="Ejemplo de una consulta con respuesta y seguimiento">
+  <div class="chat">
+    <div class="chat-cab"><b>Tu centro</b><span class="ej-sello">Ejemplo</span></div>
+    <p class="el">Hola, quiero una consulta. ¿Cómo es?</p>
+    <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.</p>
+    <p class="el">Perfecto.</p>
+    <p class="yo">Hay martes 10:00 o jueves 17:30.</p>
+    <p class="el">Jueves.</p>
+    <p class="estado ok">Agendado con tu equipo</p>
+  </div>
+</div>
+    </div>
+  </div>
+  <nav class="w ancho" aria-label="Los 6 sistemas"><ol class="indice"><li><a href="#s1"><b>1</b><span>Precios y protocolo</span><em>día 10</em></a></li><li><a href="#s2"><b>2</b><span>Programas</span><em>día 25</em></a></li><li><a href="#s3"><b>3</b><span>Consultas</span><em>día 60</em></a></li><li><a href="#s4"><b>4</b><span>Seguimiento</span><em>día 60</em></a></li><li><a href="#s5"><b>5</b><span>Fichas y tablero</span><em>día 80</em></a></li><li><a href="#s6"><b>6</b><span>Plan de 180 días</span><em>día 90</em></a></li></ol></nav>
 </header>
 
-<section class="sec claro" id="cuenta">
+<section class="sec claro" id="piedra">
   <div class="w">
-    <h2>Haz la cuenta de tus horas libres.</h2>
-    <p class="bajada">Mueve las barras hasta que se parezca a tu centro.</p>
+    <h2>El mes empieza y los costos ya están corriendo.</h2>
+    <ul class="golpes">
+      <li>El alquiler se paga.</li>
+      <li>Recepción se paga.</li>
+      <li>El consultorio vacío se paga.</li>
+      <li>La hora que tu equipo no atiende, <b>no vuelve.</b></li>
+    </ul>
+    <p class="bajada">Y lo tapas de la única forma que tienes a mano: atendiendo más tú.</p>
   </div>
   <div class="w ancho">
     <div class="semana" aria-label="La semana de tu centro">
@@ -76,144 +92,238 @@
         <div class="hueco-h"><strong id="r-dinero">8.240</strong><p>USD al mes valen esas horas.</p></div>
         <div class="tuyo"><strong id="r-tuyas">3 de 10</strong><p>horas atendidas son tuyas.</p></div>
       </div>
+      <p class="anual">En 12 meses: <b><span id="r-anio">98.880</span> USD</b> en horas que ya no vuelven.</p>
     </div>
     <p class="al-pie">Es el tamaño del hueco con tus números. No es lo que vas a ganar. No se guarda ni se envía.</p>
   </div>
 </section>
 
-<section class="sec" id="instalamos">
+<section class="sec fondo" id="circulo">
   <div class="w ancho">
-    <h2>Las 6 cosas, una por una.</h2>
-    <p class="bajada">Qué pasa hoy, qué recibes y qué día está listo.</p>
-    <ol class="entregas">
-      <li>
-        <div class="que">
-          <h3>Protocolo y precios del centro</h3>
-          <p class="listo-dia">Listo el día 10</p>
-          <p class="hoy"><b>Hoy:</b> Cada quien atiende y cobra a su manera.</p>
-        </div>
-        <ul class="tildes">
-          <li>Las horas reales de cada profesional y la ocupación de cada consultorio.</li>
-          <li>Un protocolo de atención para todo el equipo.</li>
-          <li>Precios nuevos.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="que">
-          <h3>Un programa por especialidad</h3>
-          <p class="listo-dia">Listo el día 25</p>
-          <p class="hoy"><b>Hoy:</b> Se venden citas sueltas.</p>
-        </div>
-        <ul class="tildes">
-          <li>Cada especialidad con un programa: qué incluye, cuánto dura y cuánto vale.</li>
-          <li>La oferta de cada uno en una página.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="que">
-          <h3>Página, video y agenda con filtro</h3>
-          <p class="listo-dia">Listo el día 60</p>
-          <p class="hoy"><b>Hoy:</b> Quien pregunta pide turno contigo.</p>
-        </div>
-        <ul class="tildes">
-          <li>La página y el video del centro.</li>
-          <li>Una agenda que hace preguntas antes de dar el turno.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="que">
-          <h3>Recepción entrenada y seguimiento</h3>
-          <p class="listo-dia">Listo el día 60</p>
-          <p class="hoy"><b>Hoy:</b> Quien no agenda se pierde.</p>
-        </div>
-        <ul class="tildes">
-          <li>Guion para responder una consulta nueva.</li>
-          <li>Seguimiento a quien preguntó y no agendó, ya en marcha.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="que">
-          <h3>Sistema del centro y tablero</h3>
-          <p class="listo-dia">Listo el día 80</p>
-          <p class="hoy"><b>Hoy:</b> Tus números están en tu cabeza o en planillas.</p>
-        </div>
-        <ul class="tildes">
-          <li>Fichas, protocolos y portal para tus consultantes, a nombre de tu centro.</li>
-          <li>Un usuario por profesional y uno para recepción.</li>
-          <li>Un tablero con cinco números.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="que">
-          <h3>Plan de 180 días</h3>
-          <p class="listo-dia">Listo el día 90</p>
-          <p class="hoy"><b>Hoy:</b> Lo que sigue se decide sobre la marcha.</p>
-        </div>
-        <ul class="tildes">
-          <li>Qué contenido y qué marca va a mostrar el centro.</li>
-          <li>Quién puede derivarte consultantes.</li>
-          <li>Firmado por ti.</li>
-        </ul>
-      </li>
+    <h2>El círculo que no te deja salir.</h2>
+    <ol class="circulo">
+      <li><b>Piden turno contigo.</b></li>
+      <li><b>Atiendes más.</b></li>
+      <li><b>No queda tiempo para dirigir.</b></li>
+      <li><b>Tu equipo no se llena.</b></li>
+      <li><b>Pagas horas vacías.</b></li>
     </ol>
-    <div class="dos tablero">
-      <div>
-        <h3>Así es el tablero.</h3>
-        <p class="bajada">Lo abres cada lunes y ves cómo va tu centro. Muestra totales, nunca datos de salud.</p>
-      </div>
-        <div class="informe" aria-label="Formato del tablero, sin datos">
-          <div class="pagina">
-            <header><span>Tablero de [tu centro]</span><span class="falta">[semana]</span></header>
-            <dl>
-              <div><dt>Agenda ocupada<span>De cada profesional.</span></dt><dd>[ % ]</dd></div>
-              <div><dt>Ausencias<span>Quienes no llegaron.</span></dt><dd>[ % ]</dd></div>
-              <div><dt>Consultas nuevas<span>Y de dónde vienen.</span></dt><dd>[ n.º ]</dd></div>
-              <div><dt>Quienes vuelven<span>Después de su primer programa.</span></dt><dd>[ % ]</dd></div>
-              <div><dt>Cuánto deja cada persona<span>En promedio.</span></dt><dd>[ USD ]</dd></div>
-            </dl>
-          </div>
-        </div>
-    </div>
+    <p class="vuelta">Y vuelta a empezar.</p>
+    <p class="bajada">Llegaste a dirigir por ser buen profesional. Dirigir un centro es otro oficio.</p>
   </div>
 </section>
 
-<section class="sec claro" id="partes">
+<section class="sec claro" id="intentos">
+  <div class="w ancho">
+    <h2>Lo que ya probaste, y por qué sigue igual.</h2>
+    <div class="intentos">
+      <div><h3>Una agencia</h3><p>Te trae mensajes. Preguntan el precio y desaparecen, o piden turno contigo.</p></div>
+      <div><h3>Un programa de agenda</h3><p>Ordena los turnos que ya tienes. No llena los que faltan.</p></div>
+      <div><h3>Alguien de marketing</h3><p>Publica. Lo que entra, nadie lo sigue.</p></div>
+      <div><h3>Sumar profesionales</h3><p>Más sueldos y más consultorios. Las consultas siguen pidiendo por ti.</p></div>
+    </div>
+    <p class="remate">Cada intento arregla una parte. El resto queda igual.</p>
+  </div>
+</section>
+
+<section class="sec quiere" id="quieres">
   <div class="w">
+    <h2>El centro que quieres.</h2>
+    <ul>
+      <li>Se llena sin depender de tu agenda.</li>
+      <li>Sabes tus números cada lunes.</li>
+      <li>Tienes tiempo para dirigir, o atiendes solo lo que eliges.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="instalamos">
+  <div class="w sis-intro">
+    <h2>Los 6 sistemas que instalo en tu centro.</h2>
+    <p class="bajada">De cada uno: cómo es antes, cómo queda después y qué recibes.</p>
+  </div>
+<article class="sis " id="s1">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>1</b><span>Listo el día 10</span></p>
+      <h3>Precios y protocolo</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Cada quien atiende y cobra a su manera.</p></div><div class="despues"><b>Después</b><p>Todo el equipo trabaja con el mismo protocolo y precios escritos.</p></div></div>
+      <ul class="tildes"><li>Las horas reales de cada profesional y consultorio.</li><li>El protocolo de atención del centro.</li><li>Precios nuevos.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="duo"><div class="papel" role="img" aria-label="Ejemplo de protocolo y precios">
+  <div class="papel-cab"><b>Protocolo del centro</b><span class="ej-sello">Ejemplo</span></div>
+  <ol><li>Primera consulta</li><li>Plan de la persona</li><li>Seguimiento</li><li>Cierre</li><li>Qué se mide</li></ol>
+  <div class="precios"><p><span>Programa A</span><em>[precio]</em></p><p><span>Programa B</span><em>[precio]</em></p><p><span>Consulta</span><em>[precio]</em></p></div>
+</div><figure class="real"><div class="fono"><img data-repo="imgs/app/dia4.webp" alt="Pantalla de la app: tu protocolo" width="780" height="1688" loading="lazy"></div><figcaption>Pantalla real de la app: el protocolo.</figcaption></figure></div></div>
+  </div>
+</article>
+<article class="sis " id="s2">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>2</b><span>Listo el día 25</span></p>
+      <h3>Programas</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Se venden citas sueltas. Cada visita se decide de nuevo.</p></div><div class="despues"><b>Después</b><p>Cada especialidad ofrece un programa con comienzo, final y precio.</p></div></div>
+      <ul class="tildes"><li>Un programa por especialidad.</li><li>La oferta de cada uno en una página.</li><li>Cada profesional lo arma con un entrenador de la app.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="pila" role="img" aria-label="Ejemplo de programas por especialidad">
+  <div class="prog"><small>Nutrición</small><b>Programa de 3 meses</b><span>Citas, seguimiento y cierre</span><em>[precio]</em></div>
+  <div class="prog"><small>Kinesiología</small><b>Programa de 8 semanas</b><span>Sesiones, ejercicios y control</span><em>[precio]</em></div>
+  <div class="prog"><small>Psicología</small><b>Programa de 12 semanas</b><span>Encuentros y objetivos</span><em>[precio]</em></div>
+  <span class="ej-sello">Ejemplo</span>
+</div></div>
+  </div>
+</article>
+<article class="sis oscuro" id="s3">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>3</b><span>Listo el día 60</span></p>
+      <h3>Consultas</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Quien llega pregunta por ti.</p></div><div class="despues"><b>Después</b><p>Llega al centro, responde unas preguntas y elige horario con el equipo.</p></div></div>
+      <ul class="tildes"><li>La página y el video del centro.</li><li>Una agenda que pregunta antes de dar el turno.</li><li>Publicidad solo desde la primera venta de un programa.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="ventana" role="img" aria-label="Ejemplo de página del centro con agenda">
+  <div class="vent-cab"><i></i><i></i><i></i><span>tucentro.com</span></div>
+  <div class="vent-cuerpo">
+    <div class="video"><b>▶</b><span>Video del centro</span></div>
+    <div class="form"><b>¿Qué quieres resolver?</b><p><span class="on">Alimentación</span><span>Dolor</span><span>Otro</span></p><b>¿Qué días puedes?</b><p><span>Lun a mié</span><span class="on">Jue y vie</span></p><em>Ver horarios</em></div>
+  </div>
+  <span class="ej-sello">Ejemplo</span>
+</div></div>
+  </div>
+</article>
+<article class="sis " id="s4">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>4</b><span>Listo el día 60</span></p>
+      <h3>Seguimiento</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Si nadie se acuerda de escribir, la consulta se pierde.</p></div><div class="despues"><b>Después</b><p>Recepción sabe qué decir y a quién volver a escribir cada día.</p></div></div>
+      <ul class="tildes"><li>Guion para una consulta nueva.</li><li>Seguimiento a quien no agendó, en marcha.</li><li>Dos entrenamientos de recepción.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="duo chats"><div class="fono chico" role="img" aria-label="Ejemplo de una consulta sin respuesta">
+  <div class="chat">
+    <div class="chat-cab"><b>Hoy</b><span class="ej-sello">Ejemplo</span></div>
+    <p class="el">Hola, ¿cuánto sale?</p>
+    <p class="el">¿Hay turno con quien dirige?</p>
+    <p class="estado mal">Sin respuesta hace 2 días</p>
+  </div>
+</div><div class="fono" role="img" aria-label="Ejemplo de una consulta con respuesta y seguimiento">
+  <div class="chat">
+    <div class="chat-cab"><b>Tu centro</b><span class="ej-sello">Ejemplo</span></div>
+    <p class="el">Hola, quiero una consulta. ¿Cómo es?</p>
+    <p class="yo">Gracias por escribir. Dos preguntas y te paso horarios.</p>
+    <p class="el">Perfecto.</p>
+    <p class="yo">Hay martes 10:00 o jueves 17:30.</p>
+    <p class="el">Jueves.</p>
+    <p class="estado ok">Agendado con tu equipo</p>
+  </div>
+</div></div></div>
+  </div>
+</article>
+<article class="sis oscuro" id="s5">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>5</b><span>Listo el día 80</span></p>
+      <h3>Fichas y tablero</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Tus números están en tu cabeza y en planillas.</p></div><div class="despues"><b>Después</b><p>Abres una pantalla cada lunes y decides con tus números.</p></div></div>
+      <ul class="tildes"><li>Fichas, protocolos y portal para tus consultantes.</li><li>Un usuario por profesional y uno para recepción.</li><li>Tablero con totales: nunca datos de salud.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="mac" role="img" aria-label="Ejemplo del tablero del centro">
+  <div class="mac-tapa">
+    <div class="tab">
+      <div class="tab-cab"><b>Tablero del centro</b><span class="ej-sello">Ejemplo</span></div>
+      <div class="kpis"><div><small>Agenda ocupada</small><strong>68 %</strong></div><div><small>Ausencias</small><strong>7 %</strong></div><div><small>Consultas nuevas</small><strong>54</strong></div></div>
+      <div class="barras"><div><small>Tú</small><i style="--v:88%"></i></div><div><small>P2</small><i style="--v:71%"></i></div><div><small>P3</small><i style="--v:64%"></i></div><div><small>P4</small><i style="--v:57%"></i></div><div><small>P5</small><i style="--v:62%"></i></div></div>
+    </div>
+  </div>
+  <div class="mac-base"></div>
+</div></div>
+  </div>
+</article>
+<article class="sis " id="s6">
+  <div class="w ancho">
+    <div class="sis-texto">
+      <p class="sis-num"><b>6</b><span>Listo el día 90</span></p>
+      <h3>Plan de 180 días</h3>
+      <div class="ad"><div class="antes"><b>Antes</b><p>Lo que sigue se decide sobre la marcha.</p></div><div class="despues"><b>Después</b><p>Sabes qué se hace en cada uno de los próximos seis meses.</p></div></div>
+      <ul class="tildes"><li>Contenido y marca del centro.</li><li>Quién puede derivarte consultantes.</li><li>Un plan firmado por ti.</li></ul>
+    </div>
+    <div class="sis-mock"><div class="duo"><div class="papel plan6" role="img" aria-label="Ejemplo de plan de 180 días">
+  <div class="papel-cab"><b>Plan de 180 días</b><span class="ej-sello">Ejemplo</span></div>
+  <ul><li><b>Mes 1</b><i style="--a:0%;--w:34%"></i></li><li><b>Mes 2</b><i style="--a:12%;--w:42%"></i></li><li><b>Mes 3</b><i style="--a:26%;--w:38%"></i></li><li><b>Mes 4</b><i style="--a:40%;--w:36%"></i></li><li><b>Mes 5</b><i style="--a:52%;--w:34%"></i></li><li><b>Mes 6</b><i style="--a:64%;--w:36%"></i></li></ul>
+  <p>Contenido · marca · quién te deriva</p>
+</div><figure class="real"><div class="fono"><img data-repo="imgs/app/dia88.webp" alt="Pantalla de la app: tu plan de 180 días" width="780" height="1688" loading="lazy"></div><figcaption>Pantalla real de la app: el plan.</figcaption></figure></div></div>
+  </div>
+</article>
+</section>
+
+<section class="sec fondo" id="nunca">
+  <div class="w">
+    <h2>Nunca más.</h2>
+    <ul class="nunca">
+      <li>Preguntar quién le contestó a esa persona.</li>
+      <li>Explicar de memoria cuánto sale cada cosa.</li>
+      <li>Vender citas sueltas porque no hay otra cosa armada.</li>
+      <li>Cerrar el mes sin saber qué dejó cada profesional.</li>
+      <li>Ser la única persona que sabe cómo se atiende aquí.</li>
+    </ul>
+    <a class="btn oro" href="#agenda">Agendar llamada de 30 minutos</a>
+  </div>
+</section>
+
+<section class="sec claro" id="diferencia">
+  <div class="w">
+    <h2>Compara antes de decidir.</h2>
+    <table class="matriz">
+      <thead><tr><th scope="col"><span class="sr">Qué hace</span></th><th scope="col">Agencia</th><th scope="col">Agenda</th><th scope="col">Consul&shy;tora</th><th scope="col">Esto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trae consultas</th><td class="si">Sí</td><td>No</td><td>No</td><td class="si">Sí</td></tr>
+        <tr><th scope="row">Ordena turnos</th><td>No</td><td class="si">Sí</td><td>No</td><td class="si">Sí</td></tr>
+        <tr><th scope="row">Sigue a quien no agendó</th><td>No</td><td>No</td><td>No</td><td class="si">Sí</td></tr>
+        <tr><th scope="row">Arma programas, no citas sueltas</th><td>No</td><td>No</td><td>Lo aconseja</td><td class="si">Sí</td></tr>
+        <tr><th scope="row">Entrena a tu equipo</th><td>No</td><td>No</td><td>No</td><td class="si">Sí</td></tr>
+        <tr><th scope="row">Queda funcionando en tu centro</th><td>No</td><td>La agenda</td><td>No</td><td class="si">Sí</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Lo habitual en cada alternativa. Si ya tienes alguna, puede seguir y sumarse.</p>
+  </div>
+</section>
+
+<section class="sec" id="partes">
+  <div class="w ancho">
     <h2>Quién hace qué.</h2>
-    <dl class="tiempo">
-      <div><dt>Nosotros</dt><dd><b>Hacemos la instalación.</b> Página, agenda, sistema y tablero. Entrenamos a tu equipo.</dd></div>
-      <div><dt>Tú</dt><dd><b>1 hora por semana.</b> Decides oferta, precios y quién hace qué.</dd></div>
-      <div><dt>Cada profesional</dt><dd><b>1 sesión en grupo por semana.</b> Arma su programa.</dd></div>
-      <div><dt>Recepción</dt><dd><b>2 entrenamientos.</b> Consulta nueva y seguimiento.</dd></div>
+    <dl class="partes">
+      <div><dt>Yo y mi equipo</dt><dd><b>Instalamos</b>Página, agenda, sistema y tablero. Entrenamos a tu equipo.</dd></div>
+      <div><dt>Tú</dt><dd><b>1 h por semana</b>Decides oferta, precios y quién hace qué.</dd></div>
+      <div><dt>Cada profesional</dt><dd><b>1 sesión por semana</b>En grupo. Arma su programa.</dd></div>
+      <div><dt>Recepción</dt><dd><b>2 entrenamientos</b>Consulta nueva y seguimiento.</dd></div>
     </dl>
-    <div class="caja">
-      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><text><textPath href="#sello-c" textLength="276" lengthAdjust="spacing">GARANTÍA DE ENTREGABLES ·</textPath></text><text class="n" x="60" y="66" text-anchor="middle">90</text><text class="u" x="60" y="81" text-anchor="middle">días</text></svg>
-      <h3>La garantía</h3>
-      <p class="grande">Si el día 90 falta una de las 6 cosas, seguimos sin costo extra.</p>
-      <p class="nota">Se garantiza lo que entregamos. No se garantiza una cifra de ventas.</p>
-      <p class="cupo">Entra <b>un centro nuevo por mes.</b></p>
-    </div>
   </div>
 </section>
 
-<section class="sec" id="diferencia">
+<section class="sec fondo" id="oferta">
   <div class="w">
-    <h2>Por qué no alcanza con lo que ya probaste.</h2>
-    <dl class="compara">
-      <div><dt>Una agencia</dt><dd>Trae consultas. Lo que pasa después queda igual.</dd></div>
-      <div><dt>Un programa de agenda</dt><dd>Ordena turnos. No vende.</dd></div>
-      <div><dt>Una consultora</dt><dd>Entrega un informe. No instala.</dd></div>
-      <div class="esta"><dt>Esta instalación</dt><dd>Deja las 6 cosas funcionando en tu centro, con tu equipo entrenado.</dd></div>
-    </dl>
-    <p class="nota">Si ya tienes agencia, agenda o alguien de marketing, pueden seguir y sumarse.</p>
+    <div class="certificado">
+      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><text><textPath href="#sello-c" textLength="276" lengthAdjust="spacing">GARANTÍA POR ESCRITO ·</textPath></text><text class="n" x="60" y="66" text-anchor="middle">90</text><text class="u" x="60" y="81" text-anchor="middle">días</text></svg>
+      <h2>Garantizo todo lo que depende de mí.</h2>
+      <ul class="tildes">
+        <li>Los 6 sistemas instalados.</li>
+        <li>Los entrenamientos de tu equipo, dados.</li>
+        <li>Los números de partida de tu centro, medidos.</li>
+      </ul>
+      <p class="grande">Si el día 90 falta algo, sigo sin costo extra.</p>
+      <p class="nota">No garantizo cuánto vas a facturar: eso no depende solo de mí.</p>
+      <p class="rubrica">JAVO KATZ</p>
+    </div>
+    <p class="cupo">Entra un centro nuevo por mes.</p>
+    <a class="btn oro al-medio" href="#agenda">Agendar llamada de 30 minutos</a>
   </div>
 </section>
 
-<section class="sec" id="prueba">
+<section class="sec claro" id="prueba">
   <div class="w ancho">
     <div class="dos">
       <figure class="retrato">
-        <img data-repo="imgs/clase/quien.webp" alt="Javo Katz al aire libre en Bariloche" width="1024" height="1280">
+        <img data-repo="imgs/clase/hero.webp" alt="Javo Katz en Bariloche, con montañas nevadas detrás" width="1080" height="1350">
         <figcaption>Javo Katz, en Bariloche.</figcaption>
       </figure>
       <div class="quien-texto">
@@ -234,7 +344,7 @@
   </div>
 </section>
 
-<section class="sec claro" id="preguntas">
+<section class="sec" id="preguntas">
   <div class="w">
     <h2>¿Es para tu centro?</h2>
     <div class="para">
