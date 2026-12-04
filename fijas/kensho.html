@@ -167,6 +167,11 @@ img,video,iframe{max-width:100%}
 .q-no iframe{width:100%;border:0;border-radius:14px;background:#fff;height:370px}
 .q-firme{text-align:center;font-size:17px;color:var(--tx-2);line-height:1.5;margin:0 auto 18px;max-width:480px}
 .q-firme b{color:var(--ivory);font-weight:500}
+.antes{list-style:none;margin:0 auto 20px;padding:16px 18px;max-width:520px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--gold-line);border-radius:18px;display:grid;gap:12px}
+.antes li{font-size:17px;line-height:1.5;color:var(--tx-2)}
+.antes b{display:block;color:var(--gold-soft);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.q-otro{text-align:center;font-size:16px;line-height:1.5;color:var(--grey);margin:18px auto 0;max-width:480px}
+.q-otro a{color:var(--gold-soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -299,8 +304,13 @@ img,video,iframe{max-width:100%}
 </div>
 </div>
 <div id="calendario" hidden>
+<ul class="antes" id="antes" hidden>
+<li><b>Para quién es</b>Tienes una decisión profesional que tomar en los próximos 3 meses.</li>
+<li><b>Si decides entrar</b>El programa cuesta US$750 o 3 pagos de US$250. La sesión no tiene costo.</li>
+</ul>
 <p class="q-firme">Elige un horario en el que <b>sí vas a estar</b>. Ese espacio queda reservado solo para ti.</p>
 <div class="cal-wrap" id="cal"></div>
+<p class="q-otro" id="otro" hidden>¿Hoy no es tu momento para invertir? <a href="/la-decision-capitulo-1">Empieza por el capítulo 1 de mi libro <i>La decisión</i></a>.</p>
 </div>
 
     <p class="priceline reveal">La sesión <b>no tiene costo</b>. Si decides entrar, el programa son 3 sesiones 1 a 1 en 6 semanas.</p>
@@ -338,8 +348,11 @@ img,video,iframe{max-width:100%}
      Las respuestas viajan al calendario en la dirección del widget; GHL las guarda en los campos
      del contacto con esas claves (kensho_decision, kensho_plazo, kensho_inversion).
      formNo: id del formulario de GHL «KENSHO · No calificado».
-     metaCalificada: evento propio a Meta, apagado hasta el visto bueno. */
-  var KS={calendario:'hM0ZZs4tDEf0DNRCL2DS',formNo:'bNj3ptKxnhFa6rnMJgYa',metaCalificada:false};
+     metaCalificada: evento propio a Meta, apagado hasta el visto bueno.
+     preguntas: 4 dic, apagadas. El formulario del calendario en GHL ya pregunta decisión e inversión,
+     y con las 3 de aquí la persona respondía lo mismo dos veces: las agendas cayeron a cero.
+     Volver a true SOLO cuando esas preguntas se quiten del formulario del calendario en GHL. */
+  var KS={calendario:'hM0ZZs4tDEf0DNRCL2DS',formNo:'bNj3ptKxnhFa6rnMJgYa',metaCalificada:false,preguntas:false};
   var pasos=[].slice.call(document.querySelectorAll('#quiz .q-paso[data-clave]'));
   var salida=document.getElementById('salida'),quiz=document.getElementById('quiz'),calendario=document.getElementById('calendario');
   var resp={},actual=0;
@@ -361,16 +374,28 @@ img,video,iframe{max-width:100%}
     new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_|fbclid)/.test(k))p.set(k,v)});
     return p.toString();
   }
-  function abrirCalendario(){
+  var montado=false;
+  function abrirCalendario(directo){
+    if(montado)return;montado=true;
     quiz.hidden=true;calendario.hidden=false;
-    medir('kensho_calendario_visto','kensho_resultado','califica');
+    medir('kensho_calendario_visto','kensho_resultado',directo?'directo':'califica');
     var f=document.createElement('iframe');
-    f.src='https://api.leadconnectorhq.com/widget/booking/'+KS.calendario+'?'+consulta();
+    var cq=consulta();f.src='https://api.leadconnectorhq.com/widget/booking/'+KS.calendario+(cq?'?'+cq:'');
     f.id=KS.calendario+'_kensho';f.title='Agenda con Roberto';f.setAttribute('scrolling','no');f.setAttribute('allow','payment');
     document.getElementById('cal').appendChild(f);
     var sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(sc);
+    if(directo)return;
     if(KS.metaCalificada)try{fbq('trackSingleCustom','862806975907599','AgendaCalificada')}catch(e){}
     document.getElementById('agenda').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  /* sin preguntas: el calendario va directo y se carga cuando la persona se acerca a la sección */
+  if(!KS.preguntas){
+    quiz.hidden=true;calendario.hidden=false;
+    document.getElementById('antes').hidden=false;document.getElementById('otro').hidden=false;
+    var ag=document.getElementById('agenda');
+    if('IntersectionObserver' in window){var ioc=new IntersectionObserver(function(en){if(en[0].isIntersecting){ioc.disconnect();abrirCalendario(true);}},{rootMargin:'900px 0px'});ioc.observe(ag);}
+    else abrirCalendario(true);
+    var gc=window.goCal;window.goCal=function(){abrirCalendario(true);gc();};
   }
   function salir(){
     medir('kensho_salida_p'+(actual+1),'kensho_resultado','no_califica_p'+(actual+1));
