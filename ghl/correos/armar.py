@@ -38,6 +38,12 @@ CORREOS = {
 }
 
 
+# frases que Javo cambió en GHL después de BASE (4 dic: en «Ya estás adentro» queda la de GHL)
+CAMBIOS = {'h-recursos': ('las seis herramientas, el aula y el vivo de los jueves a las 19:00 (hora de Argentina), '
+                          'donde traes tu caso y te vas con un plan.',
+                          'las seis herramientas y mis avisos, en un solo lugar.')}
+
+
 def asuntos():
     j = json.load(open(os.path.join(AQUI, 'asuntos-herramientas-y-espera.json'), encoding='utf-8'))
     a = {'obra-entrega': 'Tus 8 libros'}  # asunto del flujo «Tu nuevo precio · entrega» (README)
@@ -46,22 +52,9 @@ def asuntos():
     return a
 
 
-# Cambios de texto decididos por Javo después de BASE: (texto viejo, texto nuevo)
-CAMBIOS = {
-    # 4 dic 2026: sin el vivo de los jueves, como dice el correo que hoy está en GHL
-    'h-recursos': [('las seis herramientas, el aula y el vivo de los jueves a las 19:00 (hora de Argentina), '
-                    'donde traes tu caso y te vas con un plan.',
-                    'las seis herramientas y mis avisos, en un solo lugar.')],
-}
-
-
 def anterior(nombre):
-    s = subprocess.run(['git', '-C', RAIZ, 'show', '%s:ghl/correos/html/%s.html' % (BASE, nombre)],
-                       capture_output=True, check=True).stdout.decode('utf-8')
-    for viejo, nuevo in CAMBIOS.get(nombre, []):
-        assert s.count(viejo) == 1, nombre + ': no encuentro el texto a cambiar'
-        s = s.replace(viejo, nuevo)
-    return s
+    return subprocess.run(['git', '-C', RAIZ, 'show', '%s:ghl/correos/html/%s.html' % (BASE, nombre)],
+                          capture_output=True, check=True).stdout.decode('utf-8')
 
 
 def contraste(a, b):
@@ -152,6 +145,9 @@ def main():
     asunto, fallas = asuntos(), []
     for nombre, (color, que, tapa) in CORREOS.items():
         viejo = anterior(nombre)
+        if nombre in CAMBIOS:
+            assert CAMBIOS[nombre][0] in viejo, nombre
+            viejo = viejo.replace(*CAMBIOS[nombre])
         parrafos = [p for p in re.findall(r'<p>(.*?)</p>', viejo, re.S) if p != '<br>']
         titulo = color[0] if contraste(color[0], PAPEL) >= 2.9 else TINTA
         nuevo_cuerpo = cuerpo(parrafos, color, tapa)

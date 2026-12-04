@@ -1,8 +1,7 @@
 # Correos del low ticket · diseño marca v3 · estado al 4 dic 2026
 
 **Diseño aprobado por Javo el 4 dic** (hoja `E:\Dev\landings\_qa\hoja-correos.jpg`). Subido a `main` (commit 03de135).
-**En GHL:** 11 correos ya usan el diseño nuevo (6 de herramientas y 5 de lista de espera). Faltan `h-recursos` y
-`obra-entrega`.
+**En GHL:** 12 correos ya usan el diseño nuevo (7 de herramientas y 5 de lista de espera). Falta `obra-entrega`.
 
 ## Hecho
 - 13 correos con la plantilla nueva en `ghl/correos/html/`: `obra-entrega`, 7 `h-*`, 5 `e-*`. El diseño anterior está en
@@ -30,9 +29,8 @@
   `E:\Dev\landings\_qa\comparacion-h-phr-ghl.png`. La acción se canceló y quedó como estaba.
 - **Copia de los 13 cuerpos actuales:** `E:\Dev\respaldo-correos-ghl-2026-12-04\` (fuera del repo, link de Drive tapado).
 - Texto y links de GHL iguales a los nuevos en 11. `obra-entrega`: solo el link de Drive (esperado).
-- **`h-recursos` difiere:** GHL dice «las seis herramientas y mis avisos, en un solo lugar»; el nuevo dice «…el aula y el
-  vivo de los jueves a las 19:00…». Preguntar a Javo antes de pegar (la vista previa en GHL aún dice «Los jueves a las
-  19:00, en vivo»).
+- **`h-recursos` difería** («mis avisos» en GHL, «el vivo de los jueves» en el armado). Javo eligió la de hoy de GHL;
+  el cambio está en `CAMBIOS` de `armar.py`.
 - **Imágenes: resuelto el 4 dic** con el sí de Javo. jsDelivr daba 403 a ratos (el repo pesa más de 50 MB), así que
   las 13 se subieron a GHL y respondieron 13 de 13, iguales al archivo local. La plantilla de «Tu hora real» ya usa
   esas direcciones.
@@ -52,6 +50,8 @@
   («Herramientas · entrega») y las 5 `e-*` («Lista de espera · primer correo»). Cada una en «Seleccione la plantilla
   existente», sin «Sincronizar ediciones»; asunto, preencabezado y remitente sin tocar; los dos flujos guardados,
   publicados y **revisados los 10 recargando la página** (cada acción muestra su plantilla vinculada).
+- `h-recursos` («Herramientas · Ya estás adentro (marca v3)») puesto después y revisado recargando. Asunto,
+  preencabezado y remitente sin tocar: el preencabezado todavía dice «Los jueves a las 19:00, en vivo.».
 - Plantillas en Marketing → Correos: «Herramientas · <asunto> (marca v3)» y «Lista de espera · <lista> (marca v3)».
   Las de espera comparten asunto, así que se nombran por la lista (se renombra con `PATCH /emails/builder/{id}`).
 - **Envío real de `h-phr` probado:** entregado, diseño completo, nombre rellenado (API
@@ -61,13 +61,10 @@
 - Para volver atrás: en la acción, «Redacción rápida» y el cuerpo de la copia.
 
 ## Falta
-1. `h-recursos`: **frase decidida el 4 dic: sin el vivo** («las seis herramientas y mis avisos, en un solo lugar»), como
-   en GHL; el cambio vive en `CAMBIOS` de `armar.py`. Plantilla creada con el sí de Javo: «Herramientas · Ya estás
-   adentro (marca v3)», id `6b131f70b4829ec8183a68ed`, texto y links iguales a `html/`. Falta ponerla en el flujo y
-   cambiar ahí la vista previa («Los jueves a las 19:00, en vivo») por «Las seis herramientas y mis avisos, en un solo lugar.»
-2. `obra-entrega`: el link de Drive se toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo:
+1. `obra-entrega`: el link de Drive se toma del correo actual de GHL y nunca se escribe en el repo ni en archivos. Ojo:
    una plantilla con ese link tiene `previewUrl` abierta; decidirlo con Javo antes de crearla.
-3. Sin ver: Apple Mail y Outlook. Los 10 nuevos no se probaron con un envío real.
+2. Preencabezado de «Ya estás adentro» en la acción del flujo: sigue nombrando el vivo de los jueves.
+3. Sin ver: Apple Mail y Outlook. De los puestos, solo `h-phr` se probó con un envío real.
 4. Sin comprobar si un cambio posterior en una plantilla llega a la acción sin elegirla de nuevo.
 
 ## Cómo se copia el código en el constructor
