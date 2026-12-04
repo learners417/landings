@@ -13,6 +13,11 @@ formularios y calendarios.
 - Fuente principal: jsDelivr (`cdn.jsdelivr.net/gh/learners417/landings@main/...`). Respaldo: GitHub.
 - La página se ve igual que sola: el cargador apaga los estilos de GHL y corre los scripts en orden.
 - El píxel de TCD recibe sus eventos solo (`trackSingle`), aunque GHL tenga otro píxel en la página.
+- Seguro de dominio (4 dic 2026): el cargador solo monta una página que lleva el píxel de TCD si el dominio es
+  tuclinica.digital. En el dominio de otra marca (ropaez.com, experienciaspatagonicas.com) muestra el aviso neutro
+  «La página se está actualizando», sin página ni píxel de TCD. Las páginas de Roberto, EP, Ani y los planes no llevan
+  ese píxel y cargan en cualquier dominio. La raíz de un dominio ajeno se define en `RAIZ` (ropaez.com → kensho).
+  Origen: del 1 al 3 dic 2026 la raíz de ropaez.com mostró el inicio de TCD a los anuncios de Roberto.
 
 ## Cómo se corrige y se sube
 1. Se edita la fuente: `pages/*.html` (las páginas), `src/` (la piel común y `config.js`:

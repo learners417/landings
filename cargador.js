@@ -298,10 +298,20 @@
     }
   }
 
+  /* Seguro de dominio (4 dic 2026): una página con el píxel de TCD solo se monta en tuclinica.digital.
+     En el dominio de otra marca (ropaez.com, experienciaspatagonicas.com…) se muestra el aviso neutro:
+     ni la página de Javo ni su píxel. Las páginas de las otras marcas no llevan ese píxel y pasan igual. */
+  var PIXEL_TCD = '1306012398373458';
+  var esTCD = /(^|\.)tuclinica\.digital$/.test(dominio) || /^(localhost|127\.0\.0\.1)$/.test(dominio) || location.protocol === 'file:';
+  function seguro(html) {
+    if (!esTCD && html.indexOf(PIXEL_TCD) > -1) { carga.bloqueada = 'pagina de TCD en ' + dominio; throw 'dominio'; }
+    return html;
+  }
+
   function aviso() {
     carga.error = 1;
     tapa.textContent += 'body:before{content:"La página se está actualizando. Vuelve a abrirla en un momento.";display:block;font:20px/1.5 Georgia,serif;color:#2B2622;text-align:center;margin:30vh 24px 0}';
   }
 
-  primera().then(conLetra).then(montar).catch(aviso);
+  primera().then(seguro).then(conLetra).then(montar).catch(aviso);
 })(document, window);
