@@ -758,12 +758,12 @@ if (!window.TCD.librosPorCorreo) window.TCD.pagos.obra = '';
    Va encima de paisaje.css y solo actúa en las páginas con <body class="organico">. */
 body.organico{--noche:#1C3345;--oro-claro:#E8C786;--titulo:Literata,Georgia,"Times New Roman",serif;
   --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 .3 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body.organico,body.organico .banda,body.organico .hero,body.organico .pie{background-image:var(--grano)}
+body.organico,body.organico .banda.papel,body.organico .pie{background-image:var(--grano)}
 
-/* la letra: lo que se nombra va en Literata */
-body.organico .h1,body.organico .h2,body.organico .h3,body.organico .ficha h3,body.organico .reco-det h3{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
-body.organico .h1{line-height:1.05}
-body.organico .h2{line-height:1.08}
+/* la letra: lo que se nombra va en Literata (Colección Libres). Las páginas de Tu Clínica Digital (body.tcd) conservan Manrope */
+body.organico:not(.tcd) .h1,body.organico:not(.tcd) .h2,body.organico:not(.tcd) .h3,body.organico:not(.tcd) .ficha h3,body.organico:not(.tcd) .reco-det h3{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico:not(.tcd) .h1{line-height:1.05}
+body.organico:not(.tcd) .h2{line-height:1.08}
 
 /* el hilo de oro: avanza con la página; su hito se vuelve bandera al llegar a la oferta */
 .hilo{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--linea);pointer-events:none}
@@ -826,6 +826,24 @@ body.organico .cierre .medallon{width:clamp(150px,22vw,210px);height:auto;border
 body.organico .cierre.noche .btn{background:#F4EEE3;color:var(--tinta)}
 body.organico .cierre.noche .btn:hover{background:#fff}
 
+/* —— las páginas de la Edición (portadilla, capítulos, colofón) —— */
+body.organico:not(.tcd) :is(h1,h2,h3):not(#_){font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico:not(.tcd) .portadilla h1:not(#_){letter-spacing:-.028em;line-height:1.03}
+body.organico:not(.tcd) .colofon .cierre{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico img[data-img*="tapas4"],body.organico img[src*="tapas4"]{object-fit:cover}
+.recto>.medallon{display:block;width:clamp(92px,21vw,128px);height:auto;margin:0 0 16px;border-radius:50%}
+/* el colofón es el cierre de noche: el refugio encendido */
+body.organico .colofon{background:var(--noche) var(--grano);color:#F4EEE3;border-top:0}
+body.organico .colofon :is(.cierre,p,a,small,span,b){color:#F4EEE3}
+body.organico .colofon :is(.nota-final,.legal){opacity:.7}
+body.organico .colofon nav a{text-decoration-color:rgba(244,238,227,.4)}
+body.organico .colofon .btn:not(#_){background:#F4EEE3;color:var(--tinta);box-shadow:none}
+body.organico .colofon .btn :is(span,b,small){color:var(--tinta)}
+body.organico .colofon .btn.claro:not(#_){background:transparent;color:#F4EEE3;box-shadow:inset 0 0 0 1px rgba(244,238,227,.55)}
+body.organico .colofon .btn.claro :is(span,b,small){color:#F4EEE3}
+body.organico .colofon .lomitos{display:none}
+.colofon .wrap>.medallon{display:block;width:clamp(140px,22vw,200px);height:auto;margin:0 auto 28px;border-radius:50%}
+
 /* lo que llega al bajar: los títulos de cada tramo y los dibujos. Sin movimiento si la persona lo pidió así */
 @media (prefers-reduced-motion:no-preference){
   .org-js .org-entra{opacity:0;transform:translateY(20px)}
@@ -866,14 +884,14 @@ body.organico .cierre.noche .btn:hover{background:#fff}
     </div>
     <div class="escaparate">
     <nav class="vitrina estante" aria-label="Los 8 libros: toca uno para ver de qué trata">
-      <a class="libro3d" href="#sanadores" data-libro="sanadores" style="--c:#3F5450" aria-label="Sanadores Libres"><img data-repo="imgs/tapas4/sanadores.webp" alt="" width="480" height="720" fetchpriority="high"></a>
-      <a class="libro3d" href="#lago" data-libro="lago" style="--c:var(--lago)" aria-label="Lo que el lago te enseña"><img data-repo="imgs/tapas4/lago.webp" alt="" width="480" height="720" fetchpriority="high"></a>
-      <a class="libro3d" href="#montana" data-libro="montana" style="--c:var(--montana)" aria-label="Lo que la montaña te enseña"><img data-repo="imgs/tapas4/montana.webp" alt="" width="480" height="720" fetchpriority="high"></a>
-      <a class="libro3d" href="#viento" data-libro="viento" style="--c:var(--viento)" aria-label="Lo que el viento te enseña"><img data-repo="imgs/tapas4/viento.webp" alt="" width="480" height="720" fetchpriority="high"></a>
-      <a class="libro3d" href="#rio" data-libro="rio" style="--c:var(--rio)" aria-label="Lo que el río te enseña"><img data-repo="imgs/tapas4/rio.webp" alt="" width="480" height="720" loading="lazy"></a>
-      <a class="libro3d" href="#bosque" data-libro="bosque" style="--c:var(--bosque)" aria-label="Lo que el bosque te enseña"><img data-repo="imgs/tapas4/bosque.webp" alt="" width="480" height="720" loading="lazy"></a>
-      <a class="libro3d" href="#heroe" data-libro="heroe" style="--c:#B56851" aria-label="Héroe descapado"><img data-repo="imgs/tapas4/heroe.webp" alt="" width="480" height="720" loading="lazy"></a>
-      <a class="libro3d" href="#libertades" data-libro="libertades" style="--c:#8A5049" aria-label="Las 7 libertades fundamentales"><img data-repo="imgs/tapas4/libertades.webp" alt="" width="480" height="720" loading="lazy"></a>
+      <a class="libro3d" href="#sanadores" data-libro="sanadores" style="--c:#3F5450" aria-label="Sanadores Libres"><img data-repo="imgs/tapas4/sanadores-grande.webp" alt="" width="480" height="720" fetchpriority="high"></a>
+      <a class="libro3d" href="#lago" data-libro="lago" style="--c:var(--lago)" aria-label="Lo que el lago te enseña"><img data-repo="imgs/tapas4/lago-grande.webp" alt="" width="480" height="720" fetchpriority="high"></a>
+      <a class="libro3d" href="#montana" data-libro="montana" style="--c:var(--montana)" aria-label="Lo que la montaña te enseña"><img data-repo="imgs/tapas4/montana-grande.webp" alt="" width="480" height="720" fetchpriority="high"></a>
+      <a class="libro3d" href="#viento" data-libro="viento" style="--c:var(--viento)" aria-label="Lo que el viento te enseña"><img data-repo="imgs/tapas4/viento-grande.webp" alt="" width="480" height="720" fetchpriority="high"></a>
+      <a class="libro3d" href="#rio" data-libro="rio" style="--c:var(--rio)" aria-label="Lo que el río te enseña"><img data-repo="imgs/tapas4/rio-grande.webp" alt="" width="480" height="720" loading="lazy"></a>
+      <a class="libro3d" href="#bosque" data-libro="bosque" style="--c:var(--bosque)" aria-label="Lo que el bosque te enseña"><img data-repo="imgs/tapas4/bosque-grande.webp" alt="" width="480" height="720" loading="lazy"></a>
+      <a class="libro3d" href="#heroe" data-libro="heroe" style="--c:#B56851" aria-label="Héroe descapado"><img data-repo="imgs/tapas4/heroe-grande.webp" alt="" width="480" height="720" loading="lazy"></a>
+      <a class="libro3d" href="#libertades" data-libro="libertades" style="--c:#8A5049" aria-label="Las 7 libertades fundamentales"><img data-repo="imgs/tapas4/libertades-grande.webp" alt="" width="480" height="720" loading="lazy"></a>
       <svg class="aro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1" transform="rotate(-90 50 50)"/></svg>
     </nav>
     <p class="nivel" aria-hidden="true"><i></i><b>Los cimientos</b><span>tu libertad mental · Lo que el lago te enseña</span></p>
@@ -967,17 +985,17 @@ body.organico .cierre.noche .btn:hover{background:#fff}
     </div>
     <div class="estanteria" data-estanteria>
       <div class="tapas-sel" role="tablist" aria-label="Elige un libro">
-        <button type="button" role="tab" id="t-sanadores" aria-controls="sanadores" aria-selected="false" tabindex="-1" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Sanadores Libres</span></button>
-        <button type="button" role="tab" id="t-lago" aria-controls="lago" aria-selected="true" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el lago te enseña</span></button>
-        <button type="button" role="tab" id="t-montana" aria-controls="montana" aria-selected="false" tabindex="-1" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que la montaña te enseña</span></button>
-        <button type="button" role="tab" id="t-viento" aria-controls="viento" aria-selected="false" tabindex="-1" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el viento te enseña</span></button>
-        <button type="button" role="tab" id="t-rio" aria-controls="rio" aria-selected="false" tabindex="-1" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el río te enseña</span></button>
-        <button type="button" role="tab" id="t-bosque" aria-controls="bosque" aria-selected="false" tabindex="-1" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el bosque te enseña</span></button>
-        <button type="button" role="tab" id="t-heroe" aria-controls="heroe" aria-selected="false" tabindex="-1" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Héroe descapado</span></button>
-        <button type="button" role="tab" id="t-libertades" aria-controls="libertades" aria-selected="false" tabindex="-1" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Las 7 libertades fundamentales</span></button>
+        <button type="button" role="tab" id="t-sanadores" aria-controls="sanadores" aria-selected="false" tabindex="-1" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Sanadores Libres</span></button>
+        <button type="button" role="tab" id="t-lago" aria-controls="lago" aria-selected="true" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el lago te enseña</span></button>
+        <button type="button" role="tab" id="t-montana" aria-controls="montana" aria-selected="false" tabindex="-1" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que la montaña te enseña</span></button>
+        <button type="button" role="tab" id="t-viento" aria-controls="viento" aria-selected="false" tabindex="-1" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el viento te enseña</span></button>
+        <button type="button" role="tab" id="t-rio" aria-controls="rio" aria-selected="false" tabindex="-1" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el río te enseña</span></button>
+        <button type="button" role="tab" id="t-bosque" aria-controls="bosque" aria-selected="false" tabindex="-1" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Lo que el bosque te enseña</span></button>
+        <button type="button" role="tab" id="t-heroe" aria-controls="heroe" aria-selected="false" tabindex="-1" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Héroe descapado</span></button>
+        <button type="button" role="tab" id="t-libertades" aria-controls="libertades" aria-selected="false" tabindex="-1" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades-grande.webp" alt="" width="480" height="720" loading="lazy"><span class="sr">Las 7 libertades fundamentales</span></button>
       </div>
       <article class="ficha" id="sanadores" role="tabpanel" aria-labelledby="t-sanadores" style="--c:#3F5450" hidden>
-        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores.webp" alt="Tapa de Sanadores Libres" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores-grande.webp" alt="Tapa de Sanadores Libres" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">El libro madre del método</p>
           <h3>Sanadores Libres</h3>
@@ -992,7 +1010,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha" id="lago" role="tabpanel" aria-labelledby="t-lago" style="--c:var(--lago)">
-        <span class="libro3d" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago.webp" alt="Tapa de Lo que el lago te enseña" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago-grande.webp" alt="Tapa de Lo que el lago te enseña" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Lo que el sur te enseña · 1</p>
           <h3>Lo que el lago te enseña</h3>
@@ -1007,7 +1025,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha" id="montana" role="tabpanel" aria-labelledby="t-montana" style="--c:var(--montana)" hidden>
-        <span class="libro3d" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana.webp" alt="Tapa de Lo que la montaña te enseña" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana-grande.webp" alt="Tapa de Lo que la montaña te enseña" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Lo que el sur te enseña · 2</p>
           <h3>Lo que la montaña te enseña</h3>
@@ -1021,7 +1039,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha clara" id="viento" role="tabpanel" aria-labelledby="t-viento" style="--c:var(--viento)" hidden>
-        <span class="libro3d" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento.webp" alt="Tapa de Lo que el viento te enseña" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento-grande.webp" alt="Tapa de Lo que el viento te enseña" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Lo que el sur te enseña · 3</p>
           <h3>Lo que el viento te enseña</h3>
@@ -1035,7 +1053,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha clara" id="rio" role="tabpanel" aria-labelledby="t-rio" style="--c:var(--rio)" hidden>
-        <span class="libro3d" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio.webp" alt="Tapa de Lo que el río te enseña" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio-grande.webp" alt="Tapa de Lo que el río te enseña" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Lo que el sur te enseña · 4</p>
           <h3>Lo que el río te enseña</h3>
@@ -1049,7 +1067,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha" id="bosque" role="tabpanel" aria-labelledby="t-bosque" style="--c:var(--bosque)" hidden>
-        <span class="libro3d" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque.webp" alt="Tapa de Lo que el bosque te enseña" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque-grande.webp" alt="Tapa de Lo que el bosque te enseña" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Lo que el sur te enseña · 5</p>
           <h3>Lo que el bosque te enseña</h3>
@@ -1063,7 +1081,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha" id="heroe" role="tabpanel" aria-labelledby="t-heroe" style="--c:#B56851" hidden>
-        <span class="libro3d" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe.webp" alt="Tapa de Héroe descapado" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe-grande.webp" alt="Tapa de Héroe descapado" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">El método El Eje</p>
           <h3>Héroe descapado</h3>
@@ -1077,7 +1095,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
         </div>
       </article>
       <article class="ficha" id="libertades" role="tabpanel" aria-labelledby="t-libertades" style="--c:#8A5049" hidden>
-        <span class="libro3d" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades.webp" alt="Tapa de Las 7 libertades fundamentales" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades-grande.webp" alt="Tapa de Las 7 libertades fundamentales" width="480" height="720" loading="lazy"></span>
         <div class="f-txt">
           <p class="f-serie">Las siete, juntas</p>
           <h3>Las 7 libertades fundamentales</h3>
@@ -1104,14 +1122,14 @@ body.organico .cierre.noche .btn:hover{background:#fff}
     <div class="caja-oferta">
       <svg class="estampa" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="estampa-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><circle class="l" cx="60" cy="60" r="34"/><text><textPath href="#estampa-c" textLength="276" lengthAdjust="spacing">PAGO ÚNICO · DESCARGA AL INSTANTE ·</textPath></text><text class="n" x="60" y="67" text-anchor="middle">8</text><text class="u" x="60" y="81" text-anchor="middle">libros</text></svg>
       <div class="forma-img estante" aria-hidden="true">
-        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--lago)"><img data-repo="imgs/tapas4/lago-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--montana)"><img data-repo="imgs/tapas4/montana-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--viento)"><img data-repo="imgs/tapas4/viento-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--rio)"><img data-repo="imgs/tapas4/rio-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:var(--bosque)"><img data-repo="imgs/tapas4/bosque-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#B56851"><img data-repo="imgs/tapas4/heroe-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#8A5049"><img data-repo="imgs/tapas4/libertades-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
       </div>
       <div class="co-txt">
         <h3 class="h3">Tu nuevo precio</h3>
@@ -2006,20 +2024,35 @@ function formSrc(id, dato) {
     libertades: ['El plano',          'las siete, juntas',       '#8A5049', 27,   9.5]
   };
 
-  /* 1 · el hilo de oro, debajo de la barra */
-  var top = d.querySelector('.top');
+  /* los dibujos que pone el armado (medallones): del repo, de la rama que se está mirando */
+  var rama = (window.__tcdCarga || {}).rama || 'main';
+  d.querySelectorAll('img[data-org]').forEach(function (im) {
+    var p = im.getAttribute('data-org');
+    im.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+  });
+
+  /* 1 · el hilo de oro, debajo de la barra. En los capítulos avanza por página leída */
+  var top = d.querySelector('.top, .lector-top');
   if (top) {
     var hilo = d.createElement('div');
     hilo.className = 'hilo'; hilo.setAttribute('aria-hidden', 'true');
     hilo.innerHTML = '<i></i><b></b><svg viewBox="0 0 13 15"><path d="M2 14.5V1"/><path d="M2 1.5h9L8.4 4.2 11 7H2z"/></svg>';
     top.appendChild(hilo);
-    var obra = d.getElementById('obra'), tic = false;
+    var obra = d.getElementById('obra') || d.querySelector('.colofon, .cierre'), lector = d.querySelector('main.lector'), tic = false;
     var medir = function () {
       tic = false;
+      if (lector) {
+        var hs = lector.querySelectorAll('.hoja'), n = 0;
+        hs.forEach(function (x, k) { if (x.classList.contains('on')) n = k; });
+        hilo.style.setProperty('--p', hs.length > 1 ? (n / (hs.length - 1)).toFixed(4) : 0);
+        hilo.classList.toggle('cumbre', hs.length > 1 && n === hs.length - 1);
+        return;
+      }
       var h = d.documentElement, max = h.scrollHeight - window.innerHeight, y = window.scrollY || h.scrollTop || 0;
       hilo.style.setProperty('--p', max > 0 ? Math.max(0, Math.min(1, y / max)).toFixed(4) : 0);
       if (obra) hilo.classList.toggle('cumbre', obra.getBoundingClientRect().top < window.innerHeight * .6);
     };
+    if (lector && 'MutationObserver' in window) new MutationObserver(medir).observe(lector, { subtree: true, attributes: true, attributeFilter: ['class'] });
     window.addEventListener('scroll', function () { if (!tic) { tic = true; requestAnimationFrame(medir); } }, { passive: true });
     window.addEventListener('resize', medir);
     medir();
@@ -2098,7 +2131,7 @@ function formSrc(id, dato) {
         e.target.classList.add('visto'); io.unobserve(e.target);
       });
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-    d.querySelectorAll('.banda .cabeza, .obra7, .cierre .medallon').forEach(function (x) { x.classList.add('org-entra'); io.observe(x); });
+    d.querySelectorAll('.banda .cabeza, .obra7, .medallon, .cap-cab').forEach(function (x) { x.classList.add('org-entra'); io.observe(x); });
     if (oferta) io.observe(oferta);
   } else if (oferta) oferta.classList.add('visto');
 })();

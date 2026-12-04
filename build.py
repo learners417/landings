@@ -17,6 +17,32 @@ css=open('src/base.css').read(); cfg=open('src/config.js').read(); js=open('src/
 ecss=open('src/edicion.css').read(); ejs=open('src/edicion.js').read(); estante=open('src/estante.html').read()
 pcss=open('src/paisaje.css').read(); vcss=open('src/vivo.css').read(); vjs=open('src/vivo.js').read(); pjs=open('src/paisaje.js').read()   # la piel Paisaje (14 nov 2026)
 ocss=open('src/organico.css').read(); ojs=open('src/organico.js').read()   # la piel orgánica de los libros (dic 2026): solo las páginas que la piden
+# Qué páginas llevan la piel orgánica y qué dibujo va en su portadilla ('' = sin dibujo). Una página que no está aquí no cambia.
+# Fuera a propósito: la agenda y la preparación (fijas/, campaña activa), /clase y /gracias-clase, y las redirecciones.
+ORG={'libros':'','gracias':'','capitulos':'libros','lo-que-el-sur-te-ensena':'ranasello','heroe-descapado':'heroe',
+     'capitulo-lago':'rana','capitulo-montana':'montana','capitulo-viento':'condor','capitulo-rio':'rio','capitulo-bosque':'araucaria',
+     'capitulo-sanadores':'refugio','capitulo-heroe':'heroe','capitulo-libertades':'capas',
+     'camino':'brujula','libro-lago':'rana','libro-montana':'montana','libro-viento':'condor','libro-rio':'rio','libro-bosque':'araucaria',
+     'libro-umbral':'refugio','libro-audio':'mate','materias-pendientes':'','intangibles':'',
+     # marca Tu Clínica Digital (tcd:): grano, hilo, dibujo y cierre de noche, con sus títulos en Manrope
+     'inicio':'tcd:','recursos':'tcd:fogon','herramienta':'tcd:','phr':'tcd:brujula','impostor':'tcd:brujula','guiadeprecios':'tcd:brujula',
+     'generador-caja':'tcd:brujula','creatuprotocolo':'tcd:brujula','automatizar':'tcd:brujula','la-cima':'tcd:refugio','mastermind':'tcd:cumbre',
+     'clinica-del-lider':'tcd:','prensa':'tcd:','privacidad':'tcd:','terminos':'tcd:'}
+def organico(s,med):
+    # la clase va primero: la piel nombra <body class="organico"> en sus comentarios y la búsqueda la encontraría antes que al body
+    cl='organico tcd' if med.startswith('tcd:') else 'organico'; med=med[4:] if med.startswith('tcd:') else med
+    b=re.search(r'<body[^>]*>',s).group(0)
+    if 'organico' not in b:
+        s=s.replace(b,(b.replace('class="','class="'+cl+' ',1) if 'class="' in b else b.replace('<body','<body class="'+cl+'"',1)),1)
+    if '/*ORGANICO_CSS*/' in s:
+        s=s.replace('<style>/*ORGANICO_CSS*/</style>','<style>\n'+ocss+'\n</style>',1).replace('<script>/*ORGANICO_JS*/</script>','<script>\n'+ojs+'\n</script>',1)
+    else:
+        s=s.replace('</head>','<style>\n'+ocss+'\n</style>\n</head>',1)
+        s=s[:s.rindex('</body>')]+'<script>\n'+ojs+'\n</script>\n'+s[s.rindex('</body>'):]
+    img=lambda n:'<img class="medallon" data-org="imgs/organico/%s.webp" alt="" width="480" height="480">'%n
+    if med: s=re.sub(r'(<section class="portadilla"[^>]*>\s*<div class="wrap">\s*<div class="pliego">\s*<div class="recto">)',lambda m:m.group(1)+'\n    '+img(med),s,count=1)
+    s=re.sub(r'(<footer class="colofon"[^>]*>\s*<div class="wrap">)',lambda m:m.group(1)+'\n  '+img('noche').replace('>',' loading="lazy">'),s,count=1)
+    return s
 cabeza='<script>\n'+cfg+'\n</script>\n<script>\n'+cla+'\n</script>'
 # Paisaje vivo sobre la Edición (16 nov 2026): lo que se mira pasa a Manrope y las versalitas a letra normal.
 # Cormorant queda solo para lo que se cita (frases, poemas, dedicatorias, la firma).
@@ -55,6 +81,7 @@ os.makedirs('dist',exist_ok=True)
 for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
     s=open('pages/%s.html'%f).read()
     s=s.replace('<!--ESTANTE-->',estante)
+    if f in ORG: s=re.sub(r'(data-(?:img|tapa|repo)="(?:imgs/)?)tapas/',r'\1tapas4/',s)   # las tapas finales (dic 2026), con los mismos nombres y tamaños
     # el precio en los botones: en el celular baja a su propia línea («Quiero Tu nuevo precio» / «97 USD»), nunca se parte
     if f!='gracias': s=re.sub(r' · <span data-precio="(\w+)">(\d+)</span> USD',r'<span class="pr"><span class="sep"> · </span><span data-precio="\1">\2</span>&nbsp;USD</span>',s)
     if '/*PAISAJE_CSS*/' in s:   # la piel Paisaje de Tu Clínica Digital (14 nov 2026): las imágenes van por jsDelivr, no dentro de la página
@@ -72,7 +99,7 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
     else:
         s=s.replace('<style>/*BASE_CSS*/</style>','<style>\n'+css+'\n</style>\n'+cabeza,1)
         s=s.replace('<script>/*BASE_JS*/</script>',imgs(s)+'\n<script>\n'+js+'\n</script>',1)
-    s=s.replace('<style>/*ORGANICO_CSS*/</style>','<style>\n'+ocss+'\n</style>',1).replace('<script>/*ORGANICO_JS*/</script>','<script>\n'+ojs+'\n</script>',1)
+    if f in ORG: s=organico(s,ORG[f])
     assert '/*ORGANICO' not in s and '/*BASE' not in s and '/*EDICION' not in s and '/*PAISAJE' not in s, f
     open('dist/%s.html'%f,'w').write(s)
     print(f, len(s))

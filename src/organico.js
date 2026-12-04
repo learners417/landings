@@ -16,20 +16,35 @@
     libertades: ['El plano',          'las siete, juntas',       '#8A5049', 27,   9.5]
   };
 
-  /* 1 · el hilo de oro, debajo de la barra */
-  var top = d.querySelector('.top');
+  /* los dibujos que pone el armado (medallones): del repo, de la rama que se está mirando */
+  var rama = (window.__tcdCarga || {}).rama || 'main';
+  d.querySelectorAll('img[data-org]').forEach(function (im) {
+    var p = im.getAttribute('data-org');
+    im.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+  });
+
+  /* 1 · el hilo de oro, debajo de la barra. En los capítulos avanza por página leída */
+  var top = d.querySelector('.top, .lector-top');
   if (top) {
     var hilo = d.createElement('div');
     hilo.className = 'hilo'; hilo.setAttribute('aria-hidden', 'true');
     hilo.innerHTML = '<i></i><b></b><svg viewBox="0 0 13 15"><path d="M2 14.5V1"/><path d="M2 1.5h9L8.4 4.2 11 7H2z"/></svg>';
     top.appendChild(hilo);
-    var obra = d.getElementById('obra'), tic = false;
+    var obra = d.getElementById('obra') || d.querySelector('.colofon, .cierre'), lector = d.querySelector('main.lector'), tic = false;
     var medir = function () {
       tic = false;
+      if (lector) {
+        var hs = lector.querySelectorAll('.hoja'), n = 0;
+        hs.forEach(function (x, k) { if (x.classList.contains('on')) n = k; });
+        hilo.style.setProperty('--p', hs.length > 1 ? (n / (hs.length - 1)).toFixed(4) : 0);
+        hilo.classList.toggle('cumbre', hs.length > 1 && n === hs.length - 1);
+        return;
+      }
       var h = d.documentElement, max = h.scrollHeight - window.innerHeight, y = window.scrollY || h.scrollTop || 0;
       hilo.style.setProperty('--p', max > 0 ? Math.max(0, Math.min(1, y / max)).toFixed(4) : 0);
       if (obra) hilo.classList.toggle('cumbre', obra.getBoundingClientRect().top < window.innerHeight * .6);
     };
+    if (lector && 'MutationObserver' in window) new MutationObserver(medir).observe(lector, { subtree: true, attributes: true, attributeFilter: ['class'] });
     window.addEventListener('scroll', function () { if (!tic) { tic = true; requestAnimationFrame(medir); } }, { passive: true });
     window.addEventListener('resize', medir);
     medir();
@@ -108,7 +123,7 @@
         e.target.classList.add('visto'); io.unobserve(e.target);
       });
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-    d.querySelectorAll('.banda .cabeza, .obra7, .cierre .medallon').forEach(function (x) { x.classList.add('org-entra'); io.observe(x); });
+    d.querySelectorAll('.banda .cabeza, .obra7, .medallon, .cap-cab').forEach(function (x) { x.classList.add('org-entra'); io.observe(x); });
     if (oferta) io.observe(oferta);
   } else if (oferta) oferta.classList.add('visto');
 })();

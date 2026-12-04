@@ -3,12 +3,12 @@
    Va encima de paisaje.css y solo actúa en las páginas con <body class="organico">. */
 body.organico{--noche:#1C3345;--oro-claro:#E8C786;--titulo:Literata,Georgia,"Times New Roman",serif;
   --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 .3 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body.organico,body.organico .banda,body.organico .hero,body.organico .pie{background-image:var(--grano)}
+body.organico,body.organico .banda.papel,body.organico .pie{background-image:var(--grano)}
 
-/* la letra: lo que se nombra va en Literata */
-body.organico .h1,body.organico .h2,body.organico .h3,body.organico .ficha h3,body.organico .reco-det h3{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
-body.organico .h1{line-height:1.05}
-body.organico .h2{line-height:1.08}
+/* la letra: lo que se nombra va en Literata (Colección Libres). Las páginas de Tu Clínica Digital (body.tcd) conservan Manrope */
+body.organico:not(.tcd) .h1,body.organico:not(.tcd) .h2,body.organico:not(.tcd) .h3,body.organico:not(.tcd) .ficha h3,body.organico:not(.tcd) .reco-det h3{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico:not(.tcd) .h1{line-height:1.05}
+body.organico:not(.tcd) .h2{line-height:1.08}
 
 /* el hilo de oro: avanza con la página; su hito se vuelve bandera al llegar a la oferta */
 .hilo{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--linea);pointer-events:none}
@@ -70,6 +70,24 @@ body.organico .cierre.noche .lomos{display:none}
 body.organico .cierre .medallon{width:clamp(150px,22vw,210px);height:auto;border-radius:50%}
 body.organico .cierre.noche .btn{background:#F4EEE3;color:var(--tinta)}
 body.organico .cierre.noche .btn:hover{background:#fff}
+
+/* —— las páginas de la Edición (portadilla, capítulos, colofón) —— */
+body.organico:not(.tcd) :is(h1,h2,h3):not(#_){font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico:not(.tcd) .portadilla h1:not(#_){letter-spacing:-.028em;line-height:1.03}
+body.organico:not(.tcd) .colofon .cierre{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
+body.organico img[data-img*="tapas4"],body.organico img[src*="tapas4"]{object-fit:cover}
+.recto>.medallon{display:block;width:clamp(92px,21vw,128px);height:auto;margin:0 0 16px;border-radius:50%}
+/* el colofón es el cierre de noche: el refugio encendido */
+body.organico .colofon{background:var(--noche) var(--grano);color:#F4EEE3;border-top:0}
+body.organico .colofon :is(.cierre,p,a,small,span,b){color:#F4EEE3}
+body.organico .colofon :is(.nota-final,.legal){opacity:.7}
+body.organico .colofon nav a{text-decoration-color:rgba(244,238,227,.4)}
+body.organico .colofon .btn:not(#_){background:#F4EEE3;color:var(--tinta);box-shadow:none}
+body.organico .colofon .btn :is(span,b,small){color:var(--tinta)}
+body.organico .colofon .btn.claro:not(#_){background:transparent;color:#F4EEE3;box-shadow:inset 0 0 0 1px rgba(244,238,227,.55)}
+body.organico .colofon .btn.claro :is(span,b,small){color:#F4EEE3}
+body.organico .colofon .lomitos{display:none}
+.colofon .wrap>.medallon{display:block;width:clamp(140px,22vw,200px);height:auto;margin:0 auto 28px;border-radius:50%}
 
 /* lo que llega al bajar: los títulos de cada tramo y los dibujos. Sin movimiento si la persona lo pidió así */
 @media (prefers-reduced-motion:no-preference){

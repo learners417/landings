@@ -12,7 +12,7 @@ def guarda(im, ruta, q=82):
 res = []
 for k, n in TAPAS.items():   # la tapa entera, sin recortar: cada libro conserva su proporción
     im = Image.open(KIT + 'tapas-finales/%s_frente.jpg' % n).convert('RGB')
-    for alto, suf in ((900, ''), (360, '-chica')):
+    for alto, suf in ((510, ''), (720, '-grande'), (360, '-chica')):   # los mismos nombres y altos que imgs/tapas: el armado solo cambia la carpeta
         t = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
         res.append('%s%s %dx%d %dKB' % (k, suf, t.width, t.height, guarda(t, '%s/imgs/tapas4/%s%s.webp' % (AQUI, k, suf))))
     print('  --ar %s: %.4f' % (k, im.width / im.height))
