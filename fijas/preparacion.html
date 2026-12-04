@@ -388,7 +388,7 @@ details[open] p{animation:aparece .35s ease}
   <details><summary>¿Dónde es el diagnóstico?</summary><p>Por videollamada, tú y yo. El enlace y el horario te llegan por correo; por WhatsApp te mando el recordatorio.</p></details>
   <details><summary>¿Cuánto cuesta?</summary><p>Te lo digo en el diagnóstico, cuando ya conozco tu caso y sé qué camino te conviene.</p></details>
   <details><summary>¿Sirve para mi profesión?</summary><p>Sí, si atiendes personas 1 a 1 hace años: coaches, terapeutas, médicos, nutricionistas, entrenadores y consultores.</p></details>
-  <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la manejamos nosotros: tú te grabas y atiendes.</p></details>
+  <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la configuro yo y te dejo cada sistema explicado, para que lo manejes solo desde el día 90.</p></details>
 </div></section>
 
 <section class="cierre"><div class="w">
@@ -508,7 +508,7 @@ function ir(n){k=(n+S.length)%S.length;const s=S[k];
 document.querySelectorAll('.hito,#barras button').forEach((el,i)=>el.onclick=()=>ir(i%5));
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;ir(visible?0:k)},{threshold:.4}).observe($('.paso'));ir(0);
 
-const C=[['Los instala mi equipo, con mi guía',['Tu programa y tus guiones, palabra por palabra','Editamos videos, armamos la página y subimos anuncios','Tu app, con tu método adentro','Un ejecutivo de cuentas los 90 días']],
+const C=[['Te los instalo yo, con mis agentes',['Tu programa y tus guiones, palabra por palabra','Edito tus videos, armo tu página y subo tus anuncios','Tu app, con tu método adentro','Hablas conmigo directo los 90 días, sin intermediarios']],
  ['Los instalas tú, conmigo',['Mentorías grupales 3 veces por semana','Programa y guiones armados juntos','Aprendes a usar la IA y manejas tu sistema','Mi app te guía día por día']]];
 function camino(i){$('#sel').classList.toggle('b',!!i);document.querySelectorAll('#sel button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
   $('#panel').innerHTML=`<div class="entra"><strong>${C[i][0]}</strong><ul>${C[i][1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}

@@ -225,6 +225,33 @@ em{font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-
 .barras .es i{animation:llena 4.2s linear forwards}.barras .ya i{width:100%}
 @keyframes llena{to{width:100%}}
 
+/* ── qué incluye cada sistema (5 dic 2026) ── */
+.sis{padding:52px 0 40px}
+.sis>.w>p.lead{text-align:center;color:var(--gris);max-width:520px;margin:12px auto 26px}
+.sist{background:var(--claro);border:1px solid var(--linea);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.sist-cab{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sist-cab b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--lago);color:#fff;display:grid;place-items:center;font:800 18px Manrope}
+.sist-cab small{display:block;font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+.sist-cab h3{font:800 22px/1.15 Manrope}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ad div{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}
+.ad span{display:block;font:800 11px Manrope;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.ad .a{background:#EDE6D9;color:var(--gris)}.ad .a span{color:var(--gris)}
+.ad .d{background:var(--lago);color:#fff}.ad .d span{color:var(--oro)}
+.sist h4{font:800 13px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.sist ul{list-style:none;display:grid;gap:7px;margin-bottom:14px}
+.sist li{padding-left:24px;position:relative;font-size:16px}.sist li:before{content:"";position:absolute;left:3px;top:6px;width:6px;height:11px;border:solid var(--terra);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.sist .vas{border-top:1px solid var(--linea);padding-top:12px;font:italic 500 18px/1.35 Literata,serif;color:var(--oro2)}
+.agentes{background:var(--noche);color:var(--claro);border-radius:20px;padding:24px 20px;margin-top:26px}
+.agentes h3{font:800 24px/1.15 Manrope;text-align:center}
+.agentes h3 em{color:var(--oro)}
+.agentes>p{text-align:center;color:#CBD8E0;font-size:15px;margin:8px auto 16px;max-width:460px}
+.agentes ul{list-style:none;display:grid;gap:10px}
+.agentes li{background:#ffffff12;border-radius:14px;padding:12px 14px;font-size:15px;color:#D5DFE6}
+.agentes li b{display:block;color:#fff;font-size:16px}
+.agentes .todo{margin-top:16px;text-align:center;font-size:15px;color:var(--oro)}
+@media(min-width:700px){.agentes ul{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.ad{grid-template-columns:1fr}}
 /* ── caminos y garantía ── */
 .caminos{padding:52px 0}
 .sel{display:grid;grid-template-columns:1fr 1fr;background:#E9E0D0;border-radius:99px;padding:5px;max-width:420px;margin:20px auto 16px;position:relative}
@@ -413,7 +440,7 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   <div class="w">
     <a class="marca" href="#ruta">Tu Clínica Digital</a>
     <h1 id="titular">Tu programa de 1.000 USD, tus anuncios y tu app, <em>en 90 días.</em></h1>
-    <p id="bajada">Para coaches, terapeutas, psicólogos y nutricionistas que atienden 1 a 1 hace años. Mi equipo escribe tu programa, edita tus videos y sube los anuncios que te traen consultantes nuevos. Tú te grabas y atiendes.</p>
+    <p id="bajada">Para coaches, terapeutas, psicólogos y nutricionistas que atienden 1 a 1 hace años. Te instalo los sistemas que hacen el trabajo de un equipo: tu programa, tus anuncios, tu agenda, tu app y tus agentes de IA. Al día 90 manejas tu marca y tu clínica digital por tu cuenta.</p>
   </div>
   <div class="video" id="vsl">
     <wistia-player media-id="6756q87ti6" aspect="1.7777" muted autoplay silent-autoplay="true" playsinline></wistia-player>
@@ -434,15 +461,16 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
     <h3>Lo que te dejo armado en 90 días</h3>
     <ul>
       <li><b>Tu programa de 1.000 USD</b>Con nombre y enlace de pago, en lugar de sesiones sueltas.</li>
-      <li><b>Tu video y tus anuncios</b>Personas que no te conocen ven tu video y agendan contigo.</li>
+      <li><b>Tus anuncios y tu agenda</b>Personas que no te conocen ven tu video, responden unas preguntas y eligen horario solas.</li>
       <li><b>Tu propia app</b>Tus videos, ejercicios y planes con tu marca, sin el caos de WhatsApp.</li>
+      <li><b>Tus agentes de IA</b>Hacen tus anuncios, editan tus reels, preparan tus llamadas y leen tus números.</li>
     </ul>
     <p><strong>Garantía:</strong> si al día 90 alguno de los 5 sistemas no está funcionando, sigo contigo 1 a 1, sin costo extra, hasta que funcione.</p>
   </div>
 </div></section>
 
 <section class="casos" id="casos"><div class="w">
-  <h2 class="rv">Algunos de nuestros <em>casos de éxito.</em></h2>
+  <h2 class="rv">Algunos <em>casos de éxito.</em></h2>
   <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Alejandra" aria-label="Ver testimonio de Alejandra"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button></div>
   <button type="button" class="btn mas" id="mas">Ver más casos</button>
   <p class="nota">Toca cualquiera · Los resultados varían</p>
@@ -473,6 +501,58 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   <div class="barras" id="barras"></div>
 </div></section>
 
+<section class="sis" id="sistemas"><div class="w">
+  <h2 class="rv">Qué recibes <em>en cada sistema.</em></h2>
+  <p class="lead">Trabajo solo, sin equipo. Te instalo lo mismo que uso yo para que tú también puedas manejar tu marca y tu clínica por tu cuenta.</p>
+  <article class="sist rv">
+    <div class="sist-cab"><b>1</b><div><small>Días 1 a 7</small><h3>Tu reset</h3></div></div>
+    <div class="ad"><div class="a"><span>Antes</span>Atiendes cansado y no sabes cuánto vale tu hora.</div><div class="d"><span>Después</span>Tu precio nuevo, el valor de tu hora y una rutina que te devuelve energía.</div></div>
+    <h4>Lo que te instalo</h4>
+    <ul><li>Tu número: precio nuevo y valor de tu hora, por escrito</li><li>Tu protocolo de reset de 7 días</li><li>Tu proyecto «Mi clínica» en Claude, que ya conoce tu caso</li></ul>
+    <p class="vas">Vas a poder decir tu precio sin bajar la voz.</p>
+  </article>
+  <article class="sist rv">
+    <div class="sist-cab"><b>2</b><div><small>Días 8 a 14</small><h3>Tu programa</h3></div></div>
+    <div class="ad"><div class="a"><span>Antes</span>Vendes sesiones sueltas y cada mes empiezas de cero.</div><div class="d"><span>Después</span>Un programa de 1.000 USD con nombre, método y enlace de pago.</div></div>
+    <h4>Lo que te instalo</h4>
+    <ul><li>Tu promesa, tu método y tu oferta, escritos</li><li>Tu enlace de pago y la página de tu programa</li><li>Tu kit de marca en Canva</li><li>Tu preventa enviada a tus 20 contactos más cercanos</li></ul>
+    <p class="vas">Vas a poder ofrecer un camino entero, no una hora.</p>
+  </article>
+  <article class="sist rv">
+    <div class="sist-cab"><b>3</b><div><small>Días 15 a 35</small><h3>Tu captación y tu agenda</h3></div></div>
+    <div class="ad"><div class="a"><span>Antes</span>Dependes del boca a boca y contestas WhatsApp a toda hora.</div><div class="d"><span>Después</span>Personas que no te conocen ven tu video, responden unas preguntas y eligen horario solas.</div></div>
+    <h4>Lo que te instalo</h4>
+    <ul><li>Tu video y tus anuncios en Meta</li><li>Tu agenda con tus horarios y un formulario que filtra antes de dar la cita</li><li>Confirmaciones automáticas 24 y 2 horas antes</li><li>Tu agente de WhatsApp, que responde y lleva a la agenda</li><li>El guion de tu llamada de venta</li></ul>
+    <p class="vas">Vas a poder abrir tu agenda y ver quién viene, sin haber escrito un mensaje.</p>
+  </article>
+  <article class="sist rv">
+    <div class="sist-cab"><b>4</b><div><small>Días 36 a 84</small><h3>Tu propia app</h3></div></div>
+    <div class="ad"><div class="a"><span>Antes</span>Repites lo mismo en cada sesión y te escriben a cualquier hora.</div><div class="d"><span>Después</span>Tu app, con tu marca, acompaña a cada persona entre sesiones.</div></div>
+    <h4>Lo que te instalo</h4>
+    <ul><li>Tu app con tu método adentro: videos, ejercicios y planes</li><li>Guías y audios hechos con IA, con tu voz</li><li>Las etapas de cada consultante, a la vista en tu sistema</li><li>Clips de tus testimonios</li></ul>
+    <p class="vas">Vas a poder recuperar horas de tu semana sin atender peor.</p>
+  </article>
+  <article class="sist rv">
+    <div class="sist-cab"><b>5</b><div><small>Días 85 a 90</small><h3>Tu ecosistema</h3></div></div>
+    <div class="ad"><div class="a"><span>Antes</span>Publicas cuando puedes, sin plan, y todo depende de ti.</div><div class="d"><span>Después</span>Doce semanas de contenido programadas y tus agentes trabajando contigo.</div></div>
+    <h4>Lo que te instalo</h4>
+    <ul><li>Tus agentes de IA, instalados y entrenados con tu voz</li><li>12 semanas de contenido escritas y programadas</li><li>Tu libro, escrito con IA</li><li>Tu plan para los próximos 180 días</li></ul>
+    <p class="vas">Vas a poder seguir solo, sin agencia y sin equipo.</p>
+  </article>
+  <div class="agentes rv">
+    <h3>Tu equipo son <em>tus agentes.</em></h3>
+    <p>Los mismos que me permiten trabajar solo. Quedan instalados en tu cuenta y aprenden cómo hablas.</p>
+    <ul>
+      <li><b>Tu cerebro</b>Guarda tu historia, tu voz, tu oferta y tus números. Todos los demás leen de ahí.</li>
+      <li><b>Tus anuncios</b>Te escribe los guiones de cada semana, listos para grabar en una sola toma.</li>
+      <li><b>Tus reels</b>Edita tus videos con tu marca y arma carruseles del mismo contenido.</li>
+      <li><b>Tus llamadas</b>Te prepara cada llamada de venta y te deja escrito el seguimiento.</li>
+      <li><b>Tus números</b>Cada lunes lee tu publicidad, tu agenda y tus ventas, y te dice qué mover.</li>
+    </ul>
+    <p class="todo">Todo queda a tu nombre: tu cuenta, tu app, tus anuncios y tus agentes.</p>
+  </div>
+</div></section>
+
 <section class="caminos"><div class="w">
   <h2 class="rv">¿Te lo instalo <em>o te enseño?</em></h2>
   <div class="sel" id="sel" role="tablist"><i></i><button role="tab" aria-selected="true">Instalación</button><button role="tab" aria-selected="false">Mentoría</button></div>
@@ -500,8 +580,8 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   <details><summary>¿Cuánto cuesta?</summary><p>Te lo digo en el diagnóstico, cuando ya conozco tu caso y sé qué camino te conviene.</p></details>
   <details><summary>¿Qué pasa en el diagnóstico?</summary><p>Son 45 minutos, tú y yo, por videollamada. Miramos tu caso, te muestro cómo se aplican los 5 sistemas y te vas con tu plan de acción escrito.</p></details>
   <details><summary>¿Sirve para mi profesión?</summary><p>Sí, si atiendes personas 1 a 1 hace años: coaches, terapeutas, médicos, nutricionistas, entrenadores y consultores.</p></details>
-  <details><summary>¿Qué hace tu equipo y qué hago yo?</summary><p>En la instalación, mi equipo escribe tu programa y tus guiones, edita tus videos, arma la página y sube los anuncios. Tú te grabas y atiendes. En la mentoría lo armas tú, conmigo, en mentorías grupales 3 veces por semana.</p></details>
-  <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la manejamos nosotros: tú te grabas y atiendes.</p></details>
+  <details><summary>¿Quién hace el trabajo?</summary><p>Yo. No tengo equipo: trabajo con agentes de IA, los mismos que te dejo instalados. En la instalación escribo tu programa y tus guiones, edito tus videos, armo tu página y subo tus anuncios. Tú te grabas y atiendes. En la mentoría lo armas tú, conmigo, en mentorías grupales 3 veces por semana.</p></details>
+  <details><summary>¿Y si no sé de tecnología?</summary><p>En la mentoría la aprendes paso a paso. En la instalación la configuro yo y te dejo cada sistema explicado, para que lo manejes solo desde el día 90.</p></details>
   <p class="wa-p">¿Te quedó otra duda? <button type="button" class="wa-link" data-wa="faq">Pregúntame por WhatsApp</button></p>
 </div></section>
 
@@ -513,7 +593,7 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   <div class="quien" id="quien-vende">
     <p><b>Tu Clínica Digital</b> es operada por <b>Learners LLC</b><br>30 N Gould St Ste N, Sheridan, WY 82801, USA</p>
     <p>Programa de formación y mentoría en negocios para profesionales independientes. Inversión: entre USD 1.000 y USD 10.000, según la modalidad (mentoría o instalación).</p>
-    <p>Reembolsos: No ofrecemos reembolsos. Nuestra garantía es de acompañamiento: si al día 90 alguno de los 5 sistemas no está funcionando, seguimos contigo 1 a 1, sin costo, hasta que funcione.</p>
+    <p>Reembolsos: No ofrecemos reembolsos. La garantía es de acompañamiento: si al día 90 alguno de los 5 sistemas no está funcionando, sigo contigo 1 a 1, sin costo, hasta que funcione.</p>
     <p>Contacto: <a href="mailto:comunidad@learners-legacy.com">comunidad@learners-legacy.com</a></p>
     <p class="quien-links"><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Política de privacidad</a></p>
   </div>
@@ -610,7 +690,7 @@ function ir(n){k=(n+S.length)%S.length;const s=S[k];
 document.querySelectorAll('.hito,#barras button').forEach((el,i)=>el.onclick=()=>ir(i%5));
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;ir(visible?0:k)},{threshold:.4}).observe($('.paso'));ir(0);
 
-const C=[['Los instala mi equipo, con mi guía',['Tu programa y tus guiones, palabra por palabra','Editamos videos, armamos la página y subimos anuncios','Tu app, con tu método adentro','Un ejecutivo de cuentas los 90 días']],
+const C=[['Te los instalo yo, con mis agentes',['Tu programa y tus guiones, palabra por palabra','Edito tus videos, armo tu página y subo tus anuncios','Tu app, con tu método adentro','Hablas conmigo directo los 90 días, sin intermediarios']],
  ['Los instalas tú, conmigo',['Mentorías grupales 3 veces por semana','Programa y guiones armados juntos','Aprendes a usar la IA y manejas tu sistema','Mi app te guía día por día']]];
 function camino(i){$('#sel').classList.toggle('b',!!i);document.querySelectorAll('#sel button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
   $('#panel').innerHTML=`<div class="entra"><strong>${C[i][0]}</strong><ul>${C[i][1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
