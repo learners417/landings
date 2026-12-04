@@ -535,14 +535,14 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .escena-prod{min-width:0;width:100%;max-width:600px;margin:0 auto;border-radius:28px;padding:clamp(22px,4vw,48px) clamp(16px,3vw,36px);background:radial-gradient(90% 80% at 30% 15%,#fff 0,#EDE5D6 75%);box-shadow:inset 0 0 0 1px rgba(180,139,63,.3),0 40px 60px -48px rgba(18,38,58,.6)}
 .sis.oscuro .escena-prod{background:radial-gradient(90% 80% at 50% 20%,rgba(111,155,188,.35) 0,rgba(255,255,255,.03) 75%);box-shadow:inset 0 0 0 1px rgba(232,199,134,.3)}
 .escena-prod>.papel{max-width:380px;margin:0 auto}
-.linea{container-type:inline-size;background:var(--claro) var(--grano);color:var(--tinta);border-radius:14px;padding:18px 16px;box-shadow:0 30px 44px -28px rgba(18,38,58,.6),0 0 0 1px var(--linea);text-align:left;line-height:1.3}
+.seguim{container-type:inline-size;background:var(--claro) var(--grano);color:var(--tinta);border-radius:14px;padding:18px 16px;box-shadow:0 30px 44px -28px rgba(18,38,58,.6),0 0 0 1px var(--linea);text-align:left;line-height:1.3}
 .linea-cab{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;font-weight:800;border-bottom:2px solid var(--lago);padding-bottom:10px;flex-wrap:wrap}
-.linea ol{list-style:none}
-.linea li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:11px 0;border-bottom:1px solid var(--linea)}
-.linea li b{font-size:13.5px;font-weight:800}
-.linea li span{grid-column:1;font-size:12.5px;color:var(--gris)}
-.linea li em{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F1E4C6;color:var(--oro-texto)}
-.linea li.ok em{background:#DDEBDD;color:var(--tilda)}
+.seguim ol{list-style:none}
+.seguim li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.seguim li b{font-size:13.5px;font-weight:800}
+.seguim li span{grid-column:1;font-size:12.5px;color:var(--gris)}
+.seguim li em{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F1E4C6;color:var(--oro-texto)}
+.seguim li.ok em{background:#DDEBDD;color:var(--tilda)}
 #diferencia h2{margin-bottom:8px}
 .al-pie+.btn{margin:28px auto 0}
 
@@ -596,6 +596,29 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
 .mac-tapa::after{content:"";position:absolute;inset:2.3cqw 1.5cqw 1.8cqw;background:linear-gradient(112deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.03) 34%,transparent 34.2%);pointer-events:none}
 .mac-base{position:relative;height:2.3cqw;margin:0 -4.500cqw;background:linear-gradient(180deg,#F1EDE4 0,#C6C0B4 28%,#8C867C 78%,#5F5A53 100%);border-radius:.3cqw .3cqw 3.4cqw 3.4cqw/.3cqw .3cqw 2cqw 2cqw;box-shadow:0 5cqw 6cqw -3cqw rgba(0,0,0,.6)}
 .mac-base::before{content:"";position:absolute;left:50%;top:0;width:15cqw;height:.9cqw;transform:translateX(-50%);border-radius:0 0 1.4cqw 1.4cqw;background:linear-gradient(180deg,#8C867C,#B9B3A7)}
+
+/* preparación y chequeo con la misma piel que /centros */
+.lujo .etiqueta{color:#C9D7E2}
+.lujo header.cabecera{background:radial-gradient(80% 70% at 76% 46%,#35607F 0,rgba(53,96,127,0) 68%),linear-gradient(180deg,#0C1C2B,#12263A 55%,#173049);color:var(--papel);padding:clamp(52px,7vw,104px) 0 clamp(60px,8vw,112px);overflow:hidden}
+.lujo header.cabecera h1{font-size:clamp(42px,3.8vw + 24px,70px);letter-spacing:-.048em;max-width:11em}
+.lujo header.cabecera .bajada{color:#C9D7E2}
+.lujo header.cabecera .nota,.lujo header.cabecera .al-pie{color:#A9BECF}
+.lujo header.cabecera .al-pie{margin-top:44px}
+.lujo header.cabecera .al-pie .falta{color:var(--oro-claro)}
+.lujo header.cabecera .informe{color:var(--tinta)}
+.lujo header.cabecera .informe .falta{color:var(--oro-texto)}
+.lujo header.cabecera .informe .pagina{border-radius:14px;box-shadow:0 0 0 1px var(--oro),0 60px 80px -40px rgba(0,0,0,.8)}
+.lujo .listo{stroke:#96CDA0}
+.lujo header.cabecera .retrato{max-width:430px}
+.lujo header.cabecera .retrato img{aspect-ratio:1/1;border-radius:24px;box-shadow:0 0 0 1px rgba(232,199,134,.6),0 60px 80px -40px rgba(0,0,0,.8)}
+.lujo header.cabecera .retrato::after{content:none}
+.lujo header.cabecera figcaption{color:#C9D7E2}
+.fp{left:-6px;bottom:52px}
+@media(max-width:720px){.fp{display:block;left:10px}}
+.lujo .caja{border-radius:24px;box-shadow:0 0 0 1px var(--oro),0 0 0 7px rgba(180,139,63,.16),0 50px 70px -50px rgba(18,38,58,.7)}
+.lujo .hoja{border-radius:20px}
+.lujo .noche{background:radial-gradient(90% 70% at 50% 0,#234560 0,#12263A 70%),#12263A}
+.lujo .canje h3{font-size:26px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -749,7 +772,7 @@ legend{font-weight:800;font-size:clamp(20px,1vw + 17px,26px);letter-spacing:-.02
       <ul class="tildes"><li>El guion para una consulta nueva.</li><li>El seguimiento a quien no agendó, en marcha.</li><li>Dos entrenamientos para recepción.</li></ul>
       <p class="poder"><b>Vas a poder</b> abrir el día sabiendo a quién escribir.</p>
     </div>
-    <div class="escena-prod"><div class="duo chats"><div class="linea" role="img" aria-label="Ejemplo de seguimiento de una consulta">
+    <div class="escena-prod"><div class="duo chats"><div class="seguim" role="img" aria-label="Ejemplo de seguimiento de una consulta">
   <div class="linea-cab"><b>Seguimiento de hoy</b><span class="ej-sello">Ejemplo</span></div>
   <ol><li class="ok"><b>Consulta nueva</b><span>Respondida con el guion</span><em>Hecho</em></li><li class="ok"><b>Preguntó y no agendó</b><span>Mensaje del día 2</span><em>Hecho</em></li><li><b>Faltó a su cita</b><span>Reprogramar</span><em>Hoy</em></li><li><b>Terminó su programa</b><span>Proponer lo que sigue</span><em>Hoy</em></li></ol>
 </div><div class="iphone" role="img" aria-label="Ejemplo de una consulta respondida y agendada">
