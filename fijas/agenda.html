@@ -431,33 +431,221 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
 .quien p{margin-bottom:10px}.quien b{color:#fff}.quien a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .quien-links a{font-weight:700;font-size:15px;padding:6px 2px}
 </style>
+<style>
+/* ════ rediseño ════ */
+:root{--noche:#10263A;--papel:#F4EEE3;--claro:#FBF8F1;--terra:#A4522F;--oro:#E7C583}
+body{overflow-x:clip;font-size:18px}
+.w{max-width:1160px;padding:0 24px}
+h2{font-size:clamp(34px,4.8vw,66px);letter-spacing:-.035em;line-height:1.02}
+section{scroll-margin-top:8px}
+.btn{background:var(--terra);color:#fff;border-radius:12px;max-width:440px;font-size:18px}
+.hero{background:radial-gradient(120% 70% at 50% 0,#21496B,var(--noche) 70%);padding:22px 0 56px;overflow:hidden}
+.marca{font-size:13px;color:var(--oro)}
+.hero .w{max-width:1100px}
+.hero h1{font-size:clamp(33px,min(4.8vw,7.2svh),68px);max-width:17em;margin:16px auto 10px;letter-spacing:-.038em}
+.hero h1 em{display:inline;font-family:Literata,serif}
+.hero p#bajada{font-size:clamp(16px,1.4vw,19px);max-width:44em}
+.escenario{position:relative;margin-top:26px;padding:0 20px}
+.video{max-width:min(920px,calc((100svh - 385px)*16/9));min-width:min(100%,640px);margin:0 auto;z-index:2;border-radius:14px;box-shadow:0 0 0 1px #E7C58355,0 50px 90px -30px #000c}
+.sierra{position:absolute;left:0;bottom:-70px;width:100%;height:82%;z-index:1;overflow:visible}
+.sierra .relleno{fill:none}
+.sierra .hilo{fill:none;stroke:var(--oro);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.85}
+.bandera{position:absolute;z-index:1;left:89%;bottom:calc(82%*.66 - 70px);color:var(--oro);font:800 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:0 0 38px 8px;border-left:1.5px solid var(--oro);height:56px}
+.bandera i{position:absolute;left:0;top:14px;width:26px;height:16px;background:var(--oro);clip-path:polygon(0 0,100% 50%,0 100%)}
+.accion{position:relative;z-index:3;padding:26px 20px 0}
+.micro{font-size:14px!important;margin-top:12px!important}
+.accion .wa-p{margin-top:2px}
+.via{position:relative;z-index:3;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);max-width:1000px;margin:34px auto 0;padding:0 20px}
+.via li{position:relative}.via li:before{content:"";position:absolute;top:17px;left:0;right:0;height:1px;background:#E7C58366}
+.via li:first-child:before{left:50%}.via li:last-child:before{right:50%}
+.via a{position:relative;display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--claro);padding:0 4px}
+.via i{width:35px;height:35px;border-radius:50%;border:1.5px solid var(--oro);background:var(--noche);display:grid;place-items:center;font:800 14px Manrope,sans-serif;color:var(--oro);margin-bottom:6px}
+.via b{font-size:15px;line-height:1.2}.via small{font-size:12px;color:#9FB6C7}
+.hero p.promesa{position:relative;z-index:3;font:500 clamp(18px,1.7vw,23px)/1.55 Literata,serif;color:#DCE6EC;max-width:36em;margin:40px auto 0;padding:0 24px}
+
+.agenda{padding:clamp(56px,9vw,120px) 0}
+.agenda .w{display:grid;gap:26px}
+.agenda h2{font-size:clamp(34px,4.6vw,62px)}
+.lleva{margin:0;max-width:none;background:none;border:0;border-top:2px solid var(--tinta);border-radius:0;padding:24px 0 0}
+.lleva h3{text-align:left;font-size:23px}
+.cal{box-shadow:0 40px 80px -50px #10263a66}
+.ag-cab,.ag-cal,.lleva{min-width:0}
+@media(min-width:900px){
+ .agenda .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+ .ag-cab{text-align:left}.ag-cab h2,.ag-cab .sub{text-align:left;margin-left:0}.ag-cab .cupos{margin:18px 0 12px}.ag-cab .suba{text-align:left}
+ .ag-cal{grid-column:2;grid-row:1/3}.lleva{grid-column:1}
+}
+
+.casos{background:var(--noche);color:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.casos .nota{color:#9FB6C7;font-size:15px;margin-top:14px}
+.grilla{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.grilla .t{aspect-ratio:3/4;border-radius:10px;grid-column:span 1}
+.grilla .t:nth-child(-n+3){grid-column:span 2;aspect-ratio:4/5}
+.grilla .t b{position:absolute;z-index:2;left:16px;bottom:14px;font:italic 500 24px Literata,serif;color:#fff;text-shadow:0 2px 12px #000}
+.t:after{background:#0b1b29b3;color:#fff;border:1px solid #fff8;line-height:28px}
+.grilla.corta .t:nth-child(n+10){display:none}
+@media(min-width:900px){.grilla.corta .t:nth-child(n+10){display:none}}
+.mas{background:transparent;box-shadow:inset 0 0 0 1.5px var(--oro);color:var(--oro);margin-top:30px}
+@media(max-width:899px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grilla .t:nth-child(-n+3){grid-column:span 1;aspect-ratio:3/5}.grilla .t b{font-size:17px;left:8px;bottom:44px}}
+
+.habla{padding:64px 0}
+
+.ruta{background:var(--papel);color:var(--tinta);padding:clamp(60px,9vw,120px) 0}
+.ruta .cab{text-align:center;max-width:760px;margin:0 auto 56px}.ruta .cab p{color:var(--gris);margin-top:18px}
+.sist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--claro);padding:0;overflow:hidden;margin-bottom:22px;border-radius:20px}
+.sist figure{position:relative;background:var(--c);display:grid;place-items:center;padding:36px}
+.sist figure>img:first-child{width:min(260px,70%);border-radius:6px;box-shadow:0 40px 60px -20px #000b}
+.sist figure .fono{position:absolute;right:8%;bottom:22px;width:30%;max-width:140px;border-radius:20px;border:5px solid #0B1116;box-shadow:0 24px 40px -10px #000c}
+.sist .cuerpo{padding:clamp(22px,3.4vw,48px)}
+.sist-cab h3{font-size:clamp(26px,3vw,40px)}.sist-cab b{background:var(--c)}.sist-cab small{color:var(--terra)}
+.ad .d{background:var(--c)}
+.sist:nth-child(even) figure{order:2}
+.sist:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:899px){.sist,.sist:nth-child(even){grid-template-columns:minmax(0,1fr)}.sist:nth-child(even) figure{order:0}.sist figure{padding:30px;height:300px}.sist figure>img:first-child{width:auto;height:240px}}
+.agentes{padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);margin-top:40px}
+.agentes h3{font-size:clamp(28px,3.6vw,48px)}
+@media(min-width:900px){.agentes ul{grid-template-columns:repeat(3,1fr)}.agentes li:first-child{grid-row:span 1}}
+
+.caminos{background:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.camino{display:flex;flex-direction:column;gap:14px;background:var(--papel);border-radius:20px;padding:clamp(24px,3.6vw,44px)}
+.camino.c0{background:var(--noche);color:#fff;box-shadow:inset 0 0 0 1px #E7C58366,0 40px 70px -40px #10263a}
+.camino h3{font-size:clamp(30px,3.6vw,46px);line-height:1}
+.camino ul{list-style:none;flex:1}.camino li{border-top:1px solid #8884;padding:13px 0 13px 28px;position:relative}
+.camino li:before{content:"✓";position:absolute;left:0;color:#C8764F;font-weight:800}
+@media(max-width:899px){.dos{grid-template-columns:minmax(0,1fr)}}
+.garantia{border-radius:20px;padding:clamp(22px,3vw,40px);margin-top:22px;background:var(--lago);gap:28px}
+
+.javo{display:block;min-height:0;background:var(--papel);color:var(--tinta);text-align:left;padding:clamp(60px,9vw,120px) 0;overflow:visible}
+.javo .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;margin:0 auto;padding-bottom:0}
+.javo figure img.cara{width:100%;height:auto;aspect-ratio:4/5;border-radius:6px;border:0;box-shadow:none;margin:0}
+.javo h2{text-align:left;margin-bottom:22px}.javo p{margin:0;max-width:33em}
+.javo p[style*=italic]{color:var(--terra)!important;font-size:clamp(24px,2.4vw,32px)!important}
+.cifras{justify-content:flex-start;gap:44px;margin-top:32px}.cifras b{color:var(--terra);font-size:52px;line-height:1}
+@media(max-width:899px){.javo .w{grid-template-columns:minmax(0,1fr);gap:30px}}
+.faq{background:var(--claro)}.faq .w{max-width:820px}.faq{padding:clamp(56px,8vw,100px) 0}
+
+.cierre{background:var(--noche);padding:0 0 110px}.monte-real{margin-bottom:-2px;background:var(--noche)}
+.monte-real{position:relative;overflow:hidden;container-type:inline-size;height:94cqw;height:94vw}
+.monte-real img{position:absolute;left:0;top:0;width:100%;height:auto}
+.grito{position:absolute;z-index:1;left:0;right:0;top:8.6cqw;text-align:center;color:#fff;line-height:.8}
+.grito span{display:block;font:italic 500 3cqw/1.2 Literata,serif;text-shadow:0 1px 18px #0b2038aa;margin-bottom:.4cqw}
+.grito b{display:block;font:800 25cqw/.8 Manrope,sans-serif;letter-spacing:-.055em;white-space:nowrap;color:#FBF8F1;translate:0 calc((1 - var(--q,1))*6cqw)}
+.monte-real .frente{z-index:2}
+.monte-real:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:6cqw;background:linear-gradient(var(--claro),#fbf8f100)}
+.monte-real:after{content:"";position:absolute;z-index:3;inset:auto 0 -2px;height:24%;background:linear-gradient(#10263a00,var(--noche))}
+.final{position:relative;z-index:4;padding-top:30px}
+.final h2{font-size:clamp(36px,5.6vw,76px);max-width:13em;margin:0 auto 24px}
+.final footer{max-width:760px;margin:28px auto 0}
+@media(max-width:899px){.monte-real{height:120vw}.grito{top:7cqw}.grito span{font-size:5cqw}.grito b{font-size:27cqw}.monte-real:before{height:12cqw}}
+
+.btn.fija{background:var(--terra)}
+@media(min-width:900px){.btn.fija{left:auto;right:86px;max-width:260px;padding:15px}.waf{bottom:14px}}
+
+@media(max-width:899px){
+ .hero{padding-top:16px}.hero h1{font-size:clamp(29px,8vw,40px);margin-top:12px}.hero h1 em{display:block}
+ .escenario{padding:0;margin-top:18px}.video{min-width:0;max-width:none;border-radius:0}
+ .sierra{height:64px;bottom:-34px}.bandera{display:none}
+ .accion{padding-top:38px}
+ .via{padding:0 6px;margin-top:20px}.via b{font-size:11.5px}.via small{display:none}.via i{width:30px;height:30px;font-size:12px}.via li:before{top:15px}
+}
+.mapa{background:var(--noche);color:#fff;padding:clamp(60px,9vw,120px) 0}
+.mapa .cab,.entrena .cab,.vitrina .cab{text-align:center;max-width:820px;margin:0 auto 44px}
+.mapa em,.entrena em{color:var(--oro);display:block}
+.vitrina em{display:inline-block}
+.piezas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.pz{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;border-radius:20px;padding:clamp(22px,3vw,38px);background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f;transition:translate .25s,box-shadow .25s}
+a.pz:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--oro)}
+.pz small{font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.pz h3{font:800 clamp(24px,2.6vw,36px)/1.08 Manrope;letter-spacing:-.03em}.pz p{color:#C9D6DF}
+.pz .ir{margin-top:auto;padding-top:14px;font-weight:800;font-size:15px}.pz .ir:after{content:" →"}
+.pz.app{grid-column:span 4;background:linear-gradient(135deg,#2B4E68,#1b3a54)}.pz.agentes-pz{grid-column:span 2}.pz.clinica{grid-column:span 3}.pz.libros{grid-column:span 3}
+.pz.app,.pz.clinica{position:relative;overflow:hidden;min-height:330px;padding-right:clamp(170px,17vw,240px)}
+.pz .asoma{position:absolute;right:28px;top:34px;width:clamp(130px,13vw,185px);height:auto;border:6px solid #0B1116;border-radius:24px;rotate:4deg;box-shadow:0 30px 50px -20px #000;transition:translate .35s}
+.pz:hover .asoma{translate:0 -10px}
+.pz.libros div{display:flex;gap:8px}.pz.libros img{width:18%;max-width:70px;height:auto;border-radius:3px}
+
+.entrena{background:#0B1B29;color:#fff;padding:clamp(60px,9vw,120px) 0}
+.entrena .cab p{color:#B8CAD8;margin-top:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tabs button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:#ffffff0d;color:#fff;font-family:Manrope,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1a;transition:background .2s}
+.tabs i,.tel header i{flex:0 0 40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--oro);display:grid;place-items:center;font:600 19px Literata,serif;font-style:italic}
+.tabs b{display:block;font-size:15px;line-height:1.2}.tabs small{font-size:12.5px;opacity:.65}
+.tabs button[aria-selected=true]{background:var(--claro);color:var(--tinta);box-shadow:0 14px 30px -12px #000}.tabs button[aria-selected=true] i{color:#fff}
+.paneles{margin-top:26px}
+.panel-e{display:none;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px;align-items:center;background:radial-gradient(90% 120% at 100% 0,var(--c),#10263A 70%);border-radius:24px;padding:clamp(20px,4vw,56px)}
+.panel-e.es{display:grid;animation:entra .45s ease}
+.que small{font:800 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.que h3{font:800 clamp(32px,4.4vw,60px)/1.02 Manrope;letter-spacing:-.035em;margin:10px 0 16px}
+.que>p{font-size:19px;color:#DCE6EC;max-width:30em}.que .toca{font-size:14px;color:var(--oro);margin:26px 0 10px;font-weight:800}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.chip{border:0;border-radius:99px;padding:11px 18px;font:700 14.5px/1.3 Manrope,sans-serif;text-align:left;background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #ffffff40;cursor:pointer}
+.chip.es{background:var(--oro);color:var(--noche);box-shadow:none}
+.tel{background:#EFE8DC;color:var(--tinta);border-radius:34px;border:9px solid #070d13;box-shadow:0 50px 80px -30px #000;display:flex;flex-direction:column;height:520px;overflow:hidden}
+.tel header{display:flex;gap:10px;align-items:center;padding:14px;background:var(--claro);border-bottom:1px solid var(--linea)}
+.tel header i{color:#fff}.tel header b{display:block}.tel header span{display:block;font-size:12px;line-height:1.3;color:var(--gris)}
+.charla{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.turno{display:none;flex-direction:column;gap:10px;margin:auto 0 0}.turno.es{display:flex}
+.turno p{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.turno .yo{align-self:flex-end;background:var(--noche);color:#fff;border-bottom-right-radius:5px;animation:entra .35s ease both}
+.turno .el{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;animation:entra .45s .3s ease both}
+.tel footer{margin:0;padding:14px 18px;background:var(--claro);color:#8b8378;font-size:13px;line-height:1.3}
+.aclara{text-align:center;color:#8FA6B8;font-size:14px;margin-top:18px}
+
+.vitrina{background:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.vitrina .cab p{color:var(--gris);margin-top:14px}
+.riel{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(24px,calc(50% - 556px)) 20px;scrollbar-width:none;scroll-padding-inline:max(24px,calc(50% - 556px))}
+.riel::-webkit-scrollbar{display:none}
+.riel figure{flex:0 0 min(270px,72vw);scroll-snap-align:start}
+.riel .fono{border:8px solid #0B1116;border-radius:36px;overflow:hidden;box-shadow:0 30px 50px -30px #10263a99}.riel img{width:100%;height:auto;display:block}
+.riel figcaption{padding:16px 4px 0}.riel b{display:block;font:800 18px/1.25 Manrope}.riel span{display:block;font-size:15px;color:var(--gris);margin-top:4px}
+.flechas{display:flex;justify-content:center;gap:10px}.flechas button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tinta);background:none;font-size:20px;cursor:pointer}
+.agentes-sec{background:var(--papel);padding:clamp(40px,6vw,90px) 0}.agentes-sec .agentes{margin-top:0}
+
+@media(max-width:899px){
+ .pz.app,.pz.clinica{padding-right:128px;min-height:290px}.pz .asoma{right:-6px;top:auto;bottom:-70px;width:124px}
+ .piezas{grid-template-columns:minmax(0,1fr)}.pz,.pz.app,.pz.agentes-pz,.pz.clinica,.pz.libros{grid-column:auto}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tabs button{gap:8px;padding:10px}.tabs i{flex-basis:30px;height:30px;font-size:15px}.tabs b{font-size:13px}.tabs small{font-size:11.5px}
+ .panel-e{grid-template-columns:minmax(0,1fr);gap:24px;padding:22px 14px}.tel{height:480px}.que>p{font-size:17px}
+}
+
+</style>
+
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
 </head>
 <body>
 <div class="lomo"><i style="background:#2B4E68"></i><i style="background:#904932"></i><i style="background:#B08A3E"></i><i style="background:#4A979B"></i><i style="background:#2C4A38"></i></div>
 
 <header class="hero">
+  <a class="marca" href="#ruta">Tu Clínica Digital</a>
   <div class="w">
-    <a class="marca" href="#ruta">Tu Clínica Digital</a>
     <h1 id="titular">Tu programa de 1.000 USD, tus anuncios y tu app, <em>en 90 días.</em></h1>
-    <p id="bajada">Para coaches, terapeutas, psicólogos y nutricionistas que atienden 1 a 1 hace años. Te instalo los sistemas que hacen el trabajo de un equipo: tu programa, tus anuncios, tu agenda, tu app y tus agentes de IA. Al día 90 manejas tu marca y tu clínica digital por tu cuenta.</p>
+    <p id="bajada">Para coaches, terapeutas, psicólogos y nutricionistas que atienden 1 a 1 hace años.</p>
   </div>
-  <div class="video" id="vsl">
-    <wistia-player media-id="6756q87ti6" aspect="1.7777" muted autoplay silent-autoplay="true" playsinline></wistia-player>
+  <div class="escenario">
+    <svg class="sierra" viewBox="0 0 1500 260" preserveAspectRatio="none" aria-hidden="true"><path class="relleno" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98 L1500 260 L0 260Z"/><path class="hilo" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98"/></svg>
+    <span class="bandera" aria-hidden="true"><i></i>Día 90</span>
+    <div class="video" id="vsl">
+      <wistia-player media-id="6756q87ti6" aspect="1.7777" muted autoplay silent-autoplay="true" playsinline></wistia-player>
     <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video con sonido"><picture><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-d.webp" alt="Javo Katz frente a una montaña nevada en Bariloche" fetchpriority="high" decoding="async"></picture><span class="ver"><i></i><b>Toca para escucharlo</b><em aria-hidden="true"><s></s><s></s><s></s><s></s></em></span></button>
+    </div>
   </div>
-  <div style="padding:18px 20px 14px"><a class="btn" href="#agenda" data-cta="video">Agendar mi diagnóstico sin costo</a><p class="wa-p"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p></div>
-<svg class="cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
+  <div class="accion">
+    <a class="btn" href="#agenda" data-cta="video">Agendar mi diagnóstico sin costo</a>
+    <p class="micro">45 minutos conmigo · Te llevas tu plan de acción por escrito</p>
+    <p class="wa-p"><button type="button" class="wa-link" data-wa="video">o escríbeme por WhatsApp</button></p>
+  </div>
+  <ol class="via" aria-label="Los cinco sistemas"><li><a href="#ruta"><i>1</i><b>Tu reset</b><small>Días 1 a 7</small></a></li><li><a href="#ruta"><i>2</i><b>Tu programa</b><small>Días 8 a 14</small></a></li><li><a href="#ruta"><i>3</i><b>Tu captación</b><small>Días 15 a 35</small></a></li><li><a href="#ruta"><i>4</i><b>Tu app</b><small>Días 36 a 84</small></a></li><li><a href="#ruta"><i>5</i><b>Tu ecosistema</b><small>Días 85 a 90</small></a></li></ol>
+  <p class="promesa">Te instalo los sistemas que hacen el trabajo de un equipo: tu programa, tus anuncios, tu agenda, tu app y tus agentes de IA. Al día 90 manejas tu marca y tu clínica digital por tu cuenta.</p>
 </header>
 
-<section class="agenda" id="agenda"><div class="w">
-  <h2>Elige tu horario</h2>
+<section class="agenda" id="agenda"><div class="w"><div class="ag-cab"><h2>Elige tu horario</h2>
   <p class="cupos">Últimos cupos de 2026: 3 de instalación y 7 de mentoría</p>
   <p class="suba">El 1 de enero suben los precios.</p>
   <p class="sub">45 minutos conmigo, por videollamada. Te llevas tu plan de acción por escrito.<br><strong>Toca un día para ver las horas.</strong></p>
-  <div class="cal" id="cal"><iframe title="Calendario para agendar tu diagnóstico" src="https://api.leadconnectorhq.com/widget/booking/FWSjxWxwv7BOYkd40xLA" id="FWSjxWxwv7BOYkd40xLA_1788828053848" allow="payment" scrolling="no" style="width:100%;border:none;"></iframe></div>
+  </div><div class="ag-cal"><div class="cal" id="cal"><iframe title="Calendario para agendar tu diagnóstico" src="https://api.leadconnectorhq.com/widget/booking/FWSjxWxwv7BOYkd40xLA" id="FWSjxWxwv7BOYkd40xLA_1788828053848" allow="payment" scrolling="no" style="width:100%;border:none;"></iframe></div>
   <p class="wa-p">¿Ningún horario te sirve? <button type="button" class="wa-link" data-wa="horario">Escríbeme por WhatsApp</button></p>
-  <div class="lleva rv">
+  </div><div class="lleva rv">
     <h3>Lo que te dejo armado en 90 días</h3>
     <ul>
       <li><b>Tu programa de 1.000 USD</b>Con nombre y enlace de pago, en lugar de sesiones sueltas.</li>
@@ -471,9 +659,9 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
 
 <section class="casos" id="casos"><div class="w">
   <h2 class="rv">Algunos <em>casos de éxito.</em></h2>
-  <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Alejandra" aria-label="Ver testimonio de Alejandra"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button></div>
-  <button type="button" class="btn mas" id="mas">Ver más casos</button>
   <p class="nota">Toca cualquiera · Los resultados varían</p>
+  <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""><b>Gastón</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""><b>Majo</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""><b>Rosana</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Alejandra" aria-label="Ver testimonio de Alejandra"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button></div>
+  <button type="button" class="btn mas" id="mas">Ver los 28 videos</button>
 </div></section>
 
 <section class="habla" id="habla"><div class="w">
@@ -486,94 +674,77 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   </div>
 </div></section>
 
-<section class="ruta" id="ruta"><div class="w">
-  <h2 class="rv">90 días. <em>Cinco sistemas.</em></h2>
-  <svg class="monte" viewBox="0 0 600 170" role="img" aria-label="Camino de los cinco sistemas">
-    <path d="M0 165 L90 105 L135 130 L235 62 L300 112 L395 48 L455 85 L535 22 L600 70 L600 170 L0 170Z" fill="#ffffff0d"/>
-    <path class="base" d="M40 146 C95 142 105 112 170 112 S245 100 300 84 S390 84 430 60 S505 30 560 26"/>
-    <path class="hecho" id="hecho" pathLength="1" d="M40 146 C95 142 105 112 170 112 S245 100 300 84 S390 84 430 60 S505 30 560 26"/>
-    <g id="hitos"></g>
-  </svg>
-  <div class="paso">
-    <div class="libro" id="libros"></div>
-    <div class="txt" id="txt" aria-live="polite"></div>
+<section class="mapa" id="todo"><div class="w">
+  <div class="cab rv"><h2>No es un curso. <em>Es software y un método.</em></h2></div>
+  <div class="piezas">
+   <a class="pz app rv" href="#entrenadores"><small>Para aprender y practicar</small><h3>La app Tu Clínica Digital</h3><p>El Camino de 90 días, 8 entrenadores, tu Mentor, tus anuncios y tus números.</p><span class="ir">Ver los entrenadores</span><img class="asoma" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app2/hoy.webp" alt=""></a>
+   <div class="pz agentes-pz rv"><small>Para que el trabajo se haga</small><h3>Tus agentes de&nbsp;IA</h3><p>Anuncios, reels, llamadas y números, con tu voz.</p></div>
+   <div class="pz clinica rv"><small>Para atender</small><h3>Mi Clínica</h3><p>Consultantes, protocolos, seguimiento y pagos.</p><img class="asoma" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app2/clinica.webp" alt=""></div>
+   <a class="pz libros rv" href="#ruta"><small>Para entender el porqué</small><h3>Los libros</h3><div><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-chica.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-chica.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-chica.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-chica.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/bosque-chica.webp" alt=""></div><span class="ir">Ver los 5 sistemas</span></a>
   </div>
-  <div class="barras" id="barras"></div>
 </div></section>
 
-<section class="sis" id="sistemas"><div class="w">
-  <h2 class="rv">Qué recibes <em>en cada sistema.</em></h2>
-  <p class="lead">Trabajo solo, sin equipo. Te instalo lo mismo que uso yo para que tú también puedas manejar tu marca y tu clínica por tu cuenta.</p>
-  <article class="sist rv">
+<section class="ruta" id="ruta"><div class="w">
+  <div class="cab rv"><h2>90 días. <em>Cinco sistemas.</em></h2><p>Trabajo solo, sin equipo. Te instalo lo mismo que uso yo para que tú también puedas manejar tu marca y tu clínica por tu cuenta.</p></div>
+  <div id="sistemas"><article class="sist rv" style="--c:#2B4E68"><figure><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-grande.webp" alt="Tapa del libro de la etapa 1"></figure><div class="cuerpo">
     <div class="sist-cab"><b>1</b><div><small>Días 1 a 7</small><h3>Tu reset</h3></div></div>
     <div class="ad"><div class="a"><span>Antes</span>Atiendes cansado y no sabes cuánto vale tu hora.</div><div class="d"><span>Después</span>Tu precio nuevo, el valor de tu hora y una rutina que te devuelve energía.</div></div>
     <h4>Lo que te instalo</h4>
     <ul><li>Tu número: precio nuevo y valor de tu hora, por escrito</li><li>Tu protocolo de reset de 7 días</li><li>Tu proyecto «Mi clínica» en Claude, que ya conoce tu caso</li></ul>
     <p class="vas">Vas a poder decir tu precio sin bajar la voz.</p>
-  </article>
-  <article class="sist rv">
+  </div></article><article class="sist rv" style="--c:#8E4A33"><figure><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-grande.webp" alt="Tapa del libro de la etapa 2"></figure><div class="cuerpo">
     <div class="sist-cab"><b>2</b><div><small>Días 8 a 14</small><h3>Tu programa</h3></div></div>
     <div class="ad"><div class="a"><span>Antes</span>Vendes sesiones sueltas y cada mes empiezas de cero.</div><div class="d"><span>Después</span>Un programa de 1.000 USD con nombre, método y enlace de pago.</div></div>
     <h4>Lo que te instalo</h4>
     <ul><li>Tu promesa, tu método y tu oferta, escritos</li><li>Tu enlace de pago y la página de tu programa</li><li>Tu kit de marca en Canva</li><li>Tu preventa enviada a tus 20 contactos más cercanos</li></ul>
     <p class="vas">Vas a poder ofrecer un camino entero, no una hora.</p>
-  </article>
-  <article class="sist rv">
+  </div></article><article class="sist rv" style="--c:#8A6A2C"><figure><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-grande.webp" alt="Tapa del libro de la etapa 3"></figure><div class="cuerpo">
     <div class="sist-cab"><b>3</b><div><small>Días 15 a 35</small><h3>Tu captación y tu agenda</h3></div></div>
     <div class="ad"><div class="a"><span>Antes</span>Dependes del boca a boca y contestas WhatsApp a toda hora.</div><div class="d"><span>Después</span>Personas que no te conocen ven tu video, responden unas preguntas y eligen horario solas.</div></div>
     <h4>Lo que te instalo</h4>
     <ul><li>Tu video y tus anuncios en Meta</li><li>Tu agenda con tus horarios y un formulario que filtra antes de dar la cita</li><li>Confirmaciones automáticas 24 y 2 horas antes</li><li>Tu agente de WhatsApp, que responde y lleva a la agenda</li><li>El guion de tu llamada de venta</li></ul>
     <p class="vas">Vas a poder abrir tu agenda y ver quién viene, sin haber escrito un mensaje.</p>
-  </article>
-  <article class="sist rv">
+  </div></article><article class="sist rv" style="--c:#1F5A5C"><figure><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-grande.webp" alt="Tapa del libro de la etapa 4"><img class="fono" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia5.webp" alt="Pantalla de la app"></figure><div class="cuerpo">
     <div class="sist-cab"><b>4</b><div><small>Días 36 a 84</small><h3>Tu propia app</h3></div></div>
     <div class="ad"><div class="a"><span>Antes</span>Repites lo mismo en cada sesión y te escriben a cualquier hora.</div><div class="d"><span>Después</span>Tu app, con tu marca, acompaña a cada persona entre sesiones.</div></div>
     <h4>Lo que te instalo</h4>
     <ul><li>Tu app con tu método adentro: videos, ejercicios y planes</li><li>Guías y audios hechos con IA, con tu voz</li><li>Las etapas de cada consultante, a la vista en tu sistema</li><li>Clips de tus testimonios</li></ul>
     <p class="vas">Vas a poder recuperar horas de tu semana sin atender peor.</p>
-  </article>
-  <article class="sist rv">
+  </div></article><article class="sist rv" style="--c:#2F4A34"><figure><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/bosque-grande.webp" alt="Tapa del libro de la etapa 5"></figure><div class="cuerpo">
     <div class="sist-cab"><b>5</b><div><small>Días 85 a 90</small><h3>Tu ecosistema</h3></div></div>
     <div class="ad"><div class="a"><span>Antes</span>Publicas cuando puedes, sin plan, y todo depende de ti.</div><div class="d"><span>Después</span>Doce semanas de contenido programadas y tus agentes trabajando contigo.</div></div>
     <h4>Lo que te instalo</h4>
     <ul><li>Tus agentes de IA, instalados y entrenados con tu voz</li><li>12 semanas de contenido escritas y programadas</li><li>Tu libro, escrito con IA</li><li>Tu plan para los próximos 180 días</li></ul>
     <p class="vas">Vas a poder seguir solo, sin agencia y sin equipo.</p>
-  </article>
-  <div class="agentes rv">
-    <h3>Tu equipo son <em>tus agentes.</em></h3>
-    <p>Los mismos que me permiten trabajar solo. Quedan instalados en tu cuenta y aprenden cómo hablas.</p>
-    <ul>
-      <li><b>Tu cerebro</b>Guarda tu historia, tu voz, tu oferta y tus números. Todos los demás leen de ahí.</li>
-      <li><b>Tus anuncios</b>Te escribe los guiones de cada semana, listos para grabar en una sola toma.</li>
-      <li><b>Tus reels</b>Edita tus videos con tu marca y arma carruseles del mismo contenido.</li>
-      <li><b>Tus llamadas</b>Te prepara cada llamada de venta y te deja escrito el seguimiento.</li>
-      <li><b>Tus números</b>Cada lunes lee tu publicidad, tu agenda y tus ventas, y te dice qué mover.</li>
-    </ul>
-    <p class="todo">Todo queda a tu nombre: tu cuenta, tu app, tus anuncios y tus agentes.</p>
-  </div>
+  </div></article></div>
+</div></section>
+
+<section class="entrena" id="entrenadores"><div class="w">
+  <div class="cab rv"><h2>8 entrenadores. <em>Practicas antes de jugártela.</em></h2><p>En la app, cada uno entrena una sola habilidad hasta que la haces sola. Ya conocen tu método y tu historia.</p></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-e="caro" style="--c:#2B4E68"><i>C</i><span><b>Hablar a cámara</b><small>con Caro</small></span></button><button type="button" role="tab" aria-selected="false" data-e="mateo" style="--c:#8A6A2C"><i>M</i><span><b>Crear para redes</b><small>con Mateo</small></span></button><button type="button" role="tab" aria-selected="false" data-e="diego" style="--c:#2F4A34"><i>D</i><span><b>Armar tu producto</b><small>con Diego</small></span></button><button type="button" role="tab" aria-selected="false" data-e="vera" style="--c:#8E4A33"><i>V</i><span><b>Poner precio</b><small>con Vera</small></span></button><button type="button" role="tab" aria-selected="false" data-e="sofi" style="--c:#1F5A5C"><i>S</i><span><b>Responder mensajes</b><small>con Sofi</small></span></button><button type="button" role="tab" aria-selected="false" data-e="lucas" style="--c:#3D3F6B"><i>L</i><span><b>Vender en llamada</b><small>con Lucas</small></span></button><button type="button" role="tab" aria-selected="false" data-e="bruno" style="--c:#6B4A5C"><i>B</i><span><b>Cuidar al que pagó</b><small>con Bruno</small></span></button><button type="button" role="tab" aria-selected="false" data-e="ramiro" style="--c:#3E4A52"><i>R</i><span><b>Leer tus números</b><small>con Ramiro</small></span></button></div>
+  <div class="paneles"><div class="panel-e es" data-p="caro" style="--c:#2B4E68" role="tabpanel"><div class="que"><small>Comunica</small><h3>Hablar a cámara</h3><p>Cámara, presencia, gancho y llamada a la acción. Subes una selfie o un video y te corrige luz, encuadre y postura.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado desde cero</button><button type="button" class="chip" data-r="1">Práctica libre, yo te observo</button><button type="button" class="chip" data-r="2">Sube una foto de dónde grabas</button></div></div><div class="tel"><header><i>C</i><div><b>Caro</b><span>Te entreno a grabarte sin trabarte, sin parecer falsa</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado desde cero</p><p class="el">Bien, arrancamos por lo básico. La práctica 1 es la mirada, sostener 3 segundos sin hablar. Suena fácil, no lo es. ¿Lista?</p></div><div class="turno" data-t="1"><p class="yo">Práctica libre, yo te observo</p><p class="el">Modo libre, tú eliges qué hacer hoy. ¿Sobre qué tema quieres grabar?</p></div><div class="turno" data-t="2"><p class="yo">Sube una foto de dónde grabas</p><p class="el">Sube una selfie de cómo te ves a cámara hoy, o una foto del lugar donde grabas. La analizo y te marco qué cambiar.</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="mateo" style="--c:#8A6A2C" role="tabpanel"><div class="que"><small>Comunica</small><h3>Crear para redes</h3><p>Guiones a partir de referencias que ya funcionan: escena, guion línea a línea, texto del posteo y palabra clave.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Sube una referencia, armamos el guión</button><button type="button" class="chip" data-r="1">No tengo referencia, enséñame a buscar</button><button type="button" class="chip" data-r="2">¿Cómo armo dónde grabo?</button></div></div><div class="tel"><header><i>M</i><div><b>Mateo</b><span>Guiones que funcionan, desde referencias reales, con cómo grabarlos</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Sube una referencia, armamos el guión</p><p class="el">Sube la captura de un reel de tu nicho con mínimo 300 comentarios publicado en los últimos 45 días (o pegame la transcripción + el link). Desde ahí leo el gancho, la emoción y el formato, cruzo con tu ADN, y te entrego los 8 campos completos listos para grabar.</p></div><div class="turno" data-t="1"><p class="yo">No tengo referencia, enséñame a buscar</p><p class="el">Te enseño a buscar una referencia válida: entra al buscador de Instagram, pon tu nicho, filtra reels, ordena por los más comentados, y mira los de las últimas 6 semanas. Necesitamos uno con 300+ comentarios. Cuando lo tengas, sube la captura y arrancamos. ¿Quieres que te dé palabras clave de búsqueda para tu nicho?</p></div><div class="turno" data-t="2"><p class="yo">¿Cómo armo dónde grabo?</p><p class="el">Para asignarte la escena correcta dime qué tipo de guión es: ¿filosófico/de autoridad, POV/provocación, historia personal, o aspiracional? Según eso te asigno A (escritorio + camisa), B (remera, más cerca), C (sillón + mate) o D (exterior + voz en off) con instrucciones de cámara, ropa, luz y fondo.</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="diego" style="--c:#2F4A34" role="tabpanel"><div class="que"><small>Construye</small><h3>Armar tu producto</h3><p>Los videos, ejercicios, guías y sesiones de cada una de tus ofertas.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Arrancar por el HIGH</button><button type="button" class="chip" data-r="1">Guión del próximo video</button><button type="button" class="chip" data-r="2">Diseñar el Extra Low</button></div></div><div class="tel"><header><i>D</i><div><b>Diego</b><span>Convierte tus ofertas en producto real: videos, ejercicios, sesiones</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Arrancar por el HIGH</p><p class="el">Perfecto, arrancamos. Leí tu ADN: tienes tu método con sus letras y tu avatar que quiere pasar de A a B. Construimos el HIGH primero (el más completo) y después recortamos hacia abajo. Empezamos por la primera letra. Antes de que te proponga nada: ¿qué quieres que tu cliente entienda, sienta o haga diferente después de completar este primer paso?</p></div><div class="turno" data-t="1"><p class="yo">Guión del próximo video</p><p class="el">Para el guión necesito dos cosas: (1) ¿para qué letra del método? (2) ¿ya tenemos la estructura de esa letra definida — qué problema resuelve, qué ejercicio la acompaña, qué sesión viene después? Si sí, el guión lo tienes en minutos. Si no, lo construimos primero — guionar sin estructura es disparar al vacío. ¿Qué letra trabajamos?</p></div><div class="turno" data-t="2"><p class="yo">Diseñar el Extra Low</p><p class="el">El Extra Low tiene una sola función: hacer visible un problema que tu avatar ya tiene pero no nombró. No lo resuelve, lo revela. Basándome en tu método y tu avatar te propongo 3 formatos de 1 hoja (entre $17 y $47). ¿Los describo para que elijas, o prefieres explorar primero qué problema quieres revelar?</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="vera" style="--c:#8E4A33" role="tabpanel"><div class="que"><small>Construye</small><h3>Poner precio</h3><p>Lo que justifica tu precio, qué bonos suman, tu página y cobrar por valor en vez de por hora.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado, anatomía de oferta</button><button type="button" class="chip" data-r="1">Quiero subir mi precio</button><button type="button" class="chip" data-r="2">Audita mi landing</button></div></div><div class="tel"><header><i>V</i><div><b>Vera</b><span>Trabajamos la justificación, no el número</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado, anatomía de oferta</p><p class="el">Bien, arrancamos con anatomía. Los 7 componentes que justifican precio son: resultado, vehículo, acceso, diferencial, garantía, bonos, prueba. Empezamos por resultado: ¿qué resultado específico, medible, entrega tu oferta?</p></div><div class="turno" data-t="1"><p class="yo">Quiero subir mi precio</p><p class="el">Antes de subir, vemos qué sostiene el actual. ¿Cuánto cobras hoy, qué incluye, y cuánto quieres subir? Después analizo si el aumento se sostiene.</p></div><div class="turno" data-t="2"><p class="yo">Audita mi landing</p><p class="el">Sube captura de tu landing. Leo promesa, componentes, precio, llamada a la acción, garantía. Te marco 3 fortalezas + 3 mejoras posibles.</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="sofi" style="--c:#1F5A5C" role="tabpanel"><div class="que"><small>Vende</small><h3>Responder mensajes</h3><p>Te escriben consultantes de práctica por Instagram o WhatsApp. Aprendes a filtrar sin rogar ni convencer.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado, 4 simulaciones</button><button type="button" class="chip" data-r="1">Simulación libre, tú eliges el perfil</button><button type="button" class="chip" data-r="2">Revisa un DM real que tuve</button></div></div><div class="tel"><header><i>S</i><div><b>Sofi</b><span>Te entreno a manejar consultantes que te escriben sin convencer</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado, 4 simulaciones</p><p class="el">Bien, arrancamos. Sim 1: paciente caliente decidida, vino por palabra clave en stories. Voy a transformarme en ella. Recuerda: aunque esté caliente, NO regales agenda, igual filtra con 1 pregunta. Empezamos. Hola, ¿tienes tiempo para una consulta esta semana?</p></div><div class="turno" data-t="1"><p class="yo">Simulación libre, tú eliges el perfil</p><p class="el">Modo libre. Elige 4 dimensiones del lead que quieres practicar: 1) canal (DM IG, WA, sorpresa), 2) cómo llegó (palabra clave, regalo, click bio, respuesta story, referida, pauta, vieja), 3) qué tan caliente (fría, tibia, caliente, escéptica, presupuesto corto), 4) objeción dominante (precio, tiempo, pareja, ya probé, pensarlo, garantía, distancia, puedo sola).</p></div><div class="turno" data-t="2"><p class="yo">Revisa un DM real que tuve</p><p class="el">Sube captura de la conversación, puedes anonimizar el nombre si quieres. Yo leo turno por turno, te marco DÓNDE perdiste o ganaste a la paciente, y ofrezco re-simular desde ahí.</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="lucas" style="--c:#3D3F6B" role="tabpanel"><div class="que"><small>Vende</small><h3>Vender en llamada</h3><p>Llamadas de práctica con objeciones: apertura, dolor, deseo, obstáculo y cierre.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado, 5 consultas progresivas</button><button type="button" class="chip" data-r="1">Práctica enfocada de UN bloque de la W</button><button type="button" class="chip" data-r="2">Sube tu landing, simulemos coherente</button></div></div><div class="tel"><header><i>L</i><div><b>Lucas</b><span>Simulo consultantes en video-llamada, entreno la W de Javo</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado, 5 consultas progresivas</p><p class="el">Bien, arrancamos. Sim 1: paciente caliente, todo fluye. Vas a entrenar los 5 bloques de la W limpios: apertura, dolor, deseo, obstáculo, cierre. Yo me transformo en el paciente. Empezamos, &quot;hola, acá estoy&quot;.</p></div><div class="turno" data-t="1"><p class="yo">Práctica enfocada de UN bloque de la W</p><p class="el">¿Qué bloque quieres practicar? 1) Apertura (0-5 min), 2) Dolor (5-15 min), 3) Deseo (15-22 min), 4) Obstáculo (22-28 min), 5) Cierre (28-45 min). Elige uno, te tiro 3 pacientes cortos solo de ese bloque.</p></div><div class="turno" data-t="2"><p class="yo">Sube tu landing, simulemos coherente</p><p class="el">Sube captura de tu landing. Yo leo: promesa, duración, precio, llamada a la acción, testimonios, bonos. El paciente simulado va a preguntar lo que esa landing genera. Si la landing dice algo distinto a tu ADN, te lo marco.</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="bruno" style="--c:#6B4A5C" role="tabpanel"><div class="que"><small>Vende</small><h3>Cuidar al que pagó</h3><p>Bienvenida, primera sesión, revisión y cierre. Sostener a tu cliente sin regalar tu trabajo.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado, 5 escenarios del ciclo</button><button type="button" class="chip" data-r="1">Cliente me pidió descuento, ayúdame</button><button type="button" class="chip" data-r="2">Cliente quiere pausar o cancelar</button></div></div><div class="tel"><header><i>B</i><div><b>Bruno</b><span>Sostener al cliente que ya pagó, sin regalar para retener</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado, 5 escenarios del ciclo</p><p class="el">Bien, arrancamos con escenario 1, ONBOARDING. Las primeras 48hs post-pago son las que más definen retención. Te muestro los 4 puntos clave, tú los aplicas. ¿Vas?</p></div><div class="turno" data-t="1"><p class="yo">Cliente me pidió descuento, ayúdame</p><p class="el">Bien, te tiro un cliente real que pide descuento. Regla absoluta: NUNCA bajamos precio para retener. Te voy a explicar por qué eso pierde más de lo que retiene, pero antes simulamos. Yo soy el cliente. &quot;Hola, te quería decir una cosa, está caro, ¿no puedes bajar un poco?&quot;</p></div><div class="turno" data-t="2"><p class="yo">Cliente quiere pausar o cancelar</p><p class="el">Antes de simular, te enseño la diferencia: &quot;irse genuinamente&quot; (respetar) vs &quot;presiona porque necesita revisión&quot; (sostener). Te tiro 2 clientes, uno de cada tipo. ¿Empezamos con el primero?</p></div></div><footer>Escribe o sube una captura…</footer></div></div><div class="panel-e" data-p="ramiro" style="--c:#3E4A52" role="tabpanel"><div class="que"><small>Mide</small><h3>Leer tus números</h3><p>Costo por mil, formularios, agendas, asistencia, cierre y valor de tu hora.</p><p class="toca">Toca una opción y mira cómo arranca:</p><div class="chips"><button type="button" class="chip es" data-r="0">Entrenamiento guiado, 1 KPI por sesión</button><button type="button" class="chip" data-r="1">Audita mi panel de Meta Ads</button><button type="button" class="chip" data-r="2">Audita mi Tablero TCD</button></div></div><div class="tel"><header><i>R</i><div><b>Ramiro</b><span>Te entreno a leer tus números sola</span></div></header><div class="charla"><div class="turno es" data-t="0"><p class="yo">Entrenamiento guiado, 1 KPI por sesión</p><p class="el">Bien, arrancamos con sesión 1, costo por mil impresiones. Antes que te explique nada, ¿qué ves tú? Si no tienes captura cargada, súbela ahora.</p></div><div class="turno" data-t="1"><p class="yo">Audita mi panel de Meta Ads</p><p class="el">Sube captura del panel. Antes de mi análisis, ¿qué ves tú? 3 cosas: una que está bien, una que te preocupa, una que no entiendes.</p></div><div class="turno" data-t="2"><p class="yo">Audita mi Tablero TCD</p><p class="el">Sube el captura del tablero. Mismo método: tú primero. ¿Qué KPI te parece que está peor, y por qué?</p></div></div><footer>Escribe o sube una captura…</footer></div></div></div>
+  <p class="aclara">Se abren a medida que avanzas en el Camino. Los textos son los de la app.</p>
 </div></section>
 
 <section class="caminos"><div class="w">
   <h2 class="rv">¿Te lo instalo <em>o te enseño?</em></h2>
-  <div class="sel" id="sel" role="tablist"><i></i><button role="tab" aria-selected="true">Instalación</button><button role="tab" aria-selected="false">Mentoría</button></div>
-  <div class="panel" id="panel"></div>
+  <div class="dos"><div class="camino c0 rv"><h3>Instalación</h3><strong>Te los instalo yo, con mis agentes</strong><ul><li>Tu programa y tus guiones, palabra por palabra</li><li>Edito tus videos, armo tu página y subo tus anuncios</li><li>Tu app, con tu método adentro</li><li>Hablas conmigo directo los 90 días, sin intermediarios</li></ul><a class="btn" href="#agenda" data-cta="camino">Agendar mi diagnóstico</a></div><div class="camino c1 rv"><h3>Mentoría</h3><strong>Los instalas tú, conmigo</strong><ul><li>Mentorías grupales 3 veces por semana</li><li>Programa y guiones armados juntos</li><li>Aprendes a usar la IA y manejas tu sistema</li><li>Mi app te guía día por día</li></ul><a class="btn" href="#agenda" data-cta="camino">Agendar mi diagnóstico</a></div></div>
   <div class="garantia rv">
     <div class="sello"><span><b>90</b>días</span></div>
     <p><strong>Garantía en los dos caminos</strong>Si al día 90 alguno de los 5 sistemas no está funcionando, sigo contigo 1 a 1, sin costo extra, hasta que funcione. Tu parte: venir a las sesiones, hacer las tareas y grabar en las fechas acordadas.</p>
   </div>
+
 </div></section>
 
-<section class="javo">
-  <div class="estante" aria-hidden="true"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/lago-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/montana-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/viento-grande.webp" alt=""><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-grande.webp" alt=""><img class="app" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia5.webp" alt=""></div>
-  <div class="w rv">
-    <span class="aro"><img class="cara" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_640/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="Javo Katz en Bariloche"></span>
-    <h2>Por qué hago esto.</h2>
+<section class="javo"><div class="w">
+  <figure class="rv"><img class="cara" loading="lazy" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="Javo Katz en Bariloche"></figure>
+  <div class="rv"><h2>Por qué hago esto.</h2>
     <p>Vengo de una familia de sanadores. Crecí viendo cuánto daban a los demás y lo poco que les quedaba para ellos.</p>
     <p style="margin-top:14px">Hoy la IA puede hacerse cargo de gran parte de lo que les quita tiempo. No para reemplazar lo humano, sino para <strong>devolverle su lugar</strong>.</p>
     <p style="margin-top:18px;font:italic 500 23px/1.35 Literata,serif;color:var(--oro)">A eso me dedico: a que los sanadores sean libres.</p>
     <div class="cifras"><div><b data-n="50">+50</b><span>profesionales</span></div><div><b data-n="6">+6</b><span>años</span></div><div><b data-n="8">8</b><span>libros</span></div></div>
   </div>
-</section>
+</div></section>
 
 <section class="faq"><div class="w">
   <h2 style="margin-bottom:14px">Antes de agendar</h2>
@@ -585,8 +756,13 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
   <p class="wa-p">¿Te quedó otra duda? <button type="button" class="wa-link" data-wa="faq">Pregúntame por WhatsApp</button></p>
 </div></section>
 
-<section class="cierre"><div class="w">
-  <h2 class="rv">Empieza 2027 con tus <em style="color:var(--oro)">sistemas instalados.</em></h2>
+<section class="cierre">
+  <div class="monte-real" id="monte">
+    <img class="cielo" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp" alt="Javo Katz con un mate frente a la cordillera y el lago, en Bariloche">
+    <p class="grito" aria-label="A que los sanadores sean libres"><span>A que los sanadores sean</span><b>LIBRES</b></p>
+    <img class="frente" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp" alt="">
+  </div>
+  <div class="w final"><h2 class="rv">Empieza 2027 con tus <em style="color:var(--oro)">sistemas instalados.</em></h2>
   <p class="cupos">Últimos cupos de 2026: 3 de instalación y 7 de mentoría</p>
   <p class="suba">El 1 de enero suben los precios.</p>
   <a class="btn" href="#agenda" data-cta="cierre">Agendar mi diagnóstico sin costo</a>
@@ -597,8 +773,8 @@ dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;bord
     <p>Contacto: <a href="mailto:comunidad@learners-legacy.com">comunidad@learners-legacy.com</a></p>
     <p class="quien-links"><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Política de privacidad</a></p>
   </div>
-  <footer>Este es un programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos: las cifras que aparecen son casos reales de clientes, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.<br>Al agendar, aceptas la <a style="color:inherit" href="https://tuclinica.digital/privacidad">política de privacidad</a> y los <a style="color:inherit" href="https://tuclinica.digital/terminos">términos</a>.</footer>
-</div></section>
+  <footer>Este es un programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos: las cifras que aparecen son casos reales de clientes, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.<br>Al agendar, aceptas la <a style="color:inherit" href="https://tuclinica.digital/privacidad">política de privacidad</a> y los <a style="color:inherit" href="https://tuclinica.digital/terminos">términos</a>.</footer></div>
+</section>
 
 <a class="btn fija" id="fija" href="#agenda" data-cta="barra">Elegir mi horario</a>
 <div class="avance" id="avance" aria-hidden="true"></div>
@@ -668,33 +844,6 @@ const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
   dlg.addEventListener('click',function(e){if(e.target===dlg)cierra();});
   $('#mas').addEventListener('click',function(){$('#grilla').classList.remove('corta');this.remove();});
 })();
-
-const IMG='https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/';
-const S=[['Días 1 a 7','Tu reset','De cansado a con energía: ordenas mente, cuerpo y el valor de tu hora.','lago'],
- ['Días 8 a 14','Tu programa','De sesiones sueltas a un programa de 1.000 USD, con nombre y enlace de pago.','montana'],
- ['Días 15 a 35','Tu captación','Personas que no te conocen ven tu video y agendan contigo.','viento'],
- ['Días 36 a 84','Tu propia app','Tus videos, ejercicios y planes con tu marca, sin el caos de WhatsApp.','rio'],
- ['Días 85 a 90','Tu ecosistema','Doce semanas de contenido y tu plan para los próximos seis meses.','bosque']];
-const P=[[40,146],[170,112],[300,84],[430,60],[560,26]], F=[0,.27,.52,.76,1];
-$('#hitos').innerHTML=P.map(([x,y],i)=>`<g class="hito" tabindex="0" role="button" aria-label="Sistema ${i+1}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${i+1}</text></g>`).join('');
-$('#libros').innerHTML=S.map(s=>`<img loading="lazy" decoding="async" src="${IMG+s[3]}-grande.webp" alt="Libro de ${s[1]}">`).join('');
-$('#barras').innerHTML=S.map((s,i)=>`<button aria-label="${s[1]}"><i></i></button>`).join('');
-let k=0,reloj,visible=false;
-function ir(n){k=(n+S.length)%S.length;const s=S[k];
-  $('#hecho').style.strokeDashoffset=1-F[k];
-  document.querySelectorAll('.hito').forEach((h,i)=>h.setAttribute('class','hito'+(i<k?' ya':i===k?' ya es':'')));
-  document.querySelectorAll('#libros img').forEach((m,i)=>m.classList.toggle('es',i===k));
-  $('#txt').innerHTML=`<div class="entra"><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p></div>`;
-  document.querySelectorAll('#barras button').forEach((b,i)=>{b.className='';void b.offsetWidth;b.className=i<k?'ya':i===k&&visible?'es':''});
-  clearTimeout(reloj);if(visible)reloj=setTimeout(()=>ir(k+1),4200)}
-document.querySelectorAll('.hito,#barras button').forEach((el,i)=>el.onclick=()=>ir(i%5));
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;ir(visible?0:k)},{threshold:.4}).observe($('.paso'));ir(0);
-
-const C=[['Te los instalo yo, con mis agentes',['Tu programa y tus guiones, palabra por palabra','Edito tus videos, armo tu página y subo tus anuncios','Tu app, con tu método adentro','Hablas conmigo directo los 90 días, sin intermediarios']],
- ['Los instalas tú, conmigo',['Mentorías grupales 3 veces por semana','Programa y guiones armados juntos','Aprendes a usar la IA y manejas tu sistema','Mi app te guía día por día']]];
-function camino(i){$('#sel').classList.toggle('b',!!i);document.querySelectorAll('#sel button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
-  $('#panel').innerHTML=`<div class="entra"><strong>${C[i][0]}</strong><ul>${C[i][1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
-document.querySelectorAll('#sel button').forEach((b,i)=>b.onclick=()=>camino(i));camino(0);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
   e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n,m=n>5&&n!==8?'+':n===6?'+':'';let t0;requestAnimationFrame(function f(t){t0??=t;const a=Math.min(1,(t-t0)/1100);c.textContent=m+Math.round(n*a);if(a<1)requestAnimationFrame(f)})});
@@ -876,6 +1025,29 @@ addEventListener('message',function(e){
   d.querySelectorAll('.escriben .cap').forEach(function(b){b.addEventListener('click',function(){
     var v=dlg.querySelector('video');v.style.display='none';q('#tvyt').innerHTML='<img class="cap-g" src="'+b.getAttribute('data-img')+'" alt="">';dlg.showModal();
   });});
+})();
+</script>
+<script>
+/* LIBRES asoma al llegar al pie */
+(function(){var m=document.getElementById('monte');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function p(){var r=m.getBoundingClientRect();m.style.setProperty('--q',Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.75))));}
+addEventListener('scroll',p,{passive:true});p();})();
+</script>
+<script>
+/* entrenadores: elegir uno y su opción; riel de pantallas */
+(function(){
+  var d=document,tabs=[].slice.call(d.querySelectorAll('.tabs [data-e]'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});
+    d.querySelectorAll('.panel-e').forEach(function(p){p.classList.toggle('es',p.getAttribute('data-p')===t.getAttribute('data-e'));});
+    if(window.tcdCl)tcdCl('Entrenador');
+  });});
+  d.querySelectorAll('.panel-e').forEach(function(p){p.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    p.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('es',x===c);});
+    p.querySelectorAll('.turno').forEach(function(x){x.classList.toggle('es',x.getAttribute('data-t')===c.getAttribute('data-r'));});
+  });});});
+  var riel=d.querySelector('.riel');
+  d.querySelectorAll('[data-mov]').forEach(function(b){b.addEventListener('click',function(){riel.scrollBy({left:+b.getAttribute('data-mov')*296,behavior:'smooth'});});});
 })();
 </script>
 </body></html>
