@@ -200,8 +200,15 @@
     var p = d.createElement('wistia-player'); p.setAttribute('media-id', id); p.setAttribute('aspect', '1.7777777777777777');
     p.style.backgroundImage = "url('https://fast.wistia.com/embed/medias/" + id + "/swatch')";
     caja.appendChild(p);
-    var a = d.createElement('script'); a.src = 'https://fast.wistia.com/player.js'; a.async = true; d.head.appendChild(a);
-    var b = d.createElement('script'); b.src = 'https://fast.wistia.com/embed/' + id + '.js'; b.async = true; b.type = 'module'; d.head.appendChild(b);
+    /* el reproductor pesa: se pide recién cuando el video está por verse, así la agenda carga antes */
+    var pedir = function () {
+      var a = d.createElement('script'); a.src = 'https://fast.wistia.com/player.js'; a.async = true; d.head.appendChild(a);
+      var b = d.createElement('script'); b.src = 'https://fast.wistia.com/embed/' + id + '.js'; b.async = true; b.type = 'module'; d.head.appendChild(b);
+    };
+    if ('IntersectionObserver' in w) {
+      var mira = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { mira.disconnect(); pedir(); } });
+      mira.observe(caja);
+    } else pedir();
     var visto = false;
     p.addEventListener('play', function () { if (!visto) { visto = true; evento('VideoConSonido', { pagina: location.pathname }, true); } });
     p.addEventListener('ended', function () { evento('VideoCompleto', { pagina: location.pathname }, true); });
