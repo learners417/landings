@@ -237,6 +237,108 @@ section.etapa{padding:96px 0 40px}
 .gente.horas i{width:14px;height:14px;border-width:2px}
 @media(max-width:900px){section.etapa{padding:76px 0 84px}.etapa li,.etapa .pero{font-size:clamp(25px,min(7.4vw,4.4vh),52px)}.etapa li:before{font-size:.58em}.etapa .encaje{grid-template-columns:1fr;gap:16px;margin-top:3vh}.etapa .encaje b{padding-top:9px;margin-bottom:3px;font-size:15px}.etapa .encaje p{font-size:14.5px;line-height:1.45}.gente.horas{gap:5px}.gente.horas i{width:11px;height:11px}}
 </style>
+<style>
+.cambio .w{max-width:1040px}
+.cambio h2{margin-bottom:5vh}
+.cambio .fila{display:grid;grid-template-columns:5fr 7fr;gap:12px;margin-bottom:10px;align-items:stretch}
+.cambio .fila p{margin:0;padding:18px 22px;border-radius:var(--rad);display:flex;gap:14px;align-items:center;line-height:1.3;text-wrap:balance}
+.cambio .a{color:var(--mute);font-size:17px;border:1px solid var(--line)}
+.cambio .a:before{content:"×";font-weight:800}
+.cambio .d{background:#0E2233;color:#F4EEE3;font-weight:800;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.02em}
+.cambio .d:before{content:"✓";color:#E9A97F}
+.cambio .cab span{font-weight:700;font-size:15px;padding:0 22px;color:var(--mute)}
+.cambio .cab span+span{color:var(--acc)}
+.quees .w{max-width:1040px}
+.noes{list-style:none;padding:0;margin:0 0 5vh;display:flex;flex-wrap:wrap;gap:12px clamp(24px,3.6vw,48px)}
+.noes s{display:block;font:800 clamp(30px,3.7vw,50px)/1.05 var(--dis);letter-spacing:-.045em;color:#9AA3A8;text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:.1em}
+.noes span{font-size:15px;color:var(--mute)}
+.quees h2{max-width:16em;margin-bottom:6vh}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lados>div{padding:clamp(24px,3vw,40px);border-radius:var(--rad2)}
+.lados .int{background:#0E2233;color:#F4EEE3}
+.lados .ext{background:#F4EEE3;color:var(--ink)}
+.lados h3{font-size:clamp(28px,3vw,40px)}
+.lados p{font:italic 600 18px/1.4 Literata,serif;margin:4px 0 20px;color:var(--acc)}
+.lados .int p{color:#F2C29E}
+.lados ul{list-style:none;padding:0;margin:0}
+.lados li{padding:12px 0;border-top:1px solid #8884;font-weight:700}
+.quees .mu{margin-top:24px}
+.retiros{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(10px,2vw,28px);align-items:end}
+.retiros figure{aspect-ratio:4/5}
+.retiros .c{align-self:start;margin-top:7vh}
+.lux .sub{font:italic 600 clamp(22px,2.4vw,32px)/1.2 Literata,serif;color:#E9C9A8;margin:clamp(56px,9vh,100px) 0 24px}
+.estante{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.2vw,16px);align-items:end}
+.estante img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 16px 28px #0008}
+.telefonos{display:grid;grid-template-columns:repeat(4,minmax(0,220px));gap:clamp(10px,2.4vw,32px);justify-content:space-between}
+.telefonos img{width:100%;border-radius:24px;border:6px solid #05090D}
+.apps.solo{display:block}
+.apps.solo div{padding:0}
+@media(max-width:900px){
+.cambio .fila{grid-template-columns:1fr;gap:0;margin-bottom:14px}
+.cambio .fila p{padding:12px 16px}
+.cambio .a{font-size:14.5px;border-bottom:0;border-radius:var(--rad) var(--rad) 0 0}
+.cambio .d{border-radius:0 0 var(--rad) var(--rad)}
+.cambio .cab{display:none}
+.noes{flex-direction:column;gap:10px}
+.noes li{display:flex;align-items:baseline;gap:12px}
+.lados{grid-template-columns:1fr}
+.retiros{grid-template-columns:1fr 1fr}
+.retiros .a{grid-column:span 2}
+.retiros .c{margin:0}
+.estante{grid-template-columns:repeat(4,1fr)}
+.telefonos{grid-template-columns:1fr 1fr}
+}
+</style>
+<style>
+.ad{background:#F4EEE3}
+.ad h2{text-align:center;margin-bottom:6vh}
+.ad .dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}
+.ad .lado{border-radius:var(--rad2);overflow:hidden;display:flex;flex-direction:column}
+.ad .esc{position:relative;aspect-ratio:4/3;overflow:hidden;container-type:inline-size}
+.ad .esc img{position:absolute;left:0;width:100%;height:auto;max-width:none}
+.ad .esc .cielo{top:-37.5%}
+.ad .esc .frente{top:30.6%}
+.ad .esc b{position:absolute;left:0;right:0;top:19%;text-align:center;font:800 27cqw/.9 var(--dis);letter-spacing:-.055em;text-transform:uppercase;color:#F4EEE3}
+.ad .despues .esc b{font-size:20.5cqw;top:21%}
+.ad h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ad ul{list-style:none;margin:0;padding:8px clamp(18px,2.6vw,36px) 22px;flex:1;display:grid;grid-auto-rows:1fr}
+.ad li{display:flex;align-items:center;min-height:68px;padding:12px 0;line-height:1.25;text-wrap:balance}
+.ad li+li{border-top:1px solid}
+.ad .antes{background:#0A1420}
+.ad .antes .esc img{filter:grayscale(1) brightness(.55) contrast(.95)}
+.ad .antes .esc b{color:#7C8791}
+.ad .antes li{font:italic 600 clamp(17px,1.7vw,22px)/1.3 Literata,serif;color:#8F9BA6;border-color:#ffffff1c}
+.ad .despues{background:#fff;box-shadow:0 30px 60px #0e223326}
+.ad .despues li{font-weight:800;font-size:clamp(18px,1.9vw,25px);letter-spacing:-.025em;color:#0E2233;border-color:#B8944F77}
+.inst .w{max-width:1000px}
+.no3{list-style:none;margin:0 0 .35em;padding:0}
+.no3 li{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.no3 s{font:800 clamp(34px,6vw,84px)/1.12 var(--dis);letter-spacing:-.045em;color:#5D6E7E;text-decoration:line-through;text-decoration-color:#C0643C;text-decoration-thickness:.07em}
+.no3 span{font:italic 600 clamp(15px,1.5vw,19px) Literata,serif;color:#8FA3B3}
+.inst h2{font:italic 600 clamp(52px,9.4vw,132px)/1 Literata,serif;letter-spacing:-.035em;color:#F2C29E}
+.inst .bajada{font-weight:800;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.025em;line-height:1.2;margin:18px 0 8vh;max-width:22em}
+.ejes{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #B8944F88}
+.ejes>div{padding:32px 0 8px}
+.ejes>div+div{border-left:1px solid #B8944F88;padding-left:clamp(20px,5vw,72px)}
+.ejes h3{font:800 clamp(28px,3.6vw,48px)/1 var(--dis);letter-spacing:-.035em}
+.ejes p{font:italic 600 17px Literata,serif;color:#E9C9A8;margin:8px 0 18px}
+.ejes ul{list-style:none;margin:0;padding:0}
+.ejes li{padding:11px 0;font-weight:700;font-size:clamp(16px,1.6vw,21px);line-height:1.3}
+.inst .mu{margin-top:28px;border-top:1px solid #B8944F88;padding-top:20px}
+@media(max-width:900px){
+.ad .dos{grid-template-columns:1fr}
+.ad ul{grid-auto-rows:auto}
+.ad li{min-height:0;padding:13px 0}
+.ad .esc{aspect-ratio:16/11;}
+.ad .esc .cielo{top:-45%}
+.ad .esc .frente{top:29%}
+.ad .esc b{top:15%}
+.ad .despues .esc b{top:17%}
+.ejes>div+div{padding-left:16px}
+.ejes>div{padding-right:10px}
+.inst .bajada{margin-bottom:5vh}
+}
+</style>
 </head><body>
 <nav><div class="w"><a class="logo" href="#top">Tu Clínica Digital</a><ul><li><a href="#cuenta">Tu cuenta</a></li><li><a href="#sistemas">Qué instalo</a></li><li><a href="#javo">Quién soy</a></li><li><a href="#garantia">Garantía</a></li></ul><a class="btn sm" href="#agenda">Agendar llamada</a></div></nav>
 <main id="top">
@@ -257,8 +359,8 @@ section.etapa{padding:96px 0 40px}
  <h2>¿Es tu centro?</h2>
  <ul><li>Llenaste tu agenda.</li><li>Sumaste equipo.</li><li>Armaste un programa.</li></ul>
  <p class="pero">Y todo sigue pasando por ti.</p>
- <div class="encaje"><div><b>Es para ti</b><p>Centros de salud, bienestar, nutrición, longevidad, entrenamiento y terapias. De 3 a 15 profesionales y desde 20.000 USD al mes.</p></div>
- <div class="no"><b>No es para ti</b><p>Si buscas tus primeros pacientes, abres de cero, pasas de 15 personas, tienes varias sedes o quieres prometer resultados sin respaldo.</p></div></div>
+ <div class="encaje"><div><b>Es para ti</b><p>Centros de salud, bienestar, nutrición, longevidad, entrenamiento, yoga y terapias. De 3 a 15 profesionales y desde 20.000 USD al mes.</p></div>
+ <div class="no"><b>No es para ti</b><p>Centros dentales o de estética. Tampoco si buscas tus primeros pacientes, abres de cero, pasas de 15 personas, tienes varias sedes o quieres prometer resultados sin respaldo.</p></div></div>
 </div></section>
 <section class="orden" data-orden><div class="pin">
  <div class="titulo">
@@ -281,12 +383,33 @@ section.etapa{padding:96px 0 40px}
   <div class="res"><div class="gente horas" id="gente" aria-hidden="true"></div><p class="clave"><span class="si"></span>Si llenas 1 de cada 3<span class="no"></span>Siguen vacías</p><p class="gr"><b id="rh">48</b> horas vacías por semana.</p><p class="usd"><b id="ru">7.680</b> USD al mes sin atender.</p><p>Si llenas 1 de cada 3: <b id="ra">2.560</b> USD al mes.</p><p class="mu">Con tus números: 1 sesión por hora y 4 semanas por mes. No es una promesa de venta. No se guarda ni se envía.</p><a class="btn" href="#agenda">Quiero esto en mi centro</a></div>
  </div></div></section>
 
+<section class="ad" id="cambio"><div class="w"><h2>Tu centro con Tu Clínica Digital.</h2><div class="dos"><div class="lado antes"><div class="esc" aria-hidden="true"><img class="cielo" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/tarde-cielo.webp" alt="" loading="lazy"><b>Antes</b><img class="frente" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/tarde-frente.webp" alt="" loading="lazy"></div><h3>Antes</h3><ul><li>Cada profesional atiende a su manera.</li><li>El programa lo propones solo tú.</li><li>Las consultas quedan en un celular.</li><li>Quien no continúa se pierde.</li><li>Decides de memoria.</li><li>Cada mes empieza de cero.</li></ul></div><div class="lado despues"><div class="esc" aria-hidden="true"><img class="cielo" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/tarde-cielo.webp" alt="" loading="lazy"><b>Después</b><img class="frente" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/tarde-frente.webp" alt="" loading="lazy"></div><h3>Después</h3><ul><li>Un protocolo y precios para todo el equipo.</li><li>Tu equipo propone el programa, ya escrito.</li><li>Una página y una agenda reciben cada consulta.</li><li>Cada persona tiene un próximo paso.</li><li>Decides mirando un tablero.</li><li>Los próximos seis meses, decididos.</li></ul></div></div></div></section>
+<section class="noche inst" id="quees"><div class="w">
+ <ul class="no3"><li><s>Un curso.</s><span>te enseña</span></li><li><s>Un software.</s><span>llega vacío</span></li><li><s>Una mentoría.</s><span>te aconseja</span></li></ul>
+ <h2>Es una instalación.</h2>
+ <p class="bajada">El sistema de trabajo de tu centro, por dentro y por fuera.</p>
+ <div class="ejes"><div><h3>Por dentro</h3><p>cómo trabaja tu equipo</p><ul><li>Precios y protocolo</li><li>El programa del centro</li><li>Guion para recepción</li><li>Fichas y portal</li><li>Tablero</li><li>Plan de 180 días</li></ul></div>
+ <div><h3>Por fuera</h3><p>lo que ve quien te busca</p><ul><li>La página de tu centro</li><li>El video</li><li>Agenda que pregunta antes</li><li>Publicidad</li><li>Seguimiento de cada consulta</li><li>Contenido y marca</li></ul></div></div>
+ <p class="mu">Entrenar a tu equipo y reunirnos cada semana es parte de instalarlo. Todo queda a nombre de tu centro.</p>
+</div></section>
+<section class="lux" id="javo">
+ <figure class="banda"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-lago.webp" alt="Javo Katz con un mate frente al lago y las montañas nevadas de Bariloche" loading="lazy"></figure>
+ <div class="w">
+  <div class="lg"><h2>Quién te lo instala.</h2><div><p class="frase">Guío retiros, escribí 8 libros y hace más de seis años acompaño a profesionales que atienden.</p>
+   <p>Soy Javo Katz. Vengo de una familia de sanadores: crecí viéndolos trabajar cansados y sin tiempo. La llamada la tienes conmigo.</p></div></div>
+  <div class="retiros">
+   <figure class="a"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/r-poncho.webp" alt="Javo Katz habla al atardecer en un retiro en la Patagonia" loading="lazy"></figure>
+   <figure class="b"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/r-grupo.webp" alt="Javo Katz de pie sobre una roca guiando a un grupo en la montaña" loading="lazy"></figure>
+   <figure class="c"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/r-micro.webp" alt="Javo Katz con el micrófono frente a la sala de un retiro" loading="lazy"></figure>
+  </div>
+  <h3 class="sub">8 libros escritos</h3>
+  <div class="estante"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/sanadores-grande.webp" alt="Tapa del libro Sanadores Libres" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/heroe-grande.webp" alt="Tapa del libro Héroe descapado" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/libertades-grande.webp" alt="Tapa del libro Las 7 libertades" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/lago-grande.webp" alt="Tapa del libro Lo que el lago te enseña" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/montana-grande.webp" alt="Tapa del libro Lo que la montaña te enseña" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/rio-grande.webp" alt="Tapa del libro Lo que el río te enseña" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/viento-grande.webp" alt="Tapa del libro Lo que el viento te enseña" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas4/bosque-grande.webp" alt="Tapa del libro Lo que el bosque te enseña" loading="lazy"></div>
+  <h3 class="sub">La app que usa tu equipo</h3>
+  <div class="telefonos"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app2/clinica.webp" alt="La app: tu clínica, donde atiendes" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia4.webp" alt="La app: tu protocolo" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia30.webp" alt="La app: tus anuncios" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia88.webp" alt="La app: tu plan de 180 días" loading="lazy"></div>
+  <dl class="cifras"><div><dt>+50</dt><dd>profesionales acompañados</dd></div><div><dt>+6</dt><dd>años en esto</dd></div><div><dt>8</dt><dd>libros escritos</dd></div></dl>
+ </div></section>
 <section id="sistemas" class="sistemas"><div class="w"><div class="head"><h2>Vender, llenar y dirigir.</h2><p class="lead">Tres cosas que hoy pasan por ti. Quedan instaladas en tu centro, en seis sistemas.</p></div>
  <div class="chap" data-chap><div><article class="step"><p class="dia">Vender · listo el día 10</p><h3>Precios y protocolo</h3><p class="res">Todo tu equipo atiende, propone y cobra igual.</p><ul><li>Medimos las horas de cada profesional y cuántos siguen.</li><li>Escribimos el protocolo: primera cita, propuesta y seguimiento.</li><li>Dejamos precios nuevos.</li></ul><p class="poder"><b>Vas a poder</b> sumar un profesional y que atienda como se atiende en tu centro.</p><div class="mini screen"><h4>Protocolo del centro</h4><div class="li"><i>1</i><b>Primera cita</b></div><div class="li"><i>2</i><b>Plan de la persona</b></div><div class="li"><i>3</i><b>Propuesta del programa</b></div><div class="li"><i>4</i><b>Seguimiento</b></div><div class="li"><i>5</i><b>Qué se mide</b></div></div></article><article class="step"><p class="dia">Vender · listo el día 25</p><h3>Programa del centro</h3><p class="res">Tu programa, escrito para que el equipo pueda proponerlo.</p><ul><li>Por meses, con las especialidades que tengas.</li><li>La oferta en una página, con precio y protocolo.</li><li>Tu equipo lo arma con los entrenadores de la app.</li></ul><p class="poder"><b>Vas a poder</b> proponer el programa sin estar en cada conversación.</p><div class="mini screen"><div class="li col"><b>Nutrición</b><span>Programa del centro</span><small>Primera cita y plan</small></div><div class="li col"><b>Movimiento</b><span>El mismo programa</span><small>Sesiones y control</small></div><div class="li col"><b>Terapia</b><span>El mismo programa</span><small>Citas y seguimiento</small></div></div></article><article class="step"><p class="dia">Llenar · listo el día 60</p><h3>Consultas</h3><p class="res">Las consultas llegan al centro y eligen horario con tu equipo.</p><ul><li>La página y el video de tu centro.</li><li>Una agenda que pregunta antes de dar el turno.</li><li>Publicidad desde la primera venta de un programa.</li></ul><p class="poder"><b>Vas a poder</b> mostrar un solo enlace y que cada persona caiga con quien corresponde.</p><div class="mini screen"><h4>tucentro.com</h4><div class="vid">▶ Video del centro</div><b>¿Qué quieres resolver?</b><div class="chips"><span class="sel">Energía</span><span>Descanso</span><span>Otro</span></div><b>¿Qué días puedes?</b><div class="chips"><span>Lun a mié</span><span class="sel">Jue y vie</span></div><div class="go">Ver horarios</div></div></article><article class="step"><p class="dia">Llenar · listo el día 60</p><h3>Seguimiento</h3><p class="res">Cada consulta recibe respuesta y un próximo paso.</p><ul><li>El guion para una consulta nueva.</li><li>El seguimiento a quien preguntó o vino y no siguió, en marcha.</li><li>Dos entrenamientos para recepción.</li></ul><p class="poder"><b>Vas a poder</b> abrir el día sabiendo a quién escribir.</p><div class="mini screen"><h4>Seguimiento de hoy</h4><div class="li"><b>Consulta nueva<small>Respondida con el guion</small></b><em class="ok">Hecho</em></div><div class="li"><b>Vino y no siguió<small>Mensaje del día 2</small></b><em class="ok">Hecho</em></div><div class="li"><b>Faltó a su cita<small>Reprogramar</small></b><em class="">Hoy</em></div><div class="li"><b>Terminó su programa<small>Proponer lo que sigue</small></b><em class="">Hoy</em></div></div></article><article class="step"><p class="dia">Dirigir · listo el día 80</p><h3>Fichas y tablero</h3><p class="res">Diriges tu centro mirando una pantalla.</p><ul><li>Fichas, protocolos y portal para tus pacientes.</li><li>Un usuario por profesional y uno para recepción.</li><li>El tablero, con totales y sin datos de salud.</li></ul><p class="poder"><b>Vas a poder</b> decidir cada lunes con números.</p><div class="mini screen"><h4>Tu centro, esta semana <small>Ejemplo</small></h4><div class="kpi"><div><span>Agenda ocupada</span><b>68 %</b></div><div><span>Empiezan programa</span><b>9</b></div><div><span>Siguen al mes 3</span><b>7</b></div><div><span>Ausencias</span><b>7 %</b></div></div><span>Agenda por profesional</span><div class="bars"><i style="--h:92%"><em>Tú</em></i><i style="--h:64%"><em>P2</em></i><i style="--h:55%"><em>P3</em></i><i style="--h:71%"><em>P4</em></i><i style="--h:48%"><em>P5</em></i></div></div></article><article class="step"><p class="dia">Dirigir · listo el día 90</p><h3>Plan de 180 días</h3><p class="res">Sales con los próximos seis meses decididos.</p><ul><li>El contenido y la marca del centro.</li><li>La lista de quién puede derivarte pacientes.</li><li>El plan firmado por ti.</li></ul><p class="poder"><b>Vas a poder</b> dar a cada quien su tarea del mes.</p><div class="mini screen"><h4>Plan de 180 días</h4><div class="meses"><span style="--w:100%">Mes 1</span><span style="--w:84%">Mes 2</span><span style="--w:70%">Mes 3</span><span style="--w:58%">Mes 4</span><span style="--w:46%">Mes 5</span><span style="--w:36%">Mes 6</span></div><small>Contenido · marca · quién te deriva</small></div></article></div><div class="stick"><div class="stage"><div class="shot"><div class="screen"><h4>Protocolo del centro</h4><div class="li"><i>1</i><b>Primera cita</b></div><div class="li"><i>2</i><b>Plan de la persona</b></div><div class="li"><i>3</i><b>Propuesta del programa</b></div><div class="li"><i>4</i><b>Seguimiento</b></div><div class="li"><i>5</i><b>Qué se mide</b></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><div class="li col"><b>Nutrición</b><span>Programa del centro</span><small>Primera cita y plan</small></div><div class="li col"><b>Movimiento</b><span>El mismo programa</span><small>Sesiones y control</small></div><div class="li col"><b>Terapia</b><span>El mismo programa</span><small>Citas y seguimiento</small></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>tucentro.com</h4><div class="vid">▶ Video del centro</div><b>¿Qué quieres resolver?</b><div class="chips"><span class="sel">Energía</span><span>Descanso</span><span>Otro</span></div><b>¿Qué días puedes?</b><div class="chips"><span>Lun a mié</span><span class="sel">Jue y vie</span></div><div class="go">Ver horarios</div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>Seguimiento de hoy</h4><div class="li"><b>Consulta nueva<small>Respondida con el guion</small></b><em class="ok">Hecho</em></div><div class="li"><b>Vino y no siguió<small>Mensaje del día 2</small></b><em class="ok">Hecho</em></div><div class="li"><b>Faltó a su cita<small>Reprogramar</small></b><em class="">Hoy</em></div><div class="li"><b>Terminó su programa<small>Proponer lo que sigue</small></b><em class="">Hoy</em></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>Tu centro, esta semana <small>Ejemplo</small></h4><div class="kpi"><div><span>Agenda ocupada</span><b>68 %</b></div><div><span>Empiezan programa</span><b>9</b></div><div><span>Siguen al mes 3</span><b>7</b></div><div><span>Ausencias</span><b>7 %</b></div></div><span>Agenda por profesional</span><div class="bars"><i style="--h:92%"><em>Tú</em></i><i style="--h:64%"><em>P2</em></i><i style="--h:55%"><em>P3</em></i><i style="--h:71%"><em>P4</em></i><i style="--h:48%"><em>P5</em></i></div></div></div><div class="shot"><div class="screen"><h4>Plan de 180 días</h4><div class="meses"><span style="--w:100%">Mes 1</span><span style="--w:84%">Mes 2</span><span style="--w:70%">Mes 3</span><span style="--w:58%">Mes 4</span><span style="--w:46%">Mes 5</span><span style="--w:36%">Mes 6</span></div><small>Contenido · marca · quién te deriva</small><small class=ej>Ejemplo</small></div></div></div></div></div></div></section>
-
-<section class="noche logro"><div class="w"><h2>El día 90 vas a poder</h2>
- <ul><li>Proponer tu programa sin estar en cada conversación.</li><li>Abrir el lunes sabiendo qué agenda llenar.</li><li>Dirigir mirando una pantalla.</li></ul>
- <div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div></div></section>
 
 <section class="voces"><div class="w vg"><div><h2>Lo cuentan ellos.</h2>
  <p class="lead">Son profesionales que atienden 1 a 1 y trabajaron conmigo. Todavía no tengo un caso de centro para mostrarte: por eso busco 2 centros fundadores.</p>
@@ -299,28 +422,11 @@ section.etapa{padding:96px 0 40px}
   <div><b>Recepción</b><p>2 entrenamientos.</p><p>Responder cada consulta con el guion.</p></div>
  </div>
  <p class="ademas">Además: la app y sus entrenadores para armar cada programa, todo a nombre de tu centro y garantía por escrito de lo que depende de mí.</p>
- <div class="apps"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia4.webp" alt="Pantalla real de la app: tu protocolo" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia88.webp" alt="Pantalla real de la app: tu plan de 180 días" loading="lazy"><div><p class="lead">Busco 2 centros fundadores: no pagan el Chequeo y, a cambio, me dejan contar su caso.</p><div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div></div></div></div></section>
-
-<section class="claro"><div class="w"><div class="head"><h2>Si ya probaste agencia o agenda.</h2></div>
- <div class="tw"><table><thead><tr><th>Qué hace</th><td>Agencia</td><td>Agenda</td><td>Consultora</td><td>Esto</td></tr></thead><tbody><tr><th>Trae consultas</th><td class="si">Sí</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Ordena turnos</th><td class="no">No</td><td class="si">Sí</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Sigue a quien no continuó</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Escribe el programa de tu centro</th><td class="no">No</td><td class="no">No</td><td class="">Lo aconseja</td><td class="si">Sí</td></tr><tr><th>Entrena a tu equipo para proponerlo</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Queda funcionando en tu centro</th><td class="no">No</td><td class="">La agenda</td><td class="no">No</td><td class="si">Sí</td></tr></tbody></table></div>
- <p class="mu nota">Lo habitual en cada alternativa. Si ya tienes alguna, puede seguir y sumarse.</p></div></section>
+ <div class="apps solo"><div><p class="lead">Busco 2 centros fundadores: no pagan el Chequeo y, a cambio, me dejan contar su caso.</p><div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div></div></div></div></section>
 
 <section id="garantia" class="acento"><div class="w"><h2 class="big" data-words>Garantizo todo lo que depende de mí.</h2>
  <div class="g3"><p>Los 6 sistemas instalados.</p><p>Los entrenamientos de tu equipo, dados.</p><p>Los números de partida de tu centro, medidos.</p></div>
  <p class="lead">Si el día 90 falta algo, sigo sin costo extra. No garantizo cuánto vas a facturar: eso no depende solo de mí.</p><p class="firma">Javo Katz</p></div></section>
-
-<section class="lux" id="javo">
- <figure class="banda"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-lago.webp" alt="Javo Katz con un mate frente al lago y las montañas nevadas de Bariloche" loading="lazy"></figure>
- <div class="w">
-  <div class="lg"><h2>Con quién vas a hablar.</h2><div><p class="frase">Vengo de una familia de sanadores. Crecí viéndolos trabajar cansados y sin tiempo.</p>
-   <p>Soy Javo Katz. Hace más de seis años acompaño a profesionales que atienden 1 a 1, para que ganen más y tengan tiempo para los suyos. La llamada la tienes conmigo.</p></div></div>
-  <div class="tr">
-   <figure class="a"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato.webp" alt="Retrato de Javo Katz" loading="lazy"></figure>
-   <figure class="b"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-abuelo.webp" alt="Javo de niño en brazos de un familiar" loading="lazy"><figcaption>Donde empezó.</figcaption></figure>
-   <figure class="c"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-pizarra.webp" alt="Javo Katz explicando con una pizarra al aire libre" loading="lazy"></figure>
-  </div>
-  <dl class="cifras"><div><dt>+50</dt><dd>profesionales acompañados</dd></div><div><dt>+6</dt><dd>años en esto</dd></div><div><dt>8</dt><dd>libros escritos</dd></div></dl>
- </div></section>
 
 <section class="claro"><div class="w"><div class="head"><h2>Antes de agendar.</h2></div>
  <div class="faq"><details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu equipo. El rango te lo digo en la llamada. La publicidad, si la usas, la paga tu centro aparte.</p></details><details><summary>¿El Chequeo tiene costo?</summary><p>Sí, y se descuenta si instalas. Los 2 centros fundadores no lo pagan: a cambio, medimos antes y después y me dejan contar su caso.</p></details><details><summary>¿Y después del día 90?</summary><p>Sigue un servicio mensual: sistema, soporte y revisión de tus números. Sus condiciones van escritas en la propuesta.</p></details><details><summary>¿Tengo que dejar de atender?</summary><p>No. Sigues atendiendo.</p></details></div></div></section>
