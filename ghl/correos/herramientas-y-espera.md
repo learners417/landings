@@ -173,11 +173,11 @@ P. D. Si quieres empezar ya: Tu nuevo precio. Los 8 libros y los cinco primeros 
 
 ### recursos · La comunidad
 Asunto: Ya estás adentro
-Vista previa: Los jueves a las 19:00, en vivo.
+Vista previa: Las seis herramientas y mis avisos, en un solo lugar.
 
 Hola {{contact.first_name}}:
 
-Ya puedes entrar a la comunidad: las seis herramientas, el aula y el vivo de los jueves a las 19:00 (hora de Argentina), donde traes tu caso y te vas con un plan.
+Ya puedes entrar a la comunidad: las seis herramientas y mis avisos, en un solo lugar.
 
 → Entrar a la comunidad — /herramienta?h=recursos
 
