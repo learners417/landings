@@ -44,16 +44,25 @@
   };
 
   /* Respaldo de imágenes: si jsDelivr falla o tiene topes en un archivo del repo,
-     pide la misma imagen una sola vez a raw.githubusercontent.com. */
+     pide la misma imagen una sola vez a raw.githubusercontent.com.
+     En <picture> el <source> gana sobre el src del <img>: por eso también se cambian los source. */
   var CDN_IMG = 'https://cdn.jsdelivr.net/gh/' + REPO + '@';
+  var RAW_IMG = 'https://raw.githubusercontent.com/' + REPO + '/';
+  function aGitHub(el, atributo) {
+    var v = el.getAttribute(atributo);
+    if (v && v.indexOf(CDN_IMG) > -1) el.setAttribute(atributo, v.split(CDN_IMG).join(RAW_IMG));
+  }
   d.addEventListener('error', function (e) {
     var el = e.target;
     if (!el || el.tagName !== 'IMG' || el.getAttribute('data-tcd-gh')) return;
-    var src = el.currentSrc || el.src || '';
-    if (src.indexOf(CDN_IMG) !== 0) return;
+    if ((el.currentSrc || el.src || '').indexOf(CDN_IMG) !== 0) return;
     el.setAttribute('data-tcd-gh', '1');
-    if (el.getAttribute('srcset')) el.removeAttribute('srcset');
-    el.src = 'https://raw.githubusercontent.com/' + REPO + '/' + src.slice(CDN_IMG.length);
+    var padre = el.parentNode;
+    if (padre && padre.tagName === 'PICTURE') {
+      [].forEach.call(padre.querySelectorAll('source'), function (s) { aGitHub(s, 'srcset'); });
+    }
+    aGitHub(el, 'srcset');
+    aGitHub(el, 'src');
     carga.imgGitHub = (carga.imgGitHub || 0) + 1;
   }, true);
 
