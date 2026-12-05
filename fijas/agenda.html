@@ -129,14 +129,18 @@ fbq('track','ViewContent',{content_name:'vsl-instala-tu-clinica'});
 </script>
 
 <script>
-/* el reproductor se pide con el primer toque o desplazamiento, o solo a los 2,5 s: así la portada se ve antes */
+/* el reproductor se pide con el primer toque o desplazamiento, o cuando la portada ya llegó (a más tardar a los 4 s): así la portada se ve antes */
 (function(w,d){var listo=false;
   function pide(){if(listo)return;listo=true;
     [['https://fast.wistia.com/player.js',''],['https://fast.wistia.com/embed/6756q87ti6.js','module']].forEach(function(x){
       var s=d.createElement('script');s.src=x[0];s.async=true;if(x[1])s.type=x[1];d.head.appendChild(s);});}
   w.tcdVideo=pide;
   ['pointerdown','touchstart','scroll','keydown'].forEach(function(e){w.addEventListener(e,pide,{once:true,passive:true});});
-  setTimeout(pide,700);
+  function trasPortada(){var im=d.querySelector('img.vsl-tapa');
+    if(!im||im.complete){setTimeout(pide,300);return;}
+    im.addEventListener('load',pide);im.addEventListener('error',pide);}
+  if(d.querySelector('img.vsl-tapa')||d.readyState!=='loading')trasPortada();else d.addEventListener('DOMContentLoaded',trasPortada);
+  setTimeout(pide,4000);
 })(window,document);
 </script>
 
@@ -649,7 +653,7 @@ a.pz:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--oro)}
     <span class="bandera" aria-hidden="true"><i></i>Día 90</span>
     <div class="video" id="vsl">
       <wistia-player media-id="6756q87ti6" aspect="1.7777" muted autoplay silent-autoplay="true" playsinline></wistia-player>
-    <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video con sonido"><picture><img class="vsl-tapa" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-d.webp" alt="Javo Katz frente a una montaña nevada en Bariloche" fetchpriority="high" decoding="async"></picture><span class="ver"><i></i><b>Toca para escucharlo</b><em aria-hidden="true"><s></s><s></s><s></s><s></s></em></span></button>
+    <button type="button" class="tapa" id="vsl-son" aria-label="Ver el video con sonido"><picture><source media="(max-width:699px)" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m.webp"><img class="vsl-tapa" fetchpriority="high" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-d.webp" alt="Javo Katz frente a una montaña nevada en Bariloche" fetchpriority="high" decoding="async"></picture><span class="ver"><i></i><b>Toca para escucharlo</b><em aria-hidden="true"><s></s><s></s><s></s><s></s></em></span></button>
     </div>
   </div>
   <div class="accion">

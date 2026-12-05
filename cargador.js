@@ -132,24 +132,29 @@
     });
   }
 
-  function traer(url, ms) {
+  function traer(url, ms, llego) {
     return new Promise(function (ok, no) {
       var reloj = setTimeout(function () { no('tiempo'); }, ms);
       fetch(url, { cache: 'no-cache' })
-        .then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .then(function (r) { if (!r.ok) throw r.status; if (llego) llego(); return r.text(); })
         .then(function (t) { clearTimeout(reloj); ok(t); },
               function (e) { clearTimeout(reloj); no(e); });
     });
   }
 
-  /* Compite jsDelivr y GitHub: si jsDelivr no responde en 1,5 s (o falla), dispara respaldo. */
+  /* Compite jsDelivr y GitHub: si jsDelivr no contesta en 1,5 s (o falla), dispara respaldo.
+     Si ya está contestando y la red es lenta, le da 6 s para terminar antes de pedir la página por segunda vez. */
   function primera() {
     return new Promise(function (ok, no) {
       var gano = false, fallas = 0, pedidas = 0, reserva = null;
       function pide(i) {
         if (i >= FUENTES.length || i < pedidas) return;
         pedidas = i + 1;
-        traer(FUENTES[i], 12000).then(function (t) {
+        traer(FUENTES[i], 12000, function () {
+          if (gano || pedidas > 1) return;
+          clearTimeout(reserva);
+          reserva = setTimeout(function () { if (!gano) pide(1); }, 6000);
+        }).then(function (t) {
           if (gano) return;
           gano = true;
           clearTimeout(reserva);

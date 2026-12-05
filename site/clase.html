@@ -769,6 +769,7 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 .c-hero .c-btn{margin-top:24px}
 .c-nota{margin-top:12px;font-size:18px;color:#BFCFD9}
 .c-foto{margin:26px auto 0;width:min(100% - 20px,640px);aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.c-foto picture{display:contents}
 .c-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .c-cresta{display:block;width:100%;height:46px;margin-top:-34px;position:relative;fill:var(--crema)}
 /* secciones */
@@ -872,7 +873,7 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
     <button type="button" class="c-btn" data-abrir>Quiero mi lugar</button>
     <p class="c-nota">Jueves 10 de diciembre · 19:00 Argentina<br>60 minutos en vivo, conmigo.</p>
   </div>
-  <figure class="c-foto"><img data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high"></figure>
+  <figure class="c-foto"><picture><source media="(max-width:699px)" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/clase/hero-m.webp"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/clase/hero.webp" data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high"></picture></figure>
   <svg class="c-cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
 </header>
 
