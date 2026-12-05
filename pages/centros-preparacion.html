@@ -1,122 +1,291 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tu llamada está agendada · Tu Clínica Digital</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F1EBE0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1C28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>/*CENTROS_CSS*/</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Preparación de la llamada de centro. Mobile first: se diseña a 390 px y se abre en pantallas grandes.
+   Misma familia que /centros: noche, papel, oro en línea fina, Fraunces y Manrope. */
+:root{--noche:#0E1C28;--noche3:#1C3345;--lago:#2B4E68;--papel:#F4EEE3;--claro:#FBF8F2;--tinta:#1E1C1A;--gris:#6B625A;--gris2:#A9B4BE;--linea:#DCD2C1;--oro:#D8B677;--oro2:#A8875A;--terra:#904932;--ease:cubic-bezier(.22,1,.36,1);--serif:Fraunces,Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--claro);color:var(--tinta);font:500 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3{margin:0;font-weight:300;text-wrap:balance}
+h1{font:300 clamp(44px,11vw,84px)/1 var(--serif);letter-spacing:-.025em}
+h2{font:300 clamp(34px,8.4vw,56px)/1.05 var(--serif);letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--oro)}
+.claro h2 em{color:var(--terra)}
+.in{max-width:760px;margin:0 auto;padding:0 22px}
+section{position:relative;padding:76px 0}
+.eti{display:flex;align-items:center;gap:12px;font:800 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:20px}
+.eti::before{content:"";width:28px;border-top:1px solid currentColor}
+.oscuro{background:var(--noche);color:#E9E2D6}
+.oscuro .eti{color:var(--oro)}
+.lead{font-size:18px;line-height:1.55;color:var(--gris);margin-top:18px}
+.oscuro .lead{color:#B9C4CD}
+.cresta{position:absolute;left:0;right:0;top:1px;width:100%;height:44px;transform:translateY(-100%);pointer-events:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(135deg,#E5C78C,#C29A57);color:var(--noche);font:800 16.5px var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 12px 30px -12px rgba(216,182,119,.7);width:100%}
+.btn.wa{background:#1F9E58;color:#fff;box-shadow:0 12px 30px -14px rgba(31,158,88,.7)}
+.btn svg{width:20px;height:20px;flex:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.si{opacity:1;transform:none}
+/* portada */
+.top{display:flex;align-items:center;gap:10px;padding:18px 22px;color:#F4EEE3;font:800 15px var(--sans);max-width:760px;margin:0 auto}
+.top svg{width:26px;height:26px}
+.portada{background:radial-gradient(700px 500px at 80% 10%,rgba(43,78,104,.6),transparent 65%),var(--noche);padding:0 0 90px;color:#F4EEE3;overflow:hidden}
+.ok{display:inline-flex;align-items:center;gap:10px;margin:34px 0 22px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(31,158,88,.14);border:1px solid rgba(31,158,88,.45);font:800 14px var(--sans);color:#9FE0B8}
+.ok i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1F9E58}
+.ok i::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.portada .lead{max-width:34ch}
+.anfi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;margin-top:34px;padding:14px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(216,182,119,.25)}
+.anfi img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--oro)}
+.anfi b{display:block;font:400 22px/1.2 var(--serif)}
+.anfi span{font-size:14.5px;color:var(--gris2);font-weight:600}
+.pasos-top{display:grid;gap:10px;margin-top:30px}
+.pt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:center;font-weight:700;font-size:16px}
+.pt i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--oro);color:var(--oro);font:400 17px var(--serif);font-style:normal}
+.pt small{display:block;font-weight:600;color:var(--gris2);font-size:14px}
+/* paso 1: confirmar */
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:24px;box-shadow:0 30px 60px -46px rgba(14,28,40,.5)}
+.num{font:300 64px/1 var(--serif);color:var(--oro2);letter-spacing:-.03em}
+.tarjeta h3{font:400 26px/1.2 var(--serif);margin:6px 0 10px}
+.tarjeta p{color:var(--gris)}
+.tarjeta .btn{margin-top:20px}
+.nota{font-size:14px;color:var(--gris);font-weight:600;margin-top:12px}
+.stack{display:grid;gap:18px;margin-top:34px}
+/* el mapa */
+.mapa{display:grid;gap:9px;margin-top:20px}
+.mapa label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 14px 18px;border-radius:16px;border:1px solid var(--linea);background:#fff;font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer;transition:background .35s,border-color .35s,color .35s;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.mapa label::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent;transition:background .35s}
+.mapa input{position:absolute;opacity:0;pointer-events:none}
+.mapa em{font-style:normal;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:#EFEAE1;color:var(--gris);white-space:nowrap;transition:background .35s,color .35s}
+.mapa label:has(input:checked){background:#F9E9E1;border-color:#EBC9B8}
+.mapa label:has(input:checked)::before{background:var(--terra)}
+.mapa label:has(input:checked) em{background:var(--terra);color:#fff}
+.mapa label:has(input:focus-visible){outline:2px solid var(--oro);outline-offset:3px}
+.cuenta{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-weight:700;color:var(--gris)}
+.cuenta b{font:300 54px/1 var(--serif);color:var(--terra)}
+.campo{display:grid;gap:8px;margin-top:20px}
+.campo span{font-weight:700;font-size:15.5px}
+.campo input,.campo textarea{font:600 16px var(--sans);color:var(--tinta);border:1px solid var(--linea);border-radius:14px;padding:14px 16px;background:#fff;width:100%}
+.campo textarea{min-height:92px;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+/* llamada */
+.tramos{display:grid;gap:0;margin-top:30px;border-top:1px solid rgba(216,182,119,.3)}
+.tramo{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid rgba(216,182,119,.18)}
+.tramo b{font:300 26px/1.1 var(--serif);color:var(--oro)}
+.tramo h3{font:700 17px/1.3 var(--sans);color:#F4EEE3}
+.tramo p{font-size:15.5px;color:#B9C4CD;margin-top:4px}
+.ruta{display:grid;gap:12px;margin-top:30px}
+.r{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.r i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--noche3);color:var(--oro);font:400 19px var(--serif);font-style:normal;position:relative;z-index:1}
+.r:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:-12px;width:2px;background:rgba(216,182,119,.35)}
+.r h3{font:700 17px/1.3 var(--sans);color:#F4EEE3;padding-top:10px}
+.r p{font-size:15.5px;color:#B9C4CD;margin-top:2px;padding-bottom:10px}
+.precio{margin-top:30px;padding:22px;border-radius:22px;border:1px solid rgba(216,182,119,.45);background:rgba(216,182,119,.06)}
+.precio b{display:block;font:300 44px/1 var(--serif);color:var(--oro);letter-spacing:-.02em}
+.precio p{color:#D5DCE2;margin-top:10px;font-size:15.5px}
+/* casos */
+.carril{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding:4px 22px 16px;scrollbar-width:none;scroll-padding-left:22px}
+.carril::-webkit-scrollbar{display:none}
+.caso{flex:none;width:68vw;max-width:240px;aspect-ratio:9/14;scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:linear-gradient(165deg,#2B4E68,#0E1C28)}
+.caso:nth-child(3n+2){background:linear-gradient(165deg,#6E3A28,#1A1412)}
+.caso:nth-child(3n){background:linear-gradient(165deg,#5C4A2A,#0E1C28)}
+.caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caso::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,19,27,.9))}
+.caso b{position:absolute;left:16px;bottom:16px;z-index:1;color:#F4EEE3;font:400 21px var(--serif);text-align:left}
+.caso i{position:absolute;right:14px;bottom:16px;z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(216,182,119,.95);display:grid;place-items:center}
+.caso i::before{content:"";border-left:11px solid var(--noche);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,420px);width:100%}
+dialog::backdrop{background:rgba(8,14,20,.9)}
+dialog video,dialog iframe{display:block;width:100%;max-height:80vh;border-radius:18px;background:#000;aspect-ratio:9/16;border:0}
+dialog.yt{max-width:min(94vw,900px)}dialog.yt iframe{aspect-ratio:16/9}
+.cerrar{display:block;margin:0 0 12px auto;background:var(--papel);border:0;border-radius:999px;font:800 14.5px var(--sans);padding:10px 18px;min-height:44px;cursor:pointer}
+/* dudas y cierre */
+details{border-bottom:1px solid var(--linea)}
+details:first-of-type{border-top:1px solid var(--linea);margin-top:26px}
+summary{list-style:none;cursor:pointer;font:400 20px/1.35 var(--serif);padding:20px 44px 20px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:translateY(-70%) rotate(45deg);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 22px;color:var(--gris)}
+.cierre{background:var(--noche);color:#F4EEE3;overflow:hidden;padding:110px 0 70px}
+.cierre .bg{position:absolute;inset:0;background:url(https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/montana.webp) center 40%/cover;opacity:.45}
+.cierre::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,28,40,.4),rgba(14,28,40,.92))}
+.cierre .in{position:relative;z-index:2}
+.firma{margin-top:30px;font:800 14px var(--sans);letter-spacing:.32em;color:var(--oro)}
+footer{background:#08121A;color:#7F8B96;font-size:13.5px;padding:30px 22px 40px;text-align:center;line-height:1.7}
+footer a{color:#A9B4BE}
+@media (min-width:760px){section{padding:110px 0}.stack{grid-template-columns:1fr 1fr}.stack .ancho{grid-column:1/-1}.cresta{height:70px}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+<!-- PIXEL DE META (TCD): llegar aquí es una llamada agendada -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+var tcdQ=new URLSearchParams(location.search),tcdU={};
+(function(){
+  var g=function(){for(var i=0;i<arguments.length;i++){var v=tcdQ.get(arguments[i]);if(v)return v.trim();}return '';};
+  var em=g('email','em','contact_email').toLowerCase();if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))tcdU.em=em;
+  var ph=g('phone','ph','contact_phone').replace(/[^0-9]/g,'');if(ph.length>=8)tcdU.ph=ph;
+  var fn=g('first_name','firstName').toLowerCase();if(fn)tcdU.fn=fn;
+  window.__tcdNombre=g('first_name','firstName','name').split(' ')[0]||'';
+  var sacar=['email','em','contact_email','phone','ph','contact_phone','first_name','firstName','last_name','lastName','name','full_name','contact_name'],cambio=false;
+  sacar.forEach(function(k){if(tcdQ.has(k)){tcdQ.delete(k);cambio=true;}});
+  if(cambio&&history.replaceState){var qs=tcdQ.toString();history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash);}
+})();
+fbq('set','autoConfig',false,'1306012398373458');
+fbq('init','1306012398373458',tcdU);
+fbq('track','PageView');
+try{var tcdK='tcd_agenda_centro',tcdT=+localStorage.getItem(tcdK)||0;if(Date.now()-tcdT>6048e5){fbq('track','Schedule');fbq('trackCustom','AgendaCentro');localStorage.setItem(tcdK,String(Date.now()));}}catch(e){fbq('track','Schedule');fbq('trackCustom','AgendaCentro');}
+</script>
 </head>
-<body class="lujo">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ridge" d="M0,90 L0,62 L60,48 L110,58 L170,30 L215,44 L260,22 L300,40 L350,8 L395,34 L440,26 L500,52 L560,36 L610,50 L680,18 L730,38 L790,30 L850,56 L910,40 L960,52 L1020,24 L1070,42 L1120,34 L1180,54 L1240,38 L1300,50 L1360,28 L1410,46 L1440,40 L1440,90 Z"/></defs></svg>
 
-<div class="barra">
-  <div class="w">
-    <a class="marca" href="#arriba"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</a>
-    <span class="etiqueta">Tu llamada</span>
-  </div>
-  <div class="hilo" aria-hidden="true"><i></i><b></b><svg viewBox="0 0 13 15"><path d="M3 1v13"/><path d="M3.5 1.5l8 3-8 3z"/></svg></div>
-</div>
-
-<header class="cabecera" id="arriba">
-  <div class="w ancho">
-    <div class="dos">
-      <div>
-        <svg class="listo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500"/><path d="M7 12.500l3.500 3.500L17 9"/></svg>
-        <h1>Llamada agendada.</h1>
-        <p class="bajada">En 30 minutos sales sabiendo si esto es para tu centro y en qué rango de precio está.</p>
-        <p class="nota">El día, la hora y el enlace te llegan por correo. Antes, junta 4 números.</p>
-        <a class="btn oro" href="#traer">Juntar mis 4 números</a>
-      </div>
-      <figure class="retrato">
-        <img data-repo="imgs/clase/javo.webp" alt="Javo Katz con un mate frente al lago" width="1200" height="1200">
-        <figcaption>Te recibo yo.</figcaption>
-        <div class="aviso-flota fp" aria-hidden="true"><b>30 minutos</b><span>Videollamada</span></div>
-      </figure>
+<header class="portada">
+  <div class="top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16,78 C30,78 30,68 37,67 S44,55 50,53 S58,43 65,41 S74,30 82,24" fill="none" stroke="#D8B677" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="78" r="6" fill="#F4EEE3"/><circle cx="37" cy="67" r="6" fill="#F4EEE3"/><circle cx="50" cy="53" r="6" fill="#F4EEE3"/><circle cx="65" cy="41" r="6" fill="#F4EEE3"/><circle cx="82" cy="24" r="12" fill="none" stroke="#D8B677" stroke-width="3"/><circle cx="82" cy="24" r="6" fill="#F4EEE3"/></svg>Tu Clínica Digital</div>
+  <div class="in">
+    <span class="ok rv"><i></i>Llamada agendada</span>
+    <h1 class="rv" style="--d:.08s"><span id="hola">Listo.</span> <em>Nos vemos en la llamada.</em></h1>
+    <p class="lead rv" style="--d:.16s">El día, la hora y el enlace te llegan por correo. Para que los 30 minutos rindan, haz estas 2 cosas antes. Te llevan 5 minutos.</p>
+    <div class="anfi rv" style="--d:.24s"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/retrato.webp" alt="Javo Katz" width="600" height="750"><div><b>Te recibo yo, Javo.</b><span>30 minutos · videollamada</span></div></div>
+    <div class="pasos-top rv" style="--d:.32s">
+      <div class="pt"><i>1</i><div>Confirma por WhatsApp<small>Así te aviso si algo cambia</small></div></div>
+      <div class="pt"><i>2</i><div>Marca qué pasa hoy por ti<small>Es el mapa que vemos en la llamada</small></div></div>
     </div>
   </div>
 </header>
 
-<section class="sec claro" id="traer">
-  <div class="w">
-    <h2>Con 4 números te muestro dónde está tu agenda.</h2>
-    <p class="bajada">Anótalos aquí. Si no sabes uno exacto, pon tu mejor cálculo.</p>
-    <div class="ficha">
-      <label class="renglon">
-        <span><b>1. Cuántos atienden</b><small>Cuenta a cada profesional, contigo.</small></span>
-        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Profesionales que atienden"><em>atienden</em></span>
-      </label>
-      <label class="renglon">
-        <span><b>2. Agenda ocupada</b><small>Mira la semana pasada. Si se podían atender 100 horas y se atendieron 60, es 60 %.</small></span>
-        <span class="casilla"><input type="number" min="0" max="100" inputmode="numeric" placeholder="—" data-nombre="Agenda ocupada (%)"><em>%</em></span>
-      </label>
-      <label class="renglon">
-        <span><b>3. Ausencias</b><small>Citas de la semana pasada perdidas por falta o cancelación a último momento.</small></span>
-        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Ausencias por semana"><em>por semana</em></span>
-      </label>
-      <label class="renglon">
-        <span><b>4. Consultas nuevas</b><small>Personas que preguntaron por primera vez el mes pasado, por cualquier vía.</small></span>
-        <span class="casilla"><input type="number" min="0" inputmode="numeric" placeholder="—" data-nombre="Consultas nuevas por mes"><em>por mes</em></span>
-      </label>
-    </div>
-    <div class="ficha-pie">
-      <p class="cuenta" role="status">Llevas 0 de 4.</p>
-      <button type="button" class="btn linea" id="copiar-ficha">Copiar mi ficha</button>
-    </div>
-    <p class="nota">Lo que escribes no se envía ni se guarda. Cópialo antes de cerrar la página.</p>
-    <div class="graba">
-      <i aria-hidden="true"></i>
-      <p><b>La llamada se graba.</b> No menciones nombres de consultantes ni datos de salud: con números en conjunto alcanza.</p>
+<section class="claro">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#FBF8F2"/></svg>
+  <div class="in">
+    <div class="eti rv">Antes de la llamada</div>
+    <h2 class="rv">Dos cosas. <em>5 minutos.</em></h2>
+    <div class="stack">
+      <div class="tarjeta rv">
+        <div class="num">01</div>
+        <h3>Confirma tu llamada.</h3>
+        <p>Un mensaje y queda confirmada. Si necesitas cambiar el horario, por ahí la movemos.</p>
+        <a class="btn wa" id="wa1" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Confirmar por WhatsApp</a>
+      </div>
+      <div class="tarjeta rv ancho" style="--d:.1s">
+        <div class="num">02</div>
+        <h3>Marca qué pasa hoy por ti.</h3>
+        <p>Toca lo que hoy resuelves tú. En la llamada te digo qué instalaría primero para sacarlo de tu celular.</p>
+        <div class="mapa" id="mapa"></div>
+        <div class="cuenta" aria-live="polite"><b id="cta-n">0</b><span id="cta-t">de 8 cosas pasan por ti</span></div>
+        <label class="campo"><span>¿Cuántos profesionales atienden en tu centro?</span><input id="prof" type="number" inputmode="numeric" min="1" max="200" placeholder="Por ejemplo, 8"></label>
+        <label class="campo"><span>Si mañana pudieras sacarte una sola cosa de encima, ¿cuál sería?</span><textarea id="una" placeholder="Escríbelo como se lo dirías a un colega"></textarea></label>
+        <a class="btn wa" id="wa2" href="#" style="margin-top:22px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Enviarme mi mapa por WhatsApp</a>
+        <p class="nota">No se guarda nada en esta página: lo envías tú, por WhatsApp.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="minutos">
-  <div class="w ancho">
-    <h2>Así son los 30 minutos.</h2>
-    <ol class="minutos">
-      <li><time>0 a 10</time><b>Tu centro hoy</b><span>Quiénes atienden y qué pasa por ti.</span></li>
-      <li><time>10 a 20</time><b>Tus números</b><span>Los cuatro datos que anotaste.</span></li>
-      <li><time>20 a 30</time><b>Qué sigue</b><span>Si tiene sentido seguir, o no.</span></li>
-    </ol>
+<section class="oscuro">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div class="eti rv">La llamada</div>
+    <h2 class="rv">Así son <em>los 30 minutos.</em></h2>
+    <div class="tramos">
+      <div class="tramo rv"><b>0 a 10</b><div><h3>Tu centro hoy</h3><p>Quiénes atienden y qué pasa por ti. Partimos de tu mapa.</p></div></div>
+      <div class="tramo rv"><b>10 a 20</b><div><h3>Qué instalaría primero</h3><p>Lo que más te libera en el primer mes, con tu equipo y tus números.</p></div></div>
+      <div class="tramo rv"><b>20 a 30</b><div><h3>Si encaja, o no</h3><p>Si encaja, te propongo el plan de 4 meses por escrito. Si no, te lo digo en la misma llamada.</p></div></div>
+    </div>
+    <div class="eti rv" style="margin-top:70px">Lo que viene</div>
+    <div class="ruta">
+      <div class="r rv"><i>1</i><div><h3>La llamada</h3><p>30 minutos contigo. Vemos si tiene sentido trabajar juntos.</p></div></div>
+      <div class="r rv"><i>2</i><div><h3>Tu plan por escrito</h3><p>Qué instalo, en qué orden, y la lista de “funcionando” que firmamos.</p></div></div>
+      <div class="r rv"><i>3</i><div><h3>Empezamos</h3><p>Mes 1: tú, tu sistema y tu equipo. Al mes 4 revisamos la lista punto por punto.</p></div></div>
+    </div>
+    <div class="precio rv">
+      <span class="eti" style="margin-bottom:10px">Para que llegues sabiéndolo</span>
+      <b>12.000 USD</b>
+      <p>La instalación completa: 4 meses, de 5 a 20 profesionales, en 2 o 3 pagos. Si al cierre del mes 4 algo de la lista no funciona, sigo contigo sin costo.</p>
+    </div>
   </div>
 </section>
 
-<section class="sec claro" id="camino">
-  <div class="w ancho">
-    <h2>Qué viene después.</h2>
-    <ol class="hitos">
-      <li><h3>La llamada</h3><p>30 minutos. Vemos si tiene sentido seguir.</p></li>
-      <li><h3>El Chequeo</h3><p>Un informe con los números de tu centro. Es tuyo, sigas o no.</p></li>
-      <li><h3>La propuesta</h3><p>Solo si el informe muestra que hay algo que instalar.</p></li>
-    </ol>
+<section class="oscuro" style="padding-top:0">
+  <div class="in">
+    <div class="eti rv">Mientras esperas</div>
+    <h2 class="rv">Escucha a quienes <em>ya lo hicieron.</em></h2>
+    <p class="lead rv">Profesionales de la salud que acompañé a instalar su sistema.</p>
+  </div>
+  <div class="carril" id="carril" aria-label="Testimonios en video"></div>
+</section>
+
+<section class="claro">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#FBF8F2"/></svg>
+  <div class="in">
+    <div class="eti rv">Dudas rápidas</div>
+    <h2 class="rv">Antes de <em>conectarte.</em></h2>
+    <details class="rv"><summary>¿Quién conviene que esté?</summary><p>Quien decide en tu centro. Si decides con un socio o socia, súmalo a la llamada: así no hay que repetirla.</p></details>
+    <details class="rv"><summary>¿Tengo que preparar algo más?</summary><p>No. Tu mapa, un lugar tranquilo, cámara y buen sonido. Conéctate desde la computadora si puedes.</p></details>
+    <details class="rv"><summary>¿Y si necesito cambiar el horario?</summary><p>Escríbeme por WhatsApp y la movemos. Ese horario queda reservado para tu centro: si no puedes, avísame y se lo doy a otro.</p></details>
+    <details class="rv"><summary>¿Se graba la llamada?</summary><p>Sí, para no perder detalles de tu plan. No menciones nombres de pacientes ni datos de salud: con números en conjunto alcanza.</p></details>
   </div>
 </section>
 
-<section class="sec" id="preguntas">
-  <div class="w">
-    <h2>Dudas rápidas</h2>
-    <details><summary>¿Quién conviene que esté?</summary><p>Quien decide en tu centro. Si decides con otras personas, súmalas a la llamada.</p></details>
-    <details><summary>¿Tengo que preparar algo más?</summary><p>No. Los cuatro datos, un lugar tranquilo, cámara y buen sonido.</p></details>
-    <details><summary>¿Y si necesito cambiar el horario?</summary><p><a href="https://wa.me/5492944217689?text=Hola%20Javo%2C%20necesito%20cambiar%20el%20horario%20de%20la%20llamada%20de%20mi%20centro.">Escríbeme por WhatsApp</a> y la movemos.</p></details>
+<section class="cierre">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="in">
+    <h2 class="rv">Tu centro, funcionando <em>sin que todo pase por ti.</em></h2>
+    <p class="lead rv">De eso hablamos. Nos vemos en la llamada.</p>
+    <div class="firma rv">JAVO KATZ</div>
   </div>
 </section>
 
-<section class="noche">
-  <div class="w">
-    <h2>Nos vemos en la llamada.</h2>
-    <p class="bajada">Ese horario queda reservado para tu centro. Si algo cambia, avisa y se lo damos a otro.</p>
-    <span class="firma">JAVO KATZ</span>
-    <footer class="pie">
-      <p>Tu Clínica Digital es operada por Learners LLC · 30 N Gould St Ste N, Sheridan, WY 82801, USA · comunidad@learners-legacy.com</p>
-      <p><a href="/privacidad">Política de privacidad</a> · <a href="/terminos">Términos y condiciones</a></p>
-    </footer>
-  </div>
-</section>
+<footer>Tu Clínica Digital es operada por Learners LLC · 30 N Gould St Ste N, Sheridan, WY 82801, USA<br>Programa de formación y mentoría en negocios. No garantizamos ingresos.<br><a href="/privacidad">Política de privacidad</a> · <a href="/terminos">Términos y condiciones</a></footer>
 
-<script>/*CENTROS_JS*/</script>
+<dialog id="dlg" aria-label="Testimonio"><button type="button" class="cerrar" id="dlg-x">Cerrar ✕</button><div id="dlg-in"></div></dialog>
+
+<script>
+document.documentElement.classList.add('js');
+{
+const $=id=>document.getElementById(id);
+const WA='5492944217689';
+const nombre=(window.__tcdNombre||'').replace(/[^\p{L} ]/gu,'').slice(0,30);
+if(nombre)$('hola').textContent='Listo, '+nombre.charAt(0).toUpperCase()+nombre.slice(1)+'.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+$('wa1').href=wa('Hola Javo, agendé la llamada de 30 minutos para mi centro. La confirmo.'+(nombre?' Soy '+nombre+'.':''));
+const Q=['Consultas por WhatsApp de noche','Pacientes que no confirman su turno','Turnos cancelados a último momento','Huecos en la agenda del equipo','Cobros pendientes','Proveedores y pagos','Los números de la semana','Hacia dónde crece el centro'];
+$('mapa').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" value="${i}"><span>${q}</span><em>Tú</em></label>`).join('');
+const marc=()=>[...document.querySelectorAll('#mapa input:checked')].map(i=>Q[+i.value]);
+const arma=()=>{const m=marc();$('cta-n').textContent=m.length;
+  const p=$('prof').value.trim(),u=$('una').value.trim();
+  let t='Hola Javo, este es el mapa de mi centro para la llamada.'+(nombre?' Soy '+nombre+'.':'')+'\n\n';
+  if(p)t+='Profesionales: '+p+'\n';
+  t+='Pasan por mí ('+m.length+' de 8):\n'+(m.length?m.map(x=>'• '+x).join('\n'):'• (no marqué ninguna)')+'\n';
+  if(u)t+='\nLo primero que me sacaría de encima: '+u;
+  $('wa2').href=wa(t);};
+document.addEventListener('input',arma);document.addEventListener('change',arma);arma();
+['wa1','wa2'].forEach(id=>$(id).addEventListener('click',()=>{try{fbq('trackCustom',id==='wa1'?'ConfirmaCentro':'MapaCentro')}catch(e){}}));
+const T=[["Gastón", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp"], ["Majo", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp"], ["Rosana", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp"], ["Ani", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp"], ["Kath", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp"], ["Damián", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp"], ["Karina", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp"], ["Federico", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp"], ["Alejandra", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp"], ["Grace", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp"], ["Roberto", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp"], ["Ani", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp"]];
+const car=$('carril');
+car.innerHTML=T.map((t,i)=>`<button type="button" class="caso" data-i="${i}" aria-label="Ver testimonio${t[0]?' de '+t[0]:''}"><img loading="lazy" decoding="async" src="${t[3]}" alt="" onerror="this.remove()"><b>${t[0]||'Testimonio'}</b><i></i></button>`).join('');
+const dlg=$('dlg'),din=$('dlg-in');
+car.addEventListener('click',e=>{const b=e.target.closest('.caso');if(!b)return;const t=T[+b.dataset.i];dlg.className=t[2]?'yt':'';
+  din.innerHTML=t[2]?`<iframe src="https://www.youtube-nocookie.com/embed/${t[2]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Testimonio"></iframe>`:`<video src="${t[1]}" controls autoplay playsinline poster="${t[3]}"></video>`;dlg.showModal();});
+const cierra=()=>{din.innerHTML='';dlg.close()};
+$('dlg-x').addEventListener('click',cierra);dlg.addEventListener('click',e=>{if(e.target===dlg)cierra()});dlg.addEventListener('close',()=>{din.innerHTML=''});
+}
+</script>
 </body>
 </html>

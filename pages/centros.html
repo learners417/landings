@@ -1,316 +1,803 @@
-<!doctype html>
-<!-- Generada desde landings-rediseno-dtf (armar_centros.py). Es autocontenida: no usa src/centros.* --><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Que tu equipo también tenga consultas, no solo tú. Para quien dirige un centro de bienestar integral y todavía atiende. Instalación en 90 días. Llamada de 30 minutos.">
-<meta name="theme-color" content="#0E2233">
-<title>Para centros de bienestar integral · Tu Clínica Digital</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">
-<style>:root{--bg:#F4EEE3;--ink:#1D2831;--mute:#5E6A72;--line:#1d283122;--card:#fff;--acc:#A4522F;--accink:#fff;--txt:Manrope,sans-serif;--dis:Manrope,sans-serif;--pw:800;--trk:-.035em;--rad:12px;--rad2:20px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:500 18px/1.55 var(--txt);background:var(--bg);color:var(--ink);overflow-x:clip}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para centros de salud y bienestar · Tu Clínica Digital</title>
+<meta name="description" content="Tu centro funcionando, sin que todo pase por ti. En 4 meses instalo un sistema propio con IA, entreno a tu equipo y trabajo contigo 1 a 1. Para centros de 5 a 20 profesionales.">
+<meta name="theme-color" content="#0E1C28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  una casa de lujo serena: noche patagónica, oro fino, mucho aire; habla un mentor, no un vendedor
+   IDEA   el centro de noche: el celular del fundador recibe todo; al mes 4 lo recibe el sistema
+   PICTURE celular con notificaciones que caen a las 23:47, y abajo una lista que se va soltando al deslizar
+   COLOUR noche #0E1C28 dominante, papel #F4EEE3 de apoyo, oro #D8B677 en líneas, terracota #904932 como acento
+   TYPE   Fraunces 300 en titulares grandes con itálica en oro; Manrope 500 para leer
+   LAYOUT bandas a todo el ancho separadas por crestas de montaña; columnas que se apilan en el teléfono */
+:root{color-scheme:light;--noche:#0E1C28;--noche2:#132636;--noche3:#1C3345;--lago:#2B4E68;--papel:#F4EEE3;--claro:#FBF8F2;--tinta:#1E1C1A;--gris:#6B625A;--gris2:#A9B4BE;--linea:#DCD2C1;--oro:#D8B677;--oro2:#A8875A;--terra:#904932;--terra2:#B5603F;--ease:cubic-bezier(.22,1,.36,1);--serif:Fraunces,Georgia,serif;--sans:Manrope,system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--noche);color:var(--tinta);font:500 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:inherit}
-.w{width:min(1200px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-family:var(--dis);line-height:1.02;text-wrap:balance;letter-spacing:var(--trk)}
-h1{font-size:clamp(42px,6.4vw,92px);font-weight:var(--pw)}
-h2{font-size:clamp(34px,4.6vw,64px);font-weight:var(--pw)}
-h3{font-size:clamp(22px,2vw,28px);font-weight:var(--pw);line-height:1.15}
-p{text-wrap:pretty}
-.mu{color:var(--mute)}
-.lead{font-size:clamp(18px,1.6vw,22px);max-width:34em}
-section{padding:clamp(80px,12vh,144px) 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.head{margin-bottom:56px;max-width:880px}
-.head p{margin-top:18px}
-nav{position:fixed;inset:0 0 auto;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-nav .logo{font:800 18px/1 var(--txt);text-decoration:none;display:flex;align-items:center;gap:10px}
-nav .logo img{height:40px}
-nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
-nav ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s;padding:4px 0}
-nav ul a:hover{background-size:100% 1.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:var(--rad);background:var(--acc);color:var(--accink);font:700 17px/1.2 var(--txt);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,filter .2s}
-.btn:after{content:"→";transition:transform .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:hover:after{transform:translateX(5px)}
-.btn:active{transform:scale(.98)}
-.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{background:var(--card);border-radius:var(--rad2);padding:32px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
-a.card:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px #0008}
-.zoom{overflow:hidden;border-radius:var(--rad2)}.zoom img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.03)}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:var(--pw) 21px/1.3 var(--dis)}
-summary:after{content:"+";font:400 28px/1 var(--txt)}[open] summary:after{content:"–"}
-details p{padding:0 0 26px;max-width:40em}
-iframe{border:0;width:100%}
-.cal{background:#fff;border-radius:var(--rad2);overflow:hidden;min-height:700px;border:1px solid var(--line)}.cal iframe{height:700px;display:block}
-footer{padding:56px 0 110px;font-size:13px;line-height:1.7;border-top:1px solid var(--line)}
-.play{position:relative;display:block;border:0;padding:0;cursor:pointer;background:#000;width:100%;overflow:hidden;border-radius:var(--rad2);color:#fff}
-.play img,.play video{width:100%;height:100%;object-fit:cover}
-.play iframe,.play video.on{position:absolute;inset:0;height:100%}
-.play .ico{position:absolute;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center;transition:transform .25s}
-.play .ico:after{content:"";border:13px solid transparent;border-left:21px solid var(--accink);margin-left:17px}
-.play:hover .ico{transform:scale(1.1)}
-.enter{opacity:0;translate:0 24px;animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes in{to{opacity:1;translate:0 0}}
-.bar{display:none}
-@media(max-width:900px){
- .g2,.g3{grid-template-columns:1fr}
- nav ul,nav .btn{display:none}
- section{min-height:0}
- .w{width:calc(100% - 32px)}
- .btn{width:100%}
- .bar{display:block;position:fixed;inset:auto 0 0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.enter{opacity:1;translate:none}}
-
-.hero{background:#0E2233;color:#F4EEE3;--mute:#A9BCCB;padding-top:120px}
-nav{--bg:#0E2233;color:#F4EEE3;--line:#ffffff1a}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.hg h1{font-size:clamp(40px,4.7vw,68px);margin:18px 0 22px}.hg .lead{margin-bottom:30px}.nota{font-size:15px;margin-top:16px}
-.producto{position:relative;padding:0 0 40px 40px}
-.mac{background:#fff;color:#1F2B35;border-radius:16px;box-shadow:0 50px 90px -30px #000a;overflow:hidden}
-.dots{display:flex;gap:6px;padding:12px 16px;background:#E9EEF2}.dots i{width:10px;height:10px;border-radius:50%;background:#B8C4CE}
-.screen{background:#fff;color:#1F2B35;padding:26px;display:flex;flex-direction:column;gap:12px;font-size:15px}
-.screen h4{font-size:18px;display:flex;justify-content:space-between;gap:12px}.screen small{color:#6A7A87;font-weight:600;display:block}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi div{background:#F1F5F7;border-radius:12px;padding:12px 16px}.kpi span{font-size:13px;color:#5A6B78}.kpi b{display:block;font-size:30px;letter-spacing:-.03em}
-.bars{display:flex;gap:14px;align-items:flex-end;height:130px;padding-bottom:22px}.bars i{flex:1;height:var(--h);background:#2B4E68;border-radius:6px 6px 0 0;position:relative;animation:sube 1.2s .5s backwards cubic-bezier(.2,.7,.2,1)}.bars i:first-child{background:#B4643F}.bars em{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-style:normal;font-size:12px}
-@keyframes sube{from{height:0}}
-.fono{position:absolute;left:0;bottom:0;width:230px;background:#0B1116;border-radius:34px;padding:8px;box-shadow:0 30px 60px -20px #000c}
-.chat{background:#ECE5DB;color:#1F2B35;border-radius:27px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:11.5px;line-height:1.35}
-.chat header{font-weight:800;padding:2px 4px 6px;border-bottom:1px solid #0002}.chat p{background:#fff;border-radius:10px;padding:6px 9px;max-width:85%;animation:in .5s backwards}.chat p.yo{align-self:flex-end;background:#D3EBC9}
-.chat p:nth-of-type(1){animation-delay:.6s}.chat p:nth-of-type(2){animation-delay:1.3s}.chat p:nth-of-type(3){animation-delay:2s}.chat p:nth-of-type(4){animation-delay:2.7s}.chat p:nth-of-type(5){animation-delay:3.4s}
-.cita{background:#fff;border-left:4px solid #B4643F;border-radius:10px;padding:8px;animation:in .6s 4.1s backwards}.cita b{display:block;font-size:15px}
-.claro{background:#fff}
-.linea{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.linea li{border-top:3px solid var(--ink);padding:20px 0 8px;transition:transform .25s}.linea b{color:var(--acc);font:800 40px/1 var(--dis);display:block;margin-bottom:16px}.linea h3{margin-bottom:8px}
-.sistemas{display:block}
-.chap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}
-.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .4s}.step.on{opacity:1}
-.step .dia{color:var(--acc);font-weight:800}.step h3{font-size:clamp(30px,3.4vw,46px)}.step .res{font-size:21px}.step ul{padding-left:20px}.poder{border-left:3px solid var(--acc);padding-left:16px}
-.mini{display:none}
-.stick{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center}
-.stage{display:grid;width:100%;background:#2B4E68;border-radius:24px;padding:48px;min-height:520px;align-items:center}
-.shot{grid-area:1/1;opacity:0;translate:0 30px;transition:.5s;pointer-events:none}.shot.on{opacity:1;translate:0 0}.shot .screen{border-radius:16px;min-height:400px;box-shadow:0 30px 60px -30px #000b;font-size:16px}
-.li{display:flex;align-items:center;gap:14px;background:#F1F5F7;border-radius:12px;padding:12px 14px}.li.col{flex-direction:column;align-items:flex-start;gap:2px}.li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#2B4E68;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}.li b{flex:1}.li em{font-style:normal;font-weight:800;font-size:13px;border-radius:20px;padding:4px 12px;background:#F6E3D8;color:#8A3F22}.li em.ok{background:#DDEFD7;color:#2F5E2A}
-.vid{aspect-ratio:16/7;background:#0E2233;color:#fff;border-radius:12px;display:grid;place-items:center;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1.5px solid #C9D4DC;border-radius:30px;padding:6px 14px}.chips .sel{background:#2B4E68;color:#fff;border-color:#2B4E68}.go{background:#B4643F;color:#fff;text-align:center;border-radius:10px;padding:12px;font-weight:800}
-.meses{display:flex;flex-direction:column;gap:9px}.meses span{width:var(--w);background:#2B4E68;color:#fff;border-radius:8px;padding:9px 14px;font-weight:700}
-.noche{background:#0E2233;color:#F4EEE3;--mute:#A9BCCB;--line:#ffffff22}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}.ctrl{display:flex;flex-direction:column;gap:28px}.ctrl label{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:700}.ctrl input{grid-column:1/-1;width:100%;height:32px;accent-color:#E29A6F}.ctrl output{color:#E29A6F;font-variant-numeric:tabular-nums}
-.res{display:flex;flex-direction:column;gap:14px}.res .gr b{display:block;font:800 clamp(90px,12vw,170px)/.9 var(--dis);letter-spacing:-.05em;color:#E29A6F;font-variant-numeric:tabular-nums}.res .gr{font-size:24px}.res .usd{font-size:26px}.res .btn{align-self:flex-start}
-.checks{list-style:none;margin-top:18px}.checks li{padding:13px 0 13px 32px;position:relative;border-top:1px solid var(--line)}.checks li:before{content:"✓";position:absolute;left:2px;color:var(--acc);font-weight:800}.checks.no li:before{content:"×";color:var(--mute)}.checks span{float:right;color:var(--mute)}
-.apps{display:grid;grid-template-columns:190px 190px minmax(0,1fr);gap:24px;margin-top:48px;align-items:center}.apps img{border-radius:24px;border:6px solid #0B1116}.apps div{padding-left:32px;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:22px 14px;border-bottom:1px solid var(--line);text-align:center}th{text-align:left}thead td{font-weight:800}tbody td.si{font-weight:800}td.no{color:#9A9088}tr>td:last-child{background:#2B4E68;color:#fff!important}
-.acento{background:var(--acc);color:#fff}.acento .big{font-size:clamp(48px,8vw,118px);max-width:11em;margin-bottom:64px}.acento .g3 p{border-top:2px solid #fff8;padding-top:18px;font-size:22px;font-weight:700}.acento .lead{margin-top:48px}.firma{font:italic 600 34px Literata,serif;margin-top:24px}
-.quien{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}.quien .zoom{aspect-ratio:4/5}.quien .lead{margin-top:20px}.cifras{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}.cifras dt{font:800 56px/1 var(--dis)}.cifras dd{font-size:15px;color:var(--mute)}
-.faq{margin-top:56px}
-.ag{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}.pasos{list-style:none;counter-reset:p;margin-top:32px}.pasos li{counter-increment:p;padding:22px 0 22px 60px;position:relative;border-top:1px solid var(--line)}.pasos li:before{content:counter(p);position:absolute;left:0;font:800 34px var(--dis);color:var(--acc)}
-@media(max-width:900px){.hg,.chap,.calc,.quien,.ag{grid-template-columns:minmax(0,1fr);gap:36px}.stick{display:none}.step{min-height:0;opacity:1;padding:40px 0;border-top:1px solid var(--line)}.mini{display:flex;border:1px solid var(--line);border-radius:16px}.linea{grid-template-columns:1fr}.apps{grid-template-columns:1fr 1fr}.apps div{grid-column:1/-1;padding:0}table{min-width:0;font-size:13px}th,td{padding:14px 4px}.producto{padding-left:0}.fono{width:170px;position:relative;margin:-60px 0 0 auto}}
-
-nav{transition:background-color .3s}
-.noche,.orden,.lux,.final,.pie{--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
-/* portada */
-section.orden{display:block;padding:0;min-height:0;height:230svh;background:var(--grano),#0E2233;color:#F4EEE3}
-.pin{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(68px + 4svh) 24px 3svh;text-align:center}
-.titulo{position:relative;z-index:3;max-width:900px;display:flex;flex-direction:column;align-items:center}
-.para{font:600 15px/1.4 var(--txt);color:#D9BC7A;margin-bottom:18px}
-.orden h1{font-size:clamp(34px,min(5vw,8svh),76px);line-height:1.04}
-.orden h1 em{display:block;font:italic 600 1em/1.08 Literata,serif;letter-spacing:-.02em;color:#E9A97F}
-.orden .lead{margin:18px 0 24px;color:#C6D3DE;max-width:30em}
-.titulo .row{justify-content:center}.titulo .nota{font-size:14px;color:#A9BCCB;margin:0}
-.destino{margin-top:auto;width:min(1200px,100%);position:relative}
-.estado{display:grid;position:relative;z-index:4;width:max-content;max-width:100%;margin:0 auto 18px;padding:7px 18px;border-radius:30px;background:#0E2233ee;font-weight:700;font-size:16px}.estado span{grid-area:1/1;transition:opacity .4s}.estado .despues{opacity:0;color:#D9BC7A}.orden.listo .estado .antes{opacity:0}.orden.listo .estado .despues{opacity:1}
-.destino ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;text-align:left}
-.destino li{background:#F4EEE3;color:#1D2831;border-radius:14px;padding:14px 14px 16px;opacity:var(--o,0);translate:0 calc((1 - var(--o,0))*22px);border-top:3px solid #B8944F}
-.destino li span{display:block;font:800 13px/1 var(--txt);color:#A4522F;margin-bottom:10px}.destino li b{display:block;font-size:16px;line-height:1.2;margin-bottom:6px}.destino li small{display:block;font-size:12.5px;line-height:1.4;color:#5E6A72}
-.nube{position:absolute;inset:0;pointer-events:none;z-index:2}
-.msj{position:absolute;left:var(--x);top:var(--y);background:#fff;color:#1D2831;border-radius:16px 16px 16px 4px;padding:10px 15px;font:600 14.5px/1.35 var(--txt);text-align:left;max-width:min(250px,23vw);box-shadow:0 18px 34px -16px #000c;rotate:var(--r);animation:llega .6s var(--d) backwards cubic-bezier(.2,.7,.2,1)}
-@keyframes llega{from{opacity:0;scale:.7}}
-/* videos */
-.voces{background:#fff}.vg{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:center}.vg .lead{margin:22px 0}.vg .mu{font-size:15px}
-.tres-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tres-v .play{aspect-ratio:9/16}.tres-v figcaption{margin-top:10px;font-weight:800}
-/* quién: galería */
-section.lux{padding:0 0 clamp(80px,12vh,140px);background:var(--grano),#0A1A28;color:#F4EEE3}
-.lux figure{margin:0;overflow:hidden;border-radius:4px}.lux figure img{width:100%;height:100%;object-fit:cover}
-.lux .banda{border-radius:0;height:min(92svh,62vw + 120px)}.banda img{object-position:50% 62%}
-.lg{display:grid;grid-template-columns:5fr 6fr;gap:56px;margin:clamp(64px,11vh,130px) 0}.lg .frase{font:italic 600 clamp(24px,2.7vw,38px)/1.32 Literata,serif;color:#E9C9A8;margin-bottom:24px}.lg p{max-width:32em}
-.tr{display:grid;grid-template-columns:5fr 3fr 3fr;gap:clamp(12px,3vw,44px);align-items:end}.tr .a{aspect-ratio:4/5}.tr .b{align-self:start;margin-top:9vh;overflow:visible}.tr .b img{aspect-ratio:1;border-radius:4px}.tr .b figcaption{font:italic 600 18px Literata,serif;color:#E9C9A8;margin-top:12px}.tr .c{aspect-ratio:3/4}
-.lux .cifras{display:flex;gap:clamp(28px,8vw,120px);flex-wrap:wrap;margin-top:72px;border-top:1px solid #B8944F66;padding-top:32px}.cifras dt{font:800 clamp(48px,6vw,84px)/1 var(--dis)}.cifras dd{color:#A9BCCB;font-size:15px}
-/* filtro */
-.filtro{background:#fff;border:1px solid var(--line);border-radius:var(--rad2);padding:32px;box-shadow:0 40px 70px -50px #1d283199}
-.avance{display:flex;gap:6px;align-items:center;margin-bottom:24px}.avance i{width:34px;height:4px;border-radius:4px;background:#1d283122}.avance i.hecho{background:var(--acc)}.avance span{margin-left:auto;font-size:14px;color:var(--mute)}
-fieldset{border:0}legend{font:800 24px/1.25 var(--dis);margin-bottom:18px;letter-spacing:-.02em}
-.op{display:grid;gap:10px}.op input{position:absolute;opacity:0}.op span{display:block;border:1.5px solid #1d283133;border-radius:12px;padding:15px 18px;font-weight:700;cursor:pointer;transition:background-color .2s,border-color .2s}.op span:hover{border-color:#2B4E68}.op input:checked+span{background:#2B4E68;border-color:#2B4E68;color:#fff}.op input:focus-visible+span{outline:3px solid #B8944F}
-.aviso{margin-top:18px;background:#F4EEE3;border-radius:12px;padding:14px 16px;font-size:16px}
-.bot{display:flex;gap:18px;align-items:center;margin-top:22px}.bot .btn:disabled{opacity:.4;cursor:default;transform:none}.volver{background:none;border:0;font:700 15px var(--txt);text-decoration:underline;cursor:pointer}
-.filtro .cal{border:0;min-height:0}.filtro .cal .nota{margin:0 0 10px}.filtro .cal iframe{height:700px;width:100%}
-[hidden]{display:none!important}
-/* pie */
-section.final{position:relative;min-height:max(100svh,760px);padding:12svh 0 0;justify-content:space-between;color:#F4EEE3;overflow:hidden;background:#0E2233}
-.final .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.final:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0e2233e6,#0e223333 45%,#0e223366 62%,#0E2233 96%)}
-.final .w{position:relative;z-index:2;text-align:center}.final h2{font-size:clamp(40px,6.2vw,96px)}.final h2 em{display:block;font:italic 600 1em/1.1 Literata,serif;color:#F2C29E;letter-spacing:-.02em}.final .row{justify-content:center;margin-top:32px}.gar-l{margin-top:14px;font-size:15px}
-.hilo{position:relative;z-index:2;height:320px;width:100%}.hilo svg{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 calc((1 - var(--q,1))*100%) 0 0)}.hilo path{fill:none;stroke:#D9BC7A;stroke-width:1.6;vector-effect:non-scaling-stroke}
-.hilo ol{list-style:none;position:absolute;inset:0}.hilo li{position:absolute;width:0;opacity:clamp(0,calc((var(--q,1)*6 - var(--i))*2),1)}.hilo li i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#0E2233;border:2px solid #D9BC7A}.hilo li span,.hilo li b{position:absolute;left:-70px;width:140px;text-align:center;white-space:nowrap}.hilo li span{top:16px;font-size:13px;font-weight:800;color:#D9BC7A}.hilo li b{top:36px;font-size:15px}
-.hilo li:last-child i{background:#D9BC7A}.hilo li:last-child i:before{content:"";position:absolute;left:4px;bottom:10px;width:2px;height:46px;background:#D9BC7A}.hilo li:last-child i:after{content:"";position:absolute;left:6px;bottom:36px;border-left:26px solid #A4522F;border-top:10px solid transparent;border-bottom:10px solid transparent}
-.pie{background:var(--grano),#0E2233;color:#A9BCCB;border-top:1px solid #B8944F55;padding:48px 0 110px}.pie b{display:block;font-size:clamp(34px,7vw,92px);letter-spacing:-.045em;color:#F4EEE3;margin-bottom:22px}
-@media(min-width:901px){.msj.alto{max-width:min(250px,calc(50vw - 470px))}}
-@media(min-width:901px) and (max-width:1200px){.msj.alto{display:none}}
-@media(max-width:900px){
- .pin{padding:80px 16px 14px;min-height:600px}.para{font-size:13px;margin-bottom:10px}.orden h1{font-size:min(9.2vw,5svh)}.orden .lead{font-size:15.5px;margin:10px 0 14px}.titulo .nota{display:none}.titulo .btn{min-height:50px}
- .destino{flex:1;margin-top:12px;display:flex;flex-direction:column;justify-content:space-between}.estado{font-size:13px;margin-bottom:8px}.destino ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.destino li{padding:9px 11px;border-radius:10px}.destino li span{font-size:11px;margin-bottom:3px}.destino li b{font-size:13.5px;margin:0}.destino li small{display:none}
- .msj{left:var(--mx);top:var(--my);max-width:52vw;font-size:12.5px;padding:8px 11px}.solo-d{display:none}
- .vg,.lg{grid-template-columns:minmax(0,1fr);gap:28px}.tres-v{grid-template-columns:repeat(3,minmax(72%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.tres-v figure{scroll-snap-align:start}
- .lux .banda{height:72svh}.tr{grid-template-columns:1fr 1fr}.tr .a{grid-column:span 2}.tr .b{margin:0}.lux .cifras{gap:28px}
- .filtro{padding:22px}.bar{transition:translate .3s}.bar.no{translate:0 110%}
- section.final{min-height:100svh;padding-top:104px}.hilo{height:260px;margin-bottom:16px}.hilo li b{display:none}.hilo li span{left:-30px;width:60px;font-size:11px}.hilo li:last-child span{left:-40px}
-}
-@media(max-width:900px) and (max-height:750px){.msj{top:calc(var(--my)*.82 + 20%)}}
-@media(prefers-reduced-motion:reduce){section.orden{height:auto}.pin{position:relative;height:auto}.nube,.estado .antes{display:none}.destino li{opacity:1;translate:none}.destino{margin-top:40px}.estado .despues{opacity:1}}
-</style></head><body>
-<nav><div class="w"><a class="logo" href="#top">Tu Clínica Digital</a><ul><li><a href="#cuenta">Tu cuenta</a></li><li><a href="#sistemas">Los 6 sistemas</a></li><li><a href="#javo">Quién soy</a></li><li><a href="#garantia">Garantía</a></li></ul><a class="btn sm" href="#agenda">Agendar llamada</a></div></nav>
-<main id="top">
-<section class="orden" data-orden><div class="pin">
- <div class="titulo">
-  <p class="para">Para centros de bienestar integral de 3 a 15 profesionales</p>
-  <h1>Que tu equipo también tenga consultas, <em>no solo tú.</em></h1>
-  <p class="lead">En 90 días te instalo 6 sistemas, con un programa propio que une tus especialidades.</p>
-  <div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a><span class="nota">Llamada de 30 minutos</span></div>
- </div>
- <div class="destino">
-  <p class="estado"><span class="antes">Hoy todo esto te llega a ti. Baja y míralo ordenarse ↓</span><span class="despues">El día 90, cada cosa tiene su lugar en tu centro.</span></p>
-  <ol><li><span>día 10</span><b>Precios y protocolo</b><small>Todo tu equipo atiende y cobra de la misma forma.</small></li><li><span>día 25</span><b>Programa del centro</b><small>Une tus especialidades, con precio y protocolo.</small></li><li><span>día 60</span><b>Consultas</b><small>Las consultas llegan al centro y eligen horario con tu equipo.</small></li><li><span>día 60</span><b>Seguimiento</b><small>Cada consulta recibe respuesta y un próximo paso.</small></li><li><span>día 80</span><b>Fichas y tablero</b><small>Diriges tu centro mirando una pantalla.</small></li><li><span>día 90</span><b>Plan de 180 días</b><small>Sales con los próximos seis meses decididos.</small></li></ol>
- </div>
- <div class="nube" aria-hidden="true"><p class="msj alto" data-s="0" style="--x:3%;--y:16%;--mx:3%;--my:59%;--r:-3.2deg;--d:0.00s">¿Cuánto le cobro a esta persona?</p><p class="msj alto" data-s="1" style="--x:77%;--y:14%;--mx:40%;--my:67%;--r:-1.6deg;--d:0.09s">¿Tienen un plan de varios meses?</p><p class="msj alto" data-s="2" style="--x:5%;--y:39%;--mx:5%;--my:75%;--r:0.0deg;--d:0.18s">Hola, quiero una consulta. ¿Cómo es?</p><p class="msj alto" data-s="3" style="--x:77%;--y:36%;--mx:30%;--my:82%;--r:1.6deg;--d:0.27s">Preguntó el lunes. ¿Alguien le escribió?</p><p class="msj" data-s="4" style="--x:10%;--y:62%;--mx:44%;--my:53%;--r:3.2deg;--d:0.36s">¿Dónde quedó la ficha?</p><p class="msj" data-s="5" style="--x:73%;--y:59%;--mx:6%;--my:91%;--r:-3.2deg;--d:0.45s">¿Qué publicamos este mes?</p><p class="msj solo-d" data-s="0" style="--x:20%;--y:70%;--mx:0%;--my:0%;--r:-1.6deg;--d:0.54s">¿Cómo hago la primera consulta?</p><p class="msj solo-d" data-s="1" style="--x:63%;--y:72%;--mx:0%;--my:0%;--r:0.0deg;--d:0.63s">¿Cuántas sesiones le vendo?</p><p class="msj solo-d" data-s="2" style="--x:3%;--y:80%;--mx:0%;--my:0%;--r:1.6deg;--d:0.72s">¿Con quién me atiendo por el dolor?</p><p class="msj solo-d" data-s="3" style="--x:43%;--y:87%;--mx:0%;--my:0%;--r:3.2deg;--d:0.81s">Faltó la cita de las 10.</p><p class="msj solo-d" data-s="4" style="--x:70%;--y:81%;--mx:0%;--my:0%;--r:-3.2deg;--d:0.90s">¿Cuántos huecos hay esta semana?</p><p class="msj solo-d" data-s="5" style="--x:24%;--y:90%;--mx:0%;--my:0%;--r:-1.6deg;--d:0.99s">¿Sumamos a alguien más?</p></div>
-</div></section>
-
-<section id="cuenta" class="noche"><div class="w"><div class="head"><h2>Mira cuánta agenda tienes para llenar.</h2><p class="lead">Una hora vacía no se recupera. Mueve las barras hasta que se parezca a tu centro.</p></div>
- <div class="calc">
-  <div class="ctrl">
-   <label>Profesionales, contigo <output></output><input type="range" id="n" min="3" max="15" value="5"></label>
-   <label>Tu agenda ocupada <output></output><input type="range" id="t" min="30" max="100" step="5" value="90" data-u=" %"></label>
-   <label>La del resto del equipo <output></output><input type="range" id="e" min="10" max="100" step="5" value="55" data-u=" %"></label>
-   <label>Lo que cobra tu centro por una hora <output></output><input type="range" id="p" min="15" max="150" step="5" value="40" data-u=" USD"></label>
-   <label>Horas por semana de cada uno <output></output><input type="range" id="h" min="10" max="45" value="25" data-u=" h"></label>
-  </div>
-  <div class="res"><p class="gr"><b id="rh">206</b> h por mes para llenar.</p><p class="usd"><b id="ru">8.240</b> USD al mes de agenda disponible.</p><p><b id="r3">3</b> de 10 horas atendidas son tuyas.</p><p>En 12 meses: <b id="ra">98.880</b> USD de agenda disponible.</p><p class="mu">Es la agenda disponible con tus números, no una promesa de venta. No se guarda ni se envía.</p><a class="btn" href="#agenda">Quiero esto en mi centro</a></div>
- </div></div></section>
-
-<section id="sistemas" class="sistemas"><div class="w"><div class="head"><h2>Así te lo resuelvo.</h2><p class="lead">Seis sistemas. Qué hacemos y qué vas a poder hacer con cada uno.</p></div>
- <div class="chap" data-chap><div><article class="step"><p class="dia">Listo el día 10</p><h3>Precios y protocolo</h3><p class="res">Todo tu equipo atiende y cobra de la misma forma.</p><ul><li>Medimos las horas de cada profesional y consultorio.</li><li>Escribimos el protocolo de atención del centro.</li><li>Dejamos precios nuevos.</li></ul><p class="poder"><b>Vas a poder</b> sumar un profesional y que atienda como se atiende en tu centro.</p><div class="mini screen"><h4>Protocolo del centro</h4><div class="li"><i>1</i><b>Primera consulta</b></div><div class="li"><i>2</i><b>Plan de la persona</b></div><div class="li"><i>3</i><b>Seguimiento</b></div><div class="li"><i>4</i><b>Cierre</b></div><div class="li"><i>5</i><b>Qué se mide</b></div></div></article><article class="step"><p class="dia">Listo el día 25</p><h3>Programa del centro</h3><p class="res">Un programa propio que une tus especialidades.</p><ul><li>Combina dos o más especialidades.</li><li>La oferta en una página, con precio y protocolo.</li><li>Tu equipo lo arma con los entrenadores de la app.</li></ul><p class="poder"><b>Vas a poder</b> sumar un segundo profesional al camino de quien ya llega, cuando le sirve.</p><div class="mini screen"><div class="li col"><b>Psicología</b><span>Programa del centro</span><small>Encuentros y objetivos</small></div><div class="li col"><b>Nutrición</b><span>El mismo programa</span><small>Citas y seguimiento</small></div><div class="li col"><b>Fisioterapia</b><span>El mismo programa</span><small>Sesiones y control</small></div></div></article><article class="step"><p class="dia">Listo el día 60</p><h3>Consultas</h3><p class="res">Las consultas llegan al centro y eligen horario con tu equipo.</p><ul><li>La página y el video de tu centro.</li><li>Una agenda que pregunta antes de dar el turno.</li><li>Publicidad desde la primera venta de un programa.</li></ul><p class="poder"><b>Vas a poder</b> mostrar un solo enlace y que cada persona caiga con quien corresponde.</p><div class="mini screen"><h4>tucentro.com</h4><div class="vid">▶ Video del centro</div><b>¿Qué quieres resolver?</b><div class="chips"><span class="sel">Alimentación</span><span>Dolor</span><span>Otro</span></div><b>¿Qué días puedes?</b><div class="chips"><span>Lun a mié</span><span class="sel">Jue y vie</span></div><div class="go">Ver horarios</div></div></article><article class="step"><p class="dia">Listo el día 60</p><h3>Seguimiento</h3><p class="res">Cada consulta recibe respuesta y un próximo paso.</p><ul><li>El guion para una consulta nueva.</li><li>El seguimiento a quien no agendó, en marcha.</li><li>Dos entrenamientos para recepción.</li></ul><p class="poder"><b>Vas a poder</b> abrir el día sabiendo a quién escribir.</p><div class="mini screen"><h4>Seguimiento de hoy</h4><div class="li"><b>Consulta nueva<small>Respondida con el guion</small></b><em class="ok">Hecho</em></div><div class="li"><b>Preguntó y no agendó<small>Mensaje del día 2</small></b><em class="ok">Hecho</em></div><div class="li"><b>Faltó a su cita<small>Reprogramar</small></b><em class="">Hoy</em></div><div class="li"><b>Terminó su programa<small>Proponer lo que sigue</small></b><em class="">Hoy</em></div></div></article><article class="step"><p class="dia">Listo el día 80</p><h3>Fichas y tablero</h3><p class="res">Diriges tu centro mirando una pantalla.</p><ul><li>Fichas, protocolos y portal para tus consultantes.</li><li>Un usuario por profesional y uno para recepción.</li><li>El tablero, con totales y sin datos de salud.</li></ul><p class="poder"><b>Vas a poder</b> decidir cada lunes con números.</p><div class="mini screen"><h4>Tu centro, esta semana <small>Ejemplo</small></h4><div class="kpi"><div><span>Agenda ocupada</span><b>68 %</b></div><div><span>Ausencias</span><b>7 %</b></div><div><span>Consultas nuevas</span><b>54</b></div><div><span>Vuelven</span><b>41 %</b></div></div><span>Agenda por profesional</span><div class="bars"><i style="--h:92%"><em>Tú</em></i><i style="--h:64%"><em>P2</em></i><i style="--h:55%"><em>P3</em></i><i style="--h:71%"><em>P4</em></i><i style="--h:48%"><em>P5</em></i></div></div></article><article class="step"><p class="dia">Listo el día 90</p><h3>Plan de 180 días</h3><p class="res">Sales con los próximos seis meses decididos.</p><ul><li>El contenido y la marca del centro.</li><li>La lista de quién puede derivarte consultantes.</li><li>El plan firmado por ti.</li></ul><p class="poder"><b>Vas a poder</b> dar a cada quien su tarea del mes.</p><div class="mini screen"><h4>Plan de 180 días</h4><div class="meses"><span style="--w:100%">Mes 1</span><span style="--w:84%">Mes 2</span><span style="--w:70%">Mes 3</span><span style="--w:58%">Mes 4</span><span style="--w:46%">Mes 5</span><span style="--w:36%">Mes 6</span></div><small>Contenido · marca · quién te deriva</small></div></article></div><div class="stick"><div class="stage"><div class="shot"><div class="screen"><h4>Protocolo del centro</h4><div class="li"><i>1</i><b>Primera consulta</b></div><div class="li"><i>2</i><b>Plan de la persona</b></div><div class="li"><i>3</i><b>Seguimiento</b></div><div class="li"><i>4</i><b>Cierre</b></div><div class="li"><i>5</i><b>Qué se mide</b></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><div class="li col"><b>Psicología</b><span>Programa del centro</span><small>Encuentros y objetivos</small></div><div class="li col"><b>Nutrición</b><span>El mismo programa</span><small>Citas y seguimiento</small></div><div class="li col"><b>Fisioterapia</b><span>El mismo programa</span><small>Sesiones y control</small></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>tucentro.com</h4><div class="vid">▶ Video del centro</div><b>¿Qué quieres resolver?</b><div class="chips"><span class="sel">Alimentación</span><span>Dolor</span><span>Otro</span></div><b>¿Qué días puedes?</b><div class="chips"><span>Lun a mié</span><span class="sel">Jue y vie</span></div><div class="go">Ver horarios</div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>Seguimiento de hoy</h4><div class="li"><b>Consulta nueva<small>Respondida con el guion</small></b><em class="ok">Hecho</em></div><div class="li"><b>Preguntó y no agendó<small>Mensaje del día 2</small></b><em class="ok">Hecho</em></div><div class="li"><b>Faltó a su cita<small>Reprogramar</small></b><em class="">Hoy</em></div><div class="li"><b>Terminó su programa<small>Proponer lo que sigue</small></b><em class="">Hoy</em></div><small class=ej>Ejemplo</small></div></div><div class="shot"><div class="screen"><h4>Tu centro, esta semana <small>Ejemplo</small></h4><div class="kpi"><div><span>Agenda ocupada</span><b>68 %</b></div><div><span>Ausencias</span><b>7 %</b></div><div><span>Consultas nuevas</span><b>54</b></div><div><span>Vuelven</span><b>41 %</b></div></div><span>Agenda por profesional</span><div class="bars"><i style="--h:92%"><em>Tú</em></i><i style="--h:64%"><em>P2</em></i><i style="--h:55%"><em>P3</em></i><i style="--h:71%"><em>P4</em></i><i style="--h:48%"><em>P5</em></i></div></div></div><div class="shot"><div class="screen"><h4>Plan de 180 días</h4><div class="meses"><span style="--w:100%">Mes 1</span><span style="--w:84%">Mes 2</span><span style="--w:70%">Mes 3</span><span style="--w:58%">Mes 4</span><span style="--w:46%">Mes 5</span><span style="--w:36%">Mes 6</span></div><small>Contenido · marca · quién te deriva</small><small class=ej>Ejemplo</small></div></div></div></div></div></div></section>
-
-<section class="voces"><div class="w vg"><div><h2>Lo cuentan ellos.</h2>
- <p class="lead">Son profesionales que atienden 1 a 1 y trabajaron conmigo. Todavía no tengo un caso de centro para mostrarte: por eso busco 2 centros fundadores.</p>
- <p class="mu">Toca un video para escucharlo. Los resultados varían.</p></div><div class="tres-v"><figure><button class="play" data-mp4="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" aria-label="Ver el testimonio de Gastón"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/6ab9b6e65597aeb9d7eca5b7.webp" alt="Gastón" loading="lazy"><span class="ico"></span></button><figcaption>Gastón</figcaption></figure><figure><button class="play" data-mp4="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" aria-label="Ver el testimonio de Majo"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/6ab9e5fa5597aeb9d7f13c31.webp" alt="Majo" loading="lazy"><span class="ico"></span></button><figcaption>Majo</figcaption></figure><figure><button class="play" data-mp4="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" aria-label="Ver el testimonio de Ani"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/6abc83aa6c64b8e488a2f025-ani.webp" alt="Ani" loading="lazy"><span class="ico"></span></button><figcaption>Ani</figcaption></figure></div></div></section>
-
-<section><div class="w"><div class="head"><h2>Todo lo que te llevas.</h2><p class="lead">Instalación de centro, 90 días.</p></div>
- <div class="g2"><div class="card"><h3>Los 6 sistemas</h3><ul class="checks"><li>Precios y protocolo <span>día 10</span></li><li>Programa del centro <span>día 25</span></li><li>Consultas <span>día 60</span></li><li>Seguimiento <span>día 60</span></li><li>Fichas y tablero <span>día 80</span></li><li>Plan de 180 días <span>día 90</span></li></ul></div>
- <div class="card"><h3>Y además</h3><ul class="checks"><li>1 reunión de dirección por semana conmigo.</li><li>1 sesión en grupo por semana para tus profesionales.</li><li>2 entrenamientos para recepción.</li><li>La app y sus entrenadores para armar cada programa.</li><li>Todo queda a nombre de tu centro.</li><li>Garantía por escrito de todo lo que depende de mí.</li></ul></div></div>
- <div class="apps"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia4.webp" alt="Pantalla real de la app: tu protocolo" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/dia88.webp" alt="Pantalla real de la app: tu plan de 180 días" loading="lazy"><div><p class="lead">Busco 2 centros fundadores: no pagan el Chequeo y, a cambio, me dejan contar su caso.</p><div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div></div></div></div></section>
-
-<section class="claro"><div class="w"><div class="head"><h2>Por qué esto lo resuelve entero.</h2></div>
- <div class="tw"><table><thead><tr><th>Qué hace</th><td>Agencia</td><td>Agenda</td><td>Consultora</td><td>Esto</td></tr></thead><tbody><tr><th>Trae consultas</th><td class="si">Sí</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Ordena turnos</th><td class="no">No</td><td class="si">Sí</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Sigue a quien no agendó</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Arma programas, no citas sueltas</th><td class="no">No</td><td class="no">No</td><td class="">Lo aconseja</td><td class="si">Sí</td></tr><tr><th>Entrena a tu equipo</th><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí</td></tr><tr><th>Queda funcionando en tu centro</th><td class="no">No</td><td class="">La agenda</td><td class="no">No</td><td class="si">Sí</td></tr></tbody></table></div>
- <p class="mu nota">Lo habitual en cada alternativa. Si ya tienes alguna, puede seguir y sumarse.</p></div></section>
-
-<section id="garantia" class="acento"><div class="w"><h2 class="big" data-words>Garantizo todo lo que depende de mí.</h2>
- <div class="g3"><p>Los 6 sistemas instalados.</p><p>Los entrenamientos de tu equipo, dados.</p><p>Los números de partida de tu centro, medidos.</p></div>
- <p class="lead">Si el día 90 falta algo, sigo sin costo extra. No garantizo cuánto vas a facturar: eso no depende solo de mí.</p><p class="firma">Javo Katz</p></div></section>
-
-<section class="lux" id="javo">
- <figure class="banda"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-lago.webp" alt="Javo Katz con un mate frente al lago y las montañas nevadas de Bariloche" loading="lazy"></figure>
- <div class="w">
-  <div class="lg"><h2>Con quién vas a hablar.</h2><div><p class="frase">Vengo de una familia de sanadores. Crecí viéndolos trabajar cansados y sin tiempo.</p>
-   <p>Soy Javo Katz. Hace más de seis años acompaño a profesionales que atienden 1 a 1, para que ganen más y tengan tiempo para los suyos. La llamada la tienes conmigo.</p></div></div>
-  <div class="tr">
-   <figure class="a"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato.webp" alt="Retrato de Javo Katz" loading="lazy"></figure>
-   <figure class="b"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-abuelo.webp" alt="Javo de niño en brazos de un familiar" loading="lazy"><figcaption>Donde empezó.</figcaption></figure>
-   <figure class="c"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-pizarra.webp" alt="Javo Katz explicando con una pizarra al aire libre" loading="lazy"></figure>
-  </div>
-  <dl class="cifras"><div><dt>+50</dt><dd>profesionales acompañados</dd></div><div><dt>+6</dt><dd>años en esto</dd></div><div><dt>8</dt><dd>libros escritos</dd></div></dl>
- </div></section>
-
-<section class="claro"><div class="w"><div class="head"><h2>¿Es para tu centro?</h2></div>
- <div class="g2"><div class="card"><h3>Sí, si</h3><ul class="checks"><li>Fundaste y diriges un centro de bienestar integral.</li><li>Atienden de 3 a 15 profesionales.</li><li>Factura 20.000 USD al mes o más.</li><li>Todavía atiendes.</li></ul></div><div class="card"><h3>No, si</h3><ul class="checks no"><li>El centro abre de cero.</li><li>Son más de 15 profesionales o varias sedes.</li><li>Buscas solo anuncios o solo una agenda.</li></ul></div></div>
- <div class="faq"><details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu equipo. El rango te lo digo en la llamada. La publicidad, si la usas, la paga tu centro aparte.</p></details><details><summary>¿El Chequeo tiene costo?</summary><p>Sí, y se descuenta si instalas. Los 2 centros fundadores no lo pagan: a cambio, medimos antes y después y me dejan contar su caso.</p></details><details><summary>¿Y después del día 90?</summary><p>Sigue un servicio mensual: sistema, soporte y revisión de tus números. Sus condiciones van escritas en la propuesta.</p></details><details><summary>¿Tengo que dejar de atender?</summary><p>No. Sigues atendiendo.</p></details></div></div></section>
-
-<section id="agenda"><div class="w ag"><div><h2>Empieza en 3 pasos.</h2><p class="lead">Responde 3 preguntas y elige tu horario.</p><ol class="pasos"><li><h3>Llamada, 30 min</h3><p>Hacemos la cuenta de las horas vacías de tu equipo y te digo el rango de precio.</p></li><li><h3>Chequeo, 2 semanas</h3><p>Recibes un informe con los números de tu centro. Es tuyo, instales o no.</p></li><li><h3>Propuesta</h3><p>Solo si el informe muestra que hay algo que instalar.</p></li></ol></div>
- <form class="filtro" id="filtro" novalidate>
- <div class="avance"><i></i><i></i><i></i><span>1 de 3</span></div>
- <fieldset><legend>¿Cuántos profesionales atienden en tu centro?</legend><div class="op"><label><input type="radio" name="equipo" value="solo"><span>Atiendo solo</span></label><label><input type="radio" name="equipo" value="dos"><span>2</span></label><label><input type="radio" name="equipo" value="3a5"><span>3 a 5</span></label><label><input type="radio" name="equipo" value="6a15"><span>6 a 15</span></label><label><input type="radio" name="equipo" value="mas"><span>Más de 15</span></label></div></fieldset>
- <fieldset hidden><legend>¿Cuánto factura tu centro por mes, en USD?</legend><div class="op"><label><input type="radio" name="facturacion" value="menos10"><span>Menos de 10.000</span></label><label><input type="radio" name="facturacion" value="10a20"><span>10.000 a 20.000</span></label><label><input type="radio" name="facturacion" value="20a50"><span>20.000 a 50.000</span></label><label><input type="radio" name="facturacion" value="mas50"><span>Más de 50.000</span></label></div></fieldset>
- <fieldset hidden><legend>¿Quién decide una inversión en tu centro?</legend><div class="op"><label><input type="radio" name="decide" value="yo"><span>Yo</span></label><label><input type="radio" name="decide" value="socios"><span>Yo con mis socios</span></label><label><input type="radio" name="decide" value="otra"><span>Otra persona</span></label></div></fieldset>
- <p class="aviso" id="sale-solo" hidden>Esta llamada es para centros con equipo. Si atiendes sin equipo, tu camino es otro: <a href="https://tuclinica.digital/instala-tu-clinica?desde=centros">mira cómo trabajamos contigo</a>.</p>
- <p class="aviso" id="sale-dos" hidden>Esta llamada es para centros de 3 a 15 profesionales. Cuando tu equipo llegue a tres, volvemos a hablar.</p>
- <p class="aviso" id="sale-grande" hidden>Por ahora no trabajamos con centros de más de 15 profesionales ni con varias sedes.</p>
- <p class="aviso" id="sale-decide" hidden>Suma a esa persona a la llamada: así se habla una sola vez.</p>
- <div class="cal" id="calendario" hidden><p class="nota">Elige día y hora. La llamada dura 30 minutos y se graba.</p><iframe title="Calendario para agendar tu llamada" data-src="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr" id="tkpCZBdxgaSeP5Y4oJPr_centros"></iframe></div>
- <div class="bot"><button type="button" class="btn" id="seguir" disabled>Seguir</button><button type="button" class="volver" id="volver" hidden>Volver</button></div>
-</form></div></section>
-<section class="final" data-final><img class="fondo" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-tarde.webp" alt="Javo Katz mira el atardecer en el lago" loading="lazy">
- <div class="w"><h2>En 90 días, tu centro <em>deja de esperarte.</em></h2><div class="row"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div><p class="gar-l">Si el día 90 falta algo de lo que depende de mí, sigo sin costo extra.</p></div>
- <div class="hilo"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 86 C3 86 5 78 8.0 78 C16.0 78 16.8 66 24.8 66 C32.8 66 33.6 70 41.6 70 C49.6 70 50.400000000000006 50 58.400000000000006 50 C66.4 50 67.2 38 75.2 38 C83.2 38 84.0 20 92.0 20"/></svg><ol><li style="left:8.0%;top:78%;--i:0"><i></i><span>día 10</span><b>Precios y protocolo</b></li><li style="left:24.8%;top:66%;--i:1"><i></i><span>día 25</span><b>Programa</b></li><li style="left:41.6%;top:70%;--i:2"><i></i><span>día 60</span><b>Consultas</b></li><li style="left:58.400000000000006%;top:50%;--i:3"><i></i><span>día 60</span><b>Seguimiento</b></li><li style="left:75.2%;top:38%;--i:4"><i></i><span>día 80</span><b>Fichas y tablero</b></li><li style="left:92.0%;top:20%;--i:5"><i></i><span>día 90</span><b>Plan de 180 días</b></li></ol></div></section>
-</main><footer class="pie"><div class="w"><b>Tu Clínica Digital</b><p>Tu Clínica Digital es operada por Learners LLC · 30 N Gould St Ste N, Sheridan, WY 82801, USA · comunidad@learners-legacy.com<br><a href="https://tuclinica.digital/privacidad">Política de privacidad</a> · <a href="https://tuclinica.digital/terminos">Términos y condiciones</a><br>Programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada centro y no garantizamos ingresos.</p></div></footer>
-<div class="bar"><a class="btn" href="#agenda">Quiero esto en mi centro</a></div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+p{margin:0;text-wrap:pretty}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:300}
+h1{font:300 clamp(44px,6.6vw,96px)/.98 var(--serif);letter-spacing:-.025em}
+h2{font:300 clamp(36px,4.8vw,68px)/1.02 var(--serif);letter-spacing:-.02em}
+h3{font:700 19px/1.3 var(--sans);letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--oro)}
+.claro h2 em,.papel h2 em{color:var(--terra)}
+.in{max-width:1220px;margin:0 auto;padding:0 max(5vw,20px)}
+section{position:relative;padding:clamp(88px,11vw,150px) 0}
+.oscuro{background:var(--noche);color:#E9E2D6}
+.papel{background:var(--papel)}
+.claro{background:var(--claro)}
+.eti{display:flex;align-items:center;gap:14px;font:700 13.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:26px}
+.eti::before{content:"";width:34px;border-top:1px solid currentColor}
+.oscuro .eti{color:var(--oro)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:58ch;margin-top:26px;color:var(--gris)}
+.oscuro .lead{color:var(--gris2)}
+.grano::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.cresta{position:absolute;left:0;right:0;top:-1px;height:clamp(40px,6vw,90px);width:100%;transform:translateY(-99%);pointer-events:none}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 32px;border-radius:999px;background:linear-gradient(135deg,#E5C78C,#C29A57);color:var(--noche);font:800 16.5px var(--sans);text-decoration:none;letter-spacing:.01em;box-shadow:0 12px 30px -12px rgba(216,182,119,.7),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(216,182,119,.85)}
+.btn:hover::after{transform:translateX(120%)}
+.btn svg{width:18px;height:18px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+.nota{font-size:14.5px;color:var(--gris2);font-weight:600}
+.js .rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.si{opacity:1;transform:none;filter:none}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .5s,backdrop-filter .5s,border-color .5s;border-bottom:1px solid transparent}
+nav.pega{background:rgba(14,28,40,.78);backdrop-filter:blur(14px) saturate(1.2);border-color:rgba(216,182,119,.18)}
+nav .in{display:flex;align-items:center;gap:18px;height:70px;max-width:1320px}
+.marca{display:flex;align-items:center;gap:11px;color:#F4EEE3;text-decoration:none;font:800 16px var(--sans);letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.marca svg{width:30px;height:30px}
+nav .btn{min-height:44px;padding:0 20px;font-size:14.5px}
+.nlinks{display:flex;gap:26px}
+.nlinks a{color:#C9D1D8;text-decoration:none;font-size:14.5px;font-weight:600}
+.nlinks a:hover{color:var(--oro)}
+@media (max-width:900px){.nlinks{display:none}}
+@media (max-width:420px){.marca span{display:none}}
+.portada{min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;background:radial-gradient(1200px 700px at 78% 40%,rgba(43,78,104,.55),transparent 60%),radial-gradient(600px 400px at 85% 75%,rgba(216,182,119,.12),transparent 70%),var(--noche);overflow:hidden}
+.portada .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,5vw,80px);align-items:center;position:relative;z-index:2;width:100%}
+.sierra{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none;z-index:1}
+.filtro{display:inline-flex;align-items:center;gap:10px;font:700 13.5px var(--sans);letter-spacing:.06em;color:var(--oro);border:1px solid rgba(216,182,119,.4);border-radius:999px;padding:8px 16px;margin-bottom:30px;background:rgba(216,182,119,.06)}
+.filtro i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--oro);box-shadow:0 0 0 4px rgba(216,182,119,.2)}
+.portada h1{color:#F7F2E8}
+.portada .lead{color:#B9C4CD;max-width:50ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:40px}
+.cta small{font-size:14.5px;color:var(--gris2);max-width:30ch;line-height:1.45;font-weight:600}
+.datos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;max-width:560px;border-top:1px solid rgba(216,182,119,.35)}
+.datos3 div{padding:16px 14px 0 0}
+.datos3 b{display:block;font:400 30px/1.1 var(--serif);color:#F4EEE3}
+.datos3 span{font-size:13.5px;color:var(--gris2);font-weight:600;line-height:1.35;display:block;margin-top:4px}
+.tel{justify-self:center;width:min(330px,82vw);aspect-ratio:9/19.2;border-radius:52px;padding:11px;background:linear-gradient(145deg,#3A4651,#0B141C 45%,#2A3540);box-shadow:0 60px 120px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 2px rgba(255,255,255,.05);transform:perspective(1400px) rotateY(-14deg) rotateX(4deg);transition:transform 1.2s var(--ease);position:relative}
+.tel:hover{transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
+.pant{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,#1B3247 0%,#0D1924 60%,#0A131B 100%)}
+.pant::before{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago.webp) center 30%/cover;opacity:.22;filter:saturate(.6)}
+.isla{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
+.hora{position:relative;z-index:2;text-align:center;color:#EAF0F4;padding-top:58px}
+.hora small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.hora b{display:block;font:300 66px/1 var(--serif);letter-spacing:-.02em;margin-top:2px}
+.notis{position:relative;z-index:2;display:grid;gap:7px;padding:18px 10px 0}
+.noti{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:start;background:rgba(235,240,245,.13);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:9px 10px;color:#F1F4F7;font-size:12px;line-height:1.3}
+.js .noti{opacity:0;transform:translateY(-14px) scale(.96)}
+.js .noti.ve{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.noti i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 13px var(--sans);font-style:normal;color:#fff}
+.noti b{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.noti b span{font-weight:500;opacity:.65}
+.noti p{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa{background:#25D366}.ml{background:#E0574A}.cal{background:#4A7FC1}.bn{background:#8A6A36}
+.globo{position:absolute;right:-18px;bottom:15%;z-index:4;background:var(--claro);color:var(--tinta);border-radius:18px;padding:14px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);font-size:13.5px;font-weight:700;line-height:1.35;max-width:190px;transform:rotate(3deg)}
+.globo b{display:block;font:400 34px/1 var(--serif);color:var(--terra)}
+@media (max-width:900px){.portada .in{grid-template-columns:1fr}.tel{transform:none;margin-top:10px}.tel:hover{transform:none}.globo{right:-6px}}
+.franja{position:relative;background:var(--noche2);border-top:1px solid rgba(216,182,119,.18);border-bottom:1px solid rgba(216,182,119,.18);overflow:hidden;padding:20px 0}
+.cinta{display:flex;gap:56px;width:max-content;animation:cinta 40s linear infinite;color:#C9D1D8;font:400 22px var(--serif);font-style:italic;white-space:nowrap}
+.cinta span::after{content:"✦";font-style:normal;color:var(--oro);margin-left:56px;font-size:14px;vertical-align:middle}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.suelta{height:260vh;padding:0;background:var(--claro)}
+.fijo{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.fijo .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.cont{font:300 clamp(96px,14vw,200px)/.85 var(--serif);color:var(--terra);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cont small{font-size:.32em;color:var(--gris);letter-spacing:0}
+.cont-t{font:400 clamp(22px,2.2vw,30px)/1.25 var(--serif);margin-top:18px;max-width:18ch}
+.meses{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:420px;margin-top:34px}
+.meses::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:2px;background:var(--linea)}
+.meses i{position:absolute;left:10%;top:9px;height:2px;width:0;background:linear-gradient(90deg,var(--terra),var(--oro2));transition:width .6s var(--ease)}
+.meses span{position:relative;display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:800;color:#A89C8E;transition:color .4s}
+.meses span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--claro);border:2px solid var(--linea);transition:background .4s,border-color .4s,transform .4s var(--ease)}
+.meses span.on{color:var(--tinta)}
+.meses span.on::before{background:var(--terra);border-color:var(--terra)}
+.meses span.ya::before{background:var(--oro2);border-color:var(--oro2)}
+.meses span.ya{color:var(--gris)}
+.meses span.on::before{transform:scale(1.2)}
+.t-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:0 16px 6px 20px;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.tareas{display:grid;gap:9px}
+.tarea{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:#F9E9E1;border:1px solid #EBC9B8;border-radius:16px;padding:13px 16px 13px 20px;font-weight:700;font-size:15.5px;line-height:1.3;box-shadow:0 10px 24px -20px rgba(30,28,26,.4);transition:background .5s,border-color .5s,color .5s;overflow:hidden}
+.tarea::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--terra);transition:background .5s}
+.tarea.ok{background:#fff;border-color:var(--linea);color:#5E564F}
+.tarea.ok::before{background:var(--lago)}
+.tarea.ok span::before{content:"✓";color:var(--lago);font-weight:800;margin-right:8px}
+.tarea.gira{animation:gira-t .7s var(--ease)}
+@keyframes gira-t{40%{transform:translateX(10px)}}
+.tarea.fin{background:var(--noche);border-color:var(--noche);color:#F4EEE3}
+.tarea.fin::before{background:var(--oro)}
+.tarea.fin em{background:var(--oro);color:var(--noche)}
+.tarea em{font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 12px;white-space:nowrap;transition:background .5s,color .5s;background:var(--terra);color:#fff}
+.tarea.ok em.s{background:var(--noche3);color:#fff}
+.tarea.ok em.e{background:#DCE6EC;color:var(--noche3)}
+@media (max-width:860px){.suelta{height:auto;padding:100px 0}.fijo{position:static;height:auto}.fijo .in{grid-template-columns:1fr}.cont{font-size:110px}.tarea{font-size:14.5px;padding:12px 14px}.tarea em{font-size:11.5px;padding:4px 10px}}
+.escenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:64px}
+.escena{position:relative;background:#fff;border:1px solid var(--linea);border-radius:26px;padding:34px 30px 32px;display:grid;gap:14px;align-content:start;box-shadow:0 30px 60px -48px rgba(30,28,26,.45)}
+.escena .t{font:300 54px/1 var(--serif);color:var(--terra);letter-spacing:-.02em}
+.escena .t small{font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:10px}
+.escena h3{font:400 25px/1.2 var(--serif);letter-spacing:-.01em}
+.escena p{color:var(--gris);font-size:16px}
+@media (max-width:860px){.escenas{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,72px);margin-top:60px;align-items:start}
+.campo{padding:20px 0;border-bottom:1px solid rgba(216,182,119,.18)}
+.campo label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:16px;color:#E9E2D6}
+.campo output{font:400 22px var(--serif);color:var(--oro);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin-top:8px}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(216,182,119,.35)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(216,182,119,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--oro);margin-top:-10px;box-shadow:0 0 0 6px rgba(216,182,119,.18)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--oro);border:0}
+.res{position:relative;border-radius:28px;padding:clamp(28px,3.4vw,44px);background:linear-gradient(160deg,rgba(43,78,104,.5),rgba(14,28,40,.2));border:1px solid rgba(216,182,119,.35);overflow:hidden}
+.res::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(216,182,119,.25),transparent 70%)}
+.res .big{font:300 clamp(54px,7.4vw,100px)/1 var(--serif);color:#F7F2E8;letter-spacing:-.03em;margin:14px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .big small{font-size:.32em;color:var(--oro);margin-left:8px}
+.fil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(216,182,119,.2)}
+.fil b{display:block;font:400 30px var(--serif);color:#F4EEE3;white-space:nowrap}
+.fil span{font-size:14px;color:var(--gris2);font-weight:600}
+.res .np{margin-top:22px;font-size:16px;color:#D5DCE2}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.partes{position:relative;margin-top:80px;display:grid;gap:clamp(60px,8vw,120px)}
+.hilo{position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--linea)}
+.hilo i{display:block;width:100%;height:0;background:linear-gradient(var(--oro2),var(--terra))}
+.parte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;position:relative}
+.parte.inv .vis{order:-1}
+.parte::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:var(--claro);border:2px solid var(--oro2);transform:translate(-50%,-50%);z-index:2}
+.parte .k{font:300 96px/1 var(--serif);color:var(--oro2);letter-spacing:-.04em;opacity:.9}
+.parte h3{font:400 clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.015em;margin:8px 0 14px}
+.parte p{color:var(--gris);font-size:17px}
+.parte ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.parte li{display:flex;gap:12px;align-items:baseline;font-weight:700;font-size:16px}
+.parte li::before{content:"";flex:none;width:18px;height:1px;background:var(--terra);transform:translateY(-4px)}
+.vis{position:relative}
+@media (max-width:860px){.hilo,.parte::before{display:none}.parte{grid-template-columns:1fr;gap:30px}.parte.inv .vis{order:0}.parte .k{font-size:72px}}
+.marco{background:#fff;border-radius:22px;border:1px solid var(--linea);box-shadow:0 40px 80px -50px rgba(14,28,40,.6);overflow:hidden}
+.vc{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:8px;background:#0F1A24}
+.vc .cam{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.vc .cam img{width:100%;height:100%;object-fit:cover}
+.vc .cam span{position:absolute;left:10px;bottom:10px;background:rgba(14,28,40,.7);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.vc .lado{display:grid;gap:8px}
+.vc .mini{border-radius:14px;display:grid;place-items:center;align-content:center;gap:8px;color:#E9E2D6;font-size:12.5px;font-weight:700;text-align:center;padding:10px}
+.vc .mini i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 22px var(--serif);font-style:normal}
+.vc .m1{background:#22384B}.vc .m1 i{background:var(--oro);color:var(--noche)}
+.vc .m2{background:#2B2320}.vc .m2 i{background:var(--terra);color:#fff}
+.barrac{display:flex;justify-content:center;gap:10px;padding:12px;background:#0F1A24}
+.barrac i{width:36px;height:36px;border-radius:50%;background:#26384A}.barrac i:last-child{background:#C8412F}
+.dev{container-type:inline-size;position:relative;padding:6cqw 9cqw 14cqw 0}
+.lap{position:relative;filter:drop-shadow(0 4cqw 6cqw rgba(14,28,40,.28))}
+.scr{border:1.6cqw solid #1B2128;border-bottom-width:2.2cqw;border-radius:2.6cqw 2.6cqw 0 0;background:#F6F3EE;aspect-ratio:16/10.4;overflow:hidden}
+.base{height:2.4cqw;margin:0 -5%;background:linear-gradient(#E4DFD7,#B8B1A6);border-radius:0 0 2.4cqw 2.4cqw}
+.base::after{content:"";display:block;width:16%;height:40%;margin:0 auto;background:#A69F94;border-radius:0 0 1cqw 1cqw}
+.ui{display:grid;grid-template-columns:22% minmax(0,1fr);height:100%;font-size:1.65cqw;line-height:1.3;color:var(--tinta)}
+.ui-side{background:var(--noche3);color:#BFC9D2;padding:2cqw 1.2cqw;display:grid;align-content:start;gap:.5cqw;font-weight:700}
+.ui-side b{display:flex;align-items:center;gap:1cqw;color:#fff;font:400 2cqw var(--serif);margin-bottom:1.4cqw}
+.ui-side b i,.cel-h i{display:grid;place-items:center;width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--oro);color:var(--noche);font:800 1.3cqw var(--sans);font-style:normal}
+.ui-side span{padding:.8cqw 1cqw;border-radius:.8cqw}
+.ui-side span.on{background:rgba(216,182,119,.2);color:var(--oro)}
+.ui-main{padding:2cqw;display:grid;gap:1.6cqw;align-content:start}
+.ui-top{display:flex;justify-content:space-between;align-items:baseline}
+.ui-top b{font:400 2.8cqw var(--serif)}
+.ui-top span{font-weight:700;color:var(--gris)}
+.ui-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqw}
+.ui-c{background:#fff;border:1px solid var(--linea);border-radius:1.2cqw;padding:1.3cqw;display:grid;gap:.9cqw;align-content:start}
+.ui-c h6{margin:0;font:800 1.5cqw var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.ui-c p{display:flex;align-items:center;gap:.8cqw;font-weight:700;white-space:nowrap}
+.ui-c p i{flex:none;width:1.2cqw;height:1.2cqw;border-radius:50%}
+.ui-c p em{margin-left:auto;font-style:normal;font-size:1.3cqw;padding:.2cqw .8cqw;border-radius:2cqw;background:#EAF2EC;color:#2F6B47}
+.ui-c p em.w{background:#F6ECDD;color:#8A6A36}
+.ui-c p .tx{overflow:hidden;text-overflow:ellipsis}
+.ui-sem{display:flex;align-items:end;gap:1.2cqw;height:9cqw;background:#fff;border:1px solid var(--linea);border-radius:1.2cqw;padding:1.2cqw}
+.ui-sem span{flex:1;border-radius:.6cqw .6cqw 0 0;background:linear-gradient(var(--oro2),var(--lago))}
+.cel{position:absolute;right:0;bottom:0;width:30cqw;aspect-ratio:9/19;border-radius:5cqw;padding:1.1cqw;background:linear-gradient(145deg,#3A4651,#0B141C 45%,#2A3540);box-shadow:0 5cqw 8cqw -3cqw rgba(14,28,40,.55);animation:flota 6s ease-in-out infinite}
+.cel-s{height:100%;border-radius:4cqw;background:var(--claro);padding:4.5cqw 2.4cqw 2.4cqw;display:grid;align-content:start;gap:1.6cqw;font-size:1.9cqw;color:var(--tinta);overflow:hidden}
+.cel-h{display:flex;align-items:center;gap:1cqw;font:800 2cqw var(--sans)}
+.hola{font:400 3.6cqw/1.1 var(--serif);margin-top:.6cqw}
+.cc{background:#fff;border:1px solid var(--linea);border-radius:2cqw;padding:1.6cqw;display:grid;gap:.3cqw}
+.cc small{font-size:1.5cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.cc b{font:400 2.6cqw var(--serif);color:var(--terra)}
+.cc span{font-weight:700}
+.pb2{height:1cqw;border-radius:1cqw;background:#EEE8DE;overflow:hidden;margin-top:.6cqw}.pb2 span{display:block;width:50%;height:100%;background:linear-gradient(90deg,var(--lago),var(--oro2))}
+.cbtn{margin-top:.6cqw;text-align:center;background:var(--noche3);color:#fff;border-radius:3cqw;padding:1.6cqw;font-weight:800}
+.chip-f{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:1.6cqw;background:#fff;border:1px solid var(--linea);border-radius:5cqw;padding:1.8cqw 3cqw;font:800 max(12px,2.8cqw) var(--sans);color:var(--tinta);box-shadow:0 3cqw 5cqw -2cqw rgba(14,28,40,.35);animation:flota 6s ease-in-out -3s infinite}
+.chip-f i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#25D366;box-shadow:0 0 0 1cqw rgba(37,211,102,.2)}
+.parte .dev p{font-size:inherit;color:inherit}
+.parte .dev .hola{font:400 3.6cqw/1.1 var(--serif)}
+@keyframes flota{50%{transform:translateY(-1.6cqw)}}
+.entreno{padding:22px}
+.entreno h4,.firma h4{margin:0 0 4px;font:400 22px var(--serif)}
+.entreno .sub{font-size:13px;color:var(--gris);font-weight:600;margin-bottom:16px}
+.pers{display:grid;gap:12px}
+.per{display:grid;grid-template-columns:38px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.per i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
+.per .pb{height:6px;border-radius:6px;background:#EEE8DE;overflow:hidden;margin-top:6px}
+.per .pb span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lago),var(--oro2));transition:width 1.6s var(--ease)}
+.per em{font-style:normal;font-size:13px;color:var(--gris);text-align:right}
+.firma{padding:24px 24px 20px}
+.firma h4{margin-bottom:14px}
+.chk{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.chk li{display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:700}
+.chk li i{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--oro2);display:grid;place-items:center}
+.chk li i::after{content:"";width:10px;height:5px;border-left:2px solid var(--terra);border-bottom:2px solid var(--terra);transform:rotate(-45deg) translate(1px,-1px);opacity:0;transition:opacity .4s}
+.chk.si li i::after{opacity:1}
+.chk li:nth-child(2) i::after{transition-delay:.25s}.chk li:nth-child(3) i::after{transition-delay:.5s}.chk li:nth-child(4) i::after{transition-delay:.75s}.chk li:nth-child(5) i::after{transition-delay:1s}
+.rub{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:22px;padding-top:12px;border-top:1px dashed var(--linea);font-size:12.5px;color:var(--gris);font-weight:700}
+.rub svg{flex:none;width:150px;height:46px}
+.rub path{fill:none;stroke:var(--noche3);stroke-width:2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.2s var(--ease) .6s}
+.firma.si .rub path{stroke-dashoffset:0}
+.nav-sis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:56px}
+.nav-sis button{all:unset;cursor:pointer;min-height:44px;border-top:1px solid rgba(216,182,119,.25);padding:16px 4px 0;color:#9FAAB5;font-size:14px;font-weight:700;line-height:1.3;transition:color .3s,border-color .3s}
+.nav-sis button b{display:block;font:300 28px/1 var(--serif);color:inherit;margin-bottom:6px}
+.nav-sis button[aria-selected=true]{color:#F4EEE3;border-color:var(--oro)}
+.nav-sis button[aria-selected=true] b{color:var(--oro)}
+.nav-sis button:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+.pantalla{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:38px;align-items:center}
+.web{border-radius:18px;background:#F6F3EE;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.web .top{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#E9E4DC}
+.web .top i{width:11px;height:11px;border-radius:50%;background:#D3CBBE}
+.web .top span{margin-left:12px;background:#fff;border-radius:7px;padding:4px 12px;font-size:12px;color:var(--gris);font-weight:600;flex:1;max-width:280px}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:380px}
+.side{background:var(--noche3);color:#C9D1D8;padding:16px 10px;display:grid;gap:4px;align-content:start;font-size:12.5px;font-weight:700}
+.side b{color:#fff;font:400 16px var(--serif);padding:2px 8px 12px}
+.side span{padding:8px 10px;border-radius:8px}
+.side span.on{background:rgba(216,182,119,.18);color:var(--oro)}
+.vista{padding:18px;display:none}
+.vista.on{display:block;animation:entra .6s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.vista h5{margin:0 0 12px;font:400 19px var(--serif);color:var(--tinta)}
+.chat{display:grid;gap:8px;max-width:360px}
+.burb{padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.4;max-width:85%;color:var(--tinta)}
+.burb.p{background:#fff;border:1px solid var(--linea);justify-self:start}
+.burb.s{background:#DCEFE2;justify-self:end}
+.burb small{display:block;font-size:11px;color:var(--gris);margin-top:3px}
+.sem{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:5px;font-size:11.5px;font-weight:700;color:var(--gris)}
+.sem .c{height:28px;border-radius:6px;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(144,73,50,.1) 5px 7px);border:1px dashed rgba(144,73,50,.35);transition:background .6s,border-color .6s}
+.sem .c.ll{background:var(--lago);border-color:var(--lago)}
+.sem .c.tu{background:var(--terra);border-color:var(--terra)}
+.sem .h{text-align:center;color:var(--noche3)}
+.sem-l{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:700;color:var(--gris)}
+.sem-l i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.segl{display:grid;gap:8px}
+.segl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--tinta)}
+.segl em{font-style:normal;font-size:11.5px;padding:3px 9px;border-radius:999px;background:#EAF2EC;color:#2F6B47}
+.segl em.w{background:#F6ECDD;color:#8A6A36}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prog div{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px;font-size:12.5px;font-weight:700;text-align:center;color:var(--tinta)}
+.prog div b{display:block;font:400 22px var(--serif);color:var(--terra)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpis div{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px}
+.kpis b{display:block;font:400 24px var(--serif);color:var(--noche3)}
+.kpis span{font-size:11.5px;color:var(--gris);font-weight:700}
+.barras{display:flex;align-items:end;gap:8px;height:120px;padding:10px;background:#fff;border:1px solid var(--linea);border-radius:12px}
+.barras i{flex:1;background:linear-gradient(var(--oro2),var(--lago));border-radius:4px 4px 0 0;height:0;transition:height 1s var(--ease)}
+.pantalla .txt h3{font:400 clamp(28px,2.8vw,38px)/1.12 var(--serif);color:#F4EEE3;letter-spacing:-.01em}
+.pantalla .txt p{margin-top:14px;color:#B9C4CD;font-size:17px}
+.pantalla .txt .antes{margin-top:22px;padding-top:16px;border-top:1px solid rgba(216,182,119,.25);font-size:15.5px;color:#9FAAB5}
+.pantalla .txt .antes b{color:var(--oro)}
+.marca-ej{margin-top:18px;font-size:13px;color:#7F8B96}
+@media (max-width:900px){.nav-sis{grid-template-columns:repeat(3,minmax(0,1fr))}.pantalla{grid-template-columns:1fr}}
+@media (max-width:560px){.app{grid-template-columns:1fr;min-height:330px}.side{display:none}.nav-sis{grid-template-columns:repeat(2,minmax(0,1fr))}.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabla{margin-top:56px;border-radius:24px;overflow:hidden;border:1px solid var(--linea);background:#fff}
+.fila-c{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid #EEE7DB}
+.fila-c:first-child{border-top:0;background:#FAF7F1}
+.fila-c>*{padding:17px 14px;text-align:center;font-size:15px}
+.fila-c>:first-child{text-align:left;font-weight:700;padding-left:24px}
+.fila-c .yo{background:var(--noche);color:#F4EEE3;font-weight:800;align-self:stretch;display:grid;place-items:center}
+.fila-c:first-child>*{font-size:13.5px;font-weight:700;color:var(--gris)}
+.fila-c:first-child .yo{color:var(--oro);font:400 17px var(--serif)}
+.ok-i{color:var(--oro);font-size:18px}.no-i{color:#C2B8A8}.otro{font-size:13px;color:var(--gris)}
+.fila-c .s{color:#2F6B47;font-size:18px}
+@media (max-width:720px){.tabla{overflow-x:auto}.fila-c{min-width:640px}}
+.precio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);margin-top:64px;align-items:center}
+.cifra{font:300 clamp(88px,15vw,210px)/.9 var(--serif);letter-spacing:-.05em;background:linear-gradient(180deg,#F3DDAE,#C39B57 70%,#9B763C);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.cifra small{font:700 20px var(--sans);letter-spacing:.18em;-webkit-text-fill-color:var(--oro);margin-left:12px;vertical-align:top;position:relative;top:24px}
+.p-sub{margin-top:22px;font:400 23px/1.4 var(--serif);color:#E9E2D6}
+.p-sub em{color:var(--oro)}
+.incl{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:13px;font-size:16px;color:#D5DCE2}
+.incl li{display:flex;gap:14px;align-items:baseline}
+.incl li::before{content:"";flex:none;width:7px;height:7px;border:1.5px solid var(--oro);transform:rotate(45deg) translateY(-2px)}
+.incl li.f{color:#8C98A3}.incl li.f::before{border-color:#5E6B77}
+.sello{position:relative;overflow:hidden;justify-self:center;width:min(380px,84vw);aspect-ratio:1;display:grid;place-items:center;text-align:center}
+.sello svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 40s linear infinite}
+.sello text{font:700 11.5px var(--sans);letter-spacing:.32em;fill:var(--oro)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sello .in-s{position:relative;width:66%;display:grid;gap:12px;justify-items:center}
+.sello .in-s b{font:300 clamp(19px,2vw,24px)/1.25 var(--serif);color:#F4EEE3}
+.sello .in-s p{font-size:13.5px;color:#B9C4CD;line-height:1.45}
+.sello::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(216,182,119,.4);background:radial-gradient(circle,rgba(43,78,104,.45),transparent 70%)}
+.renov{margin-top:70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.renov div{border:1px solid rgba(216,182,119,.22);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.renov b{display:block;font:400 22px var(--serif);color:#F4EEE3;margin-bottom:6px}
+.renov p{font-size:15px;color:#9FAAB5}
+.renov .oro{border-color:rgba(216,182,119,.55);background:rgba(216,182,119,.06)}
+@media (max-width:860px){.precio,.renov{grid-template-columns:1fr}.cifra small{font-size:15px;top:12px}}
+.quien{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:56px}
+.quien>div{border-radius:26px;padding:clamp(28px,3vw,40px)}
+.quien .es{background:var(--noche);color:#E9E2D6}
+.quien .noes{background:#fff;border:1px solid var(--linea)}
+.quien h3{font:400 26px var(--serif);margin-bottom:18px}
+.quien .es h3{color:var(--oro)}
+.quien ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:16.5px}
+.quien li{display:flex;gap:14px;align-items:baseline}
+.quien .es li::before{content:"✦";color:var(--oro);font-size:12px}
+.quien .noes li{color:var(--gris)}.quien .noes li::before{content:"—";color:#C2B8A8}
+.quien a{color:inherit}
+@media (max-width:760px){.quien{grid-template-columns:1fr}}
+.cab-casos{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.flechas{display:flex;gap:10px}
+.flechas button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(216,182,119,.5);background:transparent;color:var(--oro);font-size:20px;cursor:pointer;transition:background .3s}
+.flechas button:hover{background:rgba(216,182,119,.12)}
+.carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding:4px max(5vw,20px) 20px;scrollbar-width:none;scroll-padding-left:max(5vw,20px)}
+.carril::-webkit-scrollbar{display:none}
+.caso{flex:none;width:clamp(200px,22vw,260px);aspect-ratio:9/15;scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;background:linear-gradient(165deg,#2B4E68,#0E1C28);box-shadow:0 30px 60px -36px rgba(0,0,0,.8),inset 0 0 0 1px rgba(216,182,119,.22);transition:transform .6s var(--ease)}
+.caso:nth-child(3n+2){background:linear-gradient(165deg,#6E3A28,#1A1412)}
+.caso:nth-child(3n){background:linear-gradient(165deg,#5C4A2A,#0E1C28)}
+.caso:hover{transform:translateY(-6px)}
+.caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caso::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,19,27,.9))}
+.caso b{position:absolute;left:18px;bottom:18px;z-index:1;color:#F4EEE3;font:400 22px var(--serif);text-align:left}
+.caso b small{display:block;font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:4px}
+.caso i{position:absolute;right:16px;bottom:18px;z-index:1;width:42px;height:42px;border-radius:50%;background:rgba(216,182,119,.95);display:grid;place-items:center}
+.caso i::before{content:"";border-left:12px solid var(--noche);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%}
+dialog::backdrop{background:rgba(8,14,20,.9);backdrop-filter:blur(6px)}
+dialog video,dialog iframe{display:block;width:100%;max-height:82vh;border-radius:18px;background:#000;aspect-ratio:9/16;border:0}
+dialog.yt{max-width:min(94vw,900px)}dialog.yt iframe{aspect-ratio:16/9}
+.cerrar{display:block;margin:0 0 12px auto;background:var(--papel);border:0;border-radius:999px;font:800 14.5px var(--sans);padding:10px 18px;min-height:44px;cursor:pointer}
+.javo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:center}
+.foto{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 100px -50px rgba(14,28,40,.7);margin:0}
+.foto img{width:100%;height:118%;margin-top:-9%;object-fit:cover;will-change:transform}
+.foto figcaption{position:absolute;left:18px;bottom:18px;background:rgba(14,28,40,.6);backdrop-filter:blur(10px);color:#F4EEE3;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
+.cita{font:300 clamp(28px,2.8vw,38px)/1.25 var(--serif);letter-spacing:-.01em}
+.cita em{color:var(--terra)}
+.javo p.cuerpo{margin-top:22px;color:var(--gris);font-size:17.5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--linea)}
+.stats div{padding-top:18px}
+.stats b{display:block;font:300 52px/1 var(--serif);color:var(--terra);letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--gris);font-weight:700}
+@media (max-width:860px){.javo{grid-template-columns:1fr}.foto{max-width:460px}}
+.faq{margin-top:50px;border-top:1px solid var(--linea);max-width:880px}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;font:400 22px/1.35 var(--serif);padding:24px 52px 24px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:translateY(-70%) rotate(45deg);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 26px;color:var(--gris);max-width:68ch}
+.cierre{min-height:92svh;display:flex;align-items:center;overflow:hidden;background:var(--noche)}
+.cierre .bg{position:absolute;inset:-12% 0;background:url(https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/montana.webp) center 40%/cover;will-change:transform}
+.cierre::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,28,40,.55),rgba(14,28,40,.7) 60%,rgba(14,28,40,.95)),linear-gradient(90deg,rgba(14,28,40,.85),transparent 75%)}
+.cierre .in{position:relative;z-index:2;width:100%}
+.cierre h2{color:#F7F2E8;max-width:14ch;font-size:clamp(44px,6vw,86px)}
+.cierre .lead{color:#C9D1D8}
+.lugares{display:flex;gap:12px;align-items:center;margin-top:34px;font-weight:700;font-size:15px;color:#E9E2D6}
+.lugares i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--oro)}
+.barra-cel{display:none}
+@media (max-width:760px){.barra-cel{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(14,28,40,.92);backdrop-filter:blur(14px);box-shadow:0 20px 40px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(216,182,119,.35);color:#F4EEE3;text-decoration:none;font:800 15px var(--sans);transform:translateY(160%);transition:transform .6s var(--ease)}
+.barra-cel.ve{transform:none}
+.barra-cel small{display:block;font-weight:600;font-size:12.5px;color:var(--gris2)}
+.barra-cel b{background:linear-gradient(135deg,#E5C78C,#C29A57);color:var(--noche);border-radius:999px;padding:12px 22px;font-size:15px}
+footer{padding-bottom:110px!important}}
+footer{background:#08121A;color:#7F8B96;font-size:13.5px;padding:34px max(5vw,20px);text-align:center;line-height:1.7}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .noti{opacity:1;transform:none;filter:none;transition:none}.cinta,.sello svg,.cel,.chip-f{animation:none}.tel{transform:none}}
+</style>
+<!-- PIXEL DE META (TCD) -->
 <script>
-(function(){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1306012398373458');
+fbq('init','1306012398373458');
+fbq('track','PageView');
+fbq('trackCustom','VistaCentros');
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ridge" d="M0,90 L0,62 L60,48 L110,58 L170,30 L215,44 L260,22 L300,40 L350,8 L395,34 L440,26 L500,52 L560,36 L610,50 L680,18 L730,38 L790,30 L850,56 L910,40 L960,52 L1020,24 L1070,42 L1120,34 L1180,54 L1240,38 L1300,50 L1360,28 L1410,46 L1440,40 L1440,90 Z"/></defs></svg>
 
-document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{
-  if(b.dataset.on)return;b.dataset.on=1;let n;
-  if(b.dataset.mp4){n=document.createElement('video');n.src=b.dataset.mp4;n.controls=true;n.autoplay=true;n.playsInline=true;n.className='on';n.style.objectFit='contain'}
-  else{n=document.createElement('iframe');n.allow='autoplay; fullscreen; encrypted-media';n.title='Video';
-    n.src=b.dataset.yt?'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0':'https://fast.wistia.net/embed/iframe/'+b.dataset.w+'?autoPlay=true'}
-  b.append(n)}));
+<nav id="nav"><div class="in">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16,78 C30,78 30,68 37,67 S44,55 50,53 S58,43 65,41 S74,30 82,24" fill="none" stroke="#D8B677" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="78" r="6" fill="#F4EEE3"/><circle cx="37" cy="67" r="6" fill="#F4EEE3"/><circle cx="50" cy="53" r="6" fill="#F4EEE3"/><circle cx="65" cy="41" r="6" fill="#F4EEE3"/><circle cx="82" cy="24" r="12" fill="none" stroke="#D8B677" stroke-width="3"/><circle cx="82" cy="24" r="6" fill="#F4EEE3"/></svg><span>Tu Clínica Digital</span></a>
+  <div class="nlinks"><a href="#partes">Cómo trabajamos</a><a href="#sistema">El sistema</a><a href="#inversion">Inversión</a><a href="#casos">Casos</a></div>
+  <a class="btn" href="#agendar">Agendar llamada</a>
+</div></nav>
+
+<header class="portada grano" id="inicio">
+  <svg class="sierra" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0,400 L0,260 L120,210 L210,240 L330,150 L420,200 L520,120 L610,190 L720,140 L800,175 L900,90 L1000,160 L1090,130 L1180,180 L1290,110 L1380,150 L1440,130 L1440,400 Z" fill="#132636" opacity=".55"/><path d="M0,400 L0,310 L140,280 L260,300 L380,250 L470,285 L590,240 L700,280 L820,235 L930,275 L1050,240 L1170,290 L1300,250 L1440,280 L1440,400 Z" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div>
+      <span class="filtro rv"><i></i>Para centros de salud y bienestar de 5 a 20 profesionales</span>
+      <h1 class="rv" style="--d:.1s">Tu centro funcionando, <em>sin que todo pase por ti.</em></h1>
+      <p class="lead rv" style="--d:.2s">En 4 meses instalo en tu centro un sistema propio con IA, entreno a tu equipo para usarlo y trabajo contigo, 1 a 1, para que dejes de resolver todo y vuelvas a dirigir.</p>
+      <div class="cta rv" style="--d:.3s">
+        <a class="btn" href="#agendar">Agenda 30 minutos con Javo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <small>Te llevas el mapa de lo que hoy pasa por ti, aunque no trabajemos juntos.</small>
+      </div>
+      <div class="datos3 rv" style="--d:.4s">
+        <div><b>4 meses</b><span>de trabajo contigo y tu equipo</span></div>
+        <div><b>1 sistema</b><span>propio, a nombre de tu centro</span></div>
+        <div><b>+50</b><span>profesionales ya acompañados</span></div>
+      </div>
+    </div>
+    <div class="tel rv" style="--d:.25s" role="img" aria-label="Ejemplo: el celular del fundador a las 23:47, lleno de mensajes del centro">
+      <div class="pant">
+        <div class="isla"></div>
+        <div class="hora"><small>martes, de noche</small><b>23:47</b></div>
+        <div class="notis" id="notis"></div>
+      </div>
+      <div class="globo">Ejemplo de un martes<b id="n-cont">0</b>mensajes, todos para ti</div>
+    </div>
+  </div>
+</header>
+
+<div class="franja" aria-hidden="true"><div class="cinta"><span>Sistema propio con IA</span><span>Mentoría 1 a 1 con Javo</span><span>Equipo entrenado</span><span>4 meses</span><span>Lista de “funcionando” firmada</span><span>De 5 a 20 profesionales</span><span>Sistema propio con IA</span><span>Mentoría 1 a 1 con Javo</span><span>Equipo entrenado</span><span>4 meses</span><span>Lista de “funcionando” firmada</span><span>De 5 a 20 profesionales</span></div></div>
+
+<section class="suelta" id="suelta">
+  <div class="fijo"><div class="in">
+    <div>
+      <div class="eti">Lo que pasa por ti</div>
+      <div class="cont"><span id="c-num">8</span><small> de 8</small></div>
+      <p class="cont-t" id="c-txt">cosas de tu centro pasan hoy por ti.</p>
+      <div class="meses" id="meses"><i id="m-bar"></i><span>Hoy</span><span>Mes 1</span><span>Mes 2</span><span>Mes 3</span><span>Mes 4</span></div>
+      <p class="nota" id="c-pista" style="color:var(--gris);margin-top:22px">Ejemplo. Desliza y mira cómo cambia en 4 meses.</p>
+    </div>
+    <div><div class="t-cab"><span>En tu centro</span><span>Lo resuelve</span></div><div class="tareas" id="tareas"></div></div>
+  </div></div>
+</section>
+
+<section class="papel">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#F4EEE3"/></svg>
+  <div class="in">
+    <div class="eti rv">Lo que nos cuentan los dueños</div>
+    <h2 class="rv">Tu centro creció. <em>Lo que pasa por ti, también.</em></h2>
+    <div class="escenas">
+      <article class="escena rv"><div class="t"><small>Martes</small>23:10</div><h3>El WhatsApp del centro duerme contigo.</h3><p>Una consulta nueva, un paciente que reprograma, un proveedor que cobra mañana. Todo llega a tu celular.</p></article>
+      <article class="escena rv" style="--d:.12s"><div class="t"><small>Cada mes</small>3 sistemas</div><h3>Pagas sistemas que no se hablan.</h3><p>Uno para turnos, otro para cobrar, otro para mensajes. Ninguno es tuyo, ninguno se adapta a tu centro, y el que los une eres tú.</p></article>
+      <article class="escena rv" style="--d:.24s"><div class="t"><small>Lunes</small>9:00</div><h3>Tu equipo espera que decidas.</h3><p>Cada profesional atiende y cobra a su manera. Si faltas una semana, el centro se frena, y tu agenda sigue llena.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro grano" id="cuenta">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div class="eti rv">Haz la cuenta</div>
+    <h2 class="rv">Mientras todo pasa por ti, <em>tu equipo tiene horas vacías.</em></h2>
+    <p class="lead rv">El alquiler y los sueldos se pagan igual, haya consulta o no. Mueve los valores hasta que se parezcan a tu semana.</p>
+    <div class="calc">
+      <div class="rv">
+        <div class="campo"><label for="r-p">Profesionales en tu equipo <output id="o-p"></output></label><input type="range" id="r-p" min="5" max="20" step="1" value="8"></div>
+        <div class="campo"><label for="r-h">Horas vacías por profesional, a la semana <output id="o-h"></output></label><input type="range" id="r-h" min="1" max="15" step="1" value="6"></div>
+        <div class="campo"><label for="r-v">Valor promedio de una consulta <output id="o-v"></output></label><input type="range" id="r-v" min="30" max="300" step="10" value="120"></div>
+        <p class="nota" style="margin-top:16px">Valores de ejemplo. Se cuentan 4 semanas por mes.</p>
+      </div>
+      <div class="res rv" style="--d:.15s" aria-live="polite">
+        <span class="nota">Lo que tu equipo deja de atender cada mes</span>
+        <div class="big"><span id="o-mes"></span><small>USD</small></div>
+        <div class="fil"><div><b id="o-hrs"></b><span>horas vacías al mes</span></div><div><b id="o-anio"></b><span>USD en un año</span></div></div>
+        <p class="np" id="o-nota"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="claro" id="partes">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#FBF8F2"/></svg>
+  <div class="in">
+    <div class="eti rv">Cómo trabajamos</div>
+    <h2 class="rv">Cuatro meses. <em>Cuatro partes.</em></h2>
+    <p class="lead rv">Te dejo algo más que un software para aprender de noche: trabajo contigo, instalo el sistema, entreno a tu equipo y cerramos juntos con lo que quedó funcionando.</p>
+    <div class="partes" id="partes-l">
+      <div class="hilo" aria-hidden="true"><i id="hilo"></i></div>
+      <div class="parte">
+        <div class="rv"><div class="k">01</div><h3>Contigo, el fundador.</h3><p>Ordenamos qué decides tú y qué deja de pasar por ti. Es la parte que ningún software hace.</p><ul><li>Mentoría 1 a 1 con Javo</li><li>Sesiones con mi coach ejecutiva</li></ul></div>
+        <div class="vis rv" style="--d:.15s"><div class="marco"><div class="vc"><div class="cam"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/retrato.webp" alt="Javo Katz en una sesión por videollamada" loading="lazy" width="600" height="750"><span>Javo</span></div><div class="lado"><div class="mini m1"><i>Tú</i>Fundador</div><div class="mini m2"><i>C</i>Coach ejecutiva</div></div></div><div class="barrac" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="parte inv">
+        <div class="rv"><div class="k">02</div><h3>Un sistema propio.</h3><p>Un solo sistema con IA, hecho para tu centro y a tu nombre, en lugar de varios alquilados que no se hablan.</p><ul><li>Mensajes, agenda y cobros juntos</li><li>Tu app, con tu marca</li></ul></div>
+        <div class="vis rv" style="--d:.15s"><div class="dev" role="img" aria-label="Ejemplo del sistema propio: panel del centro en la computadora y la app del centro en el celular">
+  <div class="chip-f"><i></i>Consulta respondida · 23:10</div>
+  <div class="lap"><div class="scr"><div class="ui">
+    <div class="ui-side"><b><i>TC</i>Tu centro</b><span class="on">Hoy</span><span>Mensajes</span><span>Agenda</span><span>Cobros</span><span>Programa</span><span>Equipo</span></div>
+    <div class="ui-main">
+      <div class="ui-top"><b>Martes</b><span>Todo en un solo lugar</span></div>
+      <div class="ui-g">
+        <div class="ui-c"><h6>Mensajes</h6><p><i style="background:#25D366"></i><span class="tx">Consulta nutrición</span><em>Agendó</em></p><p><i style="background:#C13584"></i><span class="tx">Precio programa</span><em>Respondido</em></p><p><i style="background:#4A7FC1"></i><span class="tx">Web · turno psico</span><em>Respondido</em></p></div>
+        <div class="ui-c"><h6>Agenda de hoy</h6><p><i style="background:#2B4E68"></i><span class="tx">10:00 · Nutrición</span></p><p><i style="background:#904932"></i><span class="tx">11:30 · Psicología</span></p><p><i style="background:#3E6B5A"></i><span class="tx">16:00 · Medicina</span></p><p><i style="background:#A8875A"></i><span class="tx">17:30 · Evaluación</span></p></div>
+        <div class="ui-c"><h6>Cobros</h6><p><span class="tx">Programa · cuota 2/3</span><em>Pagado</em></p><p><span class="tx">Consulta inicial</span><em>Pagado</em></p><p><span class="tx">Tratamiento</span><em class="w">Hoy</em></p></div>
+      </div>
+      <div class="ui-sem"><span style="height:46%"></span><span style="height:58%"></span><span style="height:52%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span></div>
+    </div>
+  </div></div><div class="base"></div></div>
+  <div class="cel"><div class="cel-s">
+    <div class="cel-h"><i>TC</i>Tu centro</div>
+    <p class="hola">Hola, Laura</p>
+    <div class="cc"><small>Próxima consulta</small><b>Jueves 10:00</b><span>Nutrición</span></div>
+    <div class="cc"><small>Tu programa</small><b>Paso 2 de 4</b><div class="pb2"><span></span></div></div>
+    <div class="cbtn">Escribir al centro</div>
+  </div></div>
+</div></div>
+      </div>
+      <div class="parte">
+        <div class="rv"><div class="k">03</div><h3>Tu equipo, entrenado.</h3><p>Recepción y profesionales aprenden a usarlo con casos reales de tu centro, hasta que lo usan sin ti.</p><ul><li>Entrenamiento al equipo</li><li>Sesiones de aplicación</li></ul></div>
+        <div class="vis rv" style="--d:.15s"><div class="marco entreno" id="entreno"><h4>Avance del equipo</h4><div class="sub">Ejemplo · mes 3</div><div class="pers">
+          <div class="per"><i style="background:#2B4E68">RE</i><div>Recepción<div class="pb"><span data-w="100"></span></div></div><em>100 %</em></div>
+          <div class="per"><i style="background:#904932">NU</i><div>Nutrición<div class="pb"><span data-w="90"></span></div></div><em>90 %</em></div>
+          <div class="per"><i style="background:#8A6A36">PS</i><div>Psicología<div class="pb"><span data-w="80"></span></div></div><em>80 %</em></div>
+          <div class="per"><i style="background:#3E6B5A">ME</i><div>Medicina funcional<div class="pb"><span data-w="85"></span></div></div><em>85 %</em></div>
+        </div></div></div>
+      </div>
+      <div class="parte inv">
+        <div class="rv"><div class="k">04</div><h3>Cierre del mes 4.</h3><p>Revisamos punto por punto la lista de “funcionando” que firmamos al empezar. Si algo falta, sigo contigo.</p><ul><li>Tablero de números cada lunes</li><li>Plan de los meses siguientes</li></ul></div>
+        <div class="vis rv" style="--d:.15s"><div class="marco firma" id="firma"><h4>Lista de “funcionando”</h4><ul class="chk" id="chk">
+          <li><i></i>Cada consulta recibe respuesta, también de noche</li>
+          <li><i></i>Un solo enlace agenda con todo el equipo</li>
+          <li><i></i>Quien no agendó recibe seguimiento</li>
+          <li><i></i>El equipo atiende y propone igual</li>
+          <li><i></i>Números del centro cada lunes</li>
+        </ul><div class="rub"><span>Firmado al empezar · revisado el mes 4</span><svg viewBox="0 0 150 46" aria-hidden="true"><path d="M6 32 C 20 6, 30 6, 30 26 S 44 40, 52 20 S 66 4, 70 24 S 86 40, 96 18 S 110 30, 118 24 S 132 18, 144 22"/></svg></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro grano" id="sistema">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div class="eti rv">El sistema por dentro</div>
+    <h2 class="rv">Seis sistemas, <em>por el camino del paciente.</em></h2>
+    <p class="lead rv">Desde que pregunta hasta que vuelve. Cada uno cambia algo que hoy depende de ti. Toca cada uno.</p>
+    <div class="nav-sis rv" role="tablist" id="tabs"></div>
+    <div class="pantalla">
+      <div class="web rv" style="--d:.1s"><div class="top"><i></i><i></i><i></i><span>tucentro.app</span></div><div class="app"><div class="side" id="side"><b>Tu centro</b></div><div id="vistas"></div></div></div>
+      <div class="txt rv" style="--d:.2s" id="s-txt" aria-live="polite"></div>
+    </div>
+    <p class="marca-ej">Pantallas de ejemplo con datos ficticios.</p>
+  </div>
+</section>
+
+<section class="papel">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#F4EEE3"/></svg>
+  <div class="in">
+    <div class="eti rv">Ya probaste cosas</div>
+    <h2 class="rv">Cada una arregló una parte. <em>El que unió todo fuiste tú.</em></h2>
+    <div class="tabla rv" role="table" aria-label="Comparación" id="tabla"></div>
+  </div>
+</section>
+
+<section class="oscuro grano" id="inversion">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div class="eti rv">La inversión</div>
+    <h2 class="rv">Un solo precio. <em>Sin letra chica.</em></h2>
+    <div class="precio">
+      <div class="rv">
+        <div class="cifra">12.000<small>USD</small></div>
+        <p class="p-sub">Instalación completa · <em>4 meses</em><br>De 5 a 20 profesionales · en 2 o 3 pagos</p>
+        <ul class="incl">
+          <li>Mentoría 1 a 1 con Javo durante los 4 meses</li>
+          <li>Sesiones con mi coach ejecutiva</li>
+          <li>Tu sistema propio con IA, instalado y a tu nombre</li>
+          <li>Entrenamiento y sesiones de aplicación con tu equipo</li>
+          <li>Tablero de números cada lunes</li>
+          <li class="f">La publicidad y los consumos de WhatsApp e IA los paga el centro</li>
+        </ul>
+      </div>
+      <div class="sello rv" style="--d:.15s">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#circ">GARANTÍA · LISTA FIRMADA · GARANTÍA · LISTA FIRMADA ·</textPath></text></svg>
+        <div class="in-s"><b>Si al cierre del mes 4 algo de la lista no funciona, sigo contigo sin costo.</b><p>No garantizo cuánto vas a facturar. Garantizo lo que firmamos.</p></div>
+      </div>
+    </div>
+    <div class="renov">
+      <div class="rv"><b>Después del mes 4</b><p>El sistema sigue siendo tuyo. Mantenerlo cuesta desde 297 USD al mes, sin asesoría.</p></div>
+      <div class="rv" style="--d:.1s"><b>Si quieres seguir acompañado</b><p>Hay planes con mentoría que vemos juntos al cierre.</p></div>
+      <div class="rv oro" style="--d:.2s"><b>Más de 20 profesionales</b><p>Lo armamos a medida en la llamada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="papel">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#F4EEE3"/></svg>
+  <div class="in">
+    <div class="eti rv">Antes de agendar</div>
+    <h2 class="rv">Es para pocos centros. <em>Lee esto.</em></h2>
+    <div class="quien">
+      <div class="es rv"><h3>Es para ti si…</h3><ul>
+        <li>Tienes un centro de 5 a 20 profesionales: medicina integrativa o funcional, longevidad, estética, nutrición, terapias o bienestar.</li>
+        <li>Tus pacientes pagan directo y ya facturas desde 20.000 USD al mes.</li>
+        <li>Todavía atiendes, y casi todo lo demás también pasa por ti.</li>
+        <li>Quieres un sistema propio y un equipo que lo sostenga.</li>
+      </ul></div>
+      <div class="noes rv" style="--d:.12s"><h3>No es para ti si…</h3><ul>
+        <li>Atiendes solo: para eso está <a href="https://tuclinica.digital/instala-tu-clinica">Instala tu Clínica</a>.</li>
+        <li>Vives de obras sociales o seguros y no de pacientes que pagan directo.</li>
+        <li>Buscas una herramienta barata y no una instalación completa.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro grano" id="casos">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
+  <div class="in">
+    <div class="eti rv">Testimonios</div>
+    <div class="cab-casos">
+      <h2 class="rv">Ya trabajan con su sistema. <em>Escúchalos a ellos.</em></h2>
+      <div class="flechas"><button type="button" id="ant" aria-label="Anteriores">←</button><button type="button" id="sig" aria-label="Siguientes">→</button></div>
+    </div>
+    <p class="lead rv">Profesionales de la salud que acompañé a instalar su sistema. Los mismos sistemas que ahora instalo en centros, con tu equipo.</p>
+  </div>
+  <div class="carril" id="carril" tabindex="0" aria-label="Testimonios en video"></div>
+  <div class="in"><p class="nota">Los resultados varían y dependen del trabajo de cada profesional.</p></div>
+</section>
+
+<section class="claro">
+  <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#FBF8F2"/></svg>
+  <div class="in javo">
+    <figure class="foto rv"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/javo-nieve.webp" alt="Javo Katz en Bariloche" data-par=".08" loading="lazy" width="900" height="1125"><figcaption>Javo Katz · Bariloche, Patagonia</figcaption></figure>
+    <div>
+      <div class="eti rv">Quién instala</div>
+      <p class="cita rv">Vengo de una familia de sanadores. Crecí viendo cuánto daban a los demás y <em>lo poco que les quedaba para ellos.</em></p>
+      <p class="cuerpo rv">Hoy la IA puede hacerse cargo de gran parte de lo que les quita tiempo, para devolverle a lo humano su lugar. A eso me dedico: a que los sanadores sean libres. Los que crecen arman equipo, y lo que antes les quitaba tiempo se multiplica: ahora todo pasa por ellos. Por eso abrí esta instalación para centros.</p>
+      <div class="stats rv"><div><b data-n="50" data-pre="+">+50</b><span>profesionales acompañados</span></div><div><b data-n="6" data-pre="+">+6</b><span>años</span></div><div><b data-n="8">8</b><span>libros</span></div></div>
+    </div>
+  </div>
+  <div class="in" style="margin-top:clamp(90px,11vw,150px)">
+    <div class="eti rv">Antes de la llamada</div>
+    <h2 class="rv">Preguntas <em>frecuentes.</em></h2>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="cierre" id="agendar">
+  <div class="bg" data-par=".12" aria-hidden="true"></div>
+  <div class="in">
+    <div class="eti rv">Hablemos</div>
+    <h2 class="rv">¿Tu centro depende de ti para todo? <em>Hablemos 30 minutos.</em></h2>
+    <p class="lead rv">Miramos qué pasa hoy por ti y qué instalaría primero. Si encaja, te propongo el plan de 4 meses por escrito. Si no encaja, te lo digo en la misma llamada.</p>
+    <div class="cta rv">
+      <a class="btn" id="cal" href="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr">Agenda 30 minutos con Javo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <small>De 5 a 20 profesionales · desde 20.000 USD al mes</small>
+    </div>
+    <div class="lugares rv"><i></i><i></i>Abro 2 lugares para centros fundadores en este primer grupo.</div>
+  </div>
+</section>
+
+<a class="barra-cel" id="barra-cel" href="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr" aria-hidden="true" tabindex="-1"><span>Llamada de 30 minutos<small>5 a 20 profesionales</small></span><b>Agendar</b></a>
+<footer>Tu Clínica Digital es operada por Learners LLC · 30 N Gould St Ste N, Sheridan, WY 82801, USA<br>Programa de formación y mentoría en negocios. No garantizamos ingresos.</footer>
+
+<dialog id="dlg" aria-label="Testimonio"><button type="button" class="cerrar" id="dlg-x">Cerrar ✕</button><div id="dlg-in"></div></dialog>
+
+<script>
+document.documentElement.classList.add('js');
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:true}).replace(/\s/g,'.').replace(/,/g,'.');
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* el momento: capítulos fijos. El paso que cruza el centro cambia la escena */
-document.querySelectorAll('[data-chap]').forEach(c=>{
-  const p=[...c.querySelectorAll('.step')],v=[...c.querySelectorAll('.shot')];
-  const ver=i=>{p.forEach((e,j)=>e.classList.toggle('on',i===j));v.forEach((e,j)=>e.classList.toggle('on',i===j))};
-  ver(0);
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&ver(p.indexOf(e.target))),{rootMargin:'-48% 0px -48% 0px'});
-  p.forEach(e=>io.observe(e))});
-if(window.gsap&&!quieto){gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll('[data-draw]').forEach(el=>el.querySelectorAll('path').forEach((p,i)=>{
-    const l=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:1.8,delay:.3+i*.25,ease:'power2.inOut',scrollTrigger:{trigger:el,start:'top 92%'}})}));
-  document.querySelectorAll('[data-words]').forEach(el=>{
-    el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');
-    gsap.fromTo(el.children,{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})});
+
+const bc=$('barra-cel'),ag=$('agendar');const vbc=()=>{const r=ag.getBoundingClientRect();bc.classList.toggle('ve',scrollY>innerHeight*.9&&r.top>innerHeight*.85)};addEventListener('scroll',vbc,{passive:true});
+document.querySelectorAll('a[href*="widget/booking"]').forEach(a=>a.addEventListener('click',()=>{try{fbq('trackCustom','ClicAgendaCentros')}catch(e){}}));
+const nav=$('nav');const pega=()=>nav.classList.toggle('pega',scrollY>40);addEventListener('scroll',pega,{passive:true});pega();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const NT=[['wa','WhatsApp','ahora','Hola, ¿tienen turno con nutrición esta semana?'],['cal','Recepción','2 min','La paciente de las 10 canceló, ¿a quién llamo?'],['ml','Proveedor','8 min','Recordatorio: mañana vence la factura'],['wa','Psicología','15 min','¿Quién cubre mi jueves? No llego'],['bn','Banco','31 min','Cobro rechazado de un tratamiento'],['wa','WhatsApp','1 h','¿Cuánto sale el programa completo?'],['cal','Turnos','2 h','3 turnos sin confirmar para mañana']];
+$('notis').innerHTML=NT.map(n=>`<div class="noti"><i class="${n[0]}">${n[1][0]}</i><div><b>${n[1]}<span>${n[2]}</span></b><p>${n[3]}</p></div></div>`).join('');
+const nts=[...document.querySelectorAll('.noti')];
+nts.forEach((el,i)=>setTimeout(()=>{el.classList.add('ve');$('n-cont').textContent=i+1},quieto?0:700+i*520));
+
+const Q=[['Consulta por WhatsApp a las 23:10','s','Responde el sistema'],['Paciente que no confirmó su turno','s','Recordatorio automático'],['Turno cancelado a último momento','s','Lista de espera'],['Profesional con huecos el jueves','e','Lo llena recepción'],['Cobro pendiente de un tratamiento','e','Lo sigue recepción'],['Proveedor que cobra mañana','e','Administración'],['Números de la semana','s','Tablero del lunes'],['Hacia dónde crece el centro','t','Tú']];
+$('tareas').innerHTML=Q.map(q=>`<div class="tarea"><span>${q[0]}</span><em>Tú</em></div>`).join('');
+const tr=[...document.querySelectorAll('.tarea')];
+const orden=[0,1,2,6,3,4,5];
+let ult=-1;
+const pinta=k=>{if(k===ult)return;ult=k;const hechas=new Set(orden.slice(0,k));
+  tr.forEach((el,i)=>{const em=el.querySelector('em');if(hechas.has(i)){if(!el.classList.contains('ok')){el.classList.add('ok','gira');setTimeout(()=>el.classList.remove('gira'),700)}em.className=Q[i][1];em.textContent=Q[i][2]}else{el.classList.remove('ok');em.className='';em.textContent='Tú'}});
+  tr[7].classList.toggle('fin',k===7);tr[7].querySelector('em').textContent=k===7?'Tú, con tiempo':'Tú';
+  const m=[0,1,1,2,2,3,3,4][k];
+  document.querySelectorAll('#meses span').forEach((s,j)=>{s.classList.toggle('on',j===m);s.classList.toggle('ya',j<m)});$('m-bar').style.width=(m/4*80)+'%';
+  $('c-num').textContent=8-k;$('c-txt').textContent=k===7?'Mes 4: lo único que queda en ti es hacia dónde crece el centro.':k?'cosas pasan todavía por ti.':'cosas de tu centro pasan hoy por ti.';};
+const suelta=$('suelta');const ancho=()=>innerWidth>860;
+const scr=()=>{if(!ancho())return;const r=suelta.getBoundingClientRect();const tot=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/tot));pinta(Math.min(7,Math.floor(p*8.2)))};
+addEventListener('scroll',scr,{passive:true});scr();
+if(!ancho()){$('c-pista').textContent='Ejemplo. Así cambia en 4 meses.';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){let k=0;const t=setInterval(()=>{pinta(++k);if(k>=7)clearInterval(t)},quieto?0:450);o.disconnect()}},{threshold:.4}).observe($('tareas'))}
+
+const calc=()=>{const p=+$('r-p').value,h=+$('r-h').value,v=+$('r-v').value;const hrs=p*h*4,mes=hrs*v,cons=Math.ceil(12000/v);
+  $('o-p').textContent=p;$('o-h').textContent=h+' h';$('o-v').textContent=v+' USD';
+  $('o-mes').textContent=fmt(mes);$('o-hrs').textContent=fmt(hrs);$('o-anio').textContent=fmt(mes*12);
+  $('o-nota').textContent=`La instalación son 12.000 USD, una sola vez: equivale a ${fmt(cons)} consultas. Hoy tu equipo deja ${fmt(hrs)} horas vacías cada mes. Es tu cuenta, no una promesa.`;};
+['r-p','r-h','r-v'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+const pl=$('partes-l'),hilo=$('hilo');
+const hl=()=>{const r=pl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));hilo.style.height=(p*100)+'%'};
+addEventListener('scroll',hl,{passive:true});hl();
+const ent=$('entreno'),fir=$('firma');
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ent.querySelectorAll('.pb span').forEach(s=>s.style.width=s.dataset.w+'%');o.disconnect()}},{threshold:.4}).observe(ent);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){fir.classList.add('si');$('chk').classList.add('si');o.disconnect()}},{threshold:.4}).observe(fir);
+
+const S=[
+ ['Respuesta','Cada consulta recibe respuesta y un próximo paso, también a las 11 de la noche.','La respondes tú, cuando puedes.','Conversaciones'],
+ ['Agenda','Un enlace para agendar con todo tu equipo, que reparte las consultas según especialidad y espacio libre.','Todos piden turno contigo.','Agenda'],
+ ['Seguimiento','Quien preguntó y no agendó recibe seguimiento, sin que nadie tenga que acordarse.','Esa consulta se pierde.','Seguimiento'],
+ ['Programa','Un programa que une tus especialidades en un solo camino para el paciente.','Cada especialidad vende por su lado.','Programa'],
+ ['Equipo','La misma primera consulta y la misma forma de proponer el tratamiento, en todo tu equipo.','Cada profesional lo hace a su manera.','Equipo'],
+ ['Números','Un tablero con lo que pasó en la semana, para decidir con datos en 1 hora.','Decides por intuición, de noche.','Tablero']
+];
+const V=[
+ `<h5>Conversaciones</h5><div class="chat"><div class="burb p">Hola, ¿tienen turno con nutrición esta semana?<small>23:10</small></div><div class="burb s">¡Hola! Sí: jueves 10:00 o viernes 16:30. ¿Cuál te queda mejor?<small>23:10 · respuesta del sistema</small></div><div class="burb p">El viernes 👍<small>23:12</small></div><div class="burb s">Listo, quedó agendado. Te recuerdo el jueves.<small>23:12</small></div></div>`,
+ `<h5>Agenda de la semana</h5><div class="sem" id="sem"></div><div class="sem-l"><span><i style="background:#904932"></i>Tú</span><span><i style="background:#2B4E68"></i>Equipo con consultas</span><span><i style="border:1px dashed #904932"></i>Hora vacía</span></div>`,
+ `<h5>Seguimiento</h5><div class="segl"><div>Consulta del lunes · nutrición<em>Agendó</em></div><div>Consulta del martes · psicología<em class="w">2.º mensaje</em></div><div>Consulta del miércoles · programa<em>Agendó</em></div><div>Consulta del jueves · medicina<em class="w">1.er mensaje</em></div></div>`,
+ `<h5>Programa del centro</h5><div class="prog"><div><b>1</b>Evaluación</div><div><b>2</b>Plan con nutrición</div><div><b>3</b>Acompañamiento</div><div><b>4</b>Revisión</div></div><p style="margin-top:12px;font-size:13px;color:#6B625A">Un solo camino, varias especialidades.</p>`,
+ `<h5>Primera consulta · guion del equipo</h5><div class="segl"><div>1. Escuchar el motivo<em>Todos</em></div><div>2. Mostrar el camino completo<em>Todos</em></div><div>3. Proponer el programa<em>Todos</em></div><div>4. Agendar el próximo paso<em>Todos</em></div></div>`,
+ `<h5>Lunes · números de la semana</h5><div class="kpis"><div><b>42</b><span>consultas</span></div><div><b>31</b><span>agendaron</span></div><div><b>86 %</b><span>agenda ocupada</span></div></div><div class="barras" id="barras">${[40,55,48,62,70,78,86].map(h=>`<i data-h="${h}"></i>`).join('')}</div>`
+];
+$('tabs').innerHTML=S.map((s,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="${i===0}" aria-controls="v${i}"><b>0${i+1}</b>${s[0]}</button>`).join('');
+$('side').innerHTML+=S.map((s,i)=>`<span data-i="${i}">${s[3]}</span>`).join('');
+$('vistas').innerHTML=V.map((v,i)=>`<div class="vista" id="v${i}" role="tabpanel" aria-labelledby="tab${i}">${v}</div>`).join('');
+const cols=['Tú','Psico','Nutri','Fisio','Med'];
+const hoyA=[[1,1,0,1,0],[1,0,1,0,1],[1,1,0,1,1],[1,0,1,0,0],[1,0,0,1,0]];
+const desp=[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,0],[1,1,1,1,1]];
+$('sem').innerHTML='<span></span>'+cols.map(c=>`<span class="h">${c}</span>`).join('')+hoyA.map((f,r)=>`<span>${9+r*2}:00</span>`+f.map((v,c)=>`<div class="c" data-r="${r}" data-c="${c}"></div>`).join('')).join('');
+const semC=[...document.querySelectorAll('#sem .c')];
+const llena=m=>semC.forEach(el=>{const r=+el.dataset.r,c=+el.dataset.c,v=(m?desp:hoyA)[r][c];el.className='c'+(v?(c===0?' tu':' ll'):'')});
+let semT;
+const muestra=i=>{document.querySelectorAll('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});document.querySelectorAll('.vista').forEach((v,j)=>v.classList.toggle('on',j===i));document.querySelectorAll('#side span').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));
+  $('s-txt').innerHTML=`<h3>${S[i][0]}.</h3><p>${S[i][1]}</p><p class="antes"><b>Hoy:</b> ${S[i][2]}</p>`;
+  clearTimeout(semT);if(i===1){llena(0);semT=setTimeout(()=>llena(1),quieto?0:900)}
+  if(i===5)setTimeout(()=>document.querySelectorAll('#barras i').forEach(b=>b.style.height=b.dataset.h+'%'),60);};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)muestra([...$('tabs').children].indexOf(b))});
+$('tabs').addEventListener('keydown',e=>{const bs=[...$('tabs').children];let i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight')i=(i+1)%6;else if(e.key==='ArrowLeft')i=(i+5)%6;else return;muestra(i);bs[i].focus()});
+muestra(0);
+
+const C=[['','Agencia','Sistema alquilado','Consultora','Instalación TCD'],['Trae consultas',1,0,0],['Ordena los turnos',0,1,0],['Es tuyo y se adapta a tu centro',0,0,0],['Trabaja contigo, el fundador',0,0,'Aconseja'],['Entrena a tu equipo',0,0,0],['Lo deja instalado y funcionando',0,0,0]];
+const mk=v=>v===1?'<span class="s" aria-label="Sí">✓</span>':v?`<span class="otro">${v}</span>`:'<span class="no-i" aria-label="No">—</span>';
+$('tabla').innerHTML=C.map((f,i)=>i?`<div class="fila-c" role="row"><span role="cell">${f[0]}</span><span role="cell">${mk(f[1])}</span><span role="cell">${mk(f[2])}</span><span role="cell">${mk(f[3])}</span><span role="cell" class="yo"><span class="ok-i" aria-label="Sí">✓</span></span></div>`:`<div class="fila-c" role="row">${f.map((c,j)=>`<span role="columnheader"${j===4?' class="yo"':''}>${c}</span>`).join('')}</div>`).join('');
+
+const T=[["Gastón", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp"], ["Majo", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp"], ["Rosana", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp"], ["Ani", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp"], ["Kath", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp"], ["Damián", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp"], ["Karina", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp"], ["Federico", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp"], ["Alejandra", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp"], ["", "", "FjW8chAxRPk", "https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg"], ["Grace", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp"], ["", "", "U7ablyCr2_Y", "https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp"], ["Roberto", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp"], ["", "", "cdcGh-oIV9Y", "https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp"], ["", "", "ZYdiTIIDl6g", "https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg"], ["", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp"], ["Ani", "https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4", "", "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp"], ["", "", "syL0QvfQHJ4", "https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg"]];
+const car=$('carril');
+car.innerHTML=T.map((t,i)=>`<button type="button" class="caso" data-i="${i}" aria-label="Ver testimonio${t[0]?' de '+t[0]:''}"><img loading="lazy" decoding="async" src="${t[3]}" alt="" onerror="this.remove()"><b><small>Caso ${String(i+1).padStart(2,'0')}</small>${t[0]||'Testimonio'}</b><i></i></button>`).join('');
+const paso=()=>car.querySelector('.caso').offsetWidth+16;
+$('sig').addEventListener('click',()=>car.scrollBy({left:paso()*2,behavior:'smooth'}));
+$('ant').addEventListener('click',()=>car.scrollBy({left:-paso()*2,behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')car.scrollBy({left:paso(),behavior:'smooth'});if(e.key==='ArrowLeft')car.scrollBy({left:-paso(),behavior:'smooth'})});
+const dlg=$('dlg'),din=$('dlg-in');
+car.addEventListener('click',e=>{const b=e.target.closest('.caso');if(!b)return;const t=T[+b.dataset.i];dlg.className=t[2]?'yt':'';
+  din.innerHTML=t[2]?`<iframe src="https://www.youtube-nocookie.com/embed/${t[2]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Testimonio"></iframe>`:`<video src="${t[1]}" controls autoplay playsinline poster="${t[3]}"></video>`;dlg.showModal();});
+const cierra=()=>{din.innerHTML='';dlg.close()};
+$('dlg-x').addEventListener('click',cierra);dlg.addEventListener('click',e=>{if(e.target===dlg)cierra()});dlg.addEventListener('close',()=>{din.innerHTML=''});
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,pre=el.dataset.pre||'';cio.unobserve(el);if(quieto)return;let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);el.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+const par=[...document.querySelectorAll('[data-par]')];
+const mueve=()=>{if(quieto)return;par.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=+el.dataset.par;el.style.transform=`translate3d(0,${(r.top+r.height/2-innerHeight/2)*-k}px,0)`})};
+addEventListener('scroll',mueve,{passive:true});mueve();
+
+const F=[
+ ['¿Cuánto tiempo me pide a mí?','Tus sesiones 1 a 1 conmigo y con mi coach ejecutiva, y una hora por semana para decidir. La instalación y el entrenamiento del equipo los hago yo.'],
+ ['¿Qué pasa con los sistemas que ya pago?','En la llamada vemos qué usas hoy. Te digo qué conviene mantener y qué reemplaza tu sistema propio, antes de que decidas nada.'],
+ ['¿Por qué 4 meses y no menos?','Instalar el sistema lleva semanas; que tu equipo lo use sin ti lleva más. Por eso el mes 4 cerramos con la lista firmada.'],
+ ['¿Garantizas resultados?','No garantizo cuánto vas a facturar. Garantizo lo que firmamos: si al cierre del mes 4 algo de la lista de “funcionando” no está, sigo contigo sin costo hasta que funcione.'],
+ ['¿Qué pasa después del mes 4?','El sistema sigue siendo tuyo. Mantenerlo cuesta desde 297 USD al mes, sin asesoría. Si quieres seguir acompañado, hay planes con mentoría.'],
+ ['¿Incluye la publicidad?','La pauta va aparte y la pagas directo a la plataforma. El sistema hace que cada consulta que ya te llega, de anuncios, Instagram o recomendación, tenga respuesta y termine en una agenda de tu equipo.'],
+ ['¿Trabajas a distancia?','Sí. Las sesiones contigo y con tu equipo son en línea, estés donde estés.']
+];
+$('faq').innerHTML=F.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+document.querySelectorAll('#faq .rv').forEach(el=>io.observe(el));
 }
-
-const $=i=>document.getElementById(i),f=x=>Math.round(x).toLocaleString('de-DE');
-function calc(){const [n,t,e,p,h]=['n','t','e','p','h'].map(i=>+$(i).value);
- document.querySelectorAll('.ctrl input').forEach(i=>i.parentNode.querySelector('output').textContent=i.value+(i.dataset.u||''));
- const libres=h*(1-t/100)+(n-1)*h*(1-e/100),mes=Math.round(libres*52/12),usd=mes*p;
- $('rh').textContent=f(mes);$('ru').textContent=f(usd);$('ra').textContent=f(usd*12);
- $('r3').textContent=Math.round(10*(h*t/100)/(h*t/100+(n-1)*h*e/100))}
-document.querySelectorAll('.ctrl input').forEach(i=>i.addEventListener('input',calc));calc();
-
-{const O=document.querySelector('[data-orden]'),msj=[...O.querySelectorAll('.msj')],tiles=[...O.querySelectorAll('.destino li')],F=document.querySelector('[data-final]'),bar=document.querySelector('.bar'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const c=v=>Math.max(0,Math.min(1,v)),suave=v=>v*v*(3-2*v);let dest=[];
-const medir=()=>{dest=msj.map(m=>{const t=tiles[+m.dataset.s];return [t.offsetLeft+t.offsetParent.offsetLeft+t.parentNode.parentNode.offsetLeft*0+t.offsetWidth/2-(m.offsetLeft+m.offsetWidth/2),0]});
- const P=O.querySelector('.pin').getBoundingClientRect();
- msj.forEach((m,i)=>{const t=tiles[+m.dataset.s],r=t.getBoundingClientRect(),ty=r.top-P.top-(parseFloat(getComputedStyle(t).translate.split(' ')[1])||0)+r.height/2,tx=r.left-P.left+r.width/2;
-  dest[i]=[tx-(m.offsetLeft+m.offsetWidth/2),ty-(m.offsetTop+m.offsetHeight/2)]})};
-const pintar=()=>{const y=scrollY;if(bar)bar.classList.toggle('no',y<O.offsetHeight-innerHeight*.5||document.getElementById('agenda').getBoundingClientRect().top<innerHeight*.6);
- if(quieto)return;const p=c(y/(O.offsetHeight-innerHeight)),t=c((p-.04)/.74);
- msj.forEach((m,i)=>{const e=suave(c((t-(i%6)*.055-(i>5?.04:0))/.52)),d=dest[i];m.style.translate=`${d[0]*e}px ${d[1]*e}px`;m.style.scale=1-.65*e;m.style.opacity=1-c((e-.7)/.3)});
- tiles.forEach((li,i)=>li.style.setProperty('--o',suave(c((t-.34-i*.07)/.2))));
- O.classList.toggle('listo',t>.72);
- const r=F.querySelector('.hilo').getBoundingClientRect();F.style.setProperty('--q',c((innerHeight-r.top)/(r.height*.95)).toFixed(3))};
-const todo=()=>{medir();pintar()};addEventListener('scroll',pintar,{passive:true});addEventListener('resize',todo);document.fonts.ready.then(todo);setTimeout(todo,1600);todo();}
-/* filtro de la llamada: una pregunta por vez; al terminar aparece el calendario */
-{const f=document.getElementById('filtro'),pasos=[...f.querySelectorAll('fieldset')],barras=[...f.querySelectorAll('.avance i')],q=s=>f.querySelector(s);let actual=0,abierto=false;
-const valor=n=>{const e=f.querySelector(`input[name="${n}"]:checked`);return e?e.value:''};
-const muestra=()=>{const fin=actual>=pasos.length,eq=valor('equipo'),fuera=actual===0&&['solo','dos','mas'].includes(eq);
- pasos.forEach((p,i)=>p.hidden=i!==actual);barras.forEach((b,i)=>b.classList.toggle('hecho',i<actual||(!fin&&i===actual)));
- q('.avance span').textContent=fin?'Listo':(actual+1)+' de '+pasos.length;
- q('#sale-solo').hidden=!(actual===0&&eq==='solo');q('#sale-dos').hidden=!(actual===0&&eq==='dos');q('#sale-grande').hidden=!(actual===0&&eq==='mas');
- q('#sale-decide').hidden=!(fin&&valor('decide')==='otra');q('#calendario').hidden=!fin;
- if(fin&&!abierto){abierto=true;const m=q('#calendario iframe');m.src=m.dataset.src;const s=document.createElement('script');s.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(s)}
- q('#volver').hidden=actual===0;const sg=q('#seguir');sg.hidden=fin||fuera;sg.disabled=!fin&&!valor(pasos[actual].querySelector('input').name);sg.textContent=actual===pasos.length-1?'Ver horarios':'Seguir'};
-f.addEventListener('change',muestra);f.addEventListener('submit',e=>e.preventDefault());
-q('#seguir').addEventListener('click',()=>{actual++;muestra()});q('#volver').addEventListener('click',()=>{actual=Math.max(0,actual-1);muestra()});muestra();}
-
-})();
-</script></body></html>
+</script>
+</body>
+</html>
