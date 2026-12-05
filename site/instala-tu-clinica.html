@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fast.wistia.com" crossorigin>
 <link rel="preconnect" href="https://assets.cdn.filesafe.space" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400..600&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400..600&display=swap"></noscript>
 
 <script>
 /* 18 nov (MEDICIÓN, claude/MEDICION-EMBUDO.md): la etiqueta del anuncio y los eventos de la página también van a Clarity,
@@ -609,6 +609,17 @@ a.pz:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--oro)}
  .panel-e{grid-template-columns:minmax(0,1fr);gap:24px;padding:22px 14px}.tel{height:480px}.que>p{font-size:17px}
 }
 
+@media(max-width:700px){
+ .sist figure{height:176px;padding:18px}.sist figure>img:first-child{height:140px;width:auto}
+ .sist figure .fono{width:66px;bottom:10px;right:14%;border-width:3px;border-radius:12px}
+ .sist .cuerpo{padding:18px 18px 20px}.sist{margin-bottom:14px}
+ .ruta,.mapa,.entrena{padding-top:48px;padding-bottom:48px}
+ .javo{padding:48px 0}.javo figure img.cara{aspect-ratio:1/1;object-position:50% 20%}
+ .pz{padding-top:20px;padding-bottom:20px}.pz.app,.pz.clinica{min-height:250px}
+ .tel{height:420px}
+ button,.chip,summary{touch-action:manipulation}
+}
+
 </style>
 
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
@@ -758,9 +769,9 @@ a.pz:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--oro)}
 
 <section class="cierre">
   <div class="monte-real" id="monte">
-    <img class="cielo" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp" alt="Javo Katz con un mate frente a la cordillera y el lago, en Bariloche">
+    <img class="cielo" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo-m.webp 900w, https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp 1500w" sizes="(max-width:700px) 300px, 100vw" decoding="async" alt="Javo Katz con un mate frente a la cordillera y el lago, en Bariloche">
     <p class="grito" aria-label="A que los sanadores sean libres"><span>A que los sanadores sean</span><b>LIBRES</b></p>
-    <img class="frente" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp" alt="">
+    <img class="frente" loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente-m.webp 900w, https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp 1500w" sizes="(max-width:700px) 300px, 100vw" decoding="async" alt="">
   </div>
   <div class="w final"><h2 class="rv">Empieza 2027 con tus <em style="color:var(--oro)">sistemas instalados.</em></h2>
   <p class="cupos">Últimos cupos de 2026: 3 de instalación y 7 de mentoría</p>
