@@ -854,7 +854,60 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
 .c-visor.on{display:flex}
 .c-visor video{max-width:100%;max-height:86svh;border-radius:18px;background:#000}
 .c-visor button{position:absolute;top:14px;right:14px}
+/* v4 (6 dic 2026): la clase sube al nivel de Instala tu Clínica. El recorrido, la cuenta que se toca, la autoridad y el LIBRES. */
+.via{display:none}
+@media (min-width:700px){.via{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:30px auto 0;padding:0}
+.via li{position:relative;display:grid;justify-items:center;gap:4px}
+.via li:before{content:"";position:absolute;top:17px;left:0;right:0;height:1px;background:rgba(231,197,131,.4)}
+.via li:first-child:before{left:50%}.via li:last-child:before{right:50%}
+.via i{position:relative;width:35px;height:35px;border-radius:50%;border:1.5px solid var(--doro);background:var(--noche);display:grid;place-items:center;font:800 16px Manrope,sans-serif;font-style:normal;color:var(--doro);margin-bottom:4px}
+.via b{font-size:16px;line-height:1.2;color:var(--claro)}}
+.c-aval{background:var(--noche);color:var(--claro);padding:8px 0 46px}
+.c-aval ul{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;max-width:640px;margin:0 auto;padding:22px 20px 0;border-top:1px solid rgba(231,197,131,.35);text-align:center}
+.c-aval li:last-child{grid-column:1/-1}
+.c-aval b{display:block;font-size:clamp(34px,9vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--doro)}
+.c-aval span{display:block;margin-top:6px;font-size:18px;line-height:1.3;color:#D5E0E7}
+/* la cuenta */
+.c-cuenta{margin-top:30px;padding:26px 22px;border-radius:28px;background:var(--claro);box-shadow:0 22px 40px -30px rgba(35,32,29,.6)}
+.c-cuenta label{display:block;margin-top:16px;font-size:19px;font-weight:700}
+.c-cuenta label:first-child{margin-top:0}
+.c-cuenta small{display:block;font-size:18px;font-weight:500;color:var(--g)}
+.c-cuenta input{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid #DCD2C1;border-radius:16px;background:#fff;color:var(--t);font:700 22px Manrope,sans-serif}
+.c-cuenta input:focus{outline:2px solid var(--lago);outline-offset:1px}
+.c-res{margin-top:22px;padding:22px;border-radius:22px;background:var(--noche);color:var(--claro);text-align:center}
+.c-res p{font-size:18px;color:#BFCFD9}
+.c-res strong{display:block;margin:4px 0;font-size:clamp(44px,12vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--doro)}
+.c-res .c-dif{margin-top:10px;font-size:19px;line-height:1.45;color:#D5E0E7}
+.c-cuenta .c-btn{margin-top:22px}
+/* preguntas */
+.c-faq{max-width:640px;margin:26px auto 0}
+.c-faq details{border-bottom:1px solid #DCD2C1}
+.c-faq summary{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:18px 2px;font-size:21px;font-weight:800;cursor:pointer}
+.c-faq summary::-webkit-details-marker{display:none}
+.c-faq summary:after{content:"+";flex:none;color:var(--doro2);font-size:26px;line-height:1}
+.c-faq details[open] summary:after{content:"–"}
+.c-faq details p{padding:0 2px 18px;font-size:19px;line-height:1.5;color:var(--g)}
+/* el pie con la montaña y LIBRES */
+.c-final{background:var(--noche);color:var(--claro);text-align:center;padding-bottom:56px}
+.monte-real{position:relative;overflow:hidden;container-type:inline-size;height:120vw;max-height:1060px;background:var(--noche)}
+.monte-real img{position:absolute;left:0;top:0;width:100%;height:auto}
+.monte-real .frente{z-index:2}
+.monte-real:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:12cqw;background:linear-gradient(var(--crema),rgba(244,238,227,0))}
+.monte-real:after{content:"";position:absolute;z-index:3;inset:auto 0 -2px;height:26%;background:linear-gradient(rgba(28,51,69,0),var(--noche))}
+.grito{position:absolute;z-index:1;left:0;right:0;top:9cqw;text-align:center;color:#fff;line-height:.8}
+.grito span{display:block;font:italic 500 5cqw/1.2 Literata,serif;text-shadow:0 1px 18px rgba(11,32,56,.67);margin-bottom:.6cqw}
+.grito b{display:block;font:800 27cqw/.8 Manrope,sans-serif;letter-spacing:-.055em;white-space:nowrap;color:var(--claro)}
+.c-final .w{position:relative;z-index:4;margin-top:-10px}
+.c-final .c-h2{color:var(--claro)}
+.c-final .c-h2 .c-em{color:var(--doro)}
+.c-final .c-intro{color:#BFCFD9}
+.c-final .c-horas{border-color:rgba(231,197,131,.5)}
+.c-final .c-btn{background:var(--doro);color:var(--noche)}
+.c-legal{background:var(--noche);color:#9FB6C7}.c-legal a{color:var(--claro)}
+.c-aviso{margin:0 14px 10px;padding:12px 14px;border-radius:14px;background:var(--crema);font-size:18px;line-height:1.4}
+@media (min-width:700px){.c-aval ul{grid-template-columns:repeat(3,1fr)}.c-aval li:last-child{grid-column:auto}.monte-real{height:94vw}.grito{top:8.6cqw}.grito span{font-size:3cqw}.grito b{font-size:25cqw}.monte-real:before{height:6cqw}}
 @media (min-width:1000px){
+  .c-aval ul{grid-template-columns:repeat(5,1fr);max-width:900px}
   .c-hero .w{width:min(100% - 48px,860px)}
   .c-foto{width:620px;aspect-ratio:16/11}
   .c-casos{grid-template-columns:repeat(6,1fr)}
@@ -872,8 +925,18 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
     <p class="c-sub">Analizo <b>5 casos de profesionales de salud</b> y te muestro qué sistema cambia el resultado en cada uno. <b>El tuyo puede ser uno de ellos.</b></p>
     <button type="button" class="c-btn" data-abrir>Quiero mi lugar</button>
     <p class="c-nota">Jueves 10 de diciembre · 19:00 Argentina<br>60 minutos en vivo, conmigo.</p>
+    <ol class="via" aria-label="Los cinco sistemas que vemos en la clase"><li><i>1</i><b>Tu reset</b></li><li><i>2</i><b>Tu programa</b></li><li><i>3</i><b>Tu captación</b></li><li><i>4</i><b>Tu app</b></li><li><i>5</i><b>Tu ecosistema</b></li></ol>
   </div>
   <figure class="c-foto"><picture><source media="(max-width:699px)" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/clase/hero-m.webp"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/clase/hero.webp" data-repo="imgs/clase/hero.webp" alt="Javo Katz en la Patagonia, con la montaña nevada detrás" width="1080" height="1350" fetchpriority="high"></picture></figure>
+  <section class="c-aval" aria-label="Quién da la clase">
+    <ul>
+      <li><b>+6</b><span>años acompañando a profesionales de salud</span></li>
+      <li><b>Cientos</b><span>de clientes</span></li>
+      <li><b>Miles</b><span>de horas de mentoría 1 a 1</span></li>
+      <li><b>+177</b><span>videos, varios son cursos</span></li>
+      <li><b>8</b><span>libros de la colección Libres</span></li>
+    </ul>
+  </section>
   <svg class="c-cresta" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V31l34-13 22 8 38-22 26 17 20-7 36 19 44-27 24 14 30-18 41 25 33-11 28 9 24-6v21Z"/></svg>
 </header>
 
@@ -887,6 +950,24 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
         <li style="--c:#294637">Pasas la tarde entre WhatsApp, cobros y mensajes.<p>Y atiendes con la energía que te queda.</p></li>
       </ul>
       <p class="c-intro">Es lo que viven los profesionales de salud que atienden 1 a 1 hace años. Tiene solución, y la ves aplicada en la clase.</p>
+    </div>
+  </section>
+
+  <section class="c-sec claro" id="cuenta">
+    <div class="w">
+      <h2 class="c-h2">Trae tu <span class="c-em">número.</span></h2>
+      <p class="c-intro">En miles de horas de mentoría vi lo mismo: casi nadie sabe cuánto vale de verdad su hora. Hazlo en un minuto, con tu última semana.</p>
+      <form class="c-cuenta" id="c-cuenta" onsubmit="return false">
+        <label>¿Cuánto cobraste la semana pasada?<small>En la moneda que uses.</small><input type="text" inputmode="decimal" id="k-cobro" placeholder="Ej.: 600" autocomplete="off"></label>
+        <label>¿Cuántas horas de consulta diste?<input type="text" inputmode="decimal" id="k-consulta" placeholder="Ej.: 20" autocomplete="off"></label>
+        <label>¿Y cuántas horas de todo lo demás?<small>Mensajes, turnos, cobros, preparación.</small><input type="text" inputmode="decimal" id="k-resto" placeholder="Ej.: 10" autocomplete="off"></label>
+        <div class="c-res" id="k-res" hidden>
+          <p>Tu hora real hoy</p>
+          <strong id="k-real">0</strong>
+          <p class="c-dif" id="k-dif"></p>
+        </div>
+        <button type="button" class="c-btn" data-abrir>Quiero mi lugar y traer mi número</button>
+      </form>
     </div>
   </section>
 
@@ -941,14 +1022,33 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
     <div class="w c-historia">
       <div class="c-cara"><img data-repo="imgs/clase/quien.webp" alt="Javo Katz al aire libre" width="1024" height="1280" loading="lazy"></div>
       <h2 class="c-h2">Por qué <span class="c-em">hago esto.</span></h2>
-      <p>Vengo de una familia de sanadores. Crecí viendo cuánto daban a los demás y lo poco que les quedaba para ellos.</p>
+      <p>Crecí en una familia de salud. Mi mamá es psicoanalista, tengo un tío psiquiatra, otro neumonólogo, y mi abuelo era médico. Los veía llegar cansados, con el día puesto en otros y poco resto para los suyos.</p>
+      <p>Hace más de seis años que me dedico a que eso cambie. Acompañé a cientos de profesionales en <b>miles de horas de mentoría</b>, grabé más de 177 videos y escribí 8 libros con lo que aprendí.</p>
       <p>Hoy la IA puede hacerse cargo de gran parte de lo que les quita tiempo. No para reemplazar lo humano, sino para <b>devolverle su lugar</b>.</p>
       <p class="firma">A eso me dedico: a que los sanadores sean libres.</p>
-      <div class="c-cifras"><div><b>+50</b><span>profesionales</span></div><div><b>+6</b><span>años</span></div><div><b>8</b><span>libros</span></div></div>
     </div>
   </section>
 
-  <section class="c-sec c-cierre">
+  <section class="c-sec claro">
+    <div class="w">
+      <h2 class="c-h2">Antes de <span class="c-em">registrarte.</span></h2>
+      <div class="c-faq">
+        <details><summary>¿Cuesta algo?</summary><p>No. La clase es gratuita. Al final te muestro cómo seguir, y decides tú.</p></details>
+        <details><summary>¿Para quién es?</summary><p>Para profesionales de salud que atienden 1 a 1 hace años: médicos, psicólogos, terapeutas, nutricionistas, kinesiólogos y coaches.</p></details>
+        <details><summary>¿Dónde la veo?</summary><p>En la comunidad Sanadores Libres. Al registrarte te muestro cómo entrar, y el día de la clase te aviso por correo antes de empezar.</p></details>
+        <details><summary>¿Queda grabada?</summary><p>Sí, la grabación queda en la comunidad. Pero el análisis de los 5 casos y la bonificación de Navidad son para quienes están en vivo.</p></details>
+        <details><summary>¿Necesito saber de IA o de tecnología?</summary><p>No. Te muestro todo desde cero, con ejemplos de consultorios reales.</p></details>
+      </div>
+      <button type="button" class="c-btn" data-abrir style="margin-top:28px">Quiero mi lugar</button>
+    </div>
+  </section>
+
+  <section class="c-final">
+    <div class="monte-real">
+      <img class="cielo" loading="lazy" data-repo="imgs/vsl/pie-cielo.webp" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo-m.webp 900w, https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-cielo.webp 1500w" sizes="100vw" decoding="async" alt="Javo Katz con un mate frente a la cordillera y el lago, en Bariloche">
+      <p class="grito" aria-label="A que los sanadores sean libres"><span>A que los sanadores sean</span><b>LIBRES</b></p>
+      <img class="frente" loading="lazy" data-repo="imgs/vsl/pie-frente.webp" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente-m.webp 900w, https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/pie-frente.webp 1500w" sizes="100vw" decoding="async" alt="">
+    </div>
     <div class="w">
       <h2 class="c-h2">Jueves 10 de diciembre. <span class="c-em">Te espero en vivo.</span></h2>
       <p class="c-intro">Clase gratuita, en vivo y práctica.</p>
@@ -978,6 +1078,7 @@ body{background:var(--crema);color:var(--t);font:500 19px/1.5 Manrope,system-ui,
       <button type="button" class="c-x" data-cerrar aria-label="Cerrar">×</button>
     </div>
     <p class="c-caso">Al final cuéntame tu caso en una línea. <b>Elijo 5 y los analizo en vivo.</b></p>
+    <p class="c-aviso">Tu WhatsApp va con el código de tu país: <b>+54</b> Argentina, <b>+57</b> Colombia, <b>+52</b> México.</p>
     <iframe id="f-clase" title="Quiero mi lugar"></iframe>
     <p class="c-alt" hidden>¿No ves el formulario? <a class="enlace" id="f-directo" target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
   </div>
@@ -1790,6 +1891,27 @@ function formSrc(id, dato) {
   ifr.src = src;
   document.getElementById('f-directo').href = src;
   setTimeout(function () { if (!cargo) document.querySelector('.c-alt').hidden = false; }, 12000);
+})();
+</script>
+<script>
+/* la cuenta de la hora real: no sale de la página, solo muestra el número */
+(function () {
+  var c = document.getElementById('k-cobro'), a = document.getElementById('k-consulta'), r = document.getElementById('k-resto');
+  var res = document.getElementById('k-res'), real = document.getElementById('k-real'), dif = document.getElementById('k-dif'), avisado = false;
+  function n(el) { var v = parseFloat(String(el.value).replace(/[^0-9,.]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
+  function f(v) { return Math.round(v).toLocaleString('es-AR'); }
+  function calc() {
+    var cob = n(c), con = n(a), resto = n(r), tot = con + resto;
+    if (!cob || !con) { res.hidden = true; return; }
+    var hr = cob / tot, hc = cob / con;
+    real.textContent = f(hr);
+    dif.textContent = resto
+      ? 'Si contaras solo las consultas, dirías ' + f(hc) + '. Las ' + f(resto) + ' horas que nadie ve te bajan la hora un ' + Math.round((1 - hr / hc) * 100) + ' %.'
+      : 'Suma también las horas de mensajes, turnos y cobros: ahí está la diferencia.';
+    res.hidden = false;
+    if (!avisado && window.pxc) { avisado = true; pxc('CalculaHora', { content_name: 'masterclass-dic' }); }
+  }
+  [c, a, r].forEach(function (el) { el.addEventListener('input', calc); });
 })();
 </script>
 </body>
