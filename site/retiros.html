@@ -149,7 +149,7 @@ nav{transition:background-color .3s,border-color .3s}nav.arriba{background:trans
 @media(max-width:900px){
  .peli .play{width:100%;min-width:0}.peli .ico{width:62px;height:62px}
  .ed,.ed.inv{grid-template-columns:minmax(0,1fr);gap:16px}.ed .b,.ed.inv figure:last-child{margin:0}.tres{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:16px 0}.tres .e{translate:none}.lux .banda{height:70svh}
- .bar{transition:translate .3s}.bar.no{translate:0 110%}
+ .bar{transition:translate .3s}.bar.no,.bar.en-agenda{translate:0 110%}
  .base{padding-bottom:22px}.base p{font-size:15px;margin-bottom:14px}.base .firma{font-size:32px;margin-bottom:6px}
  .portada h1 b{font-size:25vw}
  .pie .cols{grid-template-columns:1fr;text-align:center;justify-items:center}.pie ul{justify-items:center}
@@ -969,6 +969,12 @@ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f();}
   p.querySelector('.x').addEventListener('click',cerrar);
   var f=document.querySelector('.wsp-f'), cal=document.getElementById('cal');
   if(f&&cal&&'IntersectionObserver' in window) new IntersectionObserver(function(en){f.classList.toggle('tapa-agenda',en[0].isIntersecting);},{rootMargin:'0px 0px -35% 0px'}).observe(cal);
+  /* celular: los botones de agendar llevan directo al calendario (no al texto de arriba) y la barra fija se esconde mientras se ve */
+  var bar=document.querySelector('.bar');
+  if(bar&&cal&&'IntersectionObserver' in window) new IntersectionObserver(function(en){bar.classList.toggle('en-agenda',en[0].isIntersecting);},{rootMargin:'0px 0px -35% 0px'}).observe(cal);
+  function alCal(suave){ if(!cal||!matchMedia('(max-width:900px)').matches) return false; var nv=document.querySelector('nav'), h=nv?nv.offsetHeight:0; scrollTo({top:cal.getBoundingClientRect().top+scrollY-h-10,behavior:suave?'smooth':'auto'}); return true; }
+  [].forEach.call(document.querySelectorAll('a[href="#agenda"]'),function(a){a.addEventListener('click',function(e){ if(alCal(true)){ e.preventDefault(); if(history.replaceState) history.replaceState(null,'','#agenda'); } });});
+  if(location.hash==='#agenda') addEventListener('load',function(){ setTimeout(function(){alCal(false);},300); });
   /* si el CDN falla con una foto de <picture>, sacar las variantes para que entre el respaldo del cargador */
   document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.parentNode.tagName==='PICTURE')[].forEach.call(i.parentNode.querySelectorAll('source'),function(s){s.remove();});},true);
   p.addEventListener('click',function(e){ if(e.target===p) cerrar(); });
