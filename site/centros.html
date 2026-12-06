@@ -321,6 +321,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .sello .in-s b{font:300 clamp(19px,2vw,24px)/1.25 var(--serif);color:#F4EEE3}
 .sello .in-s p{font-size:13.5px;color:#B9C4CD;line-height:1.45}
 .sello::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(216,182,119,.4);background:radial-gradient(circle,rgba(43,78,104,.45),transparent 70%)}
+.lista-et{font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9FAAB5;margin-bottom:10px}
+.fund{margin-top:30px;padding:24px 26px;border-radius:22px;border:1px solid rgba(216,182,119,.6);background:rgba(216,182,119,.08)}
+.fund span{display:block;font:700 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.fund b{display:block;margin-top:8px;font:300 clamp(48px,7vw,72px)/1 var(--serif);color:#F3DDAE;letter-spacing:-.03em}
+.fund b small{font:700 16px var(--sans);letter-spacing:.16em;color:var(--oro);margin-left:8px}
+.fund p{margin-top:12px;font-size:16px;line-height:1.5;color:#E9E2D6}
+.fund p.f2{color:#C9D1D8}
 .renov{margin-top:70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .renov div{border:1px solid rgba(216,182,119,.22);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
 .renov b{display:block;font:400 22px var(--serif);color:#F4EEE3;margin-bottom:6px}
@@ -581,11 +588,13 @@ fbq('trackCustom','VistaCentros');
   <svg class="cresta" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge" fill="#0E1C28"/></svg>
   <div class="in">
     <div class="eti rv">La inversión</div>
-    <h2 class="rv">Un solo precio. <em>Sin letra chica.</em></h2>
+    <h2 class="rv">Un precio claro. <em>Sin letra chica.</em></h2>
     <div class="precio">
       <div class="rv">
+        <div class="lista-et">Precio de lista</div>
         <div class="cifra">12.000<small>USD</small></div>
         <p class="p-sub">Instalación completa · <em>4 meses</em><br>De 5 a 20 profesionales · en 2 o 3 pagos</p>
+        <div class="fund" id="fundador"><span>Centros fundadores · 2 lugares</span><b>6.000<small>USD</small></b><p>Es la primera vez que abro esto para centros. Los 2 primeros pagan la mitad. A cambio, me dejan contar su caso con sus números y me dan su opinión cada dos semanas.</p><p class="f2">Reserva antes del 23 de diciembre con 1.000 USD y empieza el 5 de enero. Cierra cuando se firmen 2 centros o el 31 de enero. Después, 12.000 USD.</p></div>
         <ul class="incl">
           <li>Mentoría 1 a 1 con Javo durante los 4 meses</li>
           <li>Sesiones con mi coach ejecutiva</li>
@@ -671,7 +680,7 @@ fbq('trackCustom','VistaCentros');
       <a class="btn" id="cal" href="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr">Agenda 30 minutos con Javo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <small>De 5 a 20 profesionales · desde 20.000 USD al mes</small>
     </div>
-    <div class="lugares rv"><i></i><i></i>Abro 2 lugares para centros fundadores en este primer grupo.</div>
+    <div class="lugares rv"><i></i><i></i>Abro 2 lugares para centros fundadores: 6.000 USD en vez de 12.000. Cierra con 2 firmas o el 31 de enero.</div>
   </div>
 </section>
 
@@ -718,7 +727,7 @@ if(!ancho()){$('c-pista').textContent='Ejemplo. Así cambia en 4 meses.';new Int
 const calc=()=>{const p=+$('r-p').value,h=+$('r-h').value,v=+$('r-v').value;const hrs=p*h*4,mes=hrs*v,cons=Math.ceil(12000/v);
   $('o-p').textContent=p;$('o-h').textContent=h+' h';$('o-v').textContent=v+' USD';
   $('o-mes').textContent=fmt(mes);$('o-hrs').textContent=fmt(hrs);$('o-anio').textContent=fmt(mes*12);
-  $('o-nota').textContent=`La instalación son 12.000 USD, una sola vez: equivale a ${fmt(cons)} consultas. Hoy tu equipo deja ${fmt(hrs)} horas vacías cada mes. Es tu cuenta, no una promesa.`;};
+  $('o-nota').textContent=`La instalación son 12.000 USD, una sola vez (6.000 para los 2 centros fundadores): equivale a ${fmt(cons)} consultas. Hoy tu equipo deja ${fmt(hrs)} horas vacías cada mes. Es tu cuenta, no una promesa.`;};
 ['r-p','r-h','r-v'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
 const pl=$('partes-l'),hilo=$('hilo');
@@ -793,6 +802,7 @@ const F=[
  ['¿Garantizas resultados?','No garantizo cuánto vas a facturar. Garantizo lo que firmamos: si al cierre del mes 4 algo de la lista de “funcionando” no está, sigo contigo sin costo hasta que funcione.'],
  ['¿Qué pasa después del mes 4?','El sistema sigue siendo tuyo. Mantenerlo cuesta desde 297 USD al mes, sin asesoría. Si quieres seguir acompañado, hay planes con mentoría.'],
  ['¿Incluye la publicidad?','La pauta va aparte y la pagas directo a la plataforma. El sistema hace que cada consulta que ya te llega, de anuncios, Instagram o recomendación, tenga respuesta y termine en una agenda de tu equipo.'],
+ ['¿Por qué los centros fundadores pagan la mitad?','Porque es la primera vez que hago esto con centros. Los 2 primeros me dejan contar su caso con sus números, graban un video al mes 4 si se cumplió la lista y me dan su opinión cada dos semanas. Esa es la otra mitad. Cuando se firmen los 2, o el 31 de enero, vuelve a ser 12.000 USD.'],
  ['¿Trabajas a distancia?','Sí. Las sesiones contigo y con tu equipo son en línea, estés donde estés.']
 ];
 $('faq').innerHTML=F.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
