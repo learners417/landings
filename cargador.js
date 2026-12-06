@@ -14,7 +14,8 @@
   w.__tcdCargador = 1;
 
   var REPO = 'learners417/landings';
-  var ALIAS = { '': 'inicio', 'retiros-2027': 'retiros' };
+  var ALIAS = { '': 'inicio', 'retiros-2027': 'retiros', 'centros-longevidad': 'centros' };
+  /* /centros-longevidad (6 dic 2026) era la versión vieja con el «Chequeo»: ahora muestra /centros. */
   /* La vista previa: ?rama=edicion trae la página de esa rama de GitHub, para mirarla antes de publicarla.
      En la vista previa no se cargan el píxel ni Clarity (base.js y clarity.js miran carga.rama). */
   var rama = 'main';
