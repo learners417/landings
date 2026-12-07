@@ -730,6 +730,20 @@ window.TCD = {
   capturas: ['6a3f2d4ae2763b2eec24a678.jpeg','6790e3b22aa71a8f8b682154.jpeg','67a8080cfc76856ca1136421.jpeg']
 };
 
+/* El regalo de fiestas de Tu nuevo precio (decisión de Javo, 6 dic 2026): del jueves 18 al jueves 31 de diciembre,
+   a mitad de precio. El número no se escribe en ninguna página: donde dice «97 USD» pasa a decir «regalo de fiestas»,
+   y el precio se ve recién en la página de pago. El 1 de enero (hora de Argentina) todo vuelve solo al link y al precio de siempre.
+   link: el link de pago de GHL con el precio de fiestas (mismo producto «Tu Precio Nuevo», así el flujo de entrega lo toma).
+   Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
+window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', link: '', precio: 48.5 };
+(function () {
+  var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
+  var prueba = false;
+  try { prueba = new URLSearchParams(location.search).get('fiestas') === '1'; } catch (e) {}
+  F.activo = !!F.link && window.TCD.librosPorCorreo && (prueba || (hoy >= F.desde && hoy <= F.hasta));
+  if (F.activo) { window.TCD.pagos.obra = F.link; window.TCD.precios.obra = F.precio; }
+})();
+
 /* Tu nuevo precio se cobra con su link solo cuando el correo de entrega anda: la página de pago promete
    «los libros te llegan por correo». Mientras librosPorCorreo sea false, el botón de 97 abre tu WhatsApp.
    El día que pase a true, cambian juntos el botón (PayPal) y /gracias (los libros llegan por correo). */
@@ -1117,7 +1131,7 @@ body.organico .colofon .lomitos{display:none}
   <div class="envase">
     <div class="cabeza">
       <h2 class="h2" id="t-obra">Todo, en un solo pago.</h2>
-      <p class="lead lectura">Los 8 libros y los cinco días de mi app, donde sellas tu precio nuevo. Si cobras 50 por sesión, son dos sesiones. Y con tu precio nuevo, lo recuperas con el primer paciente.</p>
+      <p class="lead lectura" data-fiestas="Los 8 libros y los cinco días de mi app, donde sellas tu precio nuevo. Hasta el 31 de diciembre, a mitad de precio: mi regalo de fiestas. Y con tu precio nuevo, lo recuperas con el primer paciente.">Los 8 libros y los cinco días de mi app, donde sellas tu precio nuevo. Si cobras 50 por sesión, son dos sesiones. Y con tu precio nuevo, lo recuperas con el primer paciente.</p>
     </div>
     <div class="caja-oferta">
       <svg class="estampa" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="estampa-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle class="f" cx="60" cy="60" r="58"/><circle class="l" cx="60" cy="60" r="34"/><text><textPath href="#estampa-c" textLength="276" lengthAdjust="spacing">PAGO ÚNICO · DESCARGA AL INSTANTE ·</textPath></text><text class="n" x="60" y="67" text-anchor="middle">8</text><text class="u" x="60" y="81" text-anchor="middle">libros</text></svg>
@@ -1241,7 +1255,9 @@ body.organico .colofon .lomitos{display:none}
   d.id = 'tcd-desde-diag'; d.className = 'desde-diag';
   d.innerHTML = '<b>El diagnóstico 1 a 1 queda cerrado para ti por ahora.</b><p>Se agenda desde 750 USD de inversión. Con lo que me contaste, tu paso de hoy es este: Tu nuevo precio. ' + ((window.TCD && TCD.linea97) || '') + ' <span data-precio="obra">97</span> USD.</p> <a href="https://tuclinica.digital/instala-tu-clinica?desde=vuelve#agenda" style="display:block;margin-top:12px;font-weight:700;font-size:18px;color:inherit;text-decoration:underline;text-underline-offset:4px">¿Puedes invertir 750 USD o más? Vuelve y elige tu horario</a>';
   destino.insertBefore(d, destino.firstChild);
-  d.querySelector('[data-precio]').textContent = ((window.TCD || {}).precios || {}).obra || 97;
+  var dp = d.querySelector('[data-precio]');
+  if (((window.TCD || {}).fiestas || {}).activo && window.TCD_EN_FIESTAS) window.TCD_EN_FIESTAS(dp);
+  else dp.textContent = ((window.TCD || {}).precios || {}).obra || 97;
 })();
 </script>
 <script>
@@ -1292,10 +1308,37 @@ body.organico .colofon .lomitos{display:none}
   window.wa = wa;
 
   /* ── precios ───────────────────────────── */
+  var FI = C.fiestas || {};
+  /* regalo de fiestas: el número de Tu nuevo precio no se muestra; se ve al pagar */
+  function enFiestas(el) {
+    var sig = el.nextSibling;
+    if (sig && sig.nodeType === 3) sig.nodeValue = sig.nodeValue.replace(/^[\s\u00a0]*USD/, '');
+    else if (sig && sig.nodeType === 1 && sig.textContent.trim() === 'USD') sig.parentNode.removeChild(sig);
+    var grande = el.closest('.precio-grande,.of-precio,p.precio');
+    if (grande) {
+      el.textContent = 'Regalo de fiestas';
+      if (!grande.matches('p.precio')) { el.style.fontSize = 'clamp(36px,9vw,52px)'; el.style.lineHeight = '1.05'; el.style.letterSpacing = '-.02em'; }
+      if (!grande.nextElementSibling || !grande.nextElementSibling.classList.contains('fiestas-nota')) {
+        var n = document.createElement('p');
+        n.className = 'fiestas-nota'; n.style.cssText = 'font-size:18px;margin-top:10px';
+        n.textContent = 'Hasta el 31 de diciembre, a mitad de precio. El precio lo ves al pagar.';
+        grande.parentNode.insertBefore(n, grande.nextSibling);
+      }
+      return;
+    }
+    var antes = el.previousSibling;
+    while (antes && antes.nodeType === 3 && !antes.nodeValue.trim()) antes = antes.previousSibling;
+    var primero = !antes || /\.$/.test(antes.textContent.trim());
+    el.textContent = primero ? 'Regalo de fiestas' : 'regalo de fiestas';
+    el.style.whiteSpace = 'nowrap';
+  }
   document.querySelectorAll('[data-precio]').forEach(function (el) {
     var k = el.getAttribute('data-precio');
+    if (k === 'obra' && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
+  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { el.innerHTML = el.getAttribute('data-fiestas'); });
+  window.TCD_EN_FIESTAS = enFiestas;
   document.querySelectorAll('[data-suma]').forEach(function (el) {
     var t = 0; el.getAttribute('data-suma').split(',').forEach(function (k) { t += +(P[k.trim()] || 0); });
     el.textContent = t;
