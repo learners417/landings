@@ -124,8 +124,11 @@
 /* 18 nov (Javo, con VENTAS HIGH): sin la configuración automática de eventos (guía de Eros, error 6) */
 fbq('set','autoConfig',false,'1306012398373458');
 fbq('init','1306012398373458');
-fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'vsl-instala-tu-clinica'});
+fbq('trackSingle','1306012398373458','PageView');
+fbq('trackSingle','1306012398373458','ViewContent',{content_name:'vsl-instala-tu-clinica'});
+/* 7 dic 2026: Meta recorta la dirección al dominio (llega solo https://tuclinica.digital/), así que un público
+   «visitó /instala-tu-clinica» por URL queda vacío. Este evento marca la visita a esta página por su nombre. */
+fbq('trackSingleCustom','1306012398373458','VioAgenda');
 </script>
 
 <script>
@@ -863,7 +866,7 @@ const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
     var y=t.getAttribute('data-yt');vv.style.display=y?'none':'';
     if(y){yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Testimonio"></iframe>';dlg.showModal();}
     else{vv.src=t.getAttribute('data-src');dlg.showModal();var p=vv.play();if(p&&p.catch)p.catch(function(){});}
-    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackCustom','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
+    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackSingleCustom','1306012398373458','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
   });});
   dlg.querySelector('button').addEventListener('click',cierra);
   dlg.addEventListener('cancel',cierra);
@@ -888,7 +891,7 @@ addEventListener('scroll',fija,{passive:true});
 (function(){
   if(window.__vslRet)return;window.__vslRet=1;
   var hechas={},vistos={},suma=0,ult=null,api=null;
-  function avisa(p){[25,50,75,95].forEach(function(k){if(!hechas[k]&&p>=k){hechas[k]=true;if(window.fbq)fbq('trackCustom','VSL'+k);if(window.tcdCl)tcdCl('VSL'+k);}});}
+  function avisa(p){[25,50,75,95].forEach(function(k){if(!hechas[k]&&p>=k){hechas[k]=true;if(window.fbq)fbq('trackSingleCustom','1306012398373458','VSL'+k);if(window.tcdCl)tcdCl('VSL'+k);}});}
   var el=document.querySelector('wistia-player[media-id="6756q87ti6"]');
   window._wq=window._wq||[];
   window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
@@ -917,7 +920,7 @@ addEventListener('scroll',fija,{passive:true});
 /* ── cada botón avisa cuál fue ── */
 document.querySelectorAll('[data-cta]').forEach(function(a){
   a.addEventListener('click',function(e){
-if(window.fbq){fbq('trackCustom','CTA',{ubicacion:a.getAttribute('data-cta')});}
+if(window.fbq){fbq('trackSingleCustom','1306012398373458','CTA',{ubicacion:a.getAttribute('data-cta')});}
     if(window.tcdCl)tcdCl('CTA');
     var t=document.getElementById('agenda');if(!t)return;
     e.preventDefault();
@@ -956,7 +959,7 @@ window.addEventListener('message',function(e){
   var s=(typeof d==='string')?d:(d.type||d.event||'');s=String(s).toLowerCase();
   /* 18 nov (Javo, con VENTAS HIGH): el Schedule le llega a Meta una sola vez, desde GHL (servidor, con correo y teléfono).
      Desde la página sale AgendaWeb, una vez por carga, para no contar la agenda dos veces. */
-  if((s.indexOf('book')>-1||s.indexOf('appointment')>-1)&&!window.__tcdAgendaWeb){window.__tcdAgendaWeb=1;if(window.fbq)fbq('trackCustom','AgendaWeb', {value: 0, currency: 'USD'});if(window.tcdCl)tcdCl('AgendaWeb');}
+  if((s.indexOf('book')>-1||s.indexOf('appointment')>-1)&&!window.__tcdAgendaWeb){window.__tcdAgendaWeb=1;if(window.fbq)fbq('trackSingleCustom','1306012398373458','AgendaWeb', {value: 0, currency: 'USD'});if(window.tcdCl)tcdCl('AgendaWeb');}
 },false);
 </script>
 <script>
@@ -978,7 +981,7 @@ window.addEventListener('message',function(e){
     h3.textContent=origen==='horario'?'¿No encontraste horario? Respóndeme 5 preguntas y te propongo uno.':'Respóndeme 5 preguntas y te escribo yo, en persona.';
     antes=document.activeElement;ws.hidden=false;document.body.style.overflow='hidden';pinta();
     if(i===0)setTimeout(function(){var t=f.querySelector('input[name=nombre]');if(t)t.focus();},80);
-    if(!abierto){abierto=true;if(window.fbq)fbq('trackCustom','WhatsAppAbierto',{origen:origen});if(window.tcdCl)tcdCl('WhatsAppAbierto');
+    if(!abierto){abierto=true;if(window.fbq)fbq('trackSingleCustom','1306012398373458','WhatsAppAbierto',{origen:origen});if(window.tcdCl)tcdCl('WhatsAppAbierto');
       try{window.clarity('set','whatsapp',origen);}catch(e){}}   /* 20 nov: etiqueta en Clarity con desde dónde lo abrió (video u horario) */
   }
   function cierra(){ws.hidden=true;document.body.style.overflow='';if(antes&&antes.focus)antes.focus();}
@@ -1011,7 +1014,7 @@ window.addEventListener('message',function(e){
       '• Mi agenda hoy: '+g('agenda')+'\n'+
       (g('duda')?'• Mi duda: '+g('duda')+'\n':'')+
       (origen==='horario'?'\nNo encontré horario para mi diagnóstico. ¿Me propones uno?':'\nQuiero mi diagnóstico contigo. ¿Me propones un horario?');
-    if(window.fbq){fbq('track','Contact', {value: 0, currency: 'USD'});fbq('trackCustom','WhatsAppEnviado',{agenda:g('agenda'),profesion:g('profesion'),anios:a,inversion:g('inversion'),origen:origen, value: 0, currency: 'USD'});}
+    if(window.fbq){fbq('trackSingle','1306012398373458','Contact', {value: 0, currency: 'USD'});fbq('trackSingleCustom','1306012398373458','WhatsAppEnviado',{agenda:g('agenda'),profesion:g('profesion'),anios:a,inversion:g('inversion'),origen:origen, value: 0, currency: 'USD'});}
     if(window.tcdCl)tcdCl('WhatsAppEnviado');
     var url='https://wa.me/5492944217689?text='+encodeURIComponent(msg);
     var w=window.open(url,'_blank');if(!w)location.href=url;
@@ -1019,7 +1022,7 @@ window.addEventListener('message',function(e){
   });
 })();
 /* clic en el nombre (lleva a los 5 sistemas): se mide como en la página en vivo */
-(function(){var a=document.querySelector('a.marca');if(a)a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','LogoSistemas');if(window.tcdCl)tcdCl('LogoSistemas');});})();
+(function(){var a=document.querySelector('a.marca');if(a)a.addEventListener('click',function(){if(window.fbq)fbq('trackSingleCustom','1306012398373458','LogoSistemas');if(window.tcdCl)tcdCl('LogoSistemas');});})();
 /* calendario entero: GHL avisa la altura que necesita; sin esto quedaría cortado, porque ya no tiene desplazamiento propio */
 addEventListener('message',function(e){
   if(!/leadconnectorhq|msgsndr/.test(e.origin||'')||typeof e.data!=='string'||e.data.indexOf('highlevel.setHeight')<0)return;

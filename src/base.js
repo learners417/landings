@@ -38,6 +38,9 @@
     fbq('set', 'autoConfig', false, C.pixel); /* 18 nov: sin la configuración automática de eventos (guía de Eros, error 6) */
     fbq('init', C.pixel); px('PageView');
     px('ViewContent', { content_name: pagina, content_category: origen || 'directo' });
+    /* 7 dic 2026: Meta recorta la dirección al dominio, así que los públicos «visitó tal página» se arman
+       con un evento por nombre (config.js → eventosPagina), no con la URL. */
+    if ((C.eventosPagina || {})[pagina]) pxc(C.eventosPagina[pagina]);
   }
 
   /* ── WhatsApp ──────────────────────────── */

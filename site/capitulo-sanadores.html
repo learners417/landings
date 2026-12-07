@@ -668,6 +668,10 @@ window.TCD = {
   heroVideo:  '',   // la portada de la home: un clip de la Patagonia, sin sonido (mp4 liviano). Vacío = pasan las fotos.
   heroPoster: '',   // el primer cuadro de ese clip (imagen)
   pixel:     '1306012398373458',
+  /* El evento que marca la visita a una página clave (7 dic 2026). Meta recorta la dirección de cada evento a
+     https://tuclinica.digital/, así que un público por URL («visitó /libros») queda vacío; por evento, no.
+     La agenda (/instala-tu-clinica) manda «VioAgenda» desde fijas/agenda.html y /centros ya manda «VistaCentros». */
+  eventosPagina: { inicio: 'VioInicio', libros: 'VioLibros', clase: 'VioClase' },
   /* Clarity (Microsoft): grabaciones y mapas de calor. Si GHL ya lo cargó en la página, no se carga dos veces. */
   clarity:   'z9r79a8723',
   /* Los testimonios: v = video tuyo (filesafe), y = YouTube. Se muestran en este orden. */
@@ -1169,6 +1173,9 @@ body.organico .colofon .lomitos{display:none}
     fbq('set', 'autoConfig', false, C.pixel); /* 18 nov: sin la configuración automática de eventos (guía de Eros, error 6) */
     fbq('init', C.pixel); px('PageView');
     px('ViewContent', { content_name: pagina, content_category: origen || 'directo' });
+    /* 7 dic 2026: Meta recorta la dirección al dominio, así que los públicos «visitó tal página» se arman
+       con un evento por nombre (config.js → eventosPagina), no con la URL. */
+    if ((C.eventosPagina || {})[pagina]) pxc(C.eventosPagina[pagina]);
   }
 
   /* ── WhatsApp ──────────────────────────── */
