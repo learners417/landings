@@ -48,10 +48,37 @@
   window.wa = wa;
 
   /* ── precios ───────────────────────────── */
+  var FI = C.fiestas || {};
+  /* regalo de fiestas: el número de Tu nuevo precio no se muestra; se ve al pagar */
+  function enFiestas(el) {
+    var sig = el.nextSibling;
+    if (sig && sig.nodeType === 3) sig.nodeValue = sig.nodeValue.replace(/^[\s\u00a0]*USD/, '');
+    else if (sig && sig.nodeType === 1 && sig.textContent.trim() === 'USD') sig.parentNode.removeChild(sig);
+    var grande = el.closest('.precio-grande,.of-precio,p.precio');
+    if (grande) {
+      el.textContent = 'Regalo de fiestas';
+      if (!grande.matches('p.precio')) { el.style.fontSize = 'clamp(36px,9vw,52px)'; el.style.lineHeight = '1.05'; el.style.letterSpacing = '-.02em'; }
+      if (!grande.nextElementSibling || !grande.nextElementSibling.classList.contains('fiestas-nota')) {
+        var n = document.createElement('p');
+        n.className = 'fiestas-nota'; n.style.cssText = 'font-size:18px;margin-top:10px';
+        n.textContent = 'Hasta el 31 de diciembre, a mitad de precio. El precio lo ves al pagar.';
+        grande.parentNode.insertBefore(n, grande.nextSibling);
+      }
+      return;
+    }
+    var antes = el.previousSibling;
+    while (antes && antes.nodeType === 3 && !antes.nodeValue.trim()) antes = antes.previousSibling;
+    var primero = !antes || /\.$/.test(antes.textContent.trim());
+    el.textContent = primero ? 'Regalo de fiestas' : 'regalo de fiestas';
+    el.style.whiteSpace = 'nowrap';
+  }
   document.querySelectorAll('[data-precio]').forEach(function (el) {
     var k = el.getAttribute('data-precio');
+    if (k === 'obra' && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
+  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { el.innerHTML = el.getAttribute('data-fiestas'); });
+  window.TCD_EN_FIESTAS = enFiestas;
   document.querySelectorAll('[data-suma]').forEach(function (el) {
     var t = 0; el.getAttribute('data-suma').split(',').forEach(function (k) { t += +(P[k.trim()] || 0); });
     el.textContent = t;

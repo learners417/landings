@@ -144,6 +144,20 @@ window.TCD = {
   capturas: ['6a3f2d4ae2763b2eec24a678.jpeg','6790e3b22aa71a8f8b682154.jpeg','67a8080cfc76856ca1136421.jpeg']
 };
 
+/* El regalo de fiestas de Tu nuevo precio (decisión de Javo, 6 dic 2026): del jueves 18 al jueves 31 de diciembre,
+   a mitad de precio. El número no se escribe en ninguna página: donde dice «97 USD» pasa a decir «regalo de fiestas»,
+   y el precio se ve recién en la página de pago. El 1 de enero (hora de Argentina) todo vuelve solo al link y al precio de siempre.
+   link: el link de pago de GHL con el precio de fiestas (mismo producto «Tu Precio Nuevo», así el flujo de entrega lo toma).
+   Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
+window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', link: '', precio: 48.5 };
+(function () {
+  var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
+  var prueba = false;
+  try { prueba = new URLSearchParams(location.search).get('fiestas') === '1'; } catch (e) {}
+  F.activo = !!F.link && window.TCD.librosPorCorreo && (prueba || (hoy >= F.desde && hoy <= F.hasta));
+  if (F.activo) { window.TCD.pagos.obra = F.link; window.TCD.precios.obra = F.precio; }
+})();
+
 /* Tu nuevo precio se cobra con su link solo cuando el correo de entrega anda: la página de pago promete
    «los libros te llegan por correo». Mientras librosPorCorreo sea false, el botón de 97 abre tu WhatsApp.
    El día que pase a true, cambian juntos el botón (PayPal) y /gracias (los libros llegan por correo). */
