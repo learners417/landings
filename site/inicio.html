@@ -720,6 +720,10 @@ window.TCD = {
   heroVideo:  '',   // la portada de la home: un clip de la Patagonia, sin sonido (mp4 liviano). Vacío = pasan las fotos.
   heroPoster: '',   // el primer cuadro de ese clip (imagen)
   pixel:     '1306012398373458',
+  /* El evento que marca la visita a una página clave (7 dic 2026). Meta recorta la dirección de cada evento a
+     https://tuclinica.digital/, así que un público por URL («visitó /libros») queda vacío; por evento, no.
+     La agenda (/instala-tu-clinica) manda «VioAgenda» desde fijas/agenda.html y /centros ya manda «VistaCentros». */
+  eventosPagina: { inicio: 'VioInicio', libros: 'VioLibros', clase: 'VioClase' },
   /* Clarity (Microsoft): grabaciones y mapas de calor. Si GHL ya lo cargó en la página, no se carga dos veces. */
   clarity:   'z9r79a8723',
   /* Los testimonios: v = video tuyo (filesafe), y = YouTube. Se muestran en este orden. */
@@ -1168,8 +1172,8 @@ body.organico .colofon .lomitos{display:none}
     <article class="forma" id="f-persona" role="tabpanel" aria-labelledby="b-persona" hidden>
       <figure class="forma-img"><img data-media="67a8027f9769a71ac3604f9c.png" data-ancho="960" alt="Un grupo del programa en la Patagonia, frente a la montaña" loading="lazy" style="object-position:50% 40%"></figure>
       <div class="forma-txt">
-        <h3 class="h3">El mastermind y La Cima</h3>
-        <p>Para quienes ya instalaron sus 5 sistemas: un grupo chico que sigue creciendo conmigo. Y La Cima: cuatro días juntos en Bariloche, del 17 al 20 de diciembre.</p>
+        <h3 class="h3">El mastermind</h3>
+        <p>Para quienes ya instalaron sus 5 sistemas: un grupo chico que sigue creciendo conmigo.</p>
         <a class="btn" data-link="mastermind" href="/mastermind">Ver el mastermind</a>
         <p class="nota">Por invitación.</p>
       </div>
@@ -1217,7 +1221,7 @@ body.organico .colofon .lomitos{display:none}
       </dl>
     </div>
   </div>
-  <div class="riel rodajes" aria-label="Rodajes, mentorías y La Cima">
+  <div class="riel rodajes" aria-label="Rodajes y mentorías">
     <img data-media="67a8027f8f9e7e4c006b47f6.png" data-ancho="960" style="--a:16/9" alt="Set de rodaje frente al lago" loading="lazy">
     <img data-media="6a7e00e4494aefa6d8297657.jpg" data-ancho="960" style="--a:4/3" alt="Rodaje al aire libre" loading="lazy">
     <img data-media="67a95b7bfc7685e4ad16a204.png" data-ancho="960" style="--a:16/9" alt="Un grupo celebrando en la Patagonia" loading="lazy">
@@ -1226,7 +1230,7 @@ body.organico .colofon .lomitos{display:none}
     <img data-media="67a8027f4325e15ee6581091.png" data-ancho="960" style="--a:16/9" alt="Un encuentro en persona" loading="lazy">
     <img data-media="6a7d3d929115899f03677541.png" data-ancho="720" style="--a:1/1" alt="Una mentoría en sala" loading="lazy">
   </div>
-  <p class="envase rodajes-pie">Rodajes, mentorías y La Cima, en la Patagonia.</p>
+  <p class="envase rodajes-pie">Rodajes y mentorías, en la Patagonia.</p>
 </section>
 
 <!-- 8 · Las preguntas de quien llega por primera vez (18 nov) -->
@@ -1266,7 +1270,6 @@ body.organico .colofon .lomitos{display:none}
       <a data-link="recursos" href="/para-empezar">Para empezar</a>
       <a data-link="agenda" href="/instala-tu-clinica">Mentoría e instalación</a>
       <a data-link="mastermind" href="/mastermind">Mastermind</a>
-      <a data-link="laCima" href="/la-cima">La Cima</a>
       <a data-link="prensa" href="/prensa">Prensa</a>
     </nav>
     <nav aria-label="Redes">
@@ -1323,6 +1326,9 @@ body.organico .colofon .lomitos{display:none}
     fbq('set', 'autoConfig', false, C.pixel); /* 18 nov: sin la configuración automática de eventos (guía de Eros, error 6) */
     fbq('init', C.pixel); px('PageView');
     px('ViewContent', { content_name: pagina, content_category: origen || 'directo' });
+    /* 7 dic 2026: Meta recorta la dirección al dominio, así que los públicos «visitó tal página» se arman
+       con un evento por nombre (config.js → eventosPagina), no con la URL. */
+    if ((C.eventosPagina || {})[pagina]) pxc(C.eventosPagina[pagina]);
   }
 
   /* ── WhatsApp ──────────────────────────── */

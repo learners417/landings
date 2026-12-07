@@ -39,9 +39,9 @@ var tcdQ=new URLSearchParams(location.search),tcdU={};window.__tcdQ=new URLSearc
 })();
 fbq('set','autoConfig',false,'1306012398373458');
 fbq('init','1306012398373458',tcdU);
-fbq('track','PageView');
+fbq('trackSingle','1306012398373458','PageView');
 /* 9 nov: «AgendaConfirmada» sale una sola vez por navegador cada 7 días (antes salía en cada visita a esta página) */
-try{var tcdK='tcd_agenda_ok',tcdT=+localStorage.getItem(tcdK)||0;if(Date.now()-tcdT>6048e5){fbq('trackCustom','AgendaConfirmada');localStorage.setItem(tcdK,String(Date.now()));}}catch(e){fbq('trackCustom','AgendaConfirmada');}
+try{var tcdK='tcd_agenda_ok',tcdT=+localStorage.getItem(tcdK)||0;if(Date.now()-tcdT>6048e5){fbq('trackSingleCustom','1306012398373458','AgendaConfirmada');localStorage.setItem(tcdK,String(Date.now()));}}catch(e){fbq('trackSingleCustom','1306012398373458','AgendaConfirmada');}
 </script>
 
 <style>
@@ -363,7 +363,6 @@ details[open] p{animation:aparece .35s ease}
 
 <section class="caminos"><div class="w">
   <h2 class="rv">¿Te lo instalo <em>o te enseño?</em></h2>
-  <p class="cupos">Últimos cupos de 2026: 3 de instalación y 7 de mentoría</p>
   <p class="suba">El 1 de enero suben los precios. Quien agenda su sesión hasta el 31 de diciembre mantiene el precio de este año.</p>
   <div class="sel" id="sel" role="tablist"><i></i><button role="tab" aria-selected="true">Instalación</button><button role="tab" aria-selected="false">Mentoría</button></div>
   <div class="panel" id="panel"></div>
@@ -401,7 +400,10 @@ details[open] p{animation:aparece .35s ease}
 <dialog id="dlg"><button aria-label="Cerrar">×</button><video controls playsinline></video><div id="tvyt"></div></dialog>
 <script>
 (function(){
-  function px(){ if(window.fbq){ fbq.apply(null, arguments); } }
+  /* 7 dic 2026: cada evento va solo al píxel de TCD (trackSingle), aunque GHL tenga otro píxel en la página. */
+  function px(){ if(!window.fbq) return; var a=[].slice.call(arguments), m=a[0];
+    if(m==='track'||m==='trackCustom'){ a[0]=m==='track'?'trackSingle':'trackSingleCustom'; a.splice(1,0,'1306012398373458'); }
+    fbq.apply(null, a); }
   var WA='5492944217689';
 
   /* ── nombre: si GHL lo manda en la URL, se usa en el título y en el mensaje ── */
@@ -479,7 +481,7 @@ const $=s=>document.querySelector(s);
     var y=t.getAttribute('data-yt');vv.style.display=y?'none':'';
     if(y){yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Testimonio"></iframe>';dlg.showModal();}
     else{vv.src=t.getAttribute('data-src');dlg.showModal();var p=vv.play();if(p&&p.catch)p.catch(function(){});}
-    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackCustom','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
+    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackSingleCustom','1306012398373458','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
   });});
   dlg.querySelector('button').addEventListener('click',cierra);
   dlg.addEventListener('cancel',cierra);
