@@ -324,11 +324,29 @@ CSS2 += ('.x3 h2{font-size:clamp(32px,9vw,46px);line-height:1.05;margin-bottom:2
  '.ej li span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E7C583;margin-bottom:auto}.ej li:nth-child(2){background:#211E1B}.desliza{font-size:13px;font-weight:700;color:#5A534A;margin-top:10px}'
  '@media(min-width:700px){.ej{overflow:visible;margin-right:auto!important}.ej li{flex:1;width:auto}.desliza{display:none}.tiles{grid-template-columns:repeat(3,1fr)}}')
 
+# --- 8 dic 02:18 ARG, TCD: promesas más extremas, todo más claro, simple y directo; para quien quiere materializar AHORA («el año no terminó») ---
+HERO_B2C = _r(HERO_B2C, 'Si atiendes 1 a 1 y cobras por sesión:', 'Atiendes 1 a 1. El año no terminó.')
+HERO_B2C = _r(HERO_B2C, 'Empieza enero con pacientes <em>que ya pagaron.</em>', 'Cobra enero <em>antes de Navidad.</em>')
+HERO_B2C = _r(HERO_B2C, 'En 2 días dejo tu programa armado y ofrecido a tus pacientes de siempre.',
+ 'En 2 días dejo tu programa armado y ofrecido a tus pacientes. <strong>La mitad la pagas solo si funciona.</strong>')
+MAS_B2C = _r(MAS_B2C, '<li class="fin"><b>1<small>ene</small></b><p>Empiezas el año con lugares ya pagados.</p></li>',
+ '<li class="fin"><b>24<small>dic</small></b><p>Brindas con lugares de enero ya pagados.</p></li>')
+MAS_B2C = ('<section class="ns ya"><h2>Para quien lo quiere <em>hecho ahora.</em></h2>'
+ '<p>No en enero. No «cuando arranque el año».</p><p><strong>Quedan dos semanas. Alcanzan.</strong></p></section>') + MAS_B2C
+HERO_B2B = _r(HERO_B2B, 'Un ingreso mensual para tu centro <em>que no depende de los turnos.</em>', 'Una cuota mensual para tu centro, <em>lista en 3 días.</em>')
+HERO_B2B = _r(HERO_B2B, 'Un programa grupal online, dado por tus especialistas. Tus pacientes pagan una cuota mensual al centro.',
+ 'Un programa grupal online, dado por tus especialistas. <strong>La mitad la pagas cuando ya lo viste hecho.</strong>')
+HERO_B2B = _r(HERO_B2B, 'Hasta el miércoles 16', 'Hasta el jueves 17')
+MAS_B2B = ('<section class="ns ya"><h2>Tu centro puede abrirlo <em>este mes.</em></h2>'
+ '<p>No hace falta prepararlo con tiempo. Lo armo yo.</p><p><strong>Tu equipo pone una hora por semana.</strong></p></section>') + MAS_B2B
+CSS2 += ('.ya{padding-top:44px;padding-bottom:8px}.ya h2{font-size:clamp(34px,9.6vw,50px);line-height:1.04;margin-bottom:16px}.ya h2 em{color:var(--ac)}'
+ '.ya p{font-size:20px;line-height:1.35;color:#2B2724;margin-bottom:6px}.n-sub strong{display:block;margin-top:8px}')
+
 arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
     desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
-    h1='Empieza enero con pacientes <em>que ya pagaron.</em>',
+    h1='Cobra enero <em>antes de Navidad.</em>',
     bajada='Para profesionales de la salud que atienden 1 a 1 y cobran por sesión.',
     guia='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Te lo llevas aunque no sigamos.',
     boton='Elegir mi horario',
@@ -351,14 +369,14 @@ arma(dict(hero=HERO_B2B, css=CSS_B2B, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
     desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
-    h1='Un ingreso mensual para tu centro <em>que no depende de los turnos.</em>',
+    h1='Una cuota mensual para tu centro, <em>lista en 3 días.</em>',
     bajada='Para centros de salud y bienestar de 3 a 15 profesionales.',
     guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
     boton='Elegir horario',
     pasos_t='En la llamada · 20 minutos',
     pasos=['Hacemos la cuenta con los números de tu centro.','Te llevas los 8 temas del programa, pensados para tus pacientes.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
     micro='20 minutos conmigo · Sin costo · Con quien decide',
-    fecha='Agenda abierta hasta el miércoles 16 de diciembre. Después no tomo clientes nuevos hasta abril.',
+    fecha='Agenda abierta hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
     sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Hacemos la cuenta con los números de tu centro y te llevas los 8 temas del programa armados para tus pacientes. Si decides con un socio, súmalo.'),
