@@ -84,8 +84,8 @@ window.TCD = {
   pagos: {
     numero:     '',   // El Número · retirada el 6 nov 2026: su página lleva a /libros
     obra:       'https://link.fastpaydirect.com/payment-link/6aee2c6118be8d04a49be0b0',   // Tu nuevo precio · los 8 libros + 5 días en la app · 97 · se enciende con librosPorCorreo (ver al final)
-    verde:      '',   // La app · Tu Sistema · 497
-    negro:      '',   // La Base · 1.000 (TCD, 8 dic 2026: «La base 1000»)
+    verde:      'https://link.fastpaydirect.com/payment-link/6b17b09969d7f15863abf894',   // Tu Sistema · 497 (link creado el 8 dic 2026)
+    negro:      'https://link.fastpaydirect.com/payment-link/6af94203906a8b62055d6971',   // La Base · 1.000 (TCD, 8 dic 2026: «La base 1000»)
     sanadores:  '',   // Sanadores Libres · 33
     lago:       '',   // Lo que el lago te enseña · 27
     montana:    '',   // Lo que la montaña te enseña · 27
@@ -151,7 +151,7 @@ window.TCD = {
    Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
 /* Se anuncia hasta el 31 dic y se estira sin aviso previo hasta el 6 ene inclusive (decisión de TCD, 8 dic 2026):
    del 1 al 6 de enero los textos dicen «Extendido hasta el 6 de enero». El 7 vuelve todo a 97. */
-window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', extension: '2027-01-06', link: '', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
+window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', extension: '2027-01-06', link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
 (function () {
   var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
   var prueba = false;
