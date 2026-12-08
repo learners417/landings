@@ -98,8 +98,8 @@ def entre(s, desde, hasta, nuevo):
 def arma(o):
     s = BASE
     desc = o['desc']
-    s = cambia(s, '<title>Tu Clínica Digital · Javo Katz</title>', '<title>%s · Javo Katz</title>' % o['titulo'])
-    s = cambia(s, 'content="Tu Clínica Digital · Javo Katz"', 'content="%s · Javo Katz"' % o['titulo'])
+    s = cambia(s, '<title>Tu Clínica Digital · Javo Katz</title>', '<title>%s · Tu Clínica Digital</title>' % o['titulo'])
+    s = cambia(s, 'content="Tu Clínica Digital · Javo Katz"', 'content="%s · Tu Clínica Digital"' % o['titulo'])
     s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), s)
     s = cambia(s, "content_name:'vsl-diagnostico'", "content_name:'agenda-%s'" % o['ruta'])
     s = cambia(s, "{pagina:'diagnostico'}", "{pagina:'%s'}" % o['ruta'])
@@ -109,7 +109,7 @@ def arma(o):
     pasos = ''.join('<li><b>%d</b><span>%s</span></li>' % (i + 1, t) for i, t in enumerate(o['pasos']))
     llamada = ('<section class="ns ns-ll"><div class="llamada"><p class="ll-t">%s</p><ol>%s</ol>'
         '<div class="ll-f"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp" alt="Javo Katz" width="56" height="56" loading="lazy" decoding="async">'
-        '<p><strong>Javo Katz</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
+        '<p><strong>Javo, de Tu Clínica Digital</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
         '<a class="btn" href="#agenda" data-cta="llamada">%s</a></section>' % (o['pasos_t'], pasos, o['boton']))
     s = entre(s, '<header class="hero">', '</header>',
         o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + llamada + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
@@ -209,6 +209,42 @@ CSS2 += ('.ns{padding:56px 24px}.ns h2{margin-bottom:24px}.n-et{font:800 12px Ma
  '.ejemplos .n-pie{font-weight:600;font-size:17px}'
  '@media(min-width:700px){.ns{padding:80px 24px}}')
 
+# --- 8 dic 00:00 ARG, pedido de TCD: marca Tu Clínica Digital con logo; sistema y equipo en vez de WhatsApp directo;
+#     garantía más clara; «no tomo clientes nuevos hasta abril»; centros: primero estudiamos el centro; ejemplos de verano ---
+LOGO = '<p class="n-marca"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo.webp" alt="" width="34" height="34">Tu Clínica Digital</p>'
+VIEJA = '<p class="n-marca">Tu Clínica Digital · Javo Katz</p>'
+assert VIEJA in HERO_B2C and VIEJA in HERO_B2B
+HERO_B2C = HERO_B2C.replace(VIEJA, LOGO)
+HERO_B2B = HERO_B2B.replace(VIEJA, LOGO)
+def _r(t, a, b):
+    assert a in t, a[:50]
+    return t.replace(a, b)
+MAS_B2C = _r(MAS_B2C, '<li><b>Mi WhatsApp directo</b>Hasta el 23 de diciembre.</li>',
+ '<li><b>Mi sistema, armado para ti</b>Lo que tardé 2 años en construir, listo en 2 días.</li><li><b>Mi equipo a tu lado</b>Te acompaña hasta el 23 de diciembre.</li>')
+MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si hiciste los dos días y escribiste a 30 personas, sigo contigo sin costo hasta que recuperes lo que pagaste.</li>',
+ '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>')
+MAS_B2C = _r(MAS_B2C, '<li><b>Viernes 18</b><span>Me voy hasta enero.</span></li>',
+ '<li><b>Hasta abril</b><span>No tomo clientes nuevos. De enero a marzo trabajo solo con quienes entran ahora.</span></li>')
+MAS_B2B = _r(MAS_B2B, '<li><b>Enero</b><span>Bajan los turnos. La cuota sigue entrando.</span></li>',
+ '<li><b>Hasta abril</b><span>No tomo centros nuevos. De enero a marzo trabajo solo con los que entran ahora.</span></li>')
+HERO_B2B = HERO_B2B.split('</header>')[0] + '</header>' + (
+ '<section class="ns simple"><p class="n-et">Qué es, en simple</p><h2>Un programa grupal de tu centro, con cuota mensual.</h2>'
+ '<ol><li><b>1</b><p><strong>Primero estudio tu centro:</strong> cómo trabajan, qué abordaje usa cada especialista y qué necesitan hoy tus pacientes.</p></li>'
+ '<li><b>2</b><p><strong>Con eso armo el programa.</strong> Un encuentro online por semana. Tus especialistas se turnan, en un orden pensado.</p></li>'
+ '<li><b>3</b><p><strong>Tus pacientes se anotan</strong> y pagan una cuota mensual, directo al centro.</p></li></ol>'
+ '<p class="n-pie">Lo armo yo, en 3 días. De tu equipo hace falta una hora por semana.</p></section>'
+ '<section class="ns ejemplos"><p class="n-et">Por ejemplo, para este verano</p><h2>Qué programa podría tener tu centro</h2>'
+ '<ul><li><span>Infancia, autismo y TDAH</span>«Verano en casa: rutinas, juego y encuentros sociales cuando no hay escuela»</li>'
+ '<li><span>Psicología y nutrición</span>«Arrancar el año: 8 semanas para ordenar la comida después de las fiestas»</li>'
+ '<li><span>Kinesiología y movimiento</span>«Vacaciones sin dolor: cómo seguir cuando el consultorio está cerrado»</li></ul>'
+ '<p class="n-pie">En vacaciones la vida sigue, y tus pacientes necesitan saber qué hacer. En la llamada te digo qué programa armaría con tu equipo.</p>'
+ '<a class="btn" href="#agenda" data-cta="ejemplos">Elegir horario</a></section>')
+MAS_B2B = _r(MAS_B2B, '<li><b>El día que abren</b>', '<li><b>La maqueta de la app de tu centro</b>Con sus servicios, lista para mostrar.</li><li><b>El día que abren</b>')
+MAS_B2B = _r(MAS_B2B, '<li><b>El programa</b>Escrito con tus especialistas.</li>', '<li><b>El estudio de tu centro</b>Tu método, tus especialistas y lo que piden tus pacientes.</li><li><b>El programa</b>Semana por semana, con qué especialista da cada encuentro.</li>')
+# centros con la estética de TCD: noche y oro
+CSS_B2B = CSS_B2B.replace('#12281F', '#10263A').replace('#1D3F31', '#1F4666').replace('#2C4A38', '#2B4E68')
+CSS2 += '.nh .n-marca{display:flex;align-items:center;gap:10px;opacity:1;letter-spacing:.12em}.n-marca img{width:34px;height:34px;border-radius:50%}'
+
 arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
@@ -220,7 +256,7 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     pasos_t='En la llamada · 30 minutos',
     pasos=['Me cuentas cómo trabajas hoy y a quién atiendes.','Definimos qué programa puedes ofrecer en enero.','Te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas aunque no sigamos.'],
     micro='30 minutos conmigo · Sin costo · Por videollamada',
-    fecha='Agenda abierta hasta el martes 15 de diciembre. El 18 me tomo unos días.',
+    fecha='Agenda abierta hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='En la llamada vemos qué programa puedes ofrecer en enero, a quién de tu lista escribirle primero, y te escribo el mensaje.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Miramos cómo trabajas hoy, definimos qué programa puedes ofrecer en enero y te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas escrito aunque no sigamos.'),
@@ -243,7 +279,7 @@ arma(dict(hero=HERO_B2B, css=CSS_B2B, mas=MAS_B2B,
     pasos_t='En la llamada · 20 minutos',
     pasos=['Hacemos la cuenta con los números de tu centro.','Te llevas los 8 temas del programa, pensados para tus pacientes.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
     micro='20 minutos conmigo · Sin costo · Con quien decide',
-    fecha='Agenda abierta hasta el miércoles 16 de diciembre. El 18 me tomo unos días.',
+    fecha='Agenda abierta hasta el miércoles 16 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Hacemos la cuenta con los números de tu centro y te llevas los 8 temas del programa armados para tus pacientes. Si decides con un socio, súmalo.'),
