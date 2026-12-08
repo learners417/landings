@@ -26,9 +26,20 @@ def arma(o):
     s = entre(s, '<h1 id="titular">', '</h1>', '<h1 id="titular">%s</h1>' % o['h1'])
     s = entre(s, '<p id="bajada">', '</p>', '<p id="bajada">%s</p>' % o['bajada'])
     s = cambia(s, '<i></i>Día 90</span>', '<i></i>Enero</span>')
-    # sin video por ahora: queda la foto de Javo. Cuando haya video corto de la oferta, va en este bloque.
+    # sin video: en su lugar, qué pasa en la llamada, con la foto de Javo chica como firma.
+    pasos = ''.join('<li><b>%d</b><span>%s</span></li>' % (i + 1, t) for i, t in enumerate(o['pasos']))
     s = entre(s, '<div class="video" id="vsl">', '</button>\n    </div>',
-        '<div class="video" id="vsl"><div class="tapa"><picture><source media="(max-width:699px)" srcset="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp"><img class="vsl-tapa" fetchpriority="high" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-d.webp" alt="Javo Katz frente a una montaña nevada en Bariloche" decoding="async"></picture></div><button type="button" id="vsl-son" hidden></button>\n    </div>')
+        '<div class="llamada"><p class="ll-t">%s</p><ol>%s</ol>'
+        '<div class="ll-f"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp" alt="Javo Katz" width="56" height="56" decoding="async">'
+        '<p><strong>Javo Katz</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
+        '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button>\n    </div>' % (o['pasos_t'], pasos))
+    s = cambia(s, '</style>', '.llamada{max-width:640px;margin:18px auto 0;padding:20px 20px 16px;border:1px solid #E7C58355;border-radius:16px;background:#ffffff0d;text-align:left;color:#F4EEE3;position:relative;z-index:2}'
+        '.ll-t{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E7C583;font-weight:700}'
+        '.llamada ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.llamada li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}'
+        '.llamada li b{flex:none;width:28px;height:28px;border-radius:50%;background:#E7C583;color:#10263A;display:grid;place-items:center;font-size:15px}'
+        '.ll-f{display:flex;gap:12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #E7C58333}'
+        '.ll-f img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}'
+        '.ll-f p{margin:0;font-size:14px;line-height:1.35;color:#F4EEE3cc}.ll-f strong{display:block;color:#F4EEE3;font-size:15px}</style>', 1)
     s = entre(s, '<p class="guia">', '</p>', '<p class="guia">%s</p>' % o['guia'])
     s = cambia(s, '>Agendar mi diagnóstico sin costo</a>', '>%s</a>' % o['boton'], 0)
     s = entre(s, '<p class="micro">', '</p>', '<p class="micro">%s</p>' % o['micro'])
@@ -62,6 +73,8 @@ arma(dict(
     bajada='Para profesionales de la salud que atienden 1 a 1 y cobran por sesión.',
     guia='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Te lo llevas aunque no sigamos.',
     boton='Elegir mi horario',
+    pasos_t='En la llamada · 30 minutos',
+    pasos=['Me cuentas cómo trabajas hoy y a quién atiendes.','Te digo qué programa armaría yo con lo que ya haces. Esa idea te la llevas igual.','Si te sirve, te cuento cómo te lo dejo listo el 16 y 17 de diciembre.'],
     micro='30 minutos conmigo · Sin costo · Por videollamada',
     fecha='Agenda abierta hasta el martes 15 de diciembre. El 18 me tomo unos días.',
     sub='En la llamada vemos qué programa puedes ofrecer en enero, a quién de tu lista escribirle primero, y te escribo el mensaje.',
@@ -83,6 +96,8 @@ arma(dict(
     bajada='Para centros de salud y bienestar de 3 a 15 profesionales.',
     guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
     boton='Elegir horario',
+    pasos_t='En la llamada · 20 minutos',
+    pasos=['Me cuentas cómo funciona tu centro y qué atienden.','Te digo qué programa podría ofrecer tu centro con el equipo que ya tiene. Esa idea te la llevas igual.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
     micro='20 minutos conmigo · Sin costo · Con quien decide',
     fecha='Agenda abierta hasta el miércoles 16 de diciembre. El 18 me tomo unos días.',
     sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
