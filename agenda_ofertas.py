@@ -389,7 +389,7 @@ CSS4 = (':root{--ac:#2B4E68;--terra:#2B4E68}'
  '.s4{padding:84px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:0}'
  '.s4>*{max-width:600px;width:100%;margin-left:auto;margin-right:auto}'
  '.n4{background:#2B4E68 url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27240%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.08%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");color:#FBF8F1}.g4{background:#1C3345 url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27240%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.08%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");color:#FBF8F1}.p4{background:#F4EEE3;color:#1C3345}'
- '.s4 .big,.s4 .mid{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.035em;text-wrap:balance;margin:0;color:inherit;text-align:center}'
+ '.s4 .big,.s4 .mid{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.035em;text-wrap:balance;margin:0 auto;color:inherit;text-align:center}'
  '.s4 .big{font-size:clamp(46px,13.2vw,92px);line-height:1}.hero .big{font-size:clamp(36px,10.2vw,76px);line-height:1.04}.s4 .mid{font-size:clamp(34px,9.6vw,64px);line-height:1.06}'
  '.s4 u,.s4 i.it,.lin li i{font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:#E7C583}'
  '.p4 u,.p4 i.it,.p4 .lin li i{color:#2B4E68}'
@@ -413,7 +413,8 @@ CSS4 = (':root{--ac:#2B4E68;--terra:#2B4E68}'
  '.quien4 img{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:30px}.quien4{padding-bottom:40px}'
  '.casos{padding-top:64px!important}'
  '.fija,.agenda .btn,.cierre .btn{background:#E7C583!important;color:#1C3345!important;border-radius:99px!important}'
- '@media(min-width:700px){.s4{padding:120px 24px}.hero.h4{padding-bottom:70px}}')
+ '@media(min-width:700px){.s4{padding:120px 24px}.hero.h4{padding-bottom:70px}.s4>*{max-width:680px}.s4 p.tx{font-size:21px;max-width:36ch}.lin li{font-size:20px;grid-template-columns:110px 1fr}.lin.chk li{grid-template-columns:28px 1fr;font-size:21px}.lin.num li{grid-template-columns:44px 1fr}.s4 .tach{font-size:26px}.s4 p.it{font-size:25px}.yo4{width:112px;height:112px}.quien4 img{max-width:380px}}'
+ '@media(min-width:1000px){.s4>*{max-width:760px}.s4 .big{font-size:96px}.hero .big{font-size:84px}.s4 .mid{font-size:68px}.hero.h4{min-height:88vh}.lin li{font-size:21px}}')
 
 arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
