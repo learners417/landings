@@ -112,8 +112,8 @@ def arma(o):
         '<p><strong>Javo, de Tu Clínica Digital</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
         '<a class="btn" href="#agenda" data-cta="llamada">%s</a></section>' % (o['pasos_t'], pasos, o['boton']))
     s = entre(s, '<header class="hero">', '</header>',
-        o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + llamada + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
-    s = cambia(s, '</head>', '<style>' + CSS + CSS2 + o['css'] + '</style>\n</head>')
+        o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + ('' if o.get('corta') else llamada) + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
+    s = cambia(s, '</head>', FUENTE4 + '<style>' + CSS + CSS2 + o['css'] + '</style>\n</head>')
     s = cambia(s, '>Agendar mi diagnóstico sin costo</a>', '>%s</a>' % o['boton'], 0)
     # agenda
     s = entre(s, '<div class="ag-cab"><h2>Elige tu horario</h2>', '</div><div class="ag-cal">',
@@ -139,6 +139,15 @@ def arma(o):
         assert m, 'no encontré ' + cual
         s = s.replace(m.group(0), '', 1); g = s.index('id="grilla"'); fin = s.index('</div>', g)
         s = s[:fin] + m.group(0) + s[fin:]
+    # 8 dic, pedido de TCD: sin precios en público. La pregunta 4 del formulario filtra sin mostrar cifras.
+    s = entre(s, '<fieldset class="q" data-q="4">', '</fieldset>',
+        '<fieldset class="q" data-q="4"><legend><span>4/5</span>¿Puedes invertir en tu consulta este mes? <small style="display:block;margin-top:4px;font-weight:600;font-size:14px;color:#5A534A">(El monto te lo digo en la llamada. Si hoy no puedes invertir, te llevo a mis recursos gratuitos.)</small></legend><div class="op col">'
+        '<label><input type="radio" name="inversion" value="Sí, puedo invertir este mes" required><b>Sí, puedo invertir este mes</b></label>'
+        '<label><input type="radio" name="inversion" value="Depende de lo que vea en la llamada" required><b>Depende de lo que vea en la llamada</b></label>'
+        '<label><input type="radio" name="inversion" value="Hoy no puedo invertir" data-fuera="herramientas" required><b>Hoy no puedo invertir</b></label></div>'
+        '<p class="q-fuera" id="ws-fuera" hidden><b>Con esta respuesta, la llamada queda cerrada para ti por ahora.</b> Tu paso de hoy es este:</p></fieldset>')
+    s = cambia(s, "'Ver programas de menos de 750'", "'Ver mis libros y mi app'")
+    s = cambia(s, "«NO puedo invertir» y «Menos de 750» no abren WhatsApp", "«Hoy no puedo invertir» no abre WhatsApp")
     if o.get('sin_wa'):   # el formulario de WhatsApp pregunta por la profesión: no aplica a un centro
         s = cambia(s, '</head>', '<style>.wa-p,.waf,.waf-msg{display:none!important}</style>\n</head>')
     (ECO / 'fijas' / (o['ruta'] + '.html')).write_text(s, encoding='utf-8')
@@ -225,6 +234,10 @@ MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si hiciste los dos días y escrib
  '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>')
 MAS_B2C = _r(MAS_B2C, '<li><b>Viernes 18</b><span>Me voy hasta enero.</span></li>',
  '<li><b>Hasta abril</b><span>No tomo clientes nuevos. De enero a marzo trabajo solo con quienes entran ahora.</span></li>')
+# 8 dic 02:15 ARG, TCD: se paga en dos partes; la segunda el 10 de enero y solo si recuperó la inversión. Sin cifras en público.
+MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>',
+ '<li><b>La mitad, solo si funciona</b>Pagas una parte al entrar. La otra, el 10 de enero, y solo si para ese día ya recuperaste con tu programa lo que pusiste.</li>'
+ '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, la segunda parte no la pagas y sigo contigo sin costo hasta que la recuperes.</li>')
 MAS_B2B = _r(MAS_B2B, '<li><b>Enero</b><span>Bajan los turnos. La cuota sigue entrando.</span></li>',
  '<li><b>Hasta abril</b><span>No tomo centros nuevos. De enero a marzo trabajo solo con los que entran ahora.</span></li>')
 HERO_B2B = HERO_B2B.split('</header>')[0] + '</header>' + (
@@ -259,11 +272,154 @@ MAS_B2B = MAS_B2B[:a] + '<li><b>Soporte de mi equipo</b>Queda disponible durante
 CSS2 += ('.abril{background:#fff}.abril p{font-size:18px;line-height:1.45;margin-bottom:12px}.abril .n-et{margin-bottom:10px}'
  '.cierre .quien,.cierre .quien p,.cierre .quien a,.cierre footer,.cierre footer a{font-size:10px!important;line-height:1.5!important}')
 
-arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
+# --- 8 dic 02:20 ARG, TCD: «largas, aburridas, mucho texto; salto cuántico». Versión 3: de 9,5 pantallas a la mitad.
+#     Antes del calendario quedan solo 3 bloques visuales: los pasos, lo que queda hecho y la garantía en una frase.
+#     Salen «¿Te suena?», «Sin seguidores», «Por qué ahora», «Por qué recién en abril» y «En la llamada» (pasan al calendario y a las preguntas).
+def _hero(h):
+    return h.split('</header>')[0] + '</header>'
+HERO_B2C = _hero(HERO_B2C)
+HERO_B2C = _r(HERO_B2C, 'En dos días armo contigo tu programa y el mensaje para ofrecérselo a tus pacientes de siempre.',
+ 'En 2 días dejo tu programa armado y ofrecido a tus pacientes de siempre.')
+MAS_B2C = ('<section class="ns x3"><p class="n-et">Cómo es</p><h2>Dos días. <em>Listo.</em></h2>'
+ '<ol class="pasos3"><li><b>16<small>dic</small></b><p>Armamos tu programa y publico tu página con el cobro.</p></li>'
+ '<li><b>17<small>dic</small></b><p>Les escribes a tus pacientes, conmigo al lado.</p></li>'
+ '<li class="fin"><b>1<small>ene</small></b><p>Empiezas el año con lugares ya pagados.</p></li></ol>'
+ '<p class="chip">Sin seguidores ni anuncios. Con 30 contactos en tu WhatsApp alcanza.</p></section>'
+ '<section class="ns x3 llevas"><p class="n-et">Te llevas</p><h2>Todo hecho.</h2>'
+ '<ul class="tiles"><li>Tu programa</li><li>Tu página con cobro</li><li>Tus mensajes enviados</li><li>Tu propia app</li>'
+ '<li>Mi sistema, armado para ti</li><li>Mi equipo, hasta el 23</li></ul>'
+ '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a></section>'
+ '<section class="ns gar3"><p class="n-et">Mi garantía</p><h2>La mitad la pagas <em>solo si funciona.</em></h2>'
+ '<p>Una parte al entrar. La otra el 10 de enero, y solo si ya recuperaste lo que pusiste.</p>'
+ '<p>Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p></section>')
+HERO_B2B = _hero(HERO_B2B)
+MAS_B2B = ('<section class="ns x3"><p class="n-et">Qué es, en simple</p><h2>Un grupo de tu centro, <em>con cuota mensual.</em></h2>'
+ '<ol class="pasos3"><li><b>1</b><p>Estudio tu centro y elijo el tema que más piden tus pacientes.</p></li>'
+ '<li><b>2</b><p>Armo el programa: un encuentro online por semana. Tus especialistas se turnan.</p></li>'
+ '<li class="fin"><b>3</b><p>Tus pacientes se anotan y pagan cada mes, directo al centro.</p></li></ol>'
+ '<p class="chip">Lo armo yo, en 3 días. De tu equipo: una hora por semana.</p></section>'
+ '<section class="ns x3 ejs"><p class="n-et">Por ejemplo, este verano</p><h2>Tu centro podría abrir</h2>'
+ '<ul class="ej"><li><span>Infancia, autismo y TDAH</span>Verano en casa: rutinas, juego y encuentros sociales</li>'
+ '<li><span>Psicología y nutrición</span>Arrancar el año: 8 semanas para ordenar la comida</li>'
+ '<li><span>Kinesiología y movimiento</span>Vacaciones sin dolor: cómo seguir con el consultorio cerrado</li></ul>'
+ '<p class="desliza">Desliza para ver más</p></section>'
+ '<section class="ns x3 llevas"><p class="n-et">Te dejo armado</p><h2>Todo hecho.</h2>'
+ '<ul class="tiles"><li>El tema, elegido para tu centro</li><li>El programa, semana por semana</li><li>La página con cobro mensual</li>'
+ '<li>Los mensajes de invitación</li><li>La maqueta de tu app</li><li>Mi equipo, durante las fiestas</li></ul>'
+ '<a class="btn" href="#agenda" data-cta="llevas">Elegir horario</a></section>'
+ '<section class="ns gar3"><p class="n-et">El riesgo lo cargo yo</p><h2>La mitad, cuando <em>ya lo viste hecho.</em></h2>'
+ '<p>Y si al 31 de marzo no hay 10 inscriptos, sigo sin costo hasta llegar.</p></section>')
+CSS2 += ('.x3 h2{font-size:clamp(32px,9vw,46px);line-height:1.05;margin-bottom:22px}.x3 h2 em{color:var(--ac)}'
+ '.pasos3{list-style:none;padding:0;display:grid;gap:10px}.pasos3 li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 26px -20px #0007}'
+ '.pasos3 b{font:800 32px/1 Manrope,sans-serif;color:var(--ac);text-align:center}.pasos3 b small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}'
+ '.pasos3 p{font-size:18px;line-height:1.3;font-weight:600;color:#2B2724}.pasos3 .fin{background:var(--ac)}.pasos3 .fin b,.pasos3 .fin p{color:#fff}'
+ '.chip{margin-top:18px;font-size:15px;line-height:1.35;font-weight:700;color:#5A534A;border:1.5px dashed #0003;border-radius:12px;padding:12px 14px}'
+ '.llevas{padding-top:8px}.tiles{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}'
+ '.tiles li{background:#fff;border-radius:14px;padding:38px 14px 16px;font:700 16px/1.25 Manrope,sans-serif;color:#2B2724;position:relative;box-shadow:0 10px 26px -20px #0007}'
+ '.tiles li:before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;display:grid;place-items:center}'
+ '.gar3{background:#211E1B;color:#F4EEE3;padding-top:64px;padding-bottom:64px}.gar3 .n-et{color:#E7C583}.gar3 h2{color:#F4EEE3;font-size:clamp(38px,10.5vw,56px);line-height:1.02;margin-bottom:20px}.gar3 h2 em{color:#E7C583}'
+ '.gar3 p{font-size:18px;line-height:1.4;color:#F4EEE3;opacity:.9;margin-top:12px}'
+ '.ejs{padding-top:8px}.ej{list-style:none;padding:0 0 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px!important;padding-right:24px;scrollbar-width:none}.ej::-webkit-scrollbar{display:none}'
+ '.ej li{flex:none;width:76%;max-width:300px;min-height:170px;scroll-snap-align:start;background:var(--ac);color:#fff;border-radius:18px;padding:20px;font:700 21px/1.2 Manrope,sans-serif;display:flex;flex-direction:column;justify-content:flex-end}'
+ '.ej li span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E7C583;margin-bottom:auto}.ej li:nth-child(2){background:#211E1B}.desliza{font-size:13px;font-weight:700;color:#5A534A;margin-top:10px}'
+ '@media(min-width:700px){.ej{overflow:visible;margin-right:auto!important}.ej li{flex:1;width:auto}.desliza{display:none}.tiles{grid-template-columns:repeat(3,1fr)}}')
+
+# --- 8 dic 02:18 ARG, TCD: promesas más extremas, todo más claro, simple y directo; para quien quiere materializar AHORA («el año no terminó») ---
+HERO_B2C = _r(HERO_B2C, 'Si atiendes 1 a 1 y cobras por sesión:', 'Atiendes 1 a 1. El año no terminó.')
+HERO_B2C = _r(HERO_B2C, 'Empieza enero con pacientes <em>que ya pagaron.</em>', 'Cobra enero <em>antes de Navidad.</em>')
+HERO_B2C = _r(HERO_B2C, 'En 2 días dejo tu programa armado y ofrecido a tus pacientes de siempre.',
+ 'En 2 días dejo tu programa armado y ofrecido a tus pacientes. <strong>La mitad la pagas solo si funciona.</strong>')
+MAS_B2C = _r(MAS_B2C, '<li class="fin"><b>1<small>ene</small></b><p>Empiezas el año con lugares ya pagados.</p></li>',
+ '<li class="fin"><b>24<small>dic</small></b><p>Brindas con lugares de enero ya pagados.</p></li>')
+MAS_B2C = ('<section class="ns ya"><h2>Para quien lo quiere <em>hecho ahora.</em></h2>'
+ '<p>No en enero. No «cuando arranque el año».</p><p><strong>Quedan dos semanas. Alcanzan.</strong></p></section>') + MAS_B2C
+HERO_B2B = _r(HERO_B2B, 'Un ingreso mensual para tu centro <em>que no depende de los turnos.</em>', 'Una cuota mensual para tu centro, <em>lista en 3 días.</em>')
+HERO_B2B = _r(HERO_B2B, 'Un programa grupal online, dado por tus especialistas. Tus pacientes pagan una cuota mensual al centro.',
+ 'Un programa grupal online, dado por tus especialistas. <strong>La mitad la pagas cuando ya lo viste hecho.</strong>')
+HERO_B2B = _r(HERO_B2B, 'Hasta el miércoles 16', 'Hasta el jueves 17')
+MAS_B2B = ('<section class="ns ya"><h2>Tu centro puede abrirlo <em>este mes.</em></h2>'
+ '<p>No hace falta prepararlo con tiempo. Lo armo yo.</p><p><strong>Tu equipo pone una hora por semana.</strong></p></section>') + MAS_B2B
+CSS2 += ('.ya{padding-top:44px;padding-bottom:8px}.ya h2{font-size:clamp(34px,9.6vw,50px);line-height:1.04;margin-bottom:16px}.ya h2 em{color:var(--ac)}'
+ '.ya p{font-size:20px;line-height:1.35;color:#2B2724;margin-bottom:6px}.n-sub strong{display:block;margin-top:8px}')
+
+# --- 8 dic 02:45 ARG, TCD: «demasiado lejos aún; minimalista, fin de año, poca atención, tiene que impactar». Versión 4.
+#     Una idea por pantalla, letra enorme (Archivo condensada), casi sin texto. Tres colores de la marca: noche, oro y papel.
+#     Lo único que se mueve es la cuenta de días que quedan. La garantía tiene pantalla propia, en oro.
+FUENTE4 = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=swap">'
+CUENTA4 = ('<script>(function(){var e=document.getElementById("cuenta4");if(!e)return;var d=Math.ceil((new Date(e.dataset.cierre)-new Date())/864e5);'
+ 'if(d>1)e.textContent="Quedan "+d+" días para agendar";else if(d===1)e.textContent="Queda 1 día para agendar";else if(d===0)e.textContent="Hoy cierra la agenda";})();</script>')
+LOGO4 = '<p class="marca4"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo-chico.webp" alt="" width="30" height="30">Tu Clínica Digital</p>'
+def _s4(clase, cuerpo): return '<section class="s4 %s">%s</section>' % (clase, cuerpo)
+QUIEN4 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp" alt="Javo Katz frente al lago, en Bariloche" loading="lazy" width="600" height="600">'
+ '<p class="it">Quién lo hace</p><h2 class="mid">Soy Javo Katz.</h2>'
+ '<p class="tx">Hace más de 6 años trabajo con profesionales de la salud. Escribí 8 libros para ellos. Vivo en Bariloche.</p>')
+HERO_B2C = ('<header class="hero s4 h4 n4">' + LOGO4 +
+ '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Por primera y única vez</p><h1 id="titular" class="big">Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <u>antes de Navidad.</u></h1>'
+ '<p class="tx" id="bajada">Para que enero empiece con lugares ya pagados. Tú no preparas nada. <b>Es mi último trabajo del año: después me retiro del 2026.</b></p></div>'
+ '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>'
+ '<p class="cuenta" id="cuenta4" data-cierre="2026-12-15T23:59:59-03:00">Agenda abierta hasta el martes 15</p></div></header>')
+MAS_B2C = (
+ _s4('g4', '<p class="tach"><s>Pagas todo y cruzas los dedos.</s></p><h2 class="big">La mitad la pagas <u>solo si funciona.</u></h2>'
+  '<p class="tx">La otra mitad, el 10 de enero. Y solo si ya recuperaste lo que pusiste.</p>'
+  '<p class="tx">Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p>') +
+ _s4('p4', '<p class="tach"><s>Dos meses.</s></p><h2 class="big">Dos días.</h2><ol class="lin"><li><b>16 dic</b>Tu programa y tu página con cobro.</li>'
+  '<li><b>17 dic</b>Tus mensajes, enviados a tus pacientes.</li><li class="oro"><b>24 dic</b><span>Tus pacientes ya pagaron su lugar de enero. <i>Brindas en paz.</i></span></li></ol>') +
+ _s4('n4', '<h2 class="mid">Lo hago yo. Tú no preparas <i class="it">nada.</i></h2><ul class="lin chk"><li>Tu programa</li><li>Tu página con cobro</li>'
+  '<li>Tus mensajes</li><li>Tu propia app</li><li>Mi equipo contigo hasta el 23</li></ul>'
+  '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a>') +
+ _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
+  '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN4 + CUENTA4)
+HERO_B2B = ('<header class="hero s4 h4 n4">' + LOGO4 +
+ '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Le armo a tu centro un programa grupal con cuota mensual. <u>En 3 días.</u></h1>'
+ '<p class="tx" id="bajada">Un grupo online que dan tus especialistas y tus pacientes pagan cada mes. Tu equipo no prepara nada. <b>Por primera y única vez. Son mis últimos centros del año: después me retiro del 2026.</b></p></div>'
+ '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>'
+ '<p class="cuenta" id="cuenta4" data-cierre="2026-12-17T23:59:59-03:00">Agenda abierta hasta el jueves 17</p></div></header>')
+MAS_B2B = (
+ _s4('g4', '<p class="tach"><s>Pagas todo y esperas.</s></p><h2 class="big">La mitad, cuando <u>ya lo viste hecho.</u></h2>'
+  '<p class="tx">Y si al 31 de marzo no hay 10 inscriptos, sigo sin costo hasta llegar.</p>') +
+ _s4('p4', '<p class="tach"><s>Tres meses de reuniones.</s></p><h2 class="big">Tres pasos.</h2><ol class="lin num"><li><b>1</b>Estudio tu centro y elijo el tema.</li>'
+  '<li><b>2</b>Armo el grupo: un encuentro online por semana. Tus especialistas se turnan.</li>'
+  '<li><b>3</b>Tus pacientes se anotan y pagan cada mes, directo al centro.</li></ol>') +
+ _s4('n4', '<h2 class="mid">Lo armo yo. Tu equipo pone <i class="it">una hora</i> por semana.</h2><ul class="lin chk"><li>El programa, semana por semana</li>'
+  '<li>La página con cobro mensual</li><li>Los mensajes de invitación</li><li>La maqueta de tu app</li><li>Mi equipo, durante las fiestas</li></ul>'
+  '<a class="btn" href="#agenda" data-cta="llevas">Elegir horario</a>') +
+ _s4('p4', '<p class="it">Tres ideas, para que lo veas</p><h2 class="mid">Este verano tu centro podría abrir:</h2><ul class="lin ej4"><li><b>Verano en casa</b>Infancia, autismo y TDAH</li>'
+  '<li><b>Arrancar el año</b>Psicología y nutrición</li><li><b>Vacaciones sin dolor</b>Kinesiología y movimiento</li></ul>') + QUIEN4 + CUENTA4)
+CSS4 = (':root{--ac:#2B4E68;--terra:#2B4E68}'
+ '.s4{padding:84px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:0}'
+ '.s4>*{max-width:600px;width:100%;margin-left:auto;margin-right:auto}'
+ '.n4{background:#2B4E68 url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27240%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.08%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");color:#FBF8F1}.g4{background:#1C3345 url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27240%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .22 0 0 0 -.08%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");color:#FBF8F1}.p4{background:#F4EEE3;color:#1C3345}'
+ '.s4 .big,.s4 .mid{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.035em;text-wrap:balance;margin:0;color:inherit;text-align:center}'
+ '.s4 .big{font-size:clamp(46px,13.2vw,92px);line-height:1}.hero .big{font-size:clamp(36px,10.2vw,76px);line-height:1.04}.s4 .mid{font-size:clamp(34px,9.6vw,64px);line-height:1.06}'
+ '.s4 u,.s4 i.it,.lin li i{font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:#E7C583}'
+ '.p4 u,.p4 i.it,.p4 .lin li i{color:#2B4E68}'
+ '.s4 p.it{font:italic 500 21px/1.2 Literata,serif;margin:0 auto 16px;color:#E7C583}.p4 p.it{color:#2B4E68}'
+ '.s4 .tach{font:800 22px/1.1 Manrope,sans-serif;letter-spacing:-.02em;margin:0 auto 14px;opacity:.5}.s4 s{text-decoration:line-through;text-decoration-thickness:1.5px}'
+ '.s4 p.tx{font:500 18px/1.5 Manrope,sans-serif;margin:24px auto 0;max-width:30ch;color:inherit;opacity:.92}.s4 p.tx+p.tx{margin-top:12px;opacity:.75}'
+ '.s4 p.tx b{display:block;margin-top:12px;font-weight:700;color:#E7C583}'
+ '.hero.h4{min-height:100svh;padding:18px 26px 96px;justify-content:space-between;gap:28px;overflow:visible}'
+ '.marca4{display:flex;align-items:center;justify-content:center;gap:10px;font:800 13px Manrope,sans-serif;letter-spacing:.04em;margin:0 auto}.marca4 img{width:30px;height:30px;border-radius:50%}'
+ '.s4 .btn{max-width:420px;margin:34px auto 0;background:#E7C583;color:#1C3345;border-radius:99px;font:800 18px Manrope,sans-serif;padding:19px}'
+ '.cuenta{font:600 14px Manrope,sans-serif;margin-top:14px;text-align:center;color:#E7C583}'
+ '.lin{list-style:none;padding:0;margin-top:38px;border-top:1px solid #1C334533;text-align:left}'
+ '.lin li{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:baseline;padding:19px 0;border-bottom:1px solid #1C334533;font:600 18px/1.35 Manrope,sans-serif}'
+ '.lin b{font:800 20px/1 Manrope,sans-serif;letter-spacing:-.02em;color:#2B4E68}.lin.num li{grid-template-columns:34px 1fr}.lin.num b{font-size:26px}'
+ '.lin li.oro b{color:#7A5F33}.lin li i{font-size:1.12em}'
+ '.lin.chk,.lin.chk li{border-color:#FBF8F133}.lin.chk li{grid-template-columns:24px 1fr;align-items:center;font-size:19px}'
+ '.lin.chk li:before{content:"";width:24px;height:24px;background:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2711%27 fill=%27none%27 stroke=%27%23E7C583%27 stroke-width=%271.4%27/%3E%3Cpath d=%27M7 12.4l3.4 3.4 6.6-7.2%27 fill=%27none%27 stroke=%27%23E7C583%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E\") center/contain no-repeat}'
+ '.lin.ej4 li{grid-template-columns:1fr;gap:5px;font-size:15px;font-weight:500}.lin.ej4 b{font-size:26px;color:#1C3345}'
+ '.com{font:italic 500 110px/.6 Literata,serif;color:#2B4E68;display:block;height:50px;opacity:.35}.cita4 s{opacity:.4}.cita4 p.tx{font-size:15px}'
+ '.yo4{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #E7C583;margin:0 auto 18px;display:block}'
+ '.quien4 img{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:30px}.quien4{padding-bottom:40px}'
+ '.casos{padding-top:64px!important}'
+ '.fija,.agenda .btn,.cierre .btn{background:#E7C583!important;color:#1C3345!important;border-radius:99px!important}'
+ '@media(min-width:700px){.s4{padding:120px 24px}.hero.h4{padding-bottom:70px}}')
+
+arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
     desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
-    h1='Empieza enero con pacientes <em>que ya pagaron.</em>',
+    h1='Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <em>antes de Navidad.</em>',
     bajada='Para profesionales de la salud que atienden 1 a 1 y cobran por sesión.',
     guia='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Te lo llevas aunque no sigamos.',
     boton='Elegir mi horario',
@@ -275,25 +431,25 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Miramos cómo trabajas hoy, definimos qué programa puedes ofrecer en enero y te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas escrito aunque no sigamos.'),
          ('¿Qué es Enero cobrado?', 'Dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa armado, tu página con el cobro publicada y tus mensajes enviados a tus propios pacientes, antes de las fiestas. No es un curso: no te llevas tareas.'),
-         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve.'),
+         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda solo si funciona.'),
          ('¿Necesito seguidores o anuncios?', 'No. Se le ofrece a las personas que ya confían en ti: tus pacientes actuales y los que atendiste antes. Con unas 30 personas en tu WhatsApp alcanza.'),
          ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene pacientes, ni para quien busca un curso para ver más adelante.'),
          ('¿Quién hace el trabajo?', 'Yo, contigo. Escribo tu página y tus mensajes, y el jueves 17 los enviamos juntos.')],
     cierre='Enero se vende <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
-arma(dict(hero=HERO_B2B, css=CSS_B2B, mas=MAS_B2B,
+arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
-    desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
-    h1='Un ingreso mensual para tu centro <em>que no depende de los turnos.</em>',
-    bajada='Para centros de salud y bienestar de 3 a 15 profesionales.',
+    desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud mental, física e integral.',
+    h1='Le armo a tu centro un programa grupal con cuota mensual. <em>En 3 días.</em>',
+    bajada='Para centros de salud mental, física e integral, de 3 a 15 profesionales.',
     guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
     boton='Elegir horario',
     pasos_t='En la llamada · 20 minutos',
     pasos=['Hacemos la cuenta con los números de tu centro.','Te llevas los 8 temas del programa, pensados para tus pacientes.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
     micro='20 minutos conmigo · Sin costo · Con quien decide',
-    fecha='Agenda abierta hasta el miércoles 16 de diciembre. Después no tomo clientes nuevos hasta abril.',
+    fecha='Agenda abierta hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
     sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Hacemos la cuenta con los números de tu centro y te llevas los 8 temas del programa armados para tus pacientes. Si decides con un socio, súmalo.'),
@@ -304,3 +460,15 @@ arma(dict(hero=HERO_B2B, css=CSS_B2B, mas=MAS_B2B,
          ('¿Cuánto cuesta?', 'Depende del tamaño del centro y del grupo. Te lo digo en la llamada, con los números de ustedes.')],
     cierre='Que cada ingreso de tu centro no dependa <em style="color:var(--oro)">de un turno.</em>',
     legal='Servicio de armado de programas grupales para centros de salud y bienestar.'))
+
+# Versión 5: los testimonios en video suben arriba del calendario.
+import re as _re
+for _r in ('enero-cobrado', 'programa-de-tu-centro'):
+    _p = 'fijas/%s.html' % _r; _h = open(_p, encoding='utf-8').read()
+    _m = _re.search(r'<section class="casos".*?</section>', _h, flags=_re.S)
+    _a = _h.find('<section class="agenda"')
+    if _m and _a > -1 and _m.start() > _a:
+        _h = _h[:_a] + _m.group(0) + _h[_a:_m.start()] + _h[_m.end():]
+    _h = _h.replace('Pacientes', 'Consultantes').replace('pacientes', 'consultantes').replace('Paciente', 'Consultante').replace('paciente', 'consultante')
+    _h = _h.replace('<link rel="preconnect" href="https://fast.wistia.com" crossorigin>', '<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://link.msgsndr.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">')
+    open(_p, 'w', encoding='utf-8').write(_h)
