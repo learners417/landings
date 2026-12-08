@@ -139,6 +139,15 @@ def arma(o):
         assert m, 'no encontré ' + cual
         s = s.replace(m.group(0), '', 1); g = s.index('id="grilla"'); fin = s.index('</div>', g)
         s = s[:fin] + m.group(0) + s[fin:]
+    # 8 dic, pedido de TCD: sin precios en público. La pregunta 4 del formulario filtra sin mostrar cifras.
+    s = entre(s, '<fieldset class="q" data-q="4">', '</fieldset>',
+        '<fieldset class="q" data-q="4"><legend><span>4/5</span>¿Puedes invertir en tu consulta este mes? <small style="display:block;margin-top:4px;font-weight:600;font-size:14px;color:#5A534A">(El monto te lo digo en la llamada. Si hoy no puedes invertir, te llevo a mis recursos gratuitos.)</small></legend><div class="op col">'
+        '<label><input type="radio" name="inversion" value="Sí, puedo invertir este mes" required><b>Sí, puedo invertir este mes</b></label>'
+        '<label><input type="radio" name="inversion" value="Depende de lo que vea en la llamada" required><b>Depende de lo que vea en la llamada</b></label>'
+        '<label><input type="radio" name="inversion" value="Hoy no puedo invertir" data-fuera="herramientas" required><b>Hoy no puedo invertir</b></label></div>'
+        '<p class="q-fuera" id="ws-fuera" hidden><b>Con esta respuesta, la llamada queda cerrada para ti por ahora.</b> Tu paso de hoy es este:</p></fieldset>')
+    s = cambia(s, "'Ver programas de menos de 750'", "'Ver mis libros y mi app'")
+    s = cambia(s, "«NO puedo invertir» y «Menos de 750» no abren WhatsApp", "«Hoy no puedo invertir» no abre WhatsApp")
     if o.get('sin_wa'):   # el formulario de WhatsApp pregunta por la profesión: no aplica a un centro
         s = cambia(s, '</head>', '<style>.wa-p,.waf,.waf-msg{display:none!important}</style>\n</head>')
     (ECO / 'fijas' / (o['ruta'] + '.html')).write_text(s, encoding='utf-8')
@@ -225,6 +234,10 @@ MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si hiciste los dos días y escrib
  '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>')
 MAS_B2C = _r(MAS_B2C, '<li><b>Viernes 18</b><span>Me voy hasta enero.</span></li>',
  '<li><b>Hasta abril</b><span>No tomo clientes nuevos. De enero a marzo trabajo solo con quienes entran ahora.</span></li>')
+# 8 dic 02:15 ARG, TCD: se paga en dos partes; la segunda el 10 de enero y solo si recuperó la inversión. Sin cifras en público.
+MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>',
+ '<li><b>La mitad, solo si funciona</b>Pagas una parte al entrar. La otra, el 10 de enero, y solo si para ese día ya recuperaste con tu programa lo que pusiste.</li>'
+ '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, la segunda parte no la pagas y sigo contigo sin costo hasta que la recuperes.</li>')
 MAS_B2B = _r(MAS_B2B, '<li><b>Enero</b><span>Bajan los turnos. La cuota sigue entrando.</span></li>',
  '<li><b>Hasta abril</b><span>No tomo centros nuevos. De enero a marzo trabajo solo con los que entran ahora.</span></li>')
 HERO_B2B = HERO_B2B.split('</header>')[0] + '</header>' + (
@@ -275,7 +288,7 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Miramos cómo trabajas hoy, definimos qué programa puedes ofrecer en enero y te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas escrito aunque no sigamos.'),
          ('¿Qué es Enero cobrado?', 'Dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa armado, tu página con el cobro publicada y tus mensajes enviados a tus propios pacientes, antes de las fiestas. No es un curso: no te llevas tareas.'),
-         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve.'),
+         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda solo si funciona.'),
          ('¿Necesito seguidores o anuncios?', 'No. Se le ofrece a las personas que ya confían en ti: tus pacientes actuales y los que atendiste antes. Con unas 30 personas en tu WhatsApp alcanza.'),
          ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene pacientes, ni para quien busca un curso para ver más adelante.'),
          ('¿Quién hace el trabajo?', 'Yo, contigo. Escribo tu página y tus mensajes, y el jueves 17 los enviamos juntos.')],
