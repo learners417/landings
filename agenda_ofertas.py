@@ -112,7 +112,7 @@ def arma(o):
         '<p><strong>Javo, de Tu Clínica Digital</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
         '<a class="btn" href="#agenda" data-cta="llamada">%s</a></section>' % (o['pasos_t'], pasos, o['boton']))
     s = entre(s, '<header class="hero">', '</header>',
-        o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + llamada + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
+        o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + ('' if o.get('corta') else llamada) + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
     s = cambia(s, '</head>', '<style>' + CSS + CSS2 + o['css'] + '</style>\n</head>')
     s = cambia(s, '>Agendar mi diagnóstico sin costo</a>', '>%s</a>' % o['boton'], 0)
     # agenda
@@ -272,7 +272,59 @@ MAS_B2B = MAS_B2B[:a] + '<li><b>Soporte de mi equipo</b>Queda disponible durante
 CSS2 += ('.abril{background:#fff}.abril p{font-size:18px;line-height:1.45;margin-bottom:12px}.abril .n-et{margin-bottom:10px}'
  '.cierre .quien,.cierre .quien p,.cierre .quien a,.cierre footer,.cierre footer a{font-size:10px!important;line-height:1.5!important}')
 
-arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
+# --- 8 dic 02:20 ARG, TCD: «largas, aburridas, mucho texto; salto cuántico». Versión 3: de 9,5 pantallas a la mitad.
+#     Antes del calendario quedan solo 3 bloques visuales: los pasos, lo que queda hecho y la garantía en una frase.
+#     Salen «¿Te suena?», «Sin seguidores», «Por qué ahora», «Por qué recién en abril» y «En la llamada» (pasan al calendario y a las preguntas).
+def _hero(h):
+    return h.split('</header>')[0] + '</header>'
+HERO_B2C = _hero(HERO_B2C)
+HERO_B2C = _r(HERO_B2C, 'En dos días armo contigo tu programa y el mensaje para ofrecérselo a tus pacientes de siempre.',
+ 'En 2 días dejo tu programa armado y ofrecido a tus pacientes de siempre.')
+MAS_B2C = ('<section class="ns x3"><p class="n-et">Cómo es</p><h2>Dos días. <em>Listo.</em></h2>'
+ '<ol class="pasos3"><li><b>16<small>dic</small></b><p>Armamos tu programa y publico tu página con el cobro.</p></li>'
+ '<li><b>17<small>dic</small></b><p>Les escribes a tus pacientes, conmigo al lado.</p></li>'
+ '<li class="fin"><b>1<small>ene</small></b><p>Empiezas el año con lugares ya pagados.</p></li></ol>'
+ '<p class="chip">Sin seguidores ni anuncios. Con 30 contactos en tu WhatsApp alcanza.</p></section>'
+ '<section class="ns x3 llevas"><p class="n-et">Te llevas</p><h2>Todo hecho.</h2>'
+ '<ul class="tiles"><li>Tu programa</li><li>Tu página con cobro</li><li>Tus mensajes enviados</li><li>Tu propia app</li>'
+ '<li>Mi sistema, armado para ti</li><li>Mi equipo, hasta el 23</li></ul>'
+ '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a></section>'
+ '<section class="ns gar3"><p class="n-et">Mi garantía</p><h2>La mitad la pagas <em>solo si funciona.</em></h2>'
+ '<p>Una parte al entrar. La otra el 10 de enero, y solo si ya recuperaste lo que pusiste.</p>'
+ '<p>Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p></section>')
+HERO_B2B = _hero(HERO_B2B)
+MAS_B2B = ('<section class="ns x3"><p class="n-et">Qué es, en simple</p><h2>Un grupo de tu centro, <em>con cuota mensual.</em></h2>'
+ '<ol class="pasos3"><li><b>1</b><p>Estudio tu centro y elijo el tema que más piden tus pacientes.</p></li>'
+ '<li><b>2</b><p>Armo el programa: un encuentro online por semana. Tus especialistas se turnan.</p></li>'
+ '<li class="fin"><b>3</b><p>Tus pacientes se anotan y pagan cada mes, directo al centro.</p></li></ol>'
+ '<p class="chip">Lo armo yo, en 3 días. De tu equipo: una hora por semana.</p></section>'
+ '<section class="ns x3 ejs"><p class="n-et">Por ejemplo, este verano</p><h2>Tu centro podría abrir</h2>'
+ '<ul class="ej"><li><span>Infancia, autismo y TDAH</span>Verano en casa: rutinas, juego y encuentros sociales</li>'
+ '<li><span>Psicología y nutrición</span>Arrancar el año: 8 semanas para ordenar la comida</li>'
+ '<li><span>Kinesiología y movimiento</span>Vacaciones sin dolor: cómo seguir con el consultorio cerrado</li></ul>'
+ '<p class="desliza">Desliza para ver más</p></section>'
+ '<section class="ns x3 llevas"><p class="n-et">Te dejo armado</p><h2>Todo hecho.</h2>'
+ '<ul class="tiles"><li>El tema, elegido para tu centro</li><li>El programa, semana por semana</li><li>La página con cobro mensual</li>'
+ '<li>Los mensajes de invitación</li><li>La maqueta de tu app</li><li>Mi equipo, durante las fiestas</li></ul>'
+ '<a class="btn" href="#agenda" data-cta="llevas">Elegir horario</a></section>'
+ '<section class="ns gar3"><p class="n-et">El riesgo lo cargo yo</p><h2>La mitad, cuando <em>ya lo viste hecho.</em></h2>'
+ '<p>Y si al 31 de marzo no hay 10 inscriptos, sigo sin costo hasta llegar.</p></section>')
+CSS2 += ('.x3 h2{font-size:clamp(32px,9vw,46px);line-height:1.05;margin-bottom:22px}.x3 h2 em{color:var(--ac)}'
+ '.pasos3{list-style:none;padding:0;display:grid;gap:10px}.pasos3 li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 26px -20px #0007}'
+ '.pasos3 b{font:800 32px/1 Manrope,sans-serif;color:var(--ac);text-align:center}.pasos3 b small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}'
+ '.pasos3 p{font-size:18px;line-height:1.3;font-weight:600;color:#2B2724}.pasos3 .fin{background:var(--ac)}.pasos3 .fin b,.pasos3 .fin p{color:#fff}'
+ '.chip{margin-top:18px;font-size:15px;line-height:1.35;font-weight:700;color:#5A534A;border:1.5px dashed #0003;border-radius:12px;padding:12px 14px}'
+ '.llevas{padding-top:8px}.tiles{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}'
+ '.tiles li{background:#fff;border-radius:14px;padding:38px 14px 16px;font:700 16px/1.25 Manrope,sans-serif;color:#2B2724;position:relative;box-shadow:0 10px 26px -20px #0007}'
+ '.tiles li:before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font-size:12px;display:grid;place-items:center}'
+ '.gar3{background:#211E1B;color:#F4EEE3;padding-top:64px;padding-bottom:64px}.gar3 .n-et{color:#E7C583}.gar3 h2{color:#F4EEE3;font-size:clamp(38px,10.5vw,56px);line-height:1.02;margin-bottom:20px}.gar3 h2 em{color:#E7C583}'
+ '.gar3 p{font-size:18px;line-height:1.4;color:#F4EEE3;opacity:.9;margin-top:12px}'
+ '.ejs{padding-top:8px}.ej{list-style:none;padding:0 0 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px!important;padding-right:24px;scrollbar-width:none}.ej::-webkit-scrollbar{display:none}'
+ '.ej li{flex:none;width:76%;max-width:300px;min-height:170px;scroll-snap-align:start;background:var(--ac);color:#fff;border-radius:18px;padding:20px;font:700 21px/1.2 Manrope,sans-serif;display:flex;flex-direction:column;justify-content:flex-end}'
+ '.ej li span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E7C583;margin-bottom:auto}.ej li:nth-child(2){background:#211E1B}.desliza{font-size:13px;font-weight:700;color:#5A534A;margin-top:10px}'
+ '@media(min-width:700px){.ej{overflow:visible;margin-right:auto!important}.ej li{flex:1;width:auto}.desliza{display:none}.tiles{grid-template-columns:repeat(3,1fr)}}')
+
+arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
     desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
@@ -295,7 +347,7 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     cierre='Enero se vende <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
-arma(dict(hero=HERO_B2B, css=CSS_B2B, mas=MAS_B2B,
+arma(dict(hero=HERO_B2B, css=CSS_B2B, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
     desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
