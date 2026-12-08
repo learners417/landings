@@ -28,6 +28,65 @@ CSS = (
  '@media(min-width:700px){.nh{padding:28px 22px 56px}.ns{padding:64px 22px}}'
 )
 
+CSS2 = (
+ '.prueba{padding:0 22px 34px}.prueba figure{max-width:640px;margin:0 auto;display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px;box-shadow:0 10px 30px -18px #0006}'
+ '.prueba img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.prueba blockquote{font-size:16px;line-height:1.35;color:#2B2724;font-weight:700}'
+ '.prueba figcaption{font-size:13px;color:#5A534A;margin-top:4px;font-weight:600}'
+ '.queda ol{list-style:none;padding:0;counter-reset:q;display:grid;gap:10px}.queda li{counter-increment:q;position:relative;padding-left:40px;font-size:17px;line-height:1.35}'
+ '.queda li:before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font:800 14px Manrope,sans-serif;display:grid;place-items:center}'
+ '.queda li b{display:block}.aviso{background:var(--ac);color:#fff}.aviso h2{color:#fff}.aviso p{font-size:19px;line-height:1.4;color:#fff}'
+ '.gar{background:#2B2724;color:#F4EEE3}.gar h2{color:#F4EEE3}.gar ul{list-style:none;padding:0;display:grid;gap:12px}'
+ '.gar li{border:1px solid #E7C58355;border-radius:12px;padding:16px;font-size:17px;line-height:1.4}.gar li b{display:block;color:#E7C583;margin-bottom:4px}'
+ '.gar .n-pie{color:#F4EEE3;font-weight:600;font-size:15px;opacity:.8}'
+ '.ahora ul{list-style:none;padding:0;display:grid;gap:0}.ahora li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #DCD2C1;font-size:17px;line-height:1.35}'
+ '.ahora li b{flex:none;width:86px;color:var(--ac);font-weight:800}'
+ '.quien{padding-top:0}.quien p{font-size:17px;line-height:1.45}'
+)
+QUIEN = ('<section class="ns quien-soy"><h2>Quién soy</h2><p>Soy Javo Katz. Hace más de 6 años trabajo con profesionales de la salud y escribí 8 libros para ellos. '
+ 'Vivo en Bariloche y trabajo solo: lo que ves aquí lo armo yo.</p></section>')
+PRUEBA_B2C = ('<div class="prueba enero"><figure><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt="" loading="lazy" decoding="async">'
+ '<div><blockquote>«Llevo ya varias llamadas donde nadie me pide rebaja. Antes me pedían todo el tiempo.»</blockquote><figcaption>Ani Martínez · trabajó conmigo</figcaption></div></figure></div>')
+MAS_B2C = ('<section class="ns aviso"><h2>No necesitas seguidores ni anuncios</h2><p>Se lo ofreces a quienes ya confían en ti: tus pacientes de ahora y los que atendiste antes. Con unas 30 personas en tu WhatsApp alcanza.</p></section>'
+ '<section class="ns queda"><h2>Todo lo que queda hecho</h2><ol>'
+ '<li><b>Tu programa de 8 a 12 semanas</b>Nombre, contenido semana por semana y precio.</li>'
+ '<li><b>Tu página con botón de pago</b>La escribo y la publico yo el miércoles 16.</li>'
+ '<li><b>Tu lista ordenada</b>A quién escribirle primero.</li>'
+ '<li><b>Los mensajes de diciembre</b>Escritos para tu lista, del 17 al 23.</li>'
+ '<li><b>Tu primer envío, en vivo</b>El jueves 17 envías conmigo al lado y te redacto cada respuesta.</li>'
+ '<li><b>Los mensajes de enero</b>Programados antes de las fiestas.</li>'
+ '<li><b>Tu propia app</b>Con tu nombre y tu programa, para tus pacientes.</li>'
+ '<li><b>Mi WhatsApp directo</b>Hasta el 23 de diciembre.</li></ol>'
+ '<p class="n-pie">Si entras antes del jueves 10, sumas una sesión 1 a 1 conmigo el 7 de enero.</p></section>'
+ '<section class="ns gar"><h2>La garantía, por escrito</h2><ul>'
+ '<li><b>De entrega</b>El jueves 17 tienes tu programa, tu página y tus mensajes listos. Si falta algo, sigo hasta que esté.</li>'
+ '<li><b>De recuperación</b>Si hiciste los dos días y le escribiste al menos a 30 personas de tu lista, sigo contigo cada semana, sin costo, hasta que recuperes lo que pagaste.</li></ul>'
+ '<p class="n-pie">No hay devolución de dinero. El riesgo lo cargo yo, con trabajo.</p></section>'
+ '<section class="ns ahora"><h2>Por qué ahora</h2><ul>'
+ '<li><b>Martes 15</b><span>Cierra la agenda de llamadas.</span></li>'
+ '<li><b>16 y 17</b><span>Los dos días de trabajo. Es lo último que hago este año.</span></li>'
+ '<li><b>Viernes 18</b><span>Me tomo unos días. No abro nada más hasta enero.</span></li>'
+ '<li><b>Fiestas</b><span>Tus pacientes deciden con qué empiezan el año.</span></li></ul>'
+ '<a class="btn" href="#agenda" data-cta="ahora">Elegir mi horario</a></section>')
+MAS_B2B = ('<section class="ns aviso"><h2>Para quién es el programa</h2><p>Para las personas que hoy esperan turno en tu centro y para las que terminaron su plan y se fueron. Es un grupo online, con cuota mensual, que el centro cobra directo.</p></section>'
+ '<section class="ns queda"><h2>Todo lo que queda hecho</h2><ol>'
+ '<li><b>El programa grupal</b>Escrito con el profesional que lo va a dar.</li>'
+ '<li><b>La página con inscripción</b>Con cobro mensual automático en la cuenta del centro.</li>'
+ '<li><b>La app con la marca del centro</b>Encuentros, materiales y avisos.</li>'
+ '<li><b>Los mensajes de invitación</b>Para quienes esperan turno, los pacientes actuales y los que terminaron.</li>'
+ '<li><b>El guion de la recepción</b>Qué decir en el mostrador y por WhatsApp, con una práctica de 30 minutos conmigo.</li>'
+ '<li><b>La publicación para redes</b>Lista para el día que abren.</li>'
+ '<li><b>El lanzamiento en vivo</b>Ese día estoy 2 horas con la recepción, respondiendo consultas.</li>'
+ '<li><b>El informe del primer mes</b>Cuántos se anotaron y qué se ajusta.</li></ol><p class="n-pie">Lo armo yo, en 3 días. De tu equipo hace falta una hora por semana de un profesional.</p></section>'
+ '<section class="ns gar"><h2>El riesgo lo cargo yo</h2><ul>'
+ '<li><b>La mitad, contra entrega</b>La segunda mitad se paga cuando ya está todo hecho y lo vieron.</li>'
+ '<li><b>10 inscriptos o sigo</b>Si al 31 de marzo el programa no tiene 10 personas inscriptas, sigo con mensajes y difusión, sin costo, hasta llegar.</li>'
+ '<li><b>Gano si el centro gana</b>Después cobro solo una parte de lo que el programa cobra. Si no cobra, no se paga.</li></ul></section>'
+ '<section class="ns ahora"><h2>Por qué ahora</h2><ul>'
+ '<li><b>Hasta el 14</b><span>Quien empieza hasta el lunes 14 lo tiene listo antes del 18.</span></li>'
+ '<li><b>Jueves 17</b><span>Cierra. Lo que entra el 15, 16 o 17 se entrega la semana del 5 de enero.</span></li>'
+ '<li><b>Enero</b><span>Los turnos bajan. Es el mes para tener una cuota entrando.</span></li></ul>'
+ '<a class="btn" href="#agenda" data-cta="ahora">Elegir horario</a></section>')
+
 def cambia(s, viejo, nuevo, veces=1):
     assert s.count(viejo) >= 1, 'no encontré: ' + viejo[:60]
     return s.replace(viejo, nuevo) if veces == 0 else s.replace(viejo, nuevo, veces)
@@ -53,8 +112,8 @@ def arma(o):
         '<p><strong>Javo Katz</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
         '<a class="btn" href="#agenda" data-cta="llamada">%s</a></section>' % (o['pasos_t'], pasos, o['boton']))
     s = entre(s, '<header class="hero">', '</header>',
-        o['hero'] + llamada + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
-    s = cambia(s, '</head>', '<style>' + CSS + o['css'] + '</style>\n</head>')
+        o['hero'].replace('</header>', '</header>' + o.get('prueba', ''), 1) + o.get('mas', '') + llamada + QUIEN + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
+    s = cambia(s, '</head>', '<style>' + CSS + CSS2 + o['css'] + '</style>\n</head>')
     s = cambia(s, '>Agendar mi diagnóstico sin costo</a>', '>%s</a>' % o['boton'], 0)
     # agenda
     s = entre(s, '<div class="ag-cab"><h2>Elige tu horario</h2>', '</div><div class="ag-cal">',
@@ -79,11 +138,11 @@ def arma(o):
     print(o['ruta'], len(s))
 
 HERO_B2C = '<header class="hero nh enero">\n  <p class="n-marca">Tu Clínica Digital · Javo Katz</p>\n  <p class="n-para" id="bajada">Si atiendes 1 a 1 y cobras por sesión:</p>\n  <h1 id="titular">Empieza enero con pacientes <em>que ya pagaron.</em></h1>\n  <p class="n-sub">En dos días armo contigo tu programa y el mensaje para ofrecérselo a tus pacientes de siempre.</p>\n  <a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>\n  <p class="n-micro">Llamada de 30 minutos conmigo · Sin costo · Hasta el martes 15</p>\n  <div class="almanaque" aria-hidden="true"><p>Enero</p><div><i></i><i></i><i></i><i></i><i>1</i><i>2</i><i>3</i><i>4</i><i class="ok">5</i><i>6</i><i class="ok">7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="ok">12</i><i>13</i><i class="ok">14</i><i>15</i><i>16</i><i>17</i><i>18</i><i class="ok">19</i><i>20</i><i class="ok">21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="ok">26</i><i>27</i><i class="ok">28</i><i>29</i><i>30</i><i>31</i></div></div>\n</header>\n<section class="ns suena"><h2>¿Te suena?</h2>\n  <ul><li><b>Te enfermas</b> y esa semana no cobras.</li><li><b>Te cancelan</b> a último momento y esa hora se pierde.</li><li><b>Diciembre se vacía</b> y enero arranca de cero.</li><li><b>Para ganar más</b> solo te queda atender más horas.</li></ul>\n  <p class="n-pie">Todo eso viene de lo mismo: cobras sesión por sesión.</p>\n</section>\n<section class="ns dias"><h2>Lo que hacemos <em>en dos días</em></h2>\n  <ol><li><span>Miércoles 16</span><p><b>Armamos tu programa.</b> Qué incluye, cuánto dura y cuánto cuesta. Queda tu página con el cobro publicada.</p></li>\n  <li><span>Jueves 17</span><p><b>Escribimos tus mensajes</b> y los envías ese mismo día a tus pacientes de siempre.</p></li>\n  <li><span>Enero</span><p><b>Empiezas el año con lugares ya pagados,</b> antes de abrir la agenda.</p></li></ol>\n  <p class="n-pie">Lo hago contigo, en vivo. No te llevas tareas.</p>\n</section>'
-CSS_B2C = '.enero{background:var(--papel);color:var(--tinta)}.enero p{color:var(--tinta)}.enero .n-micro{color:#5A534A;opacity:1}.enero .almanaque p{color:#fff}.enero .n-para{color:#904932}.enero h1{font-family:Literata,serif;font-weight:600}.enero h1 em{color:#904932}.enero .btn,.ns .btn{background:#904932;color:#fff;border-radius:14px}.almanaque{margin-top:30px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px #2B272466;rotate:-1.5deg;max-width:340px!important}.almanaque p{background:#904932;color:#fff;font:italic 600 22px Literata,serif;padding:8px 16px}.almanaque div{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 4px;padding:12px 12px 18px}.almanaque i{font:700 13px Manrope,sans-serif;font-style:normal;aspect-ratio:1;display:grid;place-items:center;color:#5A534A;border-radius:50%}.almanaque i.ok{background:#2C4A38;color:#fff;position:relative}.almanaque i.ok:after{content:"pagado";position:absolute;bottom:-7px;font:800 7px Manrope,sans-serif;letter-spacing:.04em;background:#E7C583;color:#2B2724;padding:1px 3px;border-radius:3px;text-transform:uppercase}.suena{background:#fff}.suena ul{list-style:none;padding:0;display:grid;gap:10px}.suena li{background:var(--papel);border-left:4px solid #904932;border-radius:10px;padding:14px 16px;font-size:18px;line-height:1.35}.ns h2{font-family:Literata,serif;font-weight:600}.ns h2 em{color:#904932}.dias ol{list-style:none;padding:0;display:grid;gap:0;border-left:2px solid #904932;margin-left:6px!important}.dias li{padding:0 0 22px 20px;position:relative}.dias li:before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#904932}.dias li span{font:800 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#904932}.dias li p{font-size:18px;line-height:1.4;margin-top:4px}.ns-ll{background:#fff}.llamada{background:var(--papel)}.ll-t{color:#904932}.llamada li b{background:#904932;color:#fff}.casos h2 em,.cierre h2 em{font-family:Literata,serif}'
-HERO_B2B = '<header class="hero nh centro">\n  <p class="n-marca">Tu Clínica Digital · Javo Katz</p>\n  <p class="n-para" id="bajada">Para quien dirige un centro de salud o bienestar</p>\n  <h1 id="titular">Un ingreso mensual para tu centro <em>que no depende de los turnos.</em></h1>\n  <p class="n-sub">Armo el programa de tu centro en 3 días. Tu equipo no prepara nada.</p>\n  <a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>\n  <p class="n-micro">Llamada de 20 minutos · Sin costo · Hasta el miércoles 16</p>\n  <div class="barras" aria-hidden="true"><span class="b-e">Hoy</span><span class="b-f"><span class="b-t">Turnos</span></span><span class="b-e">Con el programa</span><span class="b-f"><span class="b-t">Turnos</span><span class="b-c">Cuota mensual</span></span></div>\n</header>\n<section class="ns hoy"><h2>Hoy tu centro cobra así</h2>\n  <ul><li><b>1</b><span>Cada ingreso entra por un turno.</span></li><li><b>2</b><span>Si un profesional falta o se va, ese ingreso se cae.</span></li><li><b>3</b><span>En enero y febrero los turnos bajan y los gastos siguen igual.</span></li></ul>\n</section>\n<section class="ns armado"><h2>Lo que te dejo armado en 3 días</h2>\n  <ul><li>El programa: un grupo online con 8 temas pensados para tus pacientes.</li><li>La página con el cobro mensual, directo al centro.</li><li>La app con la marca de tu centro.</li><li>Los mensajes para avisarles a tus pacientes.</li></ul>\n  <p class="n-pie">De tu equipo hace falta una hora por semana de un profesional.</p>\n</section>'
-CSS_B2B = ':root{--noche:#12281F;--terra:#2C4A38}.centro{background:linear-gradient(170deg,#1D3F31,#12281F 70%);color:#F4EEE3}.centro .n-para{color:#E7C583;text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}.centro h1{font-weight:800;font-size:clamp(34px,9.6vw,58px)}.centro h1 em{font-style:normal;color:#E7C583}.centro .btn,.cierre .btn{background:#E7C583;color:#12281F;border-radius:8px}.ns .btn,.fija{border-radius:8px}.barras{margin-top:28px;display:grid;gap:6px}.b-e{font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:8px}.b-f{display:flex;gap:4px}.b-t,.b-c{font:800 14px Manrope,sans-serif;padding:13px 12px;border-radius:6px}.b-t{background:#ffffff1f;flex:0 0 56%}.b-c{background:#E7C583;color:#12281F;flex:1}.centro h1,.centro h1 em{font-family:Manrope,sans-serif}.centro h1 em{font-weight:800}.centro p{color:#F4EEE3}.casos h2,.cierre h2{position:relative;z-index:3}.hoy{background:#fff}.hoy ul,.armado ul{list-style:none;padding:0;display:grid;gap:12px}.hoy li{display:flex;gap:14px;align-items:flex-start;font-size:18px;line-height:1.35;padding-bottom:12px;border-bottom:1px solid #DCD2C1}.hoy li b{font:800 26px Manrope,sans-serif;color:#2C4A38;line-height:1;width:22px;flex:none}.armado li{position:relative;padding:14px 14px 14px 46px;background:#fff;border-radius:8px;font-size:18px;line-height:1.35}.armado li:before{content:"✓";position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:#2C4A38;color:#fff;font:800 13px Manrope,sans-serif;display:grid;place-items:center}.ns-ll{background:#12281F}.llamada{background:#ffffff12;color:#F4EEE3;border:1px solid #E7C58355}.ll-t{color:#E7C583}.llamada li b{background:#E7C583;color:#12281F}.ll-f{border-top-color:#E7C58333}.ns-ll .btn{background:#E7C583;color:#12281F}.casos h2 em,.cierre h2 em,.agenda h2 em{font-style:normal}'
+CSS_B2C = ':root{--ac:#904932}.enero{background:var(--papel);color:var(--tinta)}.prueba.enero{color:inherit}.enero p{color:var(--tinta)}.enero .n-micro{color:#5A534A;opacity:1}.enero .almanaque p{color:#fff}.enero .n-para{color:#904932}.enero h1{font-family:Literata,serif;font-weight:600}.enero h1 em{color:#904932}.enero .btn,.ns .btn{background:#904932;color:#fff;border-radius:14px}.almanaque{margin-top:30px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px #2B272466;rotate:-1.5deg;max-width:340px!important}.almanaque p{background:#904932;color:#fff;font:italic 600 22px Literata,serif;padding:8px 16px}.almanaque div{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 4px;padding:12px 12px 18px}.almanaque i{font:700 13px Manrope,sans-serif;font-style:normal;aspect-ratio:1;display:grid;place-items:center;color:#5A534A;border-radius:50%}.almanaque i.ok{background:#2C4A38;color:#fff;position:relative}.almanaque i.ok:after{content:"pagado";position:absolute;bottom:-7px;font:800 7px Manrope,sans-serif;letter-spacing:.04em;background:#E7C583;color:#2B2724;padding:1px 3px;border-radius:3px;text-transform:uppercase}.suena{background:#fff}.suena ul{list-style:none;padding:0;display:grid;gap:10px}.suena li{background:var(--papel);border-left:4px solid #904932;border-radius:10px;padding:14px 16px;font-size:18px;line-height:1.35}.ns h2{font-family:Literata,serif;font-weight:600}.ns h2 em{color:#904932}.dias ol{list-style:none;padding:0;display:grid;gap:0;border-left:2px solid #904932;margin-left:6px!important}.dias li{padding:0 0 22px 20px;position:relative}.dias li:before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#904932}.dias li span{font:800 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#904932}.dias li p{font-size:18px;line-height:1.4;margin-top:4px}.ns-ll{background:#fff}.llamada{background:var(--papel)}.ll-t{color:#904932}.llamada li b{background:#904932;color:#fff}.casos h2 em,.cierre h2 em{font-family:Literata,serif}'
+HERO_B2B = '<header class="hero nh centro">\n  <p class="n-marca">Tu Clínica Digital · Javo Katz</p>\n  <p class="n-para" id="bajada">Para quien dirige un centro de salud o bienestar</p>\n  <h1 id="titular">Un ingreso mensual para tu centro <em>que no depende de los turnos.</em></h1>\n  <p class="n-sub">Armo el programa de tu centro en 3 días. Tu equipo no prepara nada.</p>\n  <a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>\n  <p class="n-micro">Llamada de 20 minutos · Sin costo · Hasta el miércoles 16</p>\n  <div class="barras" aria-hidden="true"><span class="b-e">Hoy</span><span class="b-f"><span class="b-t">Turnos</span></span><span class="b-e">Con el programa</span><span class="b-f"><span class="b-t">Turnos</span><span class="b-c">Cuota mensual</span></span></div>\n</header>\n<section class="ns hoy"><h2>Hoy tu centro cobra así</h2>\n  <ul><li><b>1</b><span>Cada ingreso entra por un turno.</span></li><li><b>2</b><span>Si un profesional falta o se va, ese ingreso se cae.</span></li><li><b>3</b><span>En enero y febrero los turnos bajan y los gastos siguen igual.</span></li></ul>\n</section>\n'
+CSS_B2B = ':root{--noche:#12281F;--terra:#2C4A38;--ac:#2C4A38}.centro{background:linear-gradient(170deg,#1D3F31,#12281F 70%);color:#F4EEE3}.centro .n-para{color:#E7C583;text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}.centro h1{font-weight:800;font-size:clamp(34px,9.6vw,58px)}.centro h1 em{font-style:normal;color:#E7C583}.centro .btn,.cierre .btn{background:#E7C583;color:#12281F;border-radius:8px}.ns .btn,.fija{border-radius:8px}.barras{margin-top:28px;display:grid;gap:6px}.b-e{font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:8px}.b-f{display:flex;gap:4px}.b-t,.b-c{font:800 14px Manrope,sans-serif;padding:13px 12px;border-radius:6px}.b-t{background:#ffffff1f;flex:0 0 56%}.b-c{background:#E7C583;color:#12281F;flex:1}.centro h1,.centro h1 em{font-family:Manrope,sans-serif}.centro h1 em{font-weight:800}.centro p{color:#F4EEE3}.casos h2,.cierre h2{position:relative;z-index:3}.hoy{background:#fff}.hoy ul,.armado ul{list-style:none;padding:0;display:grid;gap:12px}.hoy li{display:flex;gap:14px;align-items:flex-start;font-size:18px;line-height:1.35;padding-bottom:12px;border-bottom:1px solid #DCD2C1}.hoy li b{font:800 26px Manrope,sans-serif;color:#2C4A38;line-height:1;width:22px;flex:none}.armado li{position:relative;padding:14px 14px 14px 46px;background:#fff;border-radius:8px;font-size:18px;line-height:1.35}.armado li:before{content:"✓";position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:#2C4A38;color:#fff;font:800 13px Manrope,sans-serif;display:grid;place-items:center}.ns-ll{background:#12281F}.llamada{background:#ffffff12;color:#F4EEE3;border:1px solid #E7C58355}.ll-t{color:#E7C583}.llamada li b{background:#E7C583;color:#12281F}.ll-f{border-top-color:#E7C58333}.ns-ll .btn{background:#E7C583;color:#12281F}.casos h2 em,.cierre h2 em,.agenda h2 em{font-style:normal}'
 
-arma(dict(hero=HERO_B2C, css=CSS_B2C,
+arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
     desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
@@ -92,7 +151,7 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C,
     guia='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Te lo llevas aunque no sigamos.',
     boton='Elegir mi horario',
     pasos_t='En la llamada · 30 minutos',
-    pasos=['Me cuentas cómo trabajas hoy y a quién atiendes.','Te digo qué programa armaría yo con lo que ya haces. Esa idea te la llevas igual.','Si te sirve, te cuento cómo te lo dejo listo el 16 y 17 de diciembre.'],
+    pasos=['Me cuentas cómo trabajas hoy y a quién atiendes.','Definimos qué programa puedes ofrecer en enero.','Te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas aunque no sigamos.'],
     micro='30 minutos conmigo · Sin costo · Por videollamada',
     fecha='Agenda abierta hasta el martes 15 de diciembre. El 18 me tomo unos días.',
     sub='En la llamada vemos qué programa puedes ofrecer en enero, a quién de tu lista escribirle primero, y te escribo el mensaje.',
@@ -106,7 +165,7 @@ arma(dict(hero=HERO_B2C, css=CSS_B2C,
     cierre='Enero se vende <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
-arma(dict(hero=HERO_B2B, css=CSS_B2B,
+arma(dict(hero=HERO_B2B, css=CSS_B2B, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
     desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
@@ -115,7 +174,7 @@ arma(dict(hero=HERO_B2B, css=CSS_B2B,
     guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
     boton='Elegir horario',
     pasos_t='En la llamada · 20 minutos',
-    pasos=['Me cuentas cómo funciona tu centro y qué atienden.','Te digo qué programa podría ofrecer tu centro con el equipo que ya tiene. Esa idea te la llevas igual.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
+    pasos=['Hacemos la cuenta con los números de tu centro.','Te llevas los 8 temas del programa, pensados para tus pacientes.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
     micro='20 minutos conmigo · Sin costo · Con quien decide',
     fecha='Agenda abierta hasta el miércoles 16 de diciembre. El 18 me tomo unos días.',
     sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
