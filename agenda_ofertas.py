@@ -367,8 +367,8 @@ MAS_B2C = (
  _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + CUENTA4)
 HERO_B2B = ('<header class="hero s4 h4 n4">' + LOGO4 +
- '<div><p class="it">Por primera y única vez</p><h1 id="titular" class="big">Una cuota mensual para tu centro. <u>En 3 días.</u></h1>'
- '<p class="tx" id="bajada">Un grupo online que dan tus especialistas. Tus pacientes pagan cada mes. <b>Son mis últimos centros del año: después me retiro del 2026.</b></p></div>'
+ '<div><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Una cuota mensual para tu centro. <u>En 3 días.</u></h1>'
+ '<p class="tx" id="bajada">Un grupo online que dan tus especialistas. Tus pacientes pagan cada mes. <b>Por primera y única vez. Son mis últimos centros del año: después me retiro del 2026.</b></p></div>'
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-17T23:59:59-03:00">Agenda abierta hasta el jueves 17</p></div></header>')
 MAS_B2B = (
@@ -436,9 +436,9 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
 arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
-    desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
+    desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud mental, física e integral.',
     h1='Una cuota mensual para tu centro, <em>lista en 3 días.</em>',
-    bajada='Para centros de salud y bienestar de 3 a 15 profesionales.',
+    bajada='Para centros de salud mental, física e integral, de 3 a 15 profesionales.',
     guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
     boton='Elegir horario',
     pasos_t='En la llamada · 20 minutos',
