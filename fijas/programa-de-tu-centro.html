@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.className+=" js"</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El programa de tu centro · Tu Clínica Digital</title>
+<meta name="description" content="En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.">
+<meta name="theme-color" content="#F4EEE3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El programa de tu centro · Tu Clínica Digital">
+<meta property="og:description" content="En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.">
+<meta property="og:image" content="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fast.wistia.com" crossorigin>
+<link rel="preconnect" href="https://assets.cdn.filesafe.space" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400..600&display=swap" media="print" onload="this.media=&quot;all&quot;"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400..600&display=swap"></noscript>
+
+<script>
+/* 18 nov (MEDICIÓN, claude/MEDICION-EMBUDO.md): la etiqueta del anuncio y los eventos de la página también van a Clarity,
+   para leer el embudo anuncio por anuncio. No toca el píxel. La cola de Clarity es la misma que arma src/clarity.js. */
+(function(w){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
+  var k={anuncio:'utm_content',campana:'utm_campaign',conjunto:'utm_term',fuente:'utm_source'},q=new URLSearchParams(location.search),g={};
+  try{g=JSON.parse(sessionStorage.getItem('tcd_anuncio')||'{}')||{};}catch(e){g={};}
+  Object.keys(k).forEach(function(t){var v=q.get(k[t]);if(v)g[t]=String(v).slice(0,100);});
+  try{sessionStorage.setItem('tcd_anuncio',JSON.stringify(g));}catch(e){}
+  Object.keys(g).forEach(function(t){try{w.clarity('set',t,g[t]);}catch(e){}});
+  w.tcdCl=function(ev){try{w.clarity('event',ev);}catch(e){}};
+})(window);
+</script>
+<script>
+/* 19 nov (Javo, botón «Sí, súmala»): cuánto tarda en verse esta página y la portada del video, en cada visita, va a Clarity.
+   pagina_en y video_en: el tramo, con los cortes de Google para una carga (2,5 y 4 segundos) y uno más a los 8.
+   tiempos: los números de la visita: cuándo llegó la página de GHL, cuándo se vio la nuestra y la portada del video,
+   de dónde vino la nuestra (jsDelivr o GitHub) y la red del teléfono (si el teléfono la dice).
+   Se cuenta desde que la persona abrió el link. Cada etiqueta se manda una sola vez. No toca el píxel ni lo que se ve.
+   Clarity llega por el código del embudo en GHL con el primer toque o scroll: hasta entonces, lo medido espera en su cola. */
+(function(w,d){try{
+  w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
+  var P=w.performance,c=w.__tcdCarga||{},pag=0,img=null,fondo=d.visibilityState==='hidden',puesto={};
+  d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')fondo=true;});
+  function seg(ms){return String(Math.round(ms/100)/10).replace('.',',')+' s';}
+  function tramo(ms){return fondo?'quedó en segundo plano':ms<=2500?'0 a 2,5 s':ms<=4000?'2,5 a 4 s':ms<=8000?'4 a 8 s':'más de 8 s';}
+  function pon(k,v){if(!puesto[k]){puesto[k]=1;try{w.clarity('set',k,v);}catch(e){}}}
+  function ghl(){try{var n=P.getEntriesByType('navigation')[0];if(n&&n.responseEnd)return n.responseEnd;}catch(e){}
+    var t=P.timing;return t&&t.responseEnd&&t.navigationStart?t.responseEnd-t.navigationStart:0;}
+  function sigue(){
+    if(!pag||img===null)return;
+    var vid=img<0?-1:Math.max(img,pag),f=c.fuente||'',r=(navigator.connection||{}).effectiveType,g=ghl();
+    pon('video_en',vid<0?'no cargó':tramo(vid));
+    pon('tiempos',[g?'GHL '+seg(g):'','página '+seg(pag),vid>0?'video '+seg(vid):'video no cargó',
+      /jsdelivr/.test(f)?'jsDelivr':/githubusercontent/.test(f)?'GitHub':'',r?'red '+r:''].filter(Boolean).join(' · '));
+  }
+  function portada(t){if(img===null){img=t;sigue();}}
+  requestAnimationFrame(function(){setTimeout(function(){pag=P.now();pon('pagina_en',tramo(pag));sigue();},0);});
+  function mira(){
+    var im=d.querySelector('img.vsl-tapa');if(!im)return 0;
+    if(im.complete)portada(im.naturalWidth?P.now():-1);
+    else{im.addEventListener('load',function(){portada(P.now());});im.addEventListener('error',function(){portada(-1);});}
+    return 1;
+  }
+  if(!mira())d.addEventListener('DOMContentLoaded',function(){if(!mira())portada(-1);});
+  setTimeout(function(){portada(-1);},20000);
+}catch(e){}})(window,document);
+</script>
+<script>
+/* 19 nov (Javo, botón «Súmalas»): tres marcas en Clarity para ver en qué paso se van. Solo Clarity: no toca el píxel ni lo que se ve.
+   1) CalendarioVisto: el calendario entró en pantalla (un cuarto a la vista). Con él va la etiqueta «calendario»: «listo al verlo»,
+      o cuánto tardó en dar su primera señal desde que se vio (los mismos tramos de la velocidad), o «no cargó en 20 s».
+   2) CalendarioTocado: la persona tocó dentro del calendario (el foco pasa al calendario). En iPhone puede contar de menos: leerlo en Android.
+   3) El video sin sonido (el arranque solo del celular): VideoMudo3s, VideoMudo10s, VideoMudo30s y VideoMudo60s, segundos mirados
+      sin sonido; y VideoSonido cuando lo pone con sonido (el botón «Toca para escucharlo», o 2 segundos seguidos con sonido). Cada marca, una vez. */
+(function(w,d){try{
+  w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
+  var P=w.performance,hecho={},senal=0,visto=0,son=0;
+  function cl(ev){if(!hecho[ev]){hecho[ev]=1;try{w.clarity('event',ev);}catch(e){}}}
+  function cal(){return d.querySelector('#cal iframe');}
+  function tramo(ms){return ms<=2500?'tardó 0 a 2,5 s':ms<=4000?'tardó 2,5 a 4 s':ms<=8000?'tardó 4 a 8 s':'tardó más de 8 s';}
+  function etiqueta(v){if(!hecho.cal){hecho.cal=1;try{w.clarity('set','calendario',v);}catch(e){}}}
+  /* la primera señal del calendario: el primer mensaje que llega desde su ventana */
+  w.addEventListener('message',function(e){var f=cal();
+    if(senal||!f||e.source!==f.contentWindow)return;senal=P.now();if(visto)etiqueta(tramo(senal-visto));});
+  /* tocó: el foco sale de la página y queda en el calendario */
+  w.addEventListener('blur',function(){setTimeout(function(){var f=cal();if(f&&d.activeElement===f)cl('CalendarioTocado');},0);});
+  function mira(){
+    var c=d.getElementById('cal');if(!c||!('IntersectionObserver' in w))return !!c;
+    var o=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting||visto)return;
+      visto=P.now();o.disconnect();cl('CalendarioVisto');
+      if(senal)etiqueta('listo al verlo');else setTimeout(function(){if(!senal)etiqueta('no cargó en 20 s');},20000);});},{threshold:.25});
+    o.observe(c);
+    var b=d.getElementById('vsl-son');if(b)b.addEventListener('click',function(){son=1;cl('VideoSonido');});
+    return 1;
+  }
+  if(!mira())d.addEventListener('DOMContentLoaded',mira);
+  /* el video: lee el reproductor nuevo de Wistia; si no responde, la API vieja (igual que la retención) */
+  var api=null,vistos={},suma=0,ult=null,hitos=[3,10,30,60],h=0,ss=0,ini=Date.now();
+  w._wq=w._wq||[];w._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
+  function lee(){
+    var el=d.querySelector('wistia-player[media-id="6756q87ti6"]');
+    if(el&&typeof el.play==='function'&&Number(el.duration)>0){
+      var corre=typeof el.paused==='boolean'?!el.paused:el.state==='playing';
+      return {t:Number(el.currentTime),r:Number(el.playbackRate)||1,corre:corre,mudo:!!el.muted||Number(el.volume)===0};
+    }
+    if(api&&api.duration()>0)return {t:api.time(),r:(api.playbackRate&&api.playbackRate())||1,corre:api.state()==='playing',mudo:api.isMuted()||api.volume()===0};
+    return null;
+  }
+  var iv=setInterval(function(){try{
+    var s=lee(),n=Date.now(),m=s&&s.corre&&s.mudo;
+    ss=s&&s.corre&&!s.mudo?ss+1:0;if(ss>=2){son=1;cl('VideoSonido');}
+    if(m&&ult){
+      var dt=s.t-ult.t,dw=(n-ult.w)/1000*s.r;
+      if(dt>0&&dt<=dw+1.5){for(var k=Math.floor(ult.t);k<Math.floor(s.t);k++){if(!vistos[k]){vistos[k]=1;suma++;}}}
+      while(h<hitos.length&&suma>=hitos[h]){cl('VideoMudo'+hitos[h]+'s');h++;}
+    }
+    ult=m?{t:s.t,w:n}:null;
+    if(son||n-ini>900000)clearInterval(iv);
+  }catch(e){}},1000);
+}catch(e){}})(window,document);
+</script>
+<!-- ═══ PIXEL DE META ═══ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+/* 18 nov (Javo, con VENTAS HIGH): sin la configuración automática de eventos (guía de Eros, error 6) */
+fbq('set','autoConfig',false,'1306012398373458');
+fbq('init','1306012398373458');
+fbq('trackSingle','1306012398373458','PageView');
+fbq('trackSingle','1306012398373458','ViewContent',{content_name:'agenda-programa-de-tu-centro'});
+/* 7 dic 2026: Meta recorta la dirección al dominio (llega solo https://tuclinica.digital/), así que un público
+   «visitó /instala-tu-clinica» por URL queda vacío. Este evento marca la visita a esta página por su nombre. */
+fbq('trackSingleCustom','1306012398373458','VioAgenda',{pagina:'programa-de-tu-centro'});
+</script>
+
+<script>
+/* el reproductor se pide con el primer toque o desplazamiento, o cuando la portada ya llegó (a más tardar a los 4 s): así la portada se ve antes */
+(function(w,d){var listo=false;
+  function pide(){if(listo)return;listo=true;
+    [['https://fast.wistia.com/player.js',''],['https://fast.wistia.com/embed/6756q87ti6.js','module']].forEach(function(x){
+      var s=d.createElement('script');s.src=x[0];s.async=true;if(x[1])s.type=x[1];d.head.appendChild(s);});}
+  w.tcdVideo=pide;
+  ['pointerdown','touchstart','scroll','keydown'].forEach(function(e){w.addEventListener(e,pide,{once:true,passive:true});});
+  function trasPortada(){var im=d.querySelector('img.vsl-tapa');
+    if(!im||im.complete){setTimeout(pide,300);return;}
+    im.addEventListener('load',pide);im.addEventListener('error',pide);}
+  if(d.querySelector('img.vsl-tapa')||d.readyState!=='loading')trasPortada();else d.addEventListener('DOMContentLoaded',trasPortada);
+  setTimeout(pide,4000);
+})(window,document);
+</script>
+
+<style>
+:root{--papel:#F4EEE3;--claro:#FBF8F1;--tinta:#2B2724;--gris:#5A534A;--linea:#DCD2C1;--lago:#2B4E68;--noche:#1C3345;--terra:#904932;--oro:#E7C583;--oro2:#7A5F33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.5 Manrope,sans-serif;background:var(--papel);color:var(--tinta);overflow-x:hidden}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,7.4vw,40px);text-align:center}
+em{font-family:Literata,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+.btn{display:block;width:100%;max-width:420px;margin:0 auto;border:0;border-radius:99px;background:var(--oro);color:var(--noche);font:800 18px Manrope,sans-serif;padding:17px;text-align:center;text-decoration:none;cursor:pointer}
+.lomo{display:flex;height:6px}.lomo i{flex:1}
+
+/* ── primera pantalla ── */
+.hero{background:var(--noche);color:var(--claro);padding:18px 0 0;text-align:center}
+.marca{font:800 12px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+.hero h1{font-size:clamp(31px,8.6vw,52px);margin:14px 0 10px}
+.hero h1 em{color:var(--oro);display:block}
+.hero p{font-size:16px;color:#CBD8E0;max-width:520px;margin:0 auto}
+.video{position:relative;margin:18px auto 0;max-width:760px;aspect-ratio:4/5;max-height:56svh;width:100%;overflow:hidden;cursor:pointer;background:#000;border:0;display:block;padding:0}
+.video img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;animation:vivo 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes vivo{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.video:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.92))}
+.play{position:absolute;z-index:2;left:50%;bottom:62px;translate:-50% 0;width:74px;height:74px;border-radius:50%;background:var(--oro);display:grid;place-items:center}
+.play:before{content:"";border-left:22px solid var(--noche);border-block:14px solid transparent;margin-left:6px}
+.play:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--oro);animation:onda 2s ease-out infinite}
+@keyframes onda{to{transform:scale(1.65);opacity:0}}
+.video span{position:absolute;z-index:2;inset:auto 0 22px;font:700 15px Manrope;color:#fff}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video.on{aspect-ratio:16/9}.video.on:after{display:none}
+@media(min-width:700px){.video{aspect-ratio:16/9;max-height:none;border-radius:16px}.video img{object-position:50% 25%}}
+
+/* ── agenda ── */
+.agenda{padding:34px 0 44px}
+.agenda h2{font-size:clamp(25px,6.6vw,34px)}
+.cupos{display:table;margin:12px auto;padding:6px 16px;border:1.5px solid currentColor;border-radius:99px;color:var(--terra);font:800 14px Manrope,sans-serif;text-align:center}
+.cierre .cupos{color:var(--oro)}
+.suba{text-align:center;font-weight:700;font-size:15px;margin:14px 0 12px}
+.cierre .suba{margin-bottom:18px}
+.sub{text-align:center;color:var(--gris);margin:8px auto 18px;max-width:480px}
+.lleva{max-width:520px;margin:30px auto 0;background:var(--claro);border:1px solid var(--linea);border-radius:20px;padding:22px 20px}
+.lleva h3{font:600 21px/1.25 Literata,serif;text-align:center;margin-bottom:14px}
+.lleva ul{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.lleva li{position:relative;padding-left:30px;color:var(--gris);font-size:16px;line-height:1.45}
+.lleva li:before{content:"";position:absolute;left:3px;top:5px;width:13px;height:7px;border-left:3px solid var(--terra);border-bottom:3px solid var(--terra);transform:rotate(-45deg)}
+.lleva li b{display:block;color:var(--tinta);font-size:17px}
+.lleva p{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea);font-size:15px;color:var(--gris);text-align:center}
+.cal{background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+.cal iframe{display:block;width:100%;height:640px;border:0}
+
+/* ── testimonios ── */
+.casos{background:var(--claro);padding:52px 0}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px max(20px,calc(50% - 360px)) 10px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.t{flex:0 0 68%;max-width:250px;aspect-ratio:9/15;scroll-snap-align:center;position:relative;border:0;border-radius:18px;overflow:hidden;background:var(--lago);cursor:pointer;text-align:left}
+.t video{width:100%;height:100%;object-fit:cover;transform:scale(1.38);transform-origin:50% 68%}
+.t:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#101D28 48%)}
+.t div{position:absolute;z-index:2;inset:auto 14px 14px;color:#fff}
+.t b{display:block;font:italic 500 20px/1.2 Literata,serif}
+.t small{display:block;margin-top:6px;font:800 12px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.nota{text-align:center;font-size:13px;color:var(--gris);margin-top:8px}
+
+/* ── cinco sistemas ── */
+.ruta{background:var(--noche);color:var(--claro);padding:52px 0 44px;transition:--c .6s}
+.monte{display:block;width:100%;max-width:620px;margin:14px auto 0;overflow:visible}
+.monte .base{fill:none;stroke:#ffffff2e;stroke-width:2;stroke-dasharray:3 7}
+.monte .hecho{fill:none;stroke:var(--oro);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+.hito{cursor:pointer}.hito circle{fill:var(--noche);stroke:#ffffff66;stroke-width:2;transition:.4s}
+.hito text{fill:#fff;font:800 15px Manrope;text-anchor:middle;dominant-baseline:central}
+.hito.ya circle{fill:var(--lago);stroke:var(--oro)}.hito.es circle{fill:var(--oro);r:21px}.hito.es text{fill:var(--noche)}
+.paso{display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:center;margin-top:18px;min-height:290px}
+.libro{position:relative;min-height:250px}
+.libro img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:260px;opacity:0;transform:translateY(24px) rotate(5deg);transition:.65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px #0008)}
+.libro img.es{opacity:1;transform:rotate(-3deg)}
+.txt small{font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.txt h3{font:800 26px/1.15 Manrope;margin:6px 0 10px}
+.txt p{font-size:16px;color:#D5DFE6}
+.entra{animation:entra .55s ease}@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+.barras{display:flex;gap:6px;max-width:300px;margin:14px auto 0}
+.barras button{flex:1;height:28px;border:0;background:none;cursor:pointer;position:relative}
+.barras button:before,.barras button i{content:"";position:absolute;left:0;top:12px;height:4px;border-radius:4px}
+.barras button:before{right:0;background:#ffffff30}
+.barras button i{width:0;background:var(--oro)}
+.barras .es i{animation:llena 4.2s linear forwards}.barras .ya i{width:100%}
+@keyframes llena{to{width:100%}}
+
+/* ── qué incluye cada sistema (5 dic 2026) ── */
+.sis{padding:52px 0 40px}
+.sis>.w>p.lead{text-align:center;color:var(--gris);max-width:520px;margin:12px auto 26px}
+.sist{background:var(--claro);border:1px solid var(--linea);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.sist-cab{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sist-cab b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--lago);color:#fff;display:grid;place-items:center;font:800 18px Manrope}
+.sist-cab small{display:block;font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+.sist-cab h3{font:800 22px/1.15 Manrope}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ad div{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}
+.ad span{display:block;font:800 11px Manrope;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.ad .a{background:#EDE6D9;color:var(--gris)}.ad .a span{color:var(--gris)}
+.ad .d{background:var(--lago);color:#fff}.ad .d span{color:var(--oro)}
+.sist h4{font:800 13px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.sist ul{list-style:none;display:grid;gap:7px;margin-bottom:14px}
+.sist li{padding-left:24px;position:relative;font-size:16px}.sist li:before{content:"";position:absolute;left:3px;top:6px;width:6px;height:11px;border:solid var(--terra);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.sist .vas{border-top:1px solid var(--linea);padding-top:12px;font:italic 500 18px/1.35 Literata,serif;color:var(--oro2)}
+.agentes{background:var(--noche);color:var(--claro);border-radius:20px;padding:24px 20px;margin-top:26px}
+.agentes h3{font:800 24px/1.15 Manrope;text-align:center}
+.agentes h3 em{color:var(--oro)}
+.agentes>p{text-align:center;color:#CBD8E0;font-size:15px;margin:8px auto 16px;max-width:460px}
+.agentes ul{list-style:none;display:grid;gap:10px}
+.agentes li{background:#ffffff12;border-radius:14px;padding:12px 14px;font-size:15px;color:#D5DFE6}
+.agentes li b{display:block;color:#fff;font-size:16px}
+.agentes .todo{margin-top:16px;text-align:center;font-size:15px;color:var(--oro)}
+@media(min-width:700px){.agentes ul{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.ad{grid-template-columns:1fr}}
+/* ── caminos y garantía ── */
+.caminos{padding:52px 0}
+.sel{display:grid;grid-template-columns:1fr 1fr;background:#E9E0D0;border-radius:99px;padding:5px;max-width:420px;margin:20px auto 16px;position:relative}
+.sel button{position:relative;z-index:1;border:0;background:none;font:800 16px Manrope;color:var(--gris);padding:12px;cursor:pointer;transition:color .3s}
+.sel button[aria-selected=true]{color:#fff}
+.sel i{position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);background:var(--lago);border-radius:99px;transition:translate .35s cubic-bezier(.4,0,.2,1)}
+.sel.b i{translate:100% 0}
+.panel{background:var(--claro);border:1px solid var(--linea);border-radius:20px;padding:22px}
+.panel strong{display:block;font:800 21px Manrope;margin-bottom:12px}
+.panel ul{list-style:none;display:grid;gap:9px}
+.panel li{padding-left:24px;position:relative}.panel li:before{content:"";position:absolute;left:3px;top:6px;width:6px;height:11px;border:solid var(--terra);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.garantia{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;background:var(--lago);color:#fff;border-radius:20px;padding:22px}
+.sello{width:94px;height:94px;border-radius:50%;border:2px dashed var(--oro);display:grid;place-content:center;text-align:center;color:var(--oro);font:800 12px/1.1 Manrope;text-transform:uppercase}
+.sello b{font-size:36px;display:block}
+.garantia p{font-size:16px}.garantia p strong{display:block;font-size:19px;margin-bottom:4px}
+
+/* ── Javo + preguntas ── */
+.javo{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.javo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.javo:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.96) 62%)}
+.javo .w{position:relative;z-index:2;padding-bottom:30px}
+.javo h2{text-align:left;margin-bottom:10px}
+.cifras{display:flex;gap:30px;margin-top:18px}.cifras b{display:block;font:800 34px Manrope;color:var(--oro)}.cifras span{font-size:13px}
+.faq{padding:48px 0}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;font-weight:700;padding:17px 30px 17px 0;position:relative}
+summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:22px;color:var(--terra)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 16px;color:var(--gris)}
+.cierre{background:var(--noche);color:#fff;text-align:center;padding:52px 0 40px}
+.cierre h2{margin-bottom:22px}
+footer{font-size:12.5px;color:#9FB2BF;margin-top:28px;line-height:1.5}
+.fija{position:fixed;z-index:20;inset:auto 14px 12px;transition:translate .35s;box-shadow:0 8px 30px #0006}
+.fija:not(.ver){translate:0 150%}
+.rv{opacity:0;transform:translateY(26px);transition:.7s ease}.rv.in{opacity:1;transform:none}
+dialog{border:0;background:#000;border-radius:14px;padding:0;margin:auto;width:min(92vw,400px)}
+dialog::backdrop{background:#000c}dialog video{width:100%;max-height:82vh;display:block}
+dialog button{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;font-size:20px;cursor:pointer}
+@media(max-width:420px){.paso{grid-template-columns:36% 1fr;gap:12px}.txt h3{font-size:23px}.garantia{grid-template-columns:1fr;text-align:center}.sello{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* calendario entero, sin desplazamiento propio */
+.cal iframe{height:auto;min-height:760px;overflow:hidden}
+.video wistia-player{position:absolute;inset:0;width:100%;height:100%}
+.video .tapa{position:absolute;inset:0;z-index:3;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.video.on .tapa{display:none}
+.tapa .play{display:grid}
+.tapa span{position:absolute;z-index:2;inset:auto 0 22px;font:700 15px Manrope;color:#fff}
+.tapa:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.92))}
+.video:after{display:none}
+.marca{display:inline-block;text-decoration:none}
+.wa-link{border:0;background:none;color:inherit;font:700 15px Manrope;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px}
+.wa-p{text-align:center;color:var(--gris);font-size:15px;margin-top:8px}.hero .wa-p{color:#CBD8E0}
+/* testimonios en cuadrícula: se ve cuántos son */
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.t{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--lago);cursor:pointer;max-width:none}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.t:after{content:"▶";inset:auto 6px 6px auto;width:30px;height:30px;border-radius:50%;background:var(--oro);color:var(--noche);font:800 12px/30px Manrope;text-align:center;position:absolute}
+.grilla.corta .t:nth-child(n+10){display:none}
+.mas{margin-top:16px;background:var(--lago);color:#fff}
+.yt{position:fixed;inset:0;width:100%;height:100%}
+#dlg iframe{display:block;width:min(92vw,400px);height:min(82vh,710px);border:0}
+/* historia: foto en círculo sobre los libros y la app */
+.javo{display:block;min-height:0;background:var(--noche);padding:0 0 44px;text-align:center}
+.javo:after{display:none}
+.estante{position:relative;height:230px;overflow:hidden}
+.estante img{position:absolute;top:34px;width:23%;max-width:150px;border-radius:4px;box-shadow:0 14px 24px #0009;opacity:.55}
+.estante img:nth-child(1){left:-3%;rotate:-12deg}.estante img:nth-child(2){left:17%;top:16px;rotate:-5deg}
+.estante img:nth-child(3){left:61%;top:16px;rotate:5deg}.estante img:nth-child(4){left:81%;rotate:12deg}
+.estante img.app{left:39%;top:8px;width:22%;max-width:140px;border-radius:16px;opacity:.6}
+.estante:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,var(--noche))}
+.javo .w{padding-bottom:0;margin-top:-92px}
+.javo .cara{width:176px;height:176px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--oro);box-shadow:0 14px 34px #000a;display:block;margin:0 auto 18px}
+.javo h2{text-align:center}.javo p{max-width:480px;margin:0 auto}
+.cifras{justify-content:center}
+/* WhatsApp: 5 preguntas */
+.ws{position:fixed;inset:0;z-index:60;display:grid;place-items:end center}.ws[hidden]{display:none}
+.ws-bg{position:absolute;inset:0;background:#000a}
+.ws-card{position:relative;width:min(100%,480px);max-height:92svh;overflow:auto;background:var(--claro);border-radius:22px 22px 0 0;padding:20px}
+.ws-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:28px;cursor:pointer}
+.ws-head{display:flex;gap:10px;align-items:center}.ws-head img{border-radius:50%;object-fit:cover}.ws-n{font-weight:800}.ws-s{font-size:13px;color:var(--gris)}
+.ws-card h3{font:800 20px/1.25 Manrope;margin:14px 0}
+.ws-bar{height:4px;background:var(--linea);border-radius:4px}.ws-bar i{display:block;height:100%;background:var(--lago);border-radius:4px}
+.q{display:none;border:0;margin-top:14px}.q.on{display:block}
+.q legend{font-weight:800;margin-bottom:10px}.q legend span{color:var(--terra);margin-right:8px}
+.q input[type=text],.q textarea{width:100%;font:500 17px Manrope;padding:13px;border:1.5px solid var(--linea);border-radius:12px;background:#fff}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op.col{flex-direction:column}
+.op label{position:relative;cursor:pointer}.op input{position:absolute;opacity:0}
+.op b{display:block;padding:11px 15px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;font-size:15px}
+.op input:checked+b{border-color:var(--lago);background:var(--lago);color:#fff}.op input:focus-visible+b{outline:3px solid var(--oro)}
+.q.err legend:after{content:" · falta responder";color:#9C3626;font-size:13px}
+.q-fuera{margin-top:12px;font-size:15px}.duda{display:block;margin-top:14px;font-size:15px}
+.ws-nav{display:flex;gap:10px;margin-top:16px}.ws-back{border:0;background:none;font:700 15px Manrope;cursor:pointer}
+.ws-go{flex:1;border:0;border-radius:99px;background:var(--lago);color:#fff;font:800 17px Manrope;padding:15px;cursor:pointer}.ws-go.wa{background:#2F5638}
+
+/* ── v2: detalles ── (solo transform y opacity; con «reducir movimiento» se apagan) */
+.avance{position:fixed;z-index:40;inset:0 0 auto;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2B4E68 0 20%,#904932 0 40%,#B08A3E 0 60%,#4A979B 0 80%,#2C4A38 0)}
+.hero h1{animation:sube .9s cubic-bezier(.2,.8,.2,1) both}.hero p#bajada{animation:aparece .9s .25s ease both}
+@keyframes sube{from{transform:translateY(18px)}}@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+.hero h1 em{background:linear-gradient(100deg,var(--oro) 35%,#FFF3D6 50%,var(--oro) 65%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 2.2s .7s ease both;padding-bottom:.08em}
+@keyframes brillo{from{background-position:0 0}}
+.cresta{display:block;width:100%;height:38px;background:var(--noche);fill:var(--papel);margin-bottom:-1px}
+.btn:not(.fija){position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,#ffffff73,transparent);transform:translateX(-140%) skewX(-18deg);animation:destello 5.5s 2s infinite;pointer-events:none}
+.fija{overflow:hidden}
+@keyframes destello{0%{transform:translateX(-140%) skewX(-18deg)}22%,100%{transform:translateX(420%) skewX(-18deg)}}
+.btn:active,.t:active{scale:.975}.btn,.t{transition:scale .15s,translate .35s,box-shadow .35s,opacity .55s,transform .55s}
+.cupos:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;animation:late 1.8s ease-in-out infinite}
+@keyframes late{50%{opacity:.25;transform:scale(.7)}}
+.js-v2 .grilla .t{opacity:0;transform:translateY(18px)}.js-v2 .grilla.vista .t{opacity:1;transform:none}
+.grilla .t:nth-child(3n+2){transition-delay:.09s}.grilla .t:nth-child(3n){transition-delay:.18s}
+@media(hover:hover){.t:hover{translate:0 -5px;box-shadow:0 14px 28px #0003}}
+.aro{display:block;width:188px;height:188px;margin:0 auto 18px;position:relative;border-radius:50%;padding:6px}
+.aro:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--oro),#E7C58322 30%,var(--oro) 55%,#E7C58322 80%,var(--oro));animation:gira 9s linear infinite}
+.aro .cara{position:relative;margin:0;border-color:var(--noche)}
+@keyframes gira{to{rotate:360deg}}
+.estante img{animation:flota 7s ease-in-out infinite alternate}.estante img:nth-child(even){animation-delay:-3.5s}
+@keyframes flota{to{translate:0 9px}}
+.sello{position:relative;border:0}.sello:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed var(--oro);animation:gira 24s linear infinite}
+details[open] p{animation:aparece .35s ease}
+/* ── WhatsApp ── */
+.habla{padding:44px 0 50px;background:var(--papel)}
+.chat{max-width:460px;margin:0 auto;background:var(--noche);border-radius:24px;padding:22px;color:#fff;box-shadow:0 22px 44px #1c334533}
+.chat-quien{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.chat-quien img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--oro)}
+.chat-quien b{display:block;line-height:1.2}.chat-quien span{font-size:13px;color:#BFD3C4}
+.chat-quien span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#57C97A;margin-right:6px}
+.globo{width:fit-content;max-width:88%;background:#fff;color:var(--tinta);border-radius:4px 18px 18px 18px;padding:11px 15px;margin-bottom:8px;font-size:16px;opacity:0;transform:translateY(12px) scale(.96);transform-origin:0 0}
+.chat.vista .globo{animation:globo .45s cubic-bezier(.2,.9,.3,1.2) forwards}.chat.vista .globo:nth-of-type(2){animation-delay:.9s}
+@keyframes globo{to{opacity:1;transform:none}}
+.wabtn{display:flex;gap:10px;justify-content:center;align-items:center;width:100%;border:0;border-radius:99px;background:#25D366;color:#08331A;font:800 17px Manrope,sans-serif;padding:16px;margin-top:14px;cursor:pointer}
+.wabtn svg,.waf svg{width:24px;height:24px;fill:currentColor;flex:none}
+.chat small{display:block;text-align:center;margin-top:10px;color:#AFC0CC;font-size:13px}
+.escriben{display:flex;justify-content:center;margin-top:26px}
+.escriben button{width:31%;max-width:150px;aspect-ratio:3/4;border:4px solid #fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 12px 24px #0003;margin:0 -4px;background:#fff}
+.escriben button:nth-child(1){rotate:-6deg}.escriben button:nth-child(2){translate:0 -8px;z-index:1}.escriben button:nth-child(3){rotate:6deg}
+.escriben img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rotulo{text-align:center;font-size:13px;color:var(--gris);margin-top:12px}
+#dlg img.cap-g{display:block;width:min(92vw,420px);max-height:82vh;object-fit:contain}
+.waf{position:fixed;z-index:21;right:14px;bottom:12px;width:58px;height:58px;border-radius:50%;border:0;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0005;cursor:pointer;transition:translate .35s,opacity .35s}
+.waf svg{width:30px;height:30px}.waf:not(.ver){translate:0 150%;opacity:0;pointer-events:none}
+.waf-msg{position:fixed;z-index:21;right:14px;bottom:80px;max-width:230px;background:#fff;border-radius:16px 16px 4px 16px;padding:11px 14px;font:700 14px/1.35 Manrope,sans-serif;box-shadow:0 10px 28px #0004;transition:opacity .35s,translate .35s}
+.waf-msg:not(.ver){opacity:0;translate:0 10px;pointer-events:none}
+.btn.fija{right:84px;width:auto}
+@media(min-width:640px){.btn.fija{right:84px;left:84px}}
+@media(prefers-reduced-motion:reduce){.js-v2 .grilla .t,.globo{opacity:1;transform:none}.hero h1 em{background:none;color:var(--oro)}}
+
+/* ── v3: primera pantalla ── */
+.hero p#bajada{animation:sube .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.tapa picture{display:block;width:100%;height:100%}
+.video .tapa{inset:0 0 -2px}
+.tapa:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:22%;background:linear-gradient(var(--noche),transparent)}
+.tapa:after{inset:58% 0 0;background:linear-gradient(transparent,rgba(28,51,69,.55) 55%,var(--noche))}
+.tapa span.ver{position:absolute;z-index:2;inset:auto auto 16px 50%;translate:-50% 0;display:flex;align-items:center;gap:12px;white-space:nowrap;padding:7px 20px 7px 7px;border-radius:99px;background:rgba(18,34,47,.62);border:1px solid rgba(231,197,131,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px #0006;color:#fff;font:700 16px Manrope,sans-serif}
+.ver i{width:46px;height:46px;border-radius:50%;background:var(--oro);display:grid;place-items:center;flex:none}
+.ver i:before{content:"";border-left:15px solid var(--noche);border-block:9px solid transparent;margin-left:4px}
+.ver b{font-weight:700}
+.ver em{display:flex;align-items:center;gap:3px;height:18px}
+.ver s{width:3px;height:100%;border-radius:3px;background:var(--oro);transform:scaleY(.35);animation:onda3 1.1s ease-in-out infinite alternate}
+.ver s:nth-child(2){animation-delay:-.7s}.ver s:nth-child(3){animation-delay:-.35s}.ver s:nth-child(4){animation-delay:-.9s}
+@keyframes onda3{to{transform:scaleY(1)}}
+@media(max-width:359px){.ver em{display:none}}
+
+.video{aspect-ratio:16/9;max-height:none}
+.tapa:before{display:none}
+.tapa:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.6))}
+.tapa picture{transition:opacity .45s}
+.video.mudo .tapa{background:transparent}.video.mudo .tapa picture,.video.mudo .tapa:after{opacity:0}
+.tapa span.ver{bottom:8px;font-size:14px;gap:9px;padding:5px 14px 5px 5px}
+.ver i{width:34px;height:34px}.ver i:before{border-left-width:11px;border-block-width:7px;margin-left:3px}
+@media(min-width:700px){.tapa span.ver{bottom:18px;font-size:16px;padding:7px 20px 7px 7px}.ver i{width:46px;height:46px}}
+
+/* v4: la X de la ventana, grande y siempre arriba a la derecha de la pantalla */
+dialog#dlg>button{position:fixed;top:14px;right:14px;width:50px;height:50px;border-radius:50%;background:#fff;color:#1C3345;font:500 30px/1 Manrope,sans-serif;box-shadow:0 6px 20px #0008;z-index:5}
+
+.quien{max-width:560px;margin:34px auto 0;padding-top:26px;border-top:1px solid #ffffff2e;text-align:center;font-size:14px;line-height:1.6;color:#C9D6DF}
+.quien p{margin-bottom:10px}.quien b{color:#fff}.quien a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.quien-links a{font-weight:700;font-size:15px;padding:6px 2px}
+.guia{font:600 16px/1.4 Manrope;color:#fff;opacity:.85;margin:0 0 12px;text-align:center}
+</style>
+<style>
+/* ════ rediseño ════ */
+:root{--noche:#10263A;--papel:#F4EEE3;--claro:#FBF8F1;--terra:#A4522F;--oro:#E7C583}
+body{overflow-x:clip;font-size:18px}
+.w{max-width:1160px;padding:0 24px}
+h2{font-size:clamp(34px,4.8vw,66px);letter-spacing:-.035em;line-height:1.02}
+section{scroll-margin-top:8px}
+.btn{background:var(--terra);color:#fff;border-radius:12px;max-width:440px;font-size:18px}
+.hero{background:radial-gradient(120% 70% at 50% 0,#21496B,var(--noche) 70%);padding:22px 0 56px;overflow:hidden}
+.marca{font-size:13px;color:var(--oro)}
+.hero .w{max-width:1100px}
+.hero h1{font-size:clamp(33px,min(4.8vw,7.2svh),68px);max-width:17em;margin:16px auto 10px;letter-spacing:-.038em}
+.hero h1 em{display:inline;font-family:Literata,serif}
+.hero p#bajada{font-size:clamp(16px,1.4vw,19px);max-width:44em}
+.escenario{position:relative;margin-top:26px;padding:0 20px}
+.video{max-width:min(920px,calc((100svh - 385px)*16/9));min-width:min(100%,640px);margin:0 auto;z-index:2;border-radius:14px;box-shadow:0 0 0 1px #E7C58355,0 50px 90px -30px #000c}
+.sierra{position:absolute;left:0;bottom:-70px;width:100%;height:82%;z-index:1;overflow:visible}
+.sierra .relleno{fill:none}
+.sierra .hilo{fill:none;stroke:var(--oro);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.85}
+.bandera{position:absolute;z-index:1;left:89%;bottom:calc(82%*.66 - 70px);color:var(--oro);font:800 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:0 0 38px 8px;border-left:1.5px solid var(--oro);height:56px}
+.bandera i{position:absolute;left:0;top:14px;width:26px;height:16px;background:var(--oro);clip-path:polygon(0 0,100% 50%,0 100%)}
+.accion{position:relative;z-index:3;padding:26px 20px 0}
+.micro{font-size:14px!important;margin-top:12px!important}
+.accion .wa-p{margin-top:2px}
+.via{position:relative;z-index:3;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);max-width:1000px;margin:34px auto 0;padding:0 20px}
+.via li{position:relative}.via li:before{content:"";position:absolute;top:17px;left:0;right:0;height:1px;background:#E7C58366}
+.via li:first-child:before{left:50%}.via li:last-child:before{right:50%}
+.via a{position:relative;display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--claro);padding:0 4px}
+.via i{width:35px;height:35px;border-radius:50%;border:1.5px solid var(--oro);background:var(--noche);display:grid;place-items:center;font:800 14px Manrope,sans-serif;color:var(--oro);margin-bottom:6px}
+.via b{font-size:15px;line-height:1.2}.via small{font-size:12px;color:#9FB6C7}
+.hero p.promesa{position:relative;z-index:3;font:500 clamp(18px,1.7vw,23px)/1.55 Literata,serif;color:#DCE6EC;max-width:36em;margin:40px auto 0;padding:0 24px}
+
+.agenda{padding:clamp(56px,9vw,120px) 0}
+.agenda .w{display:grid;gap:26px}
+.agenda h2{font-size:clamp(34px,4.6vw,62px)}
+.lleva{margin:0;max-width:none;background:none;border:0;border-top:2px solid var(--tinta);border-radius:0;padding:24px 0 0}
+.lleva h3{text-align:left;font-size:23px}
+.cal{box-shadow:0 40px 80px -50px #10263a66}
+.ag-cab,.ag-cal,.lleva{min-width:0}
+@media(min-width:900px){
+ .agenda .w{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+ .ag-cab{text-align:left}.ag-cab h2,.ag-cab .sub{text-align:left;margin-left:0}.ag-cab .cupos{margin:18px 0 12px}.ag-cab .suba{text-align:left}
+ .ag-cal{grid-column:2;grid-row:1/3}.lleva{grid-column:1}
+}
+
+.casos{background:var(--noche);color:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.casos .nota{color:#9FB6C7;font-size:15px;margin-top:14px}
+.grilla{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.grilla .t{aspect-ratio:3/4;border-radius:10px;grid-column:span 1}
+.grilla .t:nth-child(-n+3){grid-column:span 2;aspect-ratio:4/5}
+.grilla .t b{position:absolute;z-index:2;left:16px;bottom:14px;font:italic 500 24px Literata,serif;color:#fff;text-shadow:0 2px 12px #000}
+.t:after{background:#0b1b29b3;color:#fff;border:1px solid #fff8;line-height:28px}
+.grilla.corta .t:nth-child(n+10){display:none}
+@media(min-width:900px){.grilla.corta .t:nth-child(n+10){display:none}}
+.mas{background:transparent;box-shadow:inset 0 0 0 1.5px var(--oro);color:var(--oro);margin-top:30px}
+@media(max-width:899px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grilla .t:nth-child(-n+3){grid-column:span 1;aspect-ratio:3/5}.grilla .t b{font-size:17px;left:8px;bottom:44px}}
+
+.habla{padding:64px 0}
+
+.ruta{background:var(--papel);color:var(--tinta);padding:clamp(60px,9vw,120px) 0}
+.ruta .cab{text-align:center;max-width:760px;margin:0 auto 56px}.ruta .cab p{color:var(--gris);margin-top:18px}
+.sist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--claro);padding:0;overflow:hidden;margin-bottom:22px;border-radius:20px}
+.sist figure{position:relative;background:var(--c);display:grid;place-items:center;padding:36px}
+.sist figure>img:first-child{width:min(260px,70%);border-radius:6px;box-shadow:0 40px 60px -20px #000b}
+.sist figure .fono{position:absolute;right:8%;bottom:22px;width:30%;max-width:140px;border-radius:20px;border:5px solid #0B1116;box-shadow:0 24px 40px -10px #000c}
+.sist .cuerpo{padding:clamp(22px,3.4vw,48px)}
+.sist-cab h3{font-size:clamp(26px,3vw,40px)}.sist-cab b{background:var(--c)}.sist-cab small{color:var(--terra)}
+.ad .d{background:var(--c)}
+.sist:nth-child(even) figure{order:2}
+.sist:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:899px){.sist,.sist:nth-child(even){grid-template-columns:minmax(0,1fr)}.sist:nth-child(even) figure{order:0}.sist figure{padding:30px;height:300px}.sist figure>img:first-child{width:auto;height:240px}}
+.agentes{padding:clamp(28px,5vw,60px) clamp(20px,4vw,56px);margin-top:40px}
+.agentes h3{font-size:clamp(28px,3.6vw,48px)}
+@media(min-width:900px){.agentes ul{grid-template-columns:repeat(3,1fr)}.agentes li:first-child{grid-row:span 1}}
+
+.caminos{background:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.camino{display:flex;flex-direction:column;gap:14px;background:var(--papel);border-radius:20px;padding:clamp(24px,3.6vw,44px)}
+.camino.c0{background:var(--noche);color:#fff;box-shadow:inset 0 0 0 1px #E7C58366,0 40px 70px -40px #10263a}
+.camino h3{font-size:clamp(30px,3.6vw,46px);line-height:1}
+.camino ul{list-style:none;flex:1}.camino li{border-top:1px solid #8884;padding:13px 0 13px 28px;position:relative}
+.camino li:before{content:"✓";position:absolute;left:0;color:#C8764F;font-weight:800}
+@media(max-width:899px){.dos{grid-template-columns:minmax(0,1fr)}}
+.garantia{border-radius:20px;padding:clamp(22px,3vw,40px);margin-top:22px;background:var(--lago);gap:28px}
+
+.javo{display:block;min-height:0;background:var(--papel);color:var(--tinta);text-align:left;padding:clamp(60px,9vw,120px) 0;overflow:visible}
+.javo .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;margin:0 auto;padding-bottom:0}
+.javo figure img.cara{width:100%;height:auto;aspect-ratio:4/5;border-radius:6px;border:0;box-shadow:none;margin:0}
+.javo h2{text-align:left;margin-bottom:22px}.javo p{margin:0;max-width:33em}
+.javo p[style*=italic]{color:var(--terra)!important;font-size:clamp(24px,2.4vw,32px)!important}
+.cifras{justify-content:flex-start;gap:44px;margin-top:32px}.cifras b{color:var(--terra);font-size:52px;line-height:1}
+@media(max-width:899px){.javo .w{grid-template-columns:minmax(0,1fr);gap:30px}}
+.faq{background:var(--claro)}.faq .w{max-width:820px}.faq{padding:clamp(56px,8vw,100px) 0}
+
+.cierre{background:var(--noche);padding:0 0 110px}.monte-real{margin-bottom:-2px;background:var(--noche)}
+.monte-real{position:relative;overflow:hidden;container-type:inline-size;height:94cqw;height:94vw}
+.monte-real img{position:absolute;left:0;top:0;width:100%;height:auto}
+.grito{position:absolute;z-index:1;left:0;right:0;top:8.6cqw;text-align:center;color:#fff;line-height:.8}
+.grito span{display:block;font:italic 500 3cqw/1.2 Literata,serif;text-shadow:0 1px 18px #0b2038aa;margin-bottom:.4cqw}
+.grito b{display:block;font:800 25cqw/.8 Manrope,sans-serif;letter-spacing:-.055em;white-space:nowrap;color:#FBF8F1;translate:0 calc((1 - var(--q,1))*6cqw)}
+.monte-real .frente{z-index:2}
+.monte-real:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:6cqw;background:linear-gradient(var(--claro),#fbf8f100)}
+.monte-real:after{content:"";position:absolute;z-index:3;inset:auto 0 -2px;height:24%;background:linear-gradient(#10263a00,var(--noche))}
+.final{position:relative;z-index:4;padding-top:30px}
+.final h2{font-size:clamp(36px,5.6vw,76px);max-width:13em;margin:0 auto 24px}
+.final footer{max-width:760px;margin:28px auto 0}
+@media(max-width:899px){.monte-real{height:120vw}.grito{top:7cqw}.grito span{font-size:5cqw}.grito b{font-size:27cqw}.monte-real:before{height:12cqw}}
+
+.btn.fija{background:var(--terra)}
+@media(min-width:900px){.btn.fija{left:auto;right:86px;max-width:260px;padding:15px}.waf{bottom:14px}}
+
+@media(max-width:899px){
+ .hero{padding-top:16px}.hero h1{font-size:clamp(29px,8vw,40px);margin-top:12px}.hero h1 em{display:block}
+ .escenario{padding:78px 0 0;margin-top:14px}.video{min-width:0;max-width:none;border-radius:0;margin-top:0}
+ .sierra{height:112px;top:0;bottom:auto}.sierra .relleno{fill:#ffffff17}.sierra .hilo{stroke-width:2;opacity:1}
+ .bandera{left:46%;top:-9px;bottom:auto;height:34px;padding:0 0 0 20px;font-size:10px}.bandera i{left:0;top:11px;width:15px;height:10px}
+ .accion{padding-top:22px}
+ .via{padding:0 6px;margin-top:20px}.via b{font-size:11.5px}.via small{display:none}.via i{width:30px;height:30px;font-size:12px}.via li:before{top:15px}
+}
+.mapa{background:var(--noche);color:#fff;padding:clamp(60px,9vw,120px) 0}
+.mapa .cab,.entrena .cab,.vitrina .cab{text-align:center;max-width:820px;margin:0 auto 44px}
+.mapa em,.entrena em{color:var(--oro);display:block}
+.vitrina em{display:inline-block}
+.piezas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.pz{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;border-radius:20px;padding:clamp(22px,3vw,38px);background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f;transition:translate .25s,box-shadow .25s}
+a.pz:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px var(--oro)}
+.pz small{font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.pz h3{font:800 clamp(24px,2.6vw,36px)/1.08 Manrope;letter-spacing:-.03em}.pz p{color:#C9D6DF}
+.pz .ir{margin-top:auto;padding-top:14px;font-weight:800;font-size:15px}.pz .ir:after{content:" →"}
+.pz.app{grid-column:span 4;background:linear-gradient(135deg,#2B4E68,#1b3a54)}.pz.agentes-pz{grid-column:span 2}.pz.clinica{grid-column:span 3}.pz.libros{grid-column:span 3}
+.pz.app,.pz.clinica{position:relative;overflow:hidden;min-height:330px;padding-right:clamp(170px,17vw,240px)}
+.pz .asoma{position:absolute;right:28px;top:34px;width:clamp(130px,13vw,185px);height:auto;border:6px solid #0B1116;border-radius:24px;rotate:4deg;box-shadow:0 30px 50px -20px #000;transition:translate .35s}
+.pz:hover .asoma{translate:0 -10px}
+.pz.libros div{display:flex;gap:8px}.pz.libros img{width:18%;max-width:70px;height:auto;border-radius:3px}
+
+.entrena{background:#0B1B29;color:#fff;padding:clamp(60px,9vw,120px) 0}
+.entrena .cab p{color:#B8CAD8;margin-top:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tabs button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:#ffffff0d;color:#fff;font-family:Manrope,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1a;transition:background .2s}
+.tabs i,.tel header i{flex:0 0 40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--oro);display:grid;place-items:center;font:600 19px Literata,serif;font-style:italic}
+.tabs b{display:block;font-size:15px;line-height:1.2}.tabs small{font-size:12.5px;opacity:.65}
+.tabs button[aria-selected=true]{background:var(--claro);color:var(--tinta);box-shadow:0 14px 30px -12px #000}.tabs button[aria-selected=true] i{color:#fff}
+.paneles{margin-top:26px}
+.panel-e{display:none;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px;align-items:center;background:radial-gradient(90% 120% at 100% 0,var(--c),#10263A 70%);border-radius:24px;padding:clamp(20px,4vw,56px)}
+.panel-e.es{display:grid;animation:entra .45s ease}
+.que small{font:800 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.que h3{font:800 clamp(32px,4.4vw,60px)/1.02 Manrope;letter-spacing:-.035em;margin:10px 0 16px}
+.que>p{font-size:19px;color:#DCE6EC;max-width:30em}.que .toca{font-size:14px;color:var(--oro);margin:26px 0 10px;font-weight:800}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.chip{border:0;border-radius:99px;padding:11px 18px;font:700 14.5px/1.3 Manrope,sans-serif;text-align:left;background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 1px #ffffff40;cursor:pointer}
+.chip.es{background:var(--oro);color:var(--noche);box-shadow:none}
+.tel{background:#EFE8DC;color:var(--tinta);border-radius:34px;border:9px solid #070d13;box-shadow:0 50px 80px -30px #000;display:flex;flex-direction:column;height:520px;overflow:hidden}
+.tel header{display:flex;gap:10px;align-items:center;padding:14px;background:var(--claro);border-bottom:1px solid var(--linea)}
+.tel header i{color:#fff}.tel header b{display:block}.tel header span{display:block;font-size:12px;line-height:1.3;color:var(--gris)}
+.charla{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.turno{display:none;flex-direction:column;gap:10px;margin:auto 0 0}.turno.es{display:flex}
+.turno p{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.turno .yo{align-self:flex-end;background:var(--noche);color:#fff;border-bottom-right-radius:5px;animation:entra .35s ease both}
+.turno .el{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;animation:entra .45s .3s ease both}
+.tel footer{margin:0;padding:14px 18px;background:var(--claro);color:#8b8378;font-size:13px;line-height:1.3}
+.aclara{text-align:center;color:#8FA6B8;font-size:14px;margin-top:18px}
+
+.vitrina{background:var(--claro);padding:clamp(60px,9vw,120px) 0}
+.vitrina .cab p{color:var(--gris);margin-top:14px}
+.riel{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(24px,calc(50% - 556px)) 20px;scrollbar-width:none;scroll-padding-inline:max(24px,calc(50% - 556px))}
+.riel::-webkit-scrollbar{display:none}
+.riel figure{flex:0 0 min(270px,72vw);scroll-snap-align:start}
+.riel .fono{border:8px solid #0B1116;border-radius:36px;overflow:hidden;box-shadow:0 30px 50px -30px #10263a99}.riel img{width:100%;height:auto;display:block}
+.riel figcaption{padding:16px 4px 0}.riel b{display:block;font:800 18px/1.25 Manrope}.riel span{display:block;font-size:15px;color:var(--gris);margin-top:4px}
+.flechas{display:flex;justify-content:center;gap:10px}.flechas button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tinta);background:none;font-size:20px;cursor:pointer}
+.agentes-sec{background:var(--papel);padding:clamp(40px,6vw,90px) 0}.agentes-sec .agentes{margin-top:0}
+
+@media(max-width:899px){
+ .pz.app,.pz.clinica{padding-right:128px;min-height:290px}.pz .asoma{right:-6px;top:auto;bottom:-70px;width:124px}
+ .piezas{grid-template-columns:minmax(0,1fr)}.pz,.pz.app,.pz.agentes-pz,.pz.clinica,.pz.libros{grid-column:auto}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tabs button{gap:8px;padding:10px}.tabs i{flex-basis:30px;height:30px;font-size:15px}.tabs b{font-size:13px}.tabs small{font-size:11.5px}
+ .panel-e{grid-template-columns:minmax(0,1fr);gap:24px;padding:22px 14px}.tel{height:480px}.que>p{font-size:17px}
+}
+
+@media(max-width:700px){
+ .sist figure{height:176px;padding:18px}.sist figure>img:first-child{height:140px;width:auto}
+ .sist figure .fono{width:66px;bottom:10px;right:14%;border-width:3px;border-radius:12px}
+ .sist .cuerpo{padding:18px 18px 20px}.sist{margin-bottom:14px}
+ .ruta,.mapa,.entrena{padding-top:48px;padding-bottom:48px}
+ .javo{padding:48px 0}.javo figure img.cara{aspect-ratio:1/1;object-position:50% 20%}
+ .pz{padding-top:20px;padding-bottom:20px}.pz.app,.pz.clinica{min-height:250px}
+ .tel{height:420px}
+ button,.chip,summary{touch-action:manipulation}
+ /* letra mínima 13 */
+ .via b{font-size:clamp(12px,3.4vw,13px)!important}.bandera{font-size:12px!important}
+ .pz small,.sist-cab small,.ad span,.que small,.tabs small,.ruta h4,.tel header span{font-size:13px!important}
+ .tabs b{font-size:14px!important}
+ /* lo que te instalo: se abre al tocar */
+ .plegable h4{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:12px 0 0!important;border-top:1px solid #8884;cursor:pointer}
+ .plegable h4:after{content:"+";font:600 24px/1 Manrope,sans-serif}.plegable.abierto h4:after{content:"–"}
+ .plegable:not(.abierto) ul{display:none}
+ /* pie: enlaces fáciles de tocar */
+ .final footer a{display:inline-block;padding:10px 2px}
+}
+
+</style>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
+<style>.nh{padding:16px 22px 30px;text-align:left}.nh>*{max-width:640px;margin-left:auto;margin-right:auto}.n-marca{font:800 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-bottom:22px}.n-para{font:700 14px/1.3 Manrope,sans-serif;margin-bottom:12px}.nh h1{font-size:clamp(38px,11vw,62px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;margin-bottom:14px}.n-sub{font-size:19px;line-height:1.4;margin-bottom:22px}.nh .btn{max-width:640px;font-size:19px;padding:18px}.n-micro{font-size:14px;line-height:1.4;margin-top:12px;text-align:center;opacity:.8}.ns{padding:40px 22px}.ns>*{max-width:640px;margin-left:auto;margin-right:auto}.ns h2{text-align:left;font-size:clamp(27px,7.4vw,38px);margin-bottom:18px}.ns .btn{margin-top:22px;max-width:640px}.n-pie{font-size:18px;line-height:1.4;margin-top:18px;font-weight:700}.llamada{padding:20px 20px 16px;border-radius:16px;text-align:left}.ll-t{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.llamada ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.llamada li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}.llamada li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}.ll-f{display:flex;gap:12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #0002}.ll-f img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}.ll-f p{margin:0;font-size:14px;line-height:1.35}.ll-f strong{display:block;font-size:15px}.nh .n-marca{margin-bottom:22px}.nh .n-para{margin-bottom:10px}.nh .n-sub{margin-bottom:22px}.nh .n-micro{margin-top:12px}@media(min-width:700px){.nh{padding:28px 22px 56px}.ns{padding:64px 22px}}.prueba{padding:0 22px 34px}.prueba figure{max-width:640px;margin:0 auto;display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px;box-shadow:0 10px 30px -18px #0006}.prueba img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.prueba blockquote{font-size:16px;line-height:1.35;color:#2B2724;font-weight:700}.prueba figcaption{font-size:13px;color:#5A534A;margin-top:4px;font-weight:600}.queda ol{list-style:none;padding:0;counter-reset:q;display:grid;gap:10px}.queda li{counter-increment:q;position:relative;padding-left:40px;font-size:17px;line-height:1.35}.queda li:before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font:800 14px Manrope,sans-serif;display:grid;place-items:center}.queda li b{display:block}.aviso{background:var(--ac);color:#fff}.aviso h2{color:#fff}.aviso p{font-size:19px;line-height:1.4;color:#fff}.gar{background:#2B2724;color:#F4EEE3}.gar h2{color:#F4EEE3}.gar ul{list-style:none;padding:0;display:grid;gap:12px}.gar li{border:1px solid #E7C58355;border-radius:12px;padding:16px;font-size:17px;line-height:1.4}.gar li b{display:block;color:#E7C583;margin-bottom:4px}.gar .n-pie{color:#F4EEE3;font-weight:600;font-size:15px;opacity:.8}.ahora ul{list-style:none;padding:0;display:grid;gap:0}.ahora li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #DCD2C1;font-size:17px;line-height:1.35}.ahora li b{flex:none;width:86px;color:var(--ac);font-weight:800}.quien{padding-top:0}.quien p{font-size:17px;line-height:1.45}.ns{padding:56px 24px}.ns h2{margin-bottom:24px}.n-et{font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}.queda ol{gap:18px}.queda li{font-size:16px;color:#5A534A}.queda li b{font-size:19px;color:#2B2724}.suena ul{gap:12px}.gar ul{gap:14px}.ahora li{padding:16px 0}.llamada ol{gap:16px}.quees ol.dias{list-style:none;padding:0;margin:6px 0 0 6px;border-left:2px solid var(--ac);display:grid}.quees .dias li{padding:0 0 26px 20px;position:relative;list-style:none}.quees .n-et{color:var(--ac)}.simple{background:#fff}.simple ol{list-style:none;padding:0;display:grid;gap:22px}.simple li{display:flex;gap:16px;align-items:flex-start}.simple li b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;font:800 18px Manrope,sans-serif;display:grid;place-items:center}.simple li p{font-size:19px;line-height:1.4}.ejemplos ul{list-style:none;padding:0;display:grid;gap:14px}.ejemplos li{background:#fff;border-radius:12px;padding:18px;font-size:19px;line-height:1.3;font-weight:700}.ejemplos li span{display:block;font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}.ejemplos .n-pie{font-weight:600;font-size:17px}@media(min-width:700px){.ns{padding:80px 24px}}.nh .n-marca{display:flex;align-items:center;gap:10px;opacity:1;letter-spacing:.12em}.n-marca img{width:34px;height:34px;border-radius:50%}.abril{background:#fff}.abril p{font-size:18px;line-height:1.45;margin-bottom:12px}.abril .n-et{margin-bottom:10px}.cierre .quien,.cierre .quien p,.cierre .quien a,.cierre footer,.cierre footer a{font-size:10px!important;line-height:1.5!important}:root{--noche:#10263A;--terra:#2B4E68;--ac:#2B4E68}.centro{background:linear-gradient(170deg,#1F4666,#10263A 70%);color:#F4EEE3}.centro .n-para{color:#E7C583;text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}.centro h1{font-weight:800;font-size:clamp(34px,9.6vw,58px)}.centro h1 em{font-style:normal;color:#E7C583}.centro .btn,.cierre .btn{background:#E7C583;color:#10263A;border-radius:8px}.ns .btn,.fija{border-radius:8px}.barras{margin-top:28px;display:grid;gap:6px}.b-e{font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:8px}.b-f{display:flex;gap:4px}.b-t,.b-c{font:800 14px Manrope,sans-serif;padding:13px 12px;border-radius:6px}.b-t{background:#ffffff1f;flex:0 0 56%}.b-c{background:#E7C583;color:#10263A;flex:1}.centro h1,.centro h1 em{font-family:Manrope,sans-serif}.centro h1 em{font-weight:800}.centro p{color:#F4EEE3}.casos h2,.cierre h2{position:relative;z-index:3}.hoy{background:#fff}.hoy ul,.armado ul{list-style:none;padding:0;display:grid;gap:12px}.hoy li{display:flex;gap:14px;align-items:flex-start;font-size:18px;line-height:1.35;padding-bottom:12px;border-bottom:1px solid #DCD2C1}.hoy li b{font:800 26px Manrope,sans-serif;color:#2B4E68;line-height:1;width:22px;flex:none}.armado li{position:relative;padding:14px 14px 14px 46px;background:#fff;border-radius:8px;font-size:18px;line-height:1.35}.armado li:before{content:"✓";position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:#2B4E68;color:#fff;font:800 13px Manrope,sans-serif;display:grid;place-items:center}.ns-ll{background:#10263A}.llamada{background:#ffffff12;color:#F4EEE3;border:1px solid #E7C58355}.ll-t{color:#E7C583}.llamada li b{background:#E7C583;color:#10263A}.ll-f{border-top-color:#E7C58333}.ns-ll .btn{background:#E7C583;color:#10263A}.casos h2 em,.cierre h2 em,.agenda h2 em{font-style:normal}</style>
+<style>.wa-p,.waf,.waf-msg{display:none!important}</style>
+</head>
+<body>
+<div class="lomo"><i style="background:#2B4E68"></i><i style="background:#904932"></i><i style="background:#B08A3E"></i><i style="background:#4A979B"></i><i style="background:#2C4A38"></i></div>
+
+<header class="hero nh centro">
+  <p class="n-marca"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo.webp" alt="" width="34" height="34">Tu Clínica Digital</p>
+  <p class="n-para" id="bajada">Para quien dirige un centro de salud o bienestar</p>
+  <h1 id="titular">Un ingreso mensual para tu centro <em>que no depende de los turnos.</em></h1>
+  <p class="n-sub">Un programa grupal online, dado por tus especialistas. Tus pacientes pagan una cuota mensual al centro.</p>
+  <a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>
+  <p class="n-micro">Llamada de 20 minutos · Sin costo · Hasta el miércoles 16</p>
+  <div class="barras" aria-hidden="true"><span class="b-e">Hoy</span><span class="b-f"><span class="b-t">Turnos</span></span><span class="b-e">Con el programa</span><span class="b-f"><span class="b-t">Turnos</span><span class="b-c">Cuota mensual</span></span></div>
+</header><section class="ns simple"><p class="n-et">Qué es, en simple</p><h2>Un programa grupal de tu centro, con cuota mensual.</h2><ol><li><b>1</b><p><strong>Primero estudio tu centro:</strong> cómo trabajan, qué abordaje usa cada especialista y qué necesitan hoy tus pacientes.</p></li><li><b>2</b><p><strong>Con eso armo el programa.</strong> Un encuentro online por semana. Tus especialistas se turnan, en un orden pensado.</p></li><li><b>3</b><p><strong>Tus pacientes se anotan</strong> y pagan una cuota mensual, directo al centro.</p></li></ol><p class="n-pie">Lo armo yo, en 3 días. De tu equipo hace falta una hora por semana.</p></section><section class="ns ejemplos"><p class="n-et">Por ejemplo, para este verano</p><h2>Qué programa podría tener tu centro</h2><ul><li><span>Infancia, autismo y TDAH</span>«Verano en casa: rutinas, juego y encuentros sociales cuando no hay escuela»</li><li><span>Psicología y nutrición</span>«Arrancar el año: 8 semanas para ordenar la comida después de las fiestas»</li><li><span>Kinesiología y movimiento</span>«Vacaciones sin dolor: cómo seguir cuando el consultorio está cerrado»</li></ul><p class="n-pie">En vacaciones la vida sigue, y tus pacientes necesitan saber qué hacer. En la llamada te digo qué programa armaría con tu equipo.</p><a class="btn" href="#agenda" data-cta="ejemplos">Elegir horario</a></section><section class="ns queda"><h2>Lo que te dejo armado</h2><ol><li><b>El tema del programa, elegido para tu centro</b>Miro qué atienden y qué les piden sus pacientes, y elijo el tema que más les sirve.</li><li><b>El programa</b>Semana por semana, con qué especialista da cada encuentro.</li><li><b>La página de inscripción</b>Con cobro mensual a la cuenta del centro.</li><li><b>Los mensajes</b>Para invitar a tus pacientes.</li><li><b>La maqueta de la app de tu centro</b>Con sus servicios, lista para mostrar.</li><li><b>Soporte de mi equipo</b>Queda disponible durante las fiestas, para lo que haga falta.</li></ol></section><section class="ns gar"><h2>El riesgo lo cargo yo</h2><ul><li><b>La mitad, contra entrega</b>La pagas cuando ya lo viste hecho.</li><li><b>10 inscriptos o sigo</b>Si al 31 de marzo no hay 10, sigo sin costo hasta llegar.</li></ul></section><section class="ns ahora"><h2>Por qué ahora</h2><ul><li><b>Hasta el 14</b><span>Queda listo antes del 18.</span></li><li><b>Jueves 17</b><span>Cierra.</span></li><li><b>Hasta abril</b><span>No tomo centros nuevos. De enero a marzo trabajo solo con los que entran ahora.</span></li></ul></section><section class="ns abril"><p class="n-et">Por qué recién en abril</p><h2>Tomo pocos proyectos por año.</h2><p>Cada proyecto lo armo yo, uno por uno. Y con cada cliente trabajo 90 días.</p><p>De enero a marzo me dedico a quienes entraron en 2026. Estos centros de diciembre son los últimos del año.</p><p><strong>El próximo lugar se abre en abril.</strong></p></section><section class="ns ns-ll"><div class="llamada"><p class="ll-t">En la llamada · 20 minutos</p><ol><li><b>1</b><span>Hacemos la cuenta con los números de tu centro.</span></li><li><b>2</b><span>Te llevas los 8 temas del programa, pensados para tus pacientes.</span></li><li><b>3</b><span>Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.</span></li></ol><div class="ll-f"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp" alt="Javo Katz" width="56" height="56" loading="lazy" decoding="async"><p><strong>Javo, de Tu Clínica Digital</strong>La llamada es conmigo, no con un vendedor.</p></div></div><a class="btn" href="#agenda" data-cta="llamada">Elegir horario</a></section><div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>
+
+<section class="agenda" id="agenda"><div class="w"><div class="ag-cab"><h2>Elige tu horario</h2>
+  <p class="suba">Agenda abierta hasta el miércoles 16 de diciembre. Después no tomo clientes nuevos hasta abril.</p>
+  <p class="sub">Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.<br><strong>Toca un día para ver las horas.</strong></p>
+  </div><div class="ag-cal"><div class="cal" id="cal"><iframe title="Calendario para agendar tu llamada" src="https://api.leadconnectorhq.com/widget/booking/tkpCZBdxgaSeP5Y4oJPr" id="tkpCZBdxgaSeP5Y4oJPr_1788828053848" allow="payment" scrolling="no" style="width:100%;border:none;"></iframe></div>
+  <p class="wa-p">¿Ningún horario te sirve? <button type="button" class="wa-link" data-wa="horario">Escríbeme por WhatsApp</button></p>
+  </div></div></section>
+
+<section class="casos" id="casos"><div class="w">
+  <h2 class="rv">Con quienes <em>ya trabajé.</em></h2>
+  <p class="nota">Toca cualquiera · Los resultados varían</p>
+  <div class="grilla corta" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón" aria-label="Ver testimonio Gastón"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""><b>Gastón</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo" aria-label="Ver testimonio Majo"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""><b>Majo</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana" aria-label="Ver testimonio Rosana"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""><b>Rosana</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio b5c7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad2646686f4a10b2fa62ae0.mp4" data-nombre="Testimonio 2ae0" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad2646686f4a10b2fa62ae0.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" aria-label="Ver testimonio Kath"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" aria-label="Ver testimonio Damián"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abb018672844d8ecf2e9e54.mp4" data-nombre="Testimonio 9e54" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abb018672844d8ecf2e9e54.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" aria-label="Ver testimonio Karina"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" aria-label="Ver testimonio Federico"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Alejandra" aria-label="Ver testimonio de Alejandra"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a41de0b9886006376a.mp4" data-nombre="Testimonio 376a" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a41de0b9886006376a.webp" alt=""></button><button type="button" class="t" data-yt="FjW8chAxRPk" data-nombre="YouTube FjW8chAxRPk" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/FjW8chAxRPk/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" aria-label="Ver testimonio Grace"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9f3c13d4373c2ef5b47.mp4" data-nombre="Testimonio 5b47" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9f3c13d4373c2ef5b47.webp" alt=""></button><button type="button" class="t" data-yt="U7ablyCr2_Y" data-nombre="YouTube U7ablyCr2_Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/U7ablyCr2_Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9dcba5597aeb9d7f076da.mp4" data-nombre="Testimonio 76da" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9dcba5597aeb9d7f076da.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" aria-label="Ver testimonio Roberto"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59e069512c341.mp4" data-nombre="Testimonio c341" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59e069512c341.webp" alt=""></button><button type="button" class="t" data-yt="cdcGh-oIV9Y" data-nombre="YouTube cdcGh-oIV9Y" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/cdcGh-oIV9Y/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9d97f5597aeb9d7f02cd7.mp4" data-nombre="Testimonio 2cd7" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9d97f5597aeb9d7f02cd7.webp" alt=""></button><button type="button" class="t" data-yt="ZYdiTIIDl6g" data-nombre="YouTube ZYdiTIIDl6g" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/ZYdiTIIDl6g/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb44669618cd2effbd32b.mp4" data-nombre="Testimonio d32b" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb44669618cd2effbd32b.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ac4236b195f9172ed95c91c.mp4" data-nombre="Ani" aria-label="Ver testimonio de Ani"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ac4236b195f9172ed95c91c-ani.webp" alt=""></button><button type="button" class="t" data-yt="syL0QvfQHJ4" data-nombre="YouTube syL0QvfQHJ4" aria-label="Ver testimonio"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/syL0QvfQHJ4/hqdefault.jpg" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/689fb4467bb59edaff12c342.mp4" data-nombre="Testimonio c342" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/689fb4467bb59edaff12c342.webp" alt=""></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad263a2fdbcf67570a0b065.mp4" data-nombre="Testimonio b065" aria-label="Ver testimonio "><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad263a2fdbcf67570a0b065.webp" alt=""></button></div>
+  <button type="button" class="btn mas" id="mas">Ver los 28 videos</button>
+</div></section>
+
+
+
+
+
+
+
+<section class="faq"><div class="w">
+  <h2 style="margin-bottom:14px">Antes de agendar</h2>
+  <details><summary>¿Qué pasa en la llamada?</summary><p>Son 20 minutos por videollamada. Hacemos la cuenta con los números de tu centro y te llevas los 8 temas del programa armados para tus pacientes. Si decides con un socio, súmalo.</p></details>
+  <details><summary>¿Qué es el programa?</summary><p>Un grupo online con cuota mensual que el centro cobra directo. Sirve para las personas que hoy esperan turno o que ya terminaron su plan. Lo da un profesional de tu equipo.</p></details>
+  <details><summary>¿Qué tiene que hacer mi equipo?</summary><p>Poner una hora por semana de un profesional. El programa, la página con el cobro, la app con la marca del centro y los mensajes para avisar los armo yo.</p></details>
+  <details><summary>¿Hay que prepararlo con tiempo?</summary><p>No. Lo dejo listo en privado en 3 días. Lo revisan tranquilos y lo lanzan cuando quieran en enero.</p></details>
+  <details><summary>¿Reemplaza la atención individual?</summary><p>No. Acompaña a quien espera turno o a quien ya terminó. No promete resultados clínicos.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño del centro y del grupo. Te lo digo en la llamada, con los números de ustedes.</p></details>
+  <p class="wa-p">¿Te quedó otra duda? <button type="button" class="wa-link" data-wa="faq">Pregúntame por WhatsApp</button></p>
+</div></section>
+
+<section class="cierre">
+    <div class="w final"><h2 class="rv">Que cada ingreso de tu centro no dependa <em style="color:var(--oro)">de un turno.</em></h2>
+  <p class="suba">Agenda abierta hasta el miércoles 16 de diciembre. Después no tomo clientes nuevos hasta abril.</p>
+  <a class="btn" href="#agenda" data-cta="cierre">Elegir horario</a>
+  <div class="quien" id="quien-vende">
+    
+    <p>Servicio de armado de programas grupales para centros de salud y bienestar. La inversión se informa en la llamada, antes de cualquier pago.</p>
+    <p>Reembolsos: No ofrecemos reembolsos. La garantía es de acompañamiento y se explica en la llamada.</p>
+    
+    <p class="quien-links"><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Política de privacidad</a></p>
+  </div>
+  <footer>Este es un programa de formación y mentoría en negocios. Los resultados dependen del trabajo de cada profesional y no garantizamos ingresos: los testimonios son casos reales de clientes, no un promedio ni una promesa. Este sitio no forma parte de Meta ni está avalado por Meta.<br>Al agendar, aceptas la <a style="color:inherit" href="https://tuclinica.digital/privacidad">política de privacidad</a> y los <a style="color:inherit" href="https://tuclinica.digital/terminos">términos</a>.</footer></div>
+</section>
+
+<a class="btn fija" id="fija" href="#agenda" data-cta="barra">Elegir mi horario</a>
+<div class="avance" id="avance" aria-hidden="true"></div>
+<p class="waf-msg" id="wafmsg">¿Dudas antes de agendar? Escríbeme, te respondo yo.</p>
+<button type="button" class="waf" id="waf" data-wa="flotante" aria-label="Escribir a Javo por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700.1.2 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.600.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200c-.1-.1-.3-.2-.5-.3Z"/></svg></button>
+<dialog id="dlg"><button aria-label="Cerrar">×</button><video controls playsinline></video><div id="tvyt"></div></dialog>
+
+<div class="ws" id="ws" role="dialog" aria-modal="true" aria-labelledby="ws-t" hidden>
+ <div class="ws-bg" data-close></div>
+ <form class="ws-card" id="wsf" novalidate>
+  <button type="button" class="ws-x" data-close aria-label="Cerrar">×</button>
+  <div class="ws-head"><img src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg" alt="" width="48" height="48" loading="lazy"><div><p class="ws-n">Javo Katz</p><p class="ws-s"><span></span>Te respondo personalmente</p></div></div>
+  <h3 id="ws-t">Respóndeme 5 preguntas y te escribo yo, en persona.</h3>
+  <div class="ws-bar"><i id="ws-prog"></i></div>
+  <fieldset class="q on" data-q="1"><legend><span>1/5</span>¿Cómo te llamas?</legend><input name="nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellido" required></fieldset>
+  <fieldset class="q" data-q="2"><legend><span>2/5</span>¿A qué te dedicas?</legend><div class="op"><label><input type="radio" name="profesion" value="Psicología" required><b>Psicología</b></label><label><input type="radio" name="profesion" value="Terapia" required><b>Terapia</b></label><label><input type="radio" name="profesion" value="Coaching" required><b>Coaching</b></label><label><input type="radio" name="profesion" value="Nutrición" required><b>Nutrición</b></label><label><input type="radio" name="profesion" value="Medicina" required><b>Medicina</b></label><label><input type="radio" name="profesion" value="Entrenamiento" required><b>Entrenamiento</b></label><label><input type="radio" name="profesion" value="Otra" required><b>Otra</b></label></div></fieldset>
+  <fieldset class="q" data-q="3"><legend><span>3/5</span>¿Hace cuántos años atiendes 1 a 1?</legend><div class="op"><label><input type="radio" name="anios" value="Menos de 2" required><b>Menos de 2</b></label><label><input type="radio" name="anios" value="De 2 a 5" required><b>De 2 a 5</b></label><label><input type="radio" name="anios" value="De 5 a 10" required><b>De 5 a 10</b></label><label><input type="radio" name="anios" value="Más de 10" required><b>Más de 10</b></label></div></fieldset>
+  <fieldset class="q" data-q="4"><legend><span>4/5</span>¿Cuánto podrías invertir hoy? <small style="display:block;margin-top:4px;font-weight:600;font-size:14px;color:#5A534A">(Con menos de 750 USD no hay llamada: te llevo a mi app y mis libros. Si hoy no puedes invertir, a mis recursos gratuitos.)</small></legend><div class="op col"><label><input type="radio" name="inversion" value="NO puedo invertir en mi negocio hoy" data-fuera="herramientas" required><b>NO puedo invertir en mi negocio hoy</b></label><label><input type="radio" name="inversion" value="Menos de 750 USD" data-fuera="libros" required><b>Menos de 750 USD</b></label><label><input type="radio" name="inversion" value="Entre 750 USD y 1500 USD" required><b>Entre 750 USD y 1500 USD</b></label><label><input type="radio" name="inversion" value="Entre 1.500 USD y 3.000 USD" required><b>Entre 1.500 USD y 3.000 USD</b></label><label><input type="radio" name="inversion" value="+ 3.000 USD" required><b>+ 3.000 USD</b></label></div><p class="q-fuera" id="ws-fuera" hidden><b>Con esta respuesta, el diagnóstico 1 a 1 queda cerrado para ti.</b> Se agenda desde 750 USD de inversión. Tu paso de hoy es este:</p></fieldset>
+  <fieldset class="q" data-q="5"><legend><span>5/5</span>¿Cómo está tu agenda hoy?</legend><div class="op col"><label><input type="radio" name="agenda" value="Llena, con lista de espera" required><b>Llena, con lista de espera</b></label><label><input type="radio" name="agenda" value="Casi llena" required><b>Casi llena</b></label><label><input type="radio" name="agenda" value="Con espacios disponibles" required><b>Con espacios disponibles</b></label><label><input type="radio" name="agenda" value="Recién empiezo" required><b>Recién empiezo</b></label></div>
+   <label class="duda">¿Qué duda quieres que te responda? <em>(opcional)</em><textarea name="duda" rows="3" placeholder="Escríbela acá"></textarea></label></fieldset>
+  <div class="ws-nav"><button type="button" class="ws-back" id="ws-back">Atrás</button><button type="submit" class="ws-go" id="ws-go">Siguiente</button></div>
+ </form>
+</div>
+
+<script>
+(function(){
+
+const $=s=>document.querySelector(s);
+const CDN='https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/';
+/* video: arranca solo y sin sonido; la portada se va cuando ya se está moviendo. Al tocar, empieza de cero con sonido.
+   Si el teléfono no deja arrancar solo (ahorro de batería), queda la portada y el toque lo reproduce. */
+(function(){
+  var caja=$('#vsl'),b=$('#vsl-son'),el=caja.querySelector('wistia-player'),api=null,tocado=false,intentos=0;
+  window._wq=window._wq||[];window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
+  function nuevo(){return typeof el.play==='function'&&Number(el.duration)>0;}
+  function seguro(p){if(p&&p.catch)p.catch(function(){});}
+  var iv=setInterval(function(){try{
+    if(tocado||++intentos>100){clearInterval(iv);return;}
+    if(!nuevo())return;
+    if(Number(el.currentTime)>0.4){caja.classList.add('mudo');clearInterval(iv);return;}
+    if(el.state==='beforeplay'&&intentos%6===0){el.muted=true;seguro(el.play());}
+  }catch(e){}},200);
+  b.addEventListener('click',function(){
+    tocado=true;if(window.tcdVideo)tcdVideo();caja.classList.add('on');var n=0;
+    (function va(){
+      try{
+        if(nuevo()){el.muted=false;if(Number(el.volume)===0)el.volume=1;if(Number(el.currentTime)>0)el.currentTime=0;seguro(el.play());return;}
+        if(api){api.unmute();api.time(0);api.play();return;}
+      }catch(e){}
+      if(++n<80)setTimeout(va,150);
+    })();
+  });
+})();
+
+/* testimonios: se abren con sonido y avisan cuál se vio */
+(function(){
+  var dlg=$('#dlg'),vv=dlg.querySelector('video'),yt=$('#tvyt'),vistos={};
+  function cierra(){vv.pause();vv.removeAttribute('src');vv.load();yt.innerHTML='';if(dlg.open)dlg.close();}
+  document.querySelectorAll('#grilla .t').forEach(function(t){t.addEventListener('click',function(){
+    var y=t.getAttribute('data-yt');vv.style.display=y?'none':'';
+    if(y){yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Testimonio"></iframe>';dlg.showModal();}
+    else{vv.src=t.getAttribute('data-src');dlg.showModal();var p=vv.play();if(p&&p.catch)p.catch(function(){});}
+    var n=t.getAttribute('data-nombre');if(!vistos[n]){vistos[n]=1;if(window.fbq)fbq('trackSingleCustom','1306012398373458','TestimonioVisto',{nombre:n});if(window.tcdCl)tcdCl('TestimonioVisto');}
+  });});
+  dlg.querySelector('button').addEventListener('click',cierra);
+  dlg.addEventListener('cancel',cierra);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)cierra();});
+  $('#mas').addEventListener('click',function(){$('#grilla').classList.remove('corta');this.remove();});
+})();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n,m=n>5&&n!==8?'+':n===6?'+':'';let t0;requestAnimationFrame(function f(t){t0??=t;const a=Math.min(1,(t-t0)/1100);c.textContent=m+Math.round(n*a);if(a<1)requestAnimationFrame(f)})});
+  io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const fija=()=>$('#fija').classList.toggle('ver',$('#agenda').getBoundingClientRect().bottom<0&&$('.cierre').getBoundingClientRect().top>innerHeight);
+addEventListener('scroll',fija,{passive:true});
+
+})();
+</script>
+<script>
+/* ── retención del video → Meta (VSL25 / VSL50 / VSL75 / VSL95) ──
+   Solo cuenta lo que se mira CON sonido (cambio aprobado el 7 nov): cada segundo del video que pasa
+   con sonido se anota una vez. Lo que corre en silencio (el arranque solo del celular) no suma, y
+   saltar hacia adelante tampoco. Lee el reproductor nuevo de Wistia; si no responde, usa la API vieja. */
+(function(){
+  if(window.__vslRet)return;window.__vslRet=1;
+  var hechas={},vistos={},suma=0,ult=null,api=null;
+  function avisa(p){[25,50,75,95].forEach(function(k){if(!hechas[k]&&p>=k){hechas[k]=true;if(window.fbq)fbq('trackSingleCustom','1306012398373458','VSL'+k);if(window.tcdCl)tcdCl('VSL'+k);}});}
+  var el=document.querySelector('wistia-player[media-id="6756q87ti6"]');
+  window._wq=window._wq||[];
+  window._wq.push({id:'6756q87ti6',onReady:function(v){api=v;}});
+  function lee(){
+    if(el&&typeof el.play==='function'&&Number(el.duration)>0){
+      var corre=typeof el.paused==='boolean'?!el.paused:el.state==='playing';
+      return {d:Number(el.duration),t:Number(el.currentTime),r:Number(el.playbackRate)||1,suena:corre&&!el.muted&&Number(el.volume)!==0};
+    }
+    if(api&&api.duration()>0)return {d:api.duration(),t:api.time(),r:(api.playbackRate&&api.playbackRate())||1,suena:api.state()==='playing'&&!api.isMuted()&&api.volume()!==0};
+    return null;
+  }
+  var iv=setInterval(function(){
+    var s=lee(),w=Date.now();
+    if(s&&s.suena&&ult){
+      var dt=s.t-ult.t,dw=(w-ult.w)/1000*s.r;
+      if(dt>0&&dt<=dw+1.5){
+        for(var k=Math.floor(ult.t);k<Math.floor(s.t);k++){if(!vistos[k]){vistos[k]=1;suma++;}}
+        avisa(suma/Math.floor(s.d)*100);
+      }
+    }
+    ult=s&&s.suena?{t:s.t,w:w}:null;
+    if(hechas[95])clearInterval(iv);
+  },1000);
+})();
+
+/* ── cada botón avisa cuál fue ── */
+document.querySelectorAll('[data-cta]').forEach(function(a){
+  a.addEventListener('click',function(e){
+if(window.fbq){fbq('trackSingleCustom','1306012398373458','CTA',{ubicacion:a.getAttribute('data-cta')});}
+    if(window.tcdCl)tcdCl('CTA');
+    var t=document.getElementById('agenda');if(!t)return;
+    e.preventDefault();
+    if(history.replaceState)history.replaceState(null,'','#agenda');
+    /* un solo salto al calendario y suelta (17 nov, decidido por Javo): antes lo sostenía 3 s y,
+       con el dedo o el mouse sobre el calendario, la página no se podía mover */
+    var raiz=document.documentElement,ant=raiz.style.scrollBehavior;
+    raiz.style.scrollBehavior='auto';
+    window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset);
+    raiz.style.scrollBehavior=ant;
+  });
+});
+
+/* ── los datos del anuncio (utm, fbclid) pasan al calendario, para que GHL guarde de qué anuncio vino cada agenda.
+   18 nov: antes lo hacía el código del embudo en GHL; con la línea del cargador ese código ya no corre. ── */
+(function(){var f=document.querySelector('#cal iframe');if(!f||!f.src)return;var q=new URLSearchParams(location.search),p=new URLSearchParams();
+  q.forEach(function(v,k){if(/^utm_|^fbclid$|^gclid$/.test(k))p.set(k,v);});var s=p.toString();
+  if(s&&!/[?&](utm_|fbclid=)/.test(f.src))f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+s;})();
+
+/* ── 18 nov: la página de preparación se trae de antemano mientras la persona elige su horario,
+   así, al agendar, aparece enseguida (Javo la vio casi un minuto en blanco). ── */
+(function(){var hecho=false;function trae(){if(hecho)return;hecho=true;
+  try{fetch('https://cdn.jsdelivr.net/gh/learners417/landings@main/site/preparacion.html',{cache:'no-cache',credentials:'omit'}).catch(function(){});}catch(e){}}
+  window.addEventListener('message',function(e){if(/leadconnectorhq|msgsndr/.test(e.origin||''))trae();});
+  setTimeout(trae,8000);})();
+
+/* ── el calendario de GHL: altura y aviso de agenda ── */
+window.addEventListener('message',function(e){
+  if(typeof e.origin!=='string'||e.origin.indexOf('leadconnectorhq')<0)return;
+  var d=e.data||{};
+  var f=document.querySelector('#cal iframe');
+  if(f&&d&&typeof d==='object'){
+    var h=d.height||d.iframeHeight||(d.data&&d.data.height);
+    if(typeof h==='number'&&h>300)f.style.minHeight=h+'px';
+  }
+  var s=(typeof d==='string')?d:(d.type||d.event||'');s=String(s).toLowerCase();
+  /* 18 nov (Javo, con VENTAS HIGH): el Schedule le llega a Meta una sola vez, desde GHL (servidor, con correo y teléfono).
+     Desde la página sale AgendaWeb, una vez por carga, para no contar la agenda dos veces. */
+  if((s.indexOf('book')>-1||s.indexOf('appointment')>-1)&&!window.__tcdAgendaWeb){window.__tcdAgendaWeb=1;if(window.fbq)fbq('trackSingleCustom','1306012398373458','AgendaWeb', {value: 0, currency: 'USD'});if(window.tcdCl)tcdCl('AgendaWeb');}
+},false);
+</script>
+<script>
+/* ── WhatsApp: 5 preguntas y el mensaje sale armado ──
+   La 4 es el mismo filtro del formulario del calendario: «NO puedo invertir» y «Menos de 750» no abren WhatsApp,
+   llevan a /para-empezar y a /libros, con ?desde=programa-de-tu-centro (NoCalifica y público «No califican»). El resto llega con su respuesta. */
+(function(){
+  var ws=document.getElementById('ws'),f=document.getElementById('wsf');if(!ws||!f)return;
+  var qs=[].slice.call(f.querySelectorAll('.q')),i=0,back=document.getElementById('ws-back'),go=document.getElementById('ws-go'),prog=document.getElementById('ws-prog'),abierto=false,antes=null;
+  function pinta(){
+    qs.forEach(function(q,k){q.classList.toggle('on',k===i);});
+    back.hidden=i===0;prog.style.width=((i+1)/qs.length*100)+'%';
+    var ult=i===qs.length-1,fx=qs[i].querySelector('input[data-fuera]:checked'),fuera=!!fx,av=document.getElementById('ws-fuera');if(av)av.hidden=!fuera;
+    go.textContent=fuera?(fx.getAttribute('data-fuera')==='herramientas'?'Ir a mis herramientas':'Ver programas de menos de 750'):(ult?'Enviar por WhatsApp':'Siguiente');go.classList.toggle('wa',ult&&!fuera);
+  }
+  var origen='flotante',h3=document.getElementById('ws-t');
+  function abre(e){
+    origen=(e&&e.currentTarget&&e.currentTarget.getAttribute('data-wa'))||'flotante';
+    h3.textContent=origen==='horario'?'¿No encontraste horario? Respóndeme 5 preguntas y te propongo uno.':'Respóndeme 5 preguntas y te escribo yo, en persona.';
+    antes=document.activeElement;ws.hidden=false;document.body.style.overflow='hidden';pinta();
+    if(i===0)setTimeout(function(){var t=f.querySelector('input[name=nombre]');if(t)t.focus();},80);
+    if(!abierto){abierto=true;if(window.fbq)fbq('trackSingleCustom','1306012398373458','WhatsAppAbierto',{origen:origen});if(window.tcdCl)tcdCl('WhatsAppAbierto');
+      try{window.clarity('set','whatsapp',origen);}catch(e){}}   /* 20 nov: etiqueta en Clarity con desde dónde lo abrió (video u horario) */
+  }
+  function cierra(){ws.hidden=true;document.body.style.overflow='';if(antes&&antes.focus)antes.focus();}
+  document.querySelectorAll('[data-wa]').forEach(function(b){b.addEventListener('click',abre);});
+  ws.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cierra);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ws.hidden)cierra();});
+  function valida(q){
+    var ok=true,t=q.querySelector('input[type=text]'),r=q.querySelectorAll('input[type=radio]');
+    if(t)ok=t.value.trim().length>1;
+    if(r.length)ok=[].some.call(r,function(x){return x.checked;});
+    q.classList.toggle('err',!ok);return ok;
+  }
+  f.addEventListener('change',function(e){
+    if(e.target.type!=='radio')return;qs[i].classList.remove('err');pinta();
+    if(qs[i].querySelector('input[data-fuera]:checked'))return;   // fuera del filtro: no avanza, el botón lleva a /libros
+    if(i<qs.length-1)setTimeout(function(){if(valida(qs[i])){i++;pinta();}},240);
+  });
+  back.addEventListener('click',function(){if(i>0){i--;pinta();}});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!valida(qs[i]))return;
+    var fx=qs[i].querySelector('input[data-fuera]:checked');if(fx){if(window.tcdCl)tcdCl('WhatsAppNoCalifica');location.href='https://tuclinica.digital/'+(fx.getAttribute('data-fuera')==='herramientas'?'para-empezar':'libros')+'?desde=programa-de-tu-centro&via=whatsapp';return;}
+    if(i<qs.length-1){i++;pinta();return;}
+    var d=new FormData(f);function g(k){return String(d.get(k)||'').trim();}
+    var a=g('anios');
+    var msg='Hola Javo, soy '+g('nombre')+'.\n'+
+      '• Me dedico a: '+g('profesion')+'\n'+
+      '• Atiendo 1 a 1 hace: '+a+(/año/.test(a)?'':' años')+'\n'+
+      '• Puedo invertir hoy: '+g('inversion')+'\n'+
+      '• Mi agenda hoy: '+g('agenda')+'\n'+
+      (g('duda')?'• Mi duda: '+g('duda')+'\n':'')+
+      (origen==='horario'?'\nNo encontré horario para mi diagnóstico. ¿Me propones uno?':'\nQuiero mi diagnóstico contigo. ¿Me propones un horario?');
+    if(window.fbq){fbq('trackSingle','1306012398373458','Contact', {value: 0, currency: 'USD'});fbq('trackSingleCustom','1306012398373458','WhatsAppEnviado',{agenda:g('agenda'),profesion:g('profesion'),anios:a,inversion:g('inversion'),origen:origen, value: 0, currency: 'USD'});}
+    if(window.tcdCl)tcdCl('WhatsAppEnviado');
+    var url='https://wa.me/5492944217689?text='+encodeURIComponent(msg);
+    var w=window.open(url,'_blank');if(!w)location.href=url;
+    cierra();
+  });
+})();
+/* clic en el nombre (lleva a los 5 sistemas): se mide como en la página en vivo */
+(function(){var a=document.querySelector('a.marca');if(a)a.addEventListener('click',function(){if(window.fbq)fbq('trackSingleCustom','1306012398373458','LogoSistemas');if(window.tcdCl)tcdCl('LogoSistemas');});})();
+/* calendario entero: GHL avisa la altura que necesita; sin esto quedaría cortado, porque ya no tiene desplazamiento propio */
+addEventListener('message',function(e){
+  if(!/leadconnectorhq|msgsndr/.test(e.origin||'')||typeof e.data!=='string'||e.data.indexOf('highlevel.setHeight')<0)return;
+  try{var h=JSON.parse(e.data)[1].height,f=document.querySelector('#cal iframe');if(f&&h>300)f.style.minHeight=h+'px';}catch(x){}
+});
+</script>
+<script>
+/* v2: detalles al bajar y botón flotante de WhatsApp */
+(function(){
+  var d=document,q=function(s){return d.querySelector(s);};
+  var barra=q('#avance'),waf=q('#waf'),msg=q('#wafmsg'),hero=q('.hero'),cal=q('#cal'),cierre=q('.cierre'),pend=false,avisado=false;
+  function pinta(){pend=false;
+    var max=d.documentElement.scrollHeight-innerHeight;barra.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    var c=cal.getBoundingClientRect(),enCal=c.top<innerHeight*.75&&c.bottom>innerHeight*.25;
+    var ver=hero.getBoundingClientRect().bottom<innerHeight*.35&&!enCal&&cierre.getBoundingClientRect().top>innerHeight*.5;
+    waf.classList.toggle('ver',ver);if(!ver)msg.classList.remove('ver');}
+  addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(pinta);}},{passive:true});pinta();
+  msg.addEventListener('click',function(){msg.classList.remove('ver');waf.click();});
+  waf.addEventListener('click',function(){msg.classList.remove('ver');});
+  if(!('IntersectionObserver' in window))return;
+  d.documentElement.classList.add('js-v2');
+  function alVer(el,fn,t){if(!el)return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn();}},{threshold:t||.15});o.observe(el);}
+  alVer(q('#grilla'),function(){q('#grilla').classList.add('vista');},.05);
+  alVer(q('#chat'),function(){q('#chat').classList.add('vista');},.35);
+  /* el globito del botón aparece una sola vez, al llegar a los cinco sistemas */
+  alVer(q('#ruta'),function(){if(avisado)return;avisado=true;setTimeout(function(){if(waf.classList.contains('ver')){msg.classList.add('ver');setTimeout(function(){msg.classList.remove('ver');},7000);}},900);},.3);
+  /* los mensajes que me escriben se amplían */
+  var dlg=q('#dlg');
+  d.querySelectorAll('.escriben .cap').forEach(function(b){b.addEventListener('click',function(){
+    var v=dlg.querySelector('video');v.style.display='none';q('#tvyt').innerHTML='<img class="cap-g" src="'+b.getAttribute('data-img')+'" alt="">';dlg.showModal();
+  });});
+})();
+</script>
+<script>
+/* LIBRES asoma al llegar al pie */
+(function(){var m=document.getElementById('monte');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function p(){var r=m.getBoundingClientRect();m.style.setProperty('--q',Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.75))));}
+addEventListener('scroll',p,{passive:true});p();})();
+</script>
+<script>
+/* entrenadores: elegir uno y su opción; riel de pantallas */
+(function(){
+  var d=document,tabs=[].slice.call(d.querySelectorAll('.tabs [data-e]'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);});
+    d.querySelectorAll('.panel-e').forEach(function(p){p.classList.toggle('es',p.getAttribute('data-p')===t.getAttribute('data-e'));});
+    if(window.tcdCl)tcdCl('Entrenador');
+  });});
+  d.querySelectorAll('.panel-e').forEach(function(p){p.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    p.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('es',x===c);});
+    p.querySelectorAll('.turno').forEach(function(x){x.classList.toggle('es',x.getAttribute('data-t')===c.getAttribute('data-r'));});
+  });});});
+  var riel=d.querySelector('.riel');
+  d.querySelectorAll('[data-mov]').forEach(function(b){b.addEventListener('click',function(){riel.scrollBy({left:+b.getAttribute('data-mov')*296,behavior:'smooth'});});});
+})();
+</script>
+<script>
+(function(){if(!matchMedia('(max-width:700px)').matches)return;var d=document;
+var e=d.getElementById('entrenadores'),c=d.querySelector('section.caminos');if(e&&c)c.after(e);
+d.querySelectorAll('.sist .cuerpo').forEach(function(b){var h=b.querySelector('h4');if(!h)return;b.classList.add('plegable');
+h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
+function t(){h.setAttribute('aria-expanded',b.classList.toggle('abierto'));}
+h.addEventListener('click',t);h.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();t();}});});})();
+</script>
+</body></html>
