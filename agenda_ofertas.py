@@ -469,4 +469,5 @@ for _r in ('enero-cobrado', 'programa-de-tu-centro'):
     _a = _h.find('<section class="agenda"')
     if _m and _a > -1 and _m.start() > _a:
         _h = _h[:_a] + _m.group(0) + _h[_a:_m.start()] + _h[_m.end():]
-        open(_p, 'w', encoding='utf-8').write(_h)
+    _h = _h.replace('Pacientes', 'Consultantes').replace('pacientes', 'consultantes').replace('Paciente', 'Consultante').replace('paciente', 'consultante')
+    open(_p, 'w', encoding='utf-8').write(_h)
