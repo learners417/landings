@@ -245,6 +245,20 @@ MAS_B2B = _r(MAS_B2B, '<li><b>El programa</b>Escrito con tus especialistas.</li>
 CSS_B2B = CSS_B2B.replace('#12281F', '#10263A').replace('#1D3F31', '#1F4666').replace('#2C4A38', '#2B4E68')
 CSS2 += '.nh .n-marca{display:flex;align-items:center;gap:10px;opacity:1;letter-spacing:.12em}.n-marca img{width:34px;height:34px;border-radius:50%}'
 
+# --- 8 dic 00:23 ARG, pedido de TCD: explicar por qué no hay lugar hasta abril; legales en 10px; centros: paso 1 claro y soporte del equipo ---
+ABRIL = ('<section class="ns abril"><p class="n-et">Por qué recién en abril</p><h2>Tomo pocos proyectos por año.</h2>'
+ '<p>Cada proyecto lo armo yo, uno por uno. Y con cada cliente trabajo 90 días.</p>'
+ '<p>De enero a marzo me dedico a quienes entraron en 2026. %s</p>'
+ '<p><strong>El próximo lugar se abre en abril.</strong></p></section>')
+MAS_B2C += ABRIL % 'Estos lugares de diciembre son los últimos del año.'
+MAS_B2B += ABRIL % 'Estos centros de diciembre son los últimos del año.'
+MAS_B2B = _r(MAS_B2B, '<li><b>El estudio de tu centro</b>Tu método, tus especialistas y lo que piden tus pacientes.</li>',
+ '<li><b>El tema del programa, elegido para tu centro</b>Miro qué atienden y qué les piden sus pacientes, y elijo el tema que más les sirve.</li>')
+a = MAS_B2B.index('<li><b>El día que abren</b>'); b = MAS_B2B.index('</li>', a) + 5
+MAS_B2B = MAS_B2B[:a] + '<li><b>Soporte de mi equipo</b>Queda disponible durante las fiestas, para lo que haga falta.</li>' + MAS_B2B[b:]
+CSS2 += ('.abril{background:#fff}.abril p{font-size:18px;line-height:1.45;margin-bottom:12px}.abril .n-et{margin-bottom:10px}'
+ '.cierre .quien,.cierre .quien p,.cierre .quien a,.cierre footer,.cierre footer a{font-size:10px!important;line-height:1.5!important}')
+
 arma(dict(hero=HERO_B2C, css=CSS_B2C, prueba=PRUEBA_B2C, mas=MAS_B2C,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
