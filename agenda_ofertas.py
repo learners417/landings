@@ -236,7 +236,7 @@ MAS_B2C = _r(MAS_B2C, '<li><b>Viernes 18</b><span>Me voy hasta enero.</span></li
  '<li><b>Hasta abril</b><span>No tomo clientes nuevos. De enero a marzo trabajo solo con quienes entran ahora.</span></li>')
 # 8 dic 02:15 ARG, TCD: se paga en dos partes; la segunda el 10 de enero y solo si recuperó la inversión. Sin cifras en público.
 MAS_B2C = _r(MAS_B2C, '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, sigo contigo sin costo hasta que la recuperes.</li>',
- '<li><b>La mitad, solo si funciona</b>Pagas una parte al entrar. La otra, el 10 de enero, y solo si para ese día ya recuperaste con tu programa lo que pusiste.</li>'
+ '<li><b>La otra mitad, después de que funcionó</b>Pagas una parte al entrar. La otra, el 10 de enero, cuando ya recuperaste con tu programa lo que pusiste.</li>'
  '<li><b>Recuperación</b>Si envías los 30 mensajes y no recuperas tu inversión, la segunda parte no la pagas y sigo contigo sin costo hasta que la recuperes.</li>')
 MAS_B2B = _r(MAS_B2B, '<li><b>Enero</b><span>Bajan los turnos. La cuota sigue entrando.</span></li>',
  '<li><b>Hasta abril</b><span>No tomo centros nuevos. De enero a marzo trabajo solo con los que entran ahora.</span></li>')
@@ -289,7 +289,7 @@ MAS_B2C = ('<section class="ns x3"><p class="n-et">Cómo es</p><h2>Dos días. <e
  '<ul class="tiles"><li>Tu programa</li><li>Tu página con cobro</li><li>Tus mensajes enviados</li><li>Tu propia app</li>'
  '<li>Mi sistema, armado para ti</li><li>Mi equipo, hasta el 23</li></ul>'
  '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a></section>'
- '<section class="ns gar3"><p class="n-et">Mi garantía</p><h2>La mitad la pagas <em>solo si funciona.</em></h2>'
+ '<section class="ns gar3"><p class="n-et">Mi garantía</p><h2>La otra mitad la pagas <em>después de que funcionó.</em></h2>'
  '<p>Una parte al entrar. La otra el 10 de enero, y solo si ya recuperaste lo que pusiste.</p>'
  '<p>Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p></section>')
 HERO_B2B = _hero(HERO_B2B)
@@ -328,7 +328,7 @@ CSS2 += ('.x3 h2{font-size:clamp(32px,9vw,46px);line-height:1.05;margin-bottom:2
 HERO_B2C = _r(HERO_B2C, 'Si atiendes 1 a 1 y cobras por sesión:', 'Atiendes 1 a 1. El año no terminó.')
 HERO_B2C = _r(HERO_B2C, 'Empieza enero con pacientes <em>que ya pagaron.</em>', 'Cobra enero <em>antes de Navidad.</em>')
 HERO_B2C = _r(HERO_B2C, 'En 2 días dejo tu programa armado y ofrecido a tus pacientes de siempre.',
- 'En 2 días dejo tu programa armado y ofrecido a tus pacientes. <strong>La mitad la pagas solo si funciona.</strong>')
+ 'En 2 días dejo tu programa armado y ofrecido a tus consultantes. <strong>La otra mitad la pagas después de que funcionó.</strong>')
 MAS_B2C = _r(MAS_B2C, '<li class="fin"><b>1<small>ene</small></b><p>Empiezas el año con lugares ya pagados.</p></li>',
  '<li class="fin"><b>24<small>dic</small></b><p>Brindas con lugares de enero ya pagados.</p></li>')
 MAS_B2C = ('<section class="ns ya"><h2>Para quien lo quiere <em>hecho ahora.</em></h2>'
@@ -359,7 +359,7 @@ HERO_B2C = ('<header class="hero s4 h4 n4">' + LOGO4 +
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-15T23:59:59-03:00">Agenda abierta hasta el martes 15</p></div></header>')
 MAS_B2C = (
- _s4('g4', '<p class="tach"><s>Pagas todo y cruzas los dedos.</s></p><h2 class="big">La mitad la pagas <u>solo si funciona.</u></h2>'
+ _s4('g4', '<p class="tach"><s>Pagas todo y cruzas los dedos.</s></p><h2 class="big">La otra mitad la pagas <u>después de que funcionó.</u></h2>'
   '<p class="tx">La otra mitad, el 10 de enero. Y solo si ya recuperaste lo que pusiste.</p>'
   '<p class="tx">Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p>') +
  _s4('p4', '<p class="tach"><s>Dos meses.</s></p><h2 class="big">Dos días.</h2><ol class="lin"><li><b>16 dic</b>Tu programa y tu página con cobro.</li>'
@@ -432,7 +432,7 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Miramos cómo trabajas hoy, definimos qué programa puedes ofrecer en enero y te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas escrito aunque no sigamos.'),
          ('¿Qué es Enero cobrado?', 'Dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa armado, tu página con el cobro publicada y tus mensajes enviados a tus propios pacientes, antes de las fiestas. No es un curso: no te llevas tareas.'),
-         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda solo si funciona.'),
+         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda después de que funcionó.'),
          ('¿Necesito seguidores o anuncios?', 'No. Se le ofrece a las personas que ya confían en ti: tus pacientes actuales y los que atendiste antes. Con unas 30 personas en tu WhatsApp alcanza.'),
          ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene pacientes, ni para quien busca un curso para ver más adelante.'),
          ('¿Quién hace el trabajo?', 'Yo, contigo. Escribo tu página y tus mensajes, y el jueves 17 los enviamos juntos.')],
