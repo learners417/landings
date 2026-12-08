@@ -355,7 +355,7 @@ QUIEN4 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/lan
  '<p class="tx">Hace más de 6 años trabajo con profesionales de la salud. Escribí 8 libros para ellos. Vivo en Bariloche.</p>')
 HERO_B2C = ('<header class="hero s4 h4 n4">' + LOGO4 +
  '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Por primera y única vez</p><h1 id="titular" class="big">Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <u>antes de Navidad.</u></h1>'
- '<p class="tx" id="bajada">Para que enero empiece con lugares ya pagados. Tú no preparas nada. <b>Es mi último trabajo del año: después me retiro del 2026.</b></p></div>'
+ '<p class="tx" id="bajada">Para que enero empiece con lugares ya pagados. Tú no preparas nada. <b>Es mi último trabajo del año. Me voy de vacaciones con mi familia, y mi negocio sigue andando por mi equipo y mis sistemas.</b></p></div>'
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-15T23:59:59-03:00">Agenda abierta hasta el martes 15</p></div></header>')
 MAS_B2C = (
@@ -371,7 +371,7 @@ MAS_B2C = (
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN4 + CUENTA4)
 HERO_B2B = ('<header class="hero s4 h4 n4">' + LOGO4 +
  '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Le armo a tu centro un programa grupal con cuota mensual. <u>En 3 días.</u></h1>'
- '<p class="tx" id="bajada">Un grupo online que dan tus especialistas y tus pacientes pagan cada mes. Tu equipo no prepara nada. <b>Por primera y única vez. Son mis últimos centros del año: después me retiro del 2026.</b></p></div>'
+ '<p class="tx" id="bajada">Un grupo online que dan tus especialistas y tus pacientes pagan cada mes. Tu equipo no prepara nada. <b>Por primera y única vez. Son mis últimos centros del año: me voy de vacaciones con mi familia y mi negocio sigue andando por mi equipo y mis sistemas.</b></p></div>'
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-17T23:59:59-03:00">Agenda abierta hasta el jueves 17</p></div></header>')
 MAS_B2B = (
