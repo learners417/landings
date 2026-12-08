@@ -345,16 +345,16 @@ CSS2 += ('.ya{padding-top:44px;padding-bottom:8px}.ya h2{font-size:clamp(34px,9.
 # --- 8 dic 02:45 ARG, TCD: «demasiado lejos aún; minimalista, fin de año, poca atención, tiene que impactar». Versión 4.
 #     Una idea por pantalla, letra enorme (Archivo condensada), casi sin texto. Tres colores de la marca: noche, oro y papel.
 #     Lo único que se mueve es la cuenta de días que quedan. La garantía tiene pantalla propia, en oro.
-FUENTE4 = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..80,800..900&family=Instrument+Serif:ital@1&display=swap">'
+FUENTE4 = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=swap">'
 CUENTA4 = ('<script>(function(){var e=document.getElementById("cuenta4");if(!e)return;var d=Math.ceil((new Date(e.dataset.cierre)-new Date())/864e5);'
  'if(d>1)e.textContent="Quedan "+d+" días para agendar";else if(d===1)e.textContent="Queda 1 día para agendar";else if(d===0)e.textContent="Hoy cierra la agenda";})();</script>')
-LOGO4 = '<p class="marca4"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo.webp" alt="" width="30" height="30">Tu Clínica Digital</p>'
+LOGO4 = '<p class="marca4"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo-chico.webp" alt="" width="30" height="30">Tu Clínica Digital</p>'
 def _s4(clase, cuerpo): return '<section class="s4 %s">%s</section>' % (clase, cuerpo)
-QUIEN4 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago.webp" alt="Javo Katz frente al lago, en Bariloche" loading="lazy" width="600" height="600">'
+QUIEN4 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp" alt="Javo Katz frente al lago, en Bariloche" loading="lazy" width="600" height="600">'
  '<p class="it">Quién lo hace</p><h2 class="mid">Soy Javo Katz.</h2>'
  '<p class="tx">Hace más de 6 años trabajo con profesionales de la salud. Escribí 8 libros para ellos. Vivo en Bariloche.</p>')
 HERO_B2C = ('<header class="hero s4 h4 n4">' + LOGO4 +
- '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato.webp" alt="Javo Katz" width="92" height="92"><p class="it">Por primera y única vez</p><h1 id="titular" class="big">Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <u>antes de Navidad.</u></h1>'
+ '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Por primera y única vez</p><h1 id="titular" class="big">Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <u>antes de Navidad.</u></h1>'
  '<p class="tx" id="bajada">Para que enero empiece con lugares ya pagados. Tú no preparas nada. <b>Es mi último trabajo del año: después me retiro del 2026.</b></p></div>'
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-15T23:59:59-03:00">Agenda abierta hasta el martes 15</p></div></header>')
@@ -370,7 +370,7 @@ MAS_B2C = (
  _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN4 + CUENTA4)
 HERO_B2B = ('<header class="hero s4 h4 n4">' + LOGO4 +
- '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato.webp" alt="Javo Katz" width="92" height="92"><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Le armo a tu centro un programa grupal con cuota mensual. <u>En 3 días.</u></h1>'
+ '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Le armo a tu centro un programa grupal con cuota mensual. <u>En 3 días.</u></h1>'
  '<p class="tx" id="bajada">Un grupo online que dan tus especialistas y tus pacientes pagan cada mes. Tu equipo no prepara nada. <b>Por primera y única vez. Son mis últimos centros del año: después me retiro del 2026.</b></p></div>'
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-17T23:59:59-03:00">Agenda abierta hasta el jueves 17</p></div></header>')
@@ -470,4 +470,5 @@ for _r in ('enero-cobrado', 'programa-de-tu-centro'):
     if _m and _a > -1 and _m.start() > _a:
         _h = _h[:_a] + _m.group(0) + _h[_a:_m.start()] + _h[_m.end():]
     _h = _h.replace('Pacientes', 'Consultantes').replace('pacientes', 'consultantes').replace('Paciente', 'Consultante').replace('paciente', 'consultante')
+    _h = _h.replace('<link rel="preconnect" href="https://fast.wistia.com" crossorigin>', '<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://link.msgsndr.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">')
     open(_p, 'w', encoding='utf-8').write(_h)
