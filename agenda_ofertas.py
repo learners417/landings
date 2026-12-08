@@ -359,7 +359,7 @@ HERO_B2C = ('<header class="hero s4 h4 n4">' + LOGO4 +
  '<div><a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>'
  '<p class="cuenta" id="cuenta4" data-cierre="2026-12-15T23:59:59-03:00">Agenda abierta hasta el martes 15</p></div></header>')
 MAS_B2C = (
- _s4('g4', '<p class="tach"><s>Pagas todo y rezas.</s></p><h2 class="big">La mitad la pagas <u>solo si funciona.</u></h2>'
+ _s4('g4', '<p class="tach"><s>Pagas todo y cruzas los dedos.</s></p><h2 class="big">La mitad la pagas <u>solo si funciona.</u></h2>'
   '<p class="tx">La otra mitad, el 10 de enero. Y solo si ya recuperaste lo que pusiste.</p>'
   '<p class="tx">Si envías los 30 mensajes y no lo recuperas, sigo contigo sin costo hasta que lo recuperes.</p>') +
  _s4('p4', '<p class="tach"><s>Dos meses.</s></p><h2 class="big">Dos días.</h2><ol class="lin"><li><b>16 dic</b>Tu programa y tu página con cobro.</li>'
