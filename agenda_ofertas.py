@@ -5,6 +5,29 @@ import re, pathlib
 ECO = pathlib.Path(__file__).parent
 BASE = (ECO / 'fijas' / 'diagnostico.html').read_text(encoding='utf-8')
 
+
+CSS = (
+ '.nh{padding:16px 22px 30px;text-align:left}.nh>*{max-width:640px;margin-left:auto;margin-right:auto}'
+ '.n-marca{font:800 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-bottom:22px}'
+ '.n-para{font:700 14px/1.3 Manrope,sans-serif;margin-bottom:12px}'
+ '.nh h1{font-size:clamp(38px,11vw,62px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;margin-bottom:14px}'
+ '.n-sub{font-size:19px;line-height:1.4;margin-bottom:22px}'
+ '.nh .btn{max-width:640px;font-size:19px;padding:18px}.n-micro{font-size:14px;line-height:1.4;margin-top:12px;text-align:center;opacity:.8}'
+ '.ns{padding:40px 22px}.ns>*{max-width:640px;margin-left:auto;margin-right:auto}'
+ '.ns h2{text-align:left;font-size:clamp(27px,7.4vw,38px);margin-bottom:18px}'
+ '.ns .btn{margin-top:22px;max-width:640px}'
+ '.n-pie{font-size:18px;line-height:1.4;margin-top:18px;font-weight:700}'
+ '.llamada{padding:20px 20px 16px;border-radius:16px;text-align:left}'
+ '.ll-t{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}'
+ '.llamada ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.llamada li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}'
+ '.llamada li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}'
+ '.ll-f{display:flex;gap:12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #0002}'
+ '.ll-f img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}'
+ '.ll-f p{margin:0;font-size:14px;line-height:1.35}.ll-f strong{display:block;font-size:15px}'
+ '.nh .n-marca{margin-bottom:22px}.nh .n-para{margin-bottom:10px}.nh .n-sub{margin-bottom:22px}.nh .n-micro{margin-top:12px}'
+ '@media(min-width:700px){.nh{padding:28px 22px 56px}.ns{padding:64px 22px}}'
+)
+
 def cambia(s, viejo, nuevo, veces=1):
     assert s.count(viejo) >= 1, 'no encontré: ' + viejo[:60]
     return s.replace(viejo, nuevo) if veces == 0 else s.replace(viejo, nuevo, veces)
@@ -23,26 +46,16 @@ def arma(o):
     s = cambia(s, "{pagina:'diagnostico'}", "{pagina:'%s'}" % o['ruta'])
     s = cambia(s, 'desde=diagnostico', 'desde=' + o['ruta'], 0)
     # primera pantalla
-    s = entre(s, '<h1 id="titular">', '</h1>', '<h1 id="titular">%s</h1>' % o['h1'])
-    s = entre(s, '<p id="bajada">', '</p>', '<p id="bajada">%s</p>' % o['bajada'])
-    s = cambia(s, '<i></i>Día 90</span>', '<i></i>Enero</span>')
-    # sin video: en su lugar, qué pasa en la llamada, con la foto de Javo chica como firma.
+    # arriba: cada oferta tiene su propia piel (o['hero'], o['css']); pensado primero para celular y tráfico frío.
     pasos = ''.join('<li><b>%d</b><span>%s</span></li>' % (i + 1, t) for i, t in enumerate(o['pasos']))
-    s = entre(s, '<div class="video" id="vsl">', '</button>\n    </div>',
-        '<div class="llamada"><p class="ll-t">%s</p><ol>%s</ol>'
-        '<div class="ll-f"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp" alt="Javo Katz" width="56" height="56" decoding="async">'
+    llamada = ('<section class="ns ns-ll"><div class="llamada"><p class="ll-t">%s</p><ol>%s</ol>'
+        '<div class="ll-f"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/vsl/portada-a-m169.webp" alt="Javo Katz" width="56" height="56" loading="lazy" decoding="async">'
         '<p><strong>Javo Katz</strong>La llamada es conmigo, no con un vendedor.</p></div></div>'
-        '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button>\n    </div>' % (o['pasos_t'], pasos))
-    s = cambia(s, '</style>', '.llamada{max-width:640px;margin:18px auto 0;padding:20px 20px 16px;border:1px solid #E7C58355;border-radius:16px;background:#ffffff0d;text-align:left;color:#F4EEE3;position:relative;z-index:2}'
-        '.ll-t{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E7C583;font-weight:700}'
-        '.llamada ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.llamada li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}'
-        '.llamada li b{flex:none;width:28px;height:28px;border-radius:50%;background:#E7C583;color:#10263A;display:grid;place-items:center;font-size:15px}'
-        '.ll-f{display:flex;gap:12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #E7C58333}'
-        '.ll-f img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}'
-        '.ll-f p{margin:0;font-size:14px;line-height:1.35;color:#F4EEE3cc}.ll-f strong{display:block;color:#F4EEE3;font-size:15px}</style>', 1)
-    s = entre(s, '<p class="guia">', '</p>', '<p class="guia">%s</p>' % o['guia'])
+        '<a class="btn" href="#agenda" data-cta="llamada">%s</a></section>' % (o['pasos_t'], pasos, o['boton']))
+    s = entre(s, '<header class="hero">', '</header>',
+        o['hero'] + llamada + '<div id="vsl" style="display:none"><button type="button" id="vsl-son" hidden></button></div>')
+    s = cambia(s, '</head>', '<style>' + CSS + o['css'] + '</style>\n</head>')
     s = cambia(s, '>Agendar mi diagnóstico sin costo</a>', '>%s</a>' % o['boton'], 0)
-    s = entre(s, '<p class="micro">', '</p>', '<p class="micro">%s</p>' % o['micro'])
     # agenda
     s = entre(s, '<div class="ag-cab"><h2>Elige tu horario</h2>', '</div><div class="ag-cal">',
         '<div class="ag-cab"><h2>Elige tu horario</h2>\n  <p class="suba">%s</p>\n  <p class="sub">%s<br><strong>Toca un día para ver las horas.</strong></p>\n  </div><div class="ag-cal">' % (o['fecha'], o['sub']))
@@ -65,7 +78,12 @@ def arma(o):
     (ECO / 'fijas' / (o['ruta'] + '.html')).write_text(s, encoding='utf-8')
     print(o['ruta'], len(s))
 
-arma(dict(
+HERO_B2C = '<header class="hero nh enero">\n  <p class="n-marca">Tu Clínica Digital · Javo Katz</p>\n  <p class="n-para" id="bajada">Si atiendes 1 a 1 y cobras por sesión:</p>\n  <h1 id="titular">Empieza enero con pacientes <em>que ya pagaron.</em></h1>\n  <p class="n-sub">En dos días armo contigo tu programa y el mensaje para ofrecérselo a tus pacientes de siempre.</p>\n  <a class="btn" href="#agenda" data-cta="arriba">Elegir mi horario</a>\n  <p class="n-micro">Llamada de 30 minutos conmigo · Sin costo · Hasta el martes 15</p>\n  <div class="almanaque" aria-hidden="true"><p>Enero</p><div><i></i><i></i><i></i><i></i><i>1</i><i>2</i><i>3</i><i>4</i><i class="ok">5</i><i>6</i><i class="ok">7</i><i>8</i><i>9</i><i>10</i><i>11</i><i class="ok">12</i><i>13</i><i class="ok">14</i><i>15</i><i>16</i><i>17</i><i>18</i><i class="ok">19</i><i>20</i><i class="ok">21</i><i>22</i><i>23</i><i>24</i><i>25</i><i class="ok">26</i><i>27</i><i class="ok">28</i><i>29</i><i>30</i><i>31</i></div></div>\n</header>\n<section class="ns suena"><h2>¿Te suena?</h2>\n  <ul><li><b>Te enfermas</b> y esa semana no cobras.</li><li><b>Te cancelan</b> a último momento y esa hora se pierde.</li><li><b>Diciembre se vacía</b> y enero arranca de cero.</li><li><b>Para ganar más</b> solo te queda atender más horas.</li></ul>\n  <p class="n-pie">Todo eso viene de lo mismo: cobras sesión por sesión.</p>\n</section>\n<section class="ns dias"><h2>Lo que hacemos <em>en dos días</em></h2>\n  <ol><li><span>Miércoles 16</span><p><b>Armamos tu programa.</b> Qué incluye, cuánto dura y cuánto cuesta. Queda tu página con el cobro publicada.</p></li>\n  <li><span>Jueves 17</span><p><b>Escribimos tus mensajes</b> y los envías ese mismo día a tus pacientes de siempre.</p></li>\n  <li><span>Enero</span><p><b>Empiezas el año con lugares ya pagados,</b> antes de abrir la agenda.</p></li></ol>\n  <p class="n-pie">Lo hago contigo, en vivo. No te llevas tareas.</p>\n</section>'
+CSS_B2C = '.enero{background:var(--papel);color:var(--tinta)}.enero p{color:var(--tinta)}.enero .n-micro{color:#5A534A;opacity:1}.enero .almanaque p{color:#fff}.enero .n-para{color:#904932}.enero h1{font-family:Literata,serif;font-weight:600}.enero h1 em{color:#904932}.enero .btn,.ns .btn{background:#904932;color:#fff;border-radius:14px}.almanaque{margin-top:30px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -18px #2B272466;rotate:-1.5deg;max-width:340px!important}.almanaque p{background:#904932;color:#fff;font:italic 600 22px Literata,serif;padding:8px 16px}.almanaque div{display:grid;grid-template-columns:repeat(7,1fr);gap:14px 4px;padding:12px 12px 18px}.almanaque i{font:700 13px Manrope,sans-serif;font-style:normal;aspect-ratio:1;display:grid;place-items:center;color:#5A534A;border-radius:50%}.almanaque i.ok{background:#2C4A38;color:#fff;position:relative}.almanaque i.ok:after{content:"pagado";position:absolute;bottom:-7px;font:800 7px Manrope,sans-serif;letter-spacing:.04em;background:#E7C583;color:#2B2724;padding:1px 3px;border-radius:3px;text-transform:uppercase}.suena{background:#fff}.suena ul{list-style:none;padding:0;display:grid;gap:10px}.suena li{background:var(--papel);border-left:4px solid #904932;border-radius:10px;padding:14px 16px;font-size:18px;line-height:1.35}.ns h2{font-family:Literata,serif;font-weight:600}.ns h2 em{color:#904932}.dias ol{list-style:none;padding:0;display:grid;gap:0;border-left:2px solid #904932;margin-left:6px!important}.dias li{padding:0 0 22px 20px;position:relative}.dias li:before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#904932}.dias li span{font:800 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#904932}.dias li p{font-size:18px;line-height:1.4;margin-top:4px}.ns-ll{background:#fff}.llamada{background:var(--papel)}.ll-t{color:#904932}.llamada li b{background:#904932;color:#fff}.casos h2 em,.cierre h2 em{font-family:Literata,serif}'
+HERO_B2B = '<header class="hero nh centro">\n  <p class="n-marca">Tu Clínica Digital · Javo Katz</p>\n  <p class="n-para" id="bajada">Para quien dirige un centro de salud o bienestar</p>\n  <h1 id="titular">Un ingreso mensual para tu centro <em>que no depende de los turnos.</em></h1>\n  <p class="n-sub">Armo el programa de tu centro en 3 días. Tu equipo no prepara nada.</p>\n  <a class="btn" href="#agenda" data-cta="arriba">Elegir horario</a>\n  <p class="n-micro">Llamada de 20 minutos · Sin costo · Hasta el miércoles 16</p>\n  <div class="barras" aria-hidden="true"><span class="b-e">Hoy</span><span class="b-f"><span class="b-t">Turnos</span></span><span class="b-e">Con el programa</span><span class="b-f"><span class="b-t">Turnos</span><span class="b-c">Cuota mensual</span></span></div>\n</header>\n<section class="ns hoy"><h2>Hoy tu centro cobra así</h2>\n  <ul><li><b>1</b><span>Cada ingreso entra por un turno.</span></li><li><b>2</b><span>Si un profesional falta o se va, ese ingreso se cae.</span></li><li><b>3</b><span>En enero y febrero los turnos bajan y los gastos siguen igual.</span></li></ul>\n</section>\n<section class="ns armado"><h2>Lo que te dejo armado en 3 días</h2>\n  <ul><li>El programa: un grupo online con 8 temas pensados para tus pacientes.</li><li>La página con el cobro mensual, directo al centro.</li><li>La app con la marca de tu centro.</li><li>Los mensajes para avisarles a tus pacientes.</li></ul>\n  <p class="n-pie">De tu equipo hace falta una hora por semana de un profesional.</p>\n</section>'
+CSS_B2B = ':root{--noche:#12281F;--terra:#2C4A38}.centro{background:linear-gradient(170deg,#1D3F31,#12281F 70%);color:#F4EEE3}.centro .n-para{color:#E7C583;text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}.centro h1{font-weight:800;font-size:clamp(34px,9.6vw,58px)}.centro h1 em{font-style:normal;color:#E7C583}.centro .btn,.cierre .btn{background:#E7C583;color:#12281F;border-radius:8px}.ns .btn,.fija{border-radius:8px}.barras{margin-top:28px;display:grid;gap:6px}.b-e{font:800 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:8px}.b-f{display:flex;gap:4px}.b-t,.b-c{font:800 14px Manrope,sans-serif;padding:13px 12px;border-radius:6px}.b-t{background:#ffffff1f;flex:0 0 56%}.b-c{background:#E7C583;color:#12281F;flex:1}.centro h1,.centro h1 em{font-family:Manrope,sans-serif}.centro h1 em{font-weight:800}.centro p{color:#F4EEE3}.casos h2,.cierre h2{position:relative;z-index:3}.hoy{background:#fff}.hoy ul,.armado ul{list-style:none;padding:0;display:grid;gap:12px}.hoy li{display:flex;gap:14px;align-items:flex-start;font-size:18px;line-height:1.35;padding-bottom:12px;border-bottom:1px solid #DCD2C1}.hoy li b{font:800 26px Manrope,sans-serif;color:#2C4A38;line-height:1;width:22px;flex:none}.armado li{position:relative;padding:14px 14px 14px 46px;background:#fff;border-radius:8px;font-size:18px;line-height:1.35}.armado li:before{content:"✓";position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;background:#2C4A38;color:#fff;font:800 13px Manrope,sans-serif;display:grid;place-items:center}.ns-ll{background:#12281F}.llamada{background:#ffffff12;color:#F4EEE3;border:1px solid #E7C58355}.ll-t{color:#E7C583}.llamada li b{background:#E7C583;color:#12281F}.ll-f{border-top-color:#E7C58333}.ns-ll .btn{background:#E7C583;color:#12281F}.casos h2 em,.cierre h2 em,.agenda h2 em{font-style:normal}'
+
+arma(dict(hero=HERO_B2C, css=CSS_B2C,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
     titulo='Enero cobrado',
     desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
@@ -88,7 +106,7 @@ arma(dict(
     cierre='Enero se vende <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
-arma(dict(
+arma(dict(hero=HERO_B2B, css=CSS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
     titulo='El programa de tu centro',
     desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud y bienestar.',
