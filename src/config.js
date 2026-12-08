@@ -149,7 +149,7 @@ window.TCD = {
    y el precio se ve recién en la página de pago. El 1 de enero (hora de Argentina) todo vuelve solo al link y al precio de siempre.
    link: el link de pago de GHL con el precio de fiestas (mismo producto «Tu Precio Nuevo», así el flujo de entrega lo toma).
    Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
-window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', link: '', precio: 48.5 };
+window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', link: '', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
 (function () {
   var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
   var prueba = false;
