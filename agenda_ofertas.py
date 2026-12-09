@@ -416,49 +416,104 @@ CSS4 = (':root{--ac:#2B4E68;--terra:#2B4E68}'
  '@media(min-width:700px){.s4{padding:120px 24px}.hero.h4{padding-bottom:70px}.s4>*{max-width:680px}.s4 p.tx{font-size:21px;max-width:36ch}.lin li{font-size:20px;grid-template-columns:110px 1fr}.lin.chk li{grid-template-columns:28px 1fr;font-size:21px}.lin.num li{grid-template-columns:44px 1fr}.s4 .tach{font-size:26px}.s4 p.it{font-size:25px}.yo4{width:112px;height:112px}.quien4 img{max-width:380px}}'
  '@media(min-width:1000px){.s4>*{max-width:760px}.s4 .big{font-size:96px}.hero .big{font-size:84px}.s4 .mid{font-size:68px}.hero.h4{min-height:88vh}.lin li{font-size:21px}}')
 
+# --- 9 dic 17:10 ARG, TCD: «programa de enero no se entiende; la foto arriba no convence; llévalas al máximo». Versión 7.
+#     Arriba: antes → después en una imagen (sin foto chica); la promesa dice qué se arma, en palabras de todos los días.
+#     La foto de Javo va en «Quién te acompaña». Sin precios ni cupos. Solo consultantes con vínculo, uno por uno.
+def _vs(a1, a2, a3, b1, b2, b3):
+    return ('<div class="vs"><div class="vs-a"><small>%s</small><p>%s</p><span>%s</span></div><div class="vs-f">→</div>'
+            '<div class="vs-b"><small>%s</small><p>%s</p><span>%s</span></div></div>' % (a1, a2, a3, b1, b2, b3))
+def _hero7(eyebrow, h1, tx, vs, boton, cierre):
+    return ('<header class="hero s4 h4 n4">' + LOGO4 + '<div><p class="it">' + eyebrow + '</p><h1 id="titular" class="big">' + h1 + '</h1>'
+      '<p class="tx" id="bajada">' + tx + '</p>' + vs + '</div><div><a class="btn" href="#agenda" data-cta="arriba">' + boton + '</a>'
+      '<p class="cuenta" id="cuenta4" data-cierre="' + cierre[0] + '">' + cierre[1] + '</p></div></header>')
+QUIEN7 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp" alt="Javo Katz frente al lago, en Bariloche" loading="lazy" width="600" height="600">'
+ '<p class="it">Quién te acompaña</p><h2 class="mid">Soy Javo Katz.</h2>'
+ '<p class="tx">Hace más de 6 años trabajo con profesionales de la salud. Escribí 8 libros para ellos. Vivo en Bariloche. La llamada es conmigo.</p>')
+def _paso(items, cls=''):
+    return '<ol class="lin %s">%s</ol>' % (cls, ''.join('<li><b>%s</b>%s</li>' % i for i in items))
+
+HERO_B2C = _hero7('Para profesionales que atienden 1&nbsp;a&nbsp;1',
+  'Deja de vender sesiones sueltas. <u>Arma tu programa</u> en una llamada.',
+  'Llamada de 30 minutos, sin costo. Armamos juntos un programa de varias semanas para tus consultantes y el mensaje para ofrecérselo en enero.',
+  _vs('Hoy', '1 sesión', 'un pago por cada una', 'Con tu programa', '8 semanas', 'un solo pago'),
+  'Reservar mi llamada', ('2026-12-15T23:59:59-03:00', 'Llamadas hasta el martes 15'))
+MAS_B2C = (
+ _s4('p4', '<p class="it">Piensa en esto</p><h2 class="mid">¿Cuántos consultantes pasaron por tu consulta este año y hoy no tienen ninguna sesión agendada?</h2>'
+  '<p class="tx">Ese número es tu enero. En la llamada lo usamos.</p>') +
+ _s4('n4', '<p class="it">En la llamada</p><h2 class="mid">Te <i class="it">llevas</i></h2><ul class="lin chk"><li>Tu programa armado: nombre, para quién es y qué trabajas cada semana</li>'
+  '<li>El mensaje para ofrecérselo a tus consultantes, escrito en tu voz</li><li>Las primeras 10 personas a quienes ofrecérselo, elegidas contigo</li>'
+  '<li>Si quieres, lo enviamos en la misma llamada</li></ul><a class="btn" href="#agenda" data-cta="llevas">Reservar mi llamada</a>') +
+ _s4('p4', '<h2 class="mid">Cómo es la <i class="it">llamada</i></h2>' + _paso([('5 min','Me cuentas cómo trabajas hoy y a quién atiendes.'),
+  ('20 min','Armamos tu programa y escribimos el mensaje.'),('5 min','Elegimos a los primeros 10 y, si quieres, los enviamos.')])) +
+ _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Atiendes hace años.</li><li><b>2</b>Cobras por sesión suelta.</li>'
+  '<li><b>3</b>Tu agenda de enero todavía tiene huecos.</li></ul>'
+  '<h2 class="mid" style="margin-top:56px">Qué <i class="it">no</i> es</h2>'
+  '<p class="tx">No es una venta ni una demo. Es una llamada de trabajo. Lo que armamos es tuyo, sigamos juntos o no.</p>'
+  '<p class="tx">Escribimos solo a consultantes con quienes ya tienes vínculo, uno por uno y con tu criterio profesional.</p>') +
+ _s4('g4', '<p class="it">Si quieres seguir</p><h2 class="mid">Lo que sigue, <u>después de la llamada</u></h2>' + _paso([('16 dic','Tu programa completo y tu página con cobro.'),
+  ('17 dic','Tus mensajes enviados, con las respuestas ya armadas.'),('23 dic','Mi equipo te acompaña hasta hoy.')]) +
+  '<p class="tx">La otra mitad la pagas después de que funcionó.</p>') +
+ _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
+  '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN7 + CUENTA4)
+HERO_B2B = _hero7('Para centros de salud y bienestar',
+  'Un ingreso mensual para tu centro <u>que no depende de los turnos.</u>',
+  'Llamada de 20 minutos, sin costo. Armamos juntos el primer programa: un grupo online con cuota mensual, que da uno de tus profesionales.',
+  _vs('Hoy', 'Un turno', 'un ingreso', 'Con tu programa', 'Una cuota', 'ingreso cada mes'),
+  'Reservar la llamada de mi centro', ('2026-12-17T23:59:59-03:00', 'Llamadas hasta el jueves 17'))
+MAS_B2B = (
+ _s4('p4', '<p class="it">Piensa en esto</p><h2 class="mid">¿Cuántas horas de la semana pasada quedaron vacías en tu equipo, por profesional?</h2>'
+  '<p class="tx">Esas horas se pagan igual. En la llamada las ponemos en números.</p>') +
+ _s4('n4', '<p class="it">En la llamada</p><h2 class="mid">Te <i class="it">llevas</i></h2><ul class="lin chk"><li>La ocupación de tu equipo: qué horas quedan vacías por profesional</li>'
+  '<li>Tu primer programa con cuota mensual: quién lo da, formato y orden</li><li>El mensaje para ofrecérselo a los primeros consultantes del centro</li></ul>'
+  '<a class="btn" href="#agenda" data-cta="llevas">Reservar la llamada</a>') +
+ _s4('p4', '<h2 class="mid">Cómo es la <i class="it">llamada</i></h2>' + _paso([('5 min','Vemos la ocupación de tu equipo, por profesional.'),
+  ('10 min','Armamos el primer programa con cuota mensual.'),('5 min','Escribimos el mensaje y elegimos a quiénes va primero.')])) +
+ _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Tu centro tiene varios profesionales.</li><li><b>2</b>La agenda del equipo no está pareja.</li>'
+  '<li><b>3</b>Quien decide puede estar en la llamada.</li></ul>'
+  '<h2 class="mid" style="margin-top:56px">Qué <i class="it">no</i> es</h2>'
+  '<p class="tx">No es una venta ni una demo. Es una llamada de trabajo. Lo que armamos es del centro, sigamos juntos o no.</p>'
+  '<p class="tx">Escribimos solo a consultantes que ya tienen vínculo con el centro, uno por uno.</p>') +
+ _s4('g4', '<p class="it">Si quieres seguir</p><h2 class="mid">Lo que sigue, <u>después de la llamada</u></h2>' + _paso([('1','Armo el programa completo, semana por semana.'),
+  ('2','La página con cobro mensual y la app con la marca del centro.'),('3','Los mensajes de invitación y el guion de recepción.')], 'num') +
+  '<p class="tx">La mitad, cuando ya lo viste hecho.</p>') + QUIEN7 + CUENTA4)
+CSS4 += ('.n4 .lin b{color:#E7C583}.n4 .lin,.n4 .lin li{border-color:#FBF8F133}.g4 .lin,.g4 .lin li{border-color:#FBF8F133}.g4 .lin b{color:#E7C583}.lin li b{white-space:nowrap}'
+ '.vs{display:grid;grid-template-columns:1fr 26px 1fr;gap:8px;align-items:center;margin:30px auto 0;max-width:460px}'
+ '.vs>div:not(.vs-f){border-radius:16px;padding:16px 10px;text-align:center}.vs small{display:block;font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}'
+ '.vs p{font:800 26px/1.05 Manrope,sans-serif;letter-spacing:-.02em;margin:0}.vs span{display:block;font:600 14px/1.3 Manrope,sans-serif;margin-top:6px}'
+ '.vs-a{background:#FBF8F11A;border:1.5px dashed #FBF8F155;color:#FBF8F1}.vs-a p{opacity:.7;text-decoration:line-through;text-decoration-thickness:2px}'
+ '.vs-b{background:#E7C583;color:#1C3345}.vs-b p,.vs-b span,.vs-b small{color:#1C3345!important;opacity:1}.vs-f{font:800 24px Manrope,sans-serif;color:#E7C583}'
+ '.hero.h4 .tx{max-width:34ch}.hero.h4{padding-top:26px}')
 arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
-    titulo='Enero cobrado',
-    desc='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Para profesionales de la salud que atienden 1 a 1.',
-    h1='Te armo tu programa en 2 días y lo ofrecemos a tus pacientes <em>antes de Navidad.</em>',
-    bajada='Para profesionales de la salud que atienden 1 a 1 y cobran por sesión.',
-    guia='En 30 minutos te escribo el mensaje con el que vas a ofrecerle tu programa a tus pacientes. Te lo llevas aunque no sigamos.',
-    boton='Elegir mi horario',
-    pasos_t='En la llamada · 30 minutos',
-    pasos=['Me cuentas cómo trabajas hoy y a quién atiendes.','Definimos qué programa puedes ofrecer en enero.','Te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas aunque no sigamos.'],
-    micro='30 minutos conmigo · Sin costo · Por videollamada',
-    fecha='Agenda abierta hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
-    sub='En la llamada vemos qué programa puedes ofrecer en enero, a quién de tu lista escribirle primero, y te escribo el mensaje.',
+    titulo='Llamada para armar tu programa',
+    desc='Llamada de 30 minutos, sin costo: armamos tu programa para tus consultantes y el mensaje para ofrecerlo en enero. Para profesionales que atienden 1 a 1.',
+    h1='', bajada='', guia='', boton='Reservar mi llamada', pasos_t='', pasos=[], micro='',
+    fecha='Llamadas hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
+    sub='Son 30 minutos por videollamada, sin costo. Trabajamos sobre tu propia consulta.',
     casos='Con quienes <em>ya trabajé.</em>',
-    faq=[('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Miramos cómo trabajas hoy, definimos qué programa puedes ofrecer en enero y te escribo el mensaje para ofrecérselo a tus pacientes. Te lo llevas escrito aunque no sigamos.'),
-         ('¿Qué es Enero cobrado?', 'Dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa armado, tu página con el cobro publicada y tus mensajes enviados a tus propios pacientes, antes de las fiestas. No es un curso: no te llevas tareas.'),
-         ('¿Cuánto cuesta?', 'Te lo digo en la llamada, cuando ya conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda después de que funcionó.'),
-         ('¿Necesito seguidores o anuncios?', 'No. Se le ofrece a las personas que ya confían en ti: tus pacientes actuales y los que atendiste antes. Con unas 30 personas en tu WhatsApp alcanza.'),
-         ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene pacientes, ni para quien busca un curso para ver más adelante.'),
-         ('¿Quién hace el trabajo?', 'Yo, contigo. Escribo tu página y tus mensajes, y el jueves 17 los enviamos juntos.')],
-    cierre='Enero se vende <em style="color:var(--oro)">en diciembre.</em>',
+    faq=[('¿Qué es un «programa»?', 'En vez de cobrar sesión por sesión, ofreces un proceso completo de varias semanas, con un resultado claro y un solo pago. Así tu ingreso deja de depender de cuántas sesiones das por semana.'),
+         ('¿Qué pasa en la llamada?', 'Son 30 minutos, tú y yo, por videollamada. Armamos tu programa, escribimos el mensaje para ofrecerlo y elegimos a tus primeros 10 consultantes. Lo que armamos es tuyo, sigamos juntos o no.'),
+         ('¿Tengo que enviar algo en la llamada?', 'No. El envío es opcional. Si quieres, lo hacemos ahí mismo. Escribimos solo a consultantes con quienes ya tienes vínculo, uno por uno y con tu criterio profesional.'),
+         ('¿Qué es Enero cobrado?', 'Es lo que viene después, si quieres seguir: dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa completo, tu página con el cobro y tus mensajes enviados, con las respuestas ya armadas. No es un curso: no te llevas tareas.'),
+         ('¿Cuánto cuesta?', 'La llamada es sin costo. El valor de Enero cobrado te lo digo en la llamada, cuando conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda después de que funcionó.'),
+         ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene consultantes, ni para quien busca un curso para ver más adelante.')],
+    cierre='Enero se prepara <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
 arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
-    titulo='El programa de tu centro',
-    desc='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Para centros de salud mental, física e integral.',
-    h1='Le armo a tu centro un programa grupal con cuota mensual. <em>En 3 días.</em>',
-    bajada='Para centros de salud mental, física e integral, de 3 a 15 profesionales.',
-    guia='En 20 minutos hacemos la cuenta con los números de tu centro y te llevas los 8 temas de tu programa. Te los quedas aunque no sigamos.',
-    boton='Elegir horario',
-    pasos_t='En la llamada · 20 minutos',
-    pasos=['Hacemos la cuenta con los números de tu centro.','Te llevas los 8 temas del programa, pensados para tus pacientes.','Si te sirve, te cuento cómo lo armo yo y cuándo queda listo.'],
-    micro='20 minutos conmigo · Sin costo · Con quien decide',
-    fecha='Agenda abierta hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
-    sub='Vemos cuánto puede dejar un grupo en tu centro, los 8 temas pensados para tus pacientes y qué haría falta de tu equipo: una hora por semana.',
+    titulo='Llamada para armar el programa de tu centro',
+    desc='Llamada de 20 minutos, sin costo: la ocupación de tu equipo, tu primer programa con cuota mensual y el mensaje para ofrecerlo. Para centros de salud y bienestar.',
+    h1='', bajada='', guia='', boton='Reservar la llamada de mi centro', pasos_t='', pasos=[], micro='',
+    fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
+    sub='Son 20 minutos por videollamada, sin costo. Con los números de tu centro.',
     casos='Con quienes <em>ya trabajé.</em>',
-    faq=[('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Hacemos la cuenta con los números de tu centro y te llevas los 8 temas del programa armados para tus pacientes. Si decides con un socio, súmalo.'),
-         ('¿Qué es el programa?', 'Un grupo online con cuota mensual que el centro cobra directo. Sirve para las personas que hoy esperan turno o que ya terminaron su plan. Lo da un profesional de tu equipo.'),
-         ('¿Qué tiene que hacer mi equipo?', 'Poner una hora por semana de un profesional. El programa, la página con el cobro, la app con la marca del centro y los mensajes para avisar los armo yo.'),
-         ('¿Hay que prepararlo con tiempo?', 'No. Lo dejo listo en privado en 3 días. Lo revisan tranquilos y lo lanzan cuando quieran en enero.'),
+    faq=[('¿Qué es un «programa con cuota mensual»?', 'Un grupo online que da uno de tus profesionales y que el centro cobra cada mes, directo. Sirve para quienes hoy esperan turno o ya terminaron su plan. El ingreso deja de depender de que haya un turno libre.'),
+         ('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Vemos la ocupación de tu equipo, armamos el primer programa y escribimos el mensaje para ofrecerlo. Lo que armamos es del centro, sigamos juntos o no. Si decide un socio, súmalo.'),
+         ('¿Qué tiene que hacer mi equipo?', 'Poner una hora por semana de un profesional. El programa, la página con el cobro, la app con la marca del centro y los mensajes los armo yo.'),
+         ('¿Hay que prepararlo con tiempo?', 'No. Lo dejo listo en privado. Lo revisan tranquilos y lo lanzan cuando quieran en enero.'),
          ('¿Reemplaza la atención individual?', 'No. Acompaña a quien espera turno o a quien ya terminó. No promete resultados clínicos.'),
-         ('¿Cuánto cuesta?', 'Depende del tamaño del centro y del grupo. Te lo digo en la llamada, con los números de ustedes.')],
+         ('¿Cuánto cuesta?', 'La llamada es sin costo. El valor del programa depende del tamaño del centro y te lo digo en la llamada, con los números de ustedes.')],
     cierre='Que cada ingreso de tu centro no dependa <em style="color:var(--oro)">de un turno.</em>',
     legal='Servicio de armado de programas grupales para centros de salud y bienestar.'))
 
