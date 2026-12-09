@@ -438,7 +438,7 @@ MAS_B2C = (
   '<p class="tx">No es una venta ni una demo. Es una llamada de trabajo. Lo que armamos es tuyo, sigamos juntos o no.</p>'
   '<p class="tx">Escribimos solo a consultantes con quienes ya tienes vínculo, uno por uno y con tu criterio profesional.</p>') +
  _s4('g4', '<p class="it">Si quieres seguir</p><h2 class="mid">Lo que sigue, <u>después de la llamada</u></h2><ol class="lin"><li><b>16 dic</b>Tu programa completo y tu página con cobro.</li>'
-  '<li><b>17 dic</b>Tus mensajes enviados, con las respuestas ya armadas.</li><li><b>Hasta el 23</b>Mi equipo contigo.</li></ol>'
+  '<li><b>17 dic</b>Tus mensajes enviados, con las respuestas ya armadas.</li><li><b>23 dic</b>Mi equipo te acompaña hasta hoy.</li></ol>'
   '<p class="tx">La otra mitad la pagas después de que funcionó.</p>') +
  _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN4 + CUENTA4)
