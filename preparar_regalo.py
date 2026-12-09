@@ -29,23 +29,23 @@ def campos(lista):
     return out
 PAGINAS = {
  'profesionales': dict(titulo='Tu regalo ya se está preparando', eyebrow='Llamada agendada', h1='Tu regalo <u>se prepara con esto.</u>', min='30',
-   sub='Responde 6 preguntas (3 minutos). Con eso preparo la maqueta de tu oferta de enero y el script para tu base, y te los muestro en la llamada.',
+   sub='Responde estas 7 preguntas (3 minutos). Con eso preparo tu oferta de enero y los mensajes para tus contactos, y te los entrego en la llamada.',
    wa='Hola Javo, agendé mi llamada de regalo. Mis respuestas:',
    campos=[('nombre','Tu nombre','t',()),('profesion','Tu profesión','t',()),
      ('semana','¿Cuántos consultantes atiendes por semana?','select',('Menos de 5','5 a 10','11 a 20','Más de 20')),
      ('cobro','¿Cómo cobras hoy?','select',('Por sesión suelta','Por paquete de sesiones','Ya vendo programas','Otra forma')),
      ('base','¿Cuántos contactos tienes en tu base o difusión?','select',('Menos de 100','100 a 500','501 a 1.000','Más de 1.000')),
-     ('primero','¿A quién le ofrecerías primero tu programa de enero?','area',())],
-   pasos=['Confirmas por WhatsApp y me envías tus respuestas.','Preparo tu maqueta y tu script.','Nos reunimos 30 minutos y te los muestro.','Decides si seguimos trabajando juntos. Sin compromiso.']),
+     ('primero','¿A quién le ofrecerías primero tu programa de enero?','area',()),('lograr','¿Qué te gustaría lograr en enero?','area',())],
+   pasos=['Confirmas por WhatsApp y me envías tus respuestas.','Preparo tu regalo con lo que me contaste. Si necesito algo más, te lo pregunto por WhatsApp.','Nos reunimos 30 minutos y te lo entrego.','Decides si seguimos trabajando juntos. Sin compromiso.']),
  'centros': dict(titulo='Tu regalo ya se está preparando', eyebrow='Llamada agendada', h1='El regalo de tu centro <u>se prepara con esto.</u>', min='20',
-   sub='Responde 6 preguntas (3 minutos). Con eso preparo la maqueta de la suscripción mensual de tu centro y el script para tu base, y te los muestro en la llamada.',
+   sub='Responde estas 7 preguntas (3 minutos). Con eso preparo la suscripción mensual de tu centro y los mensajes para tus contactos, y te los entrego en la llamada.',
    wa='Hola Javo, agendé la llamada de regalo para mi centro. Mis respuestas:',
    campos=[('nombre','Tu nombre y el nombre de tu centro','t',()),('tipo','¿Qué tipo de centro es?','select',('Salud mental','Salud física','Salud integral','Bienestar','Otro')),
      ('equipo','¿Cuántos profesionales atienden?','select',('2 a 4','5 a 9','10 a 20','Más de 20')),
      ('decide','¿Quién decide?','select',('Yo decido','Decidimos entre socios','Decide otra persona')),
      ('base','¿Cuántos contactos tiene la base del centro?','select',('Menos de 200','200 a 1.000','1.001 a 5.000','Más de 5.000')),
-     ('programa','¿Qué grupo o programa mensual crees que le serviría a tu centro?','area',())],
-   pasos=['Confirmas por WhatsApp y me envías tus respuestas.','Preparo la maqueta de tu suscripción y tu script.','Nos reunimos 20 minutos y te los muestro.','Decides si seguimos trabajando juntos. Sin compromiso.']),
+     ('programa','¿Qué grupo o programa mensual crees que le serviría a tu centro?','area',()),('lograr','¿Qué te gustaría lograr con tu centro en enero?','area',())],
+   pasos=['Confirmas por WhatsApp y me envías tus respuestas.','Preparo tu regalo con lo que me contaste. Si necesito algo más, te lo pregunto por WhatsApp.','Nos reunimos 20 minutos y te lo entrego.','Decides si seguimos trabajando juntos. Sin compromiso.']),
 }
 JS = ('(function(){var f=document.getElementById("f"),e=document.getElementById("e");f.addEventListener("submit",function(ev){ev.preventDefault();var d=new FormData(f),l=[];'
  'd.forEach(function(v,k){l.push("• "+f.querySelector("[name="+k+"]").closest("label").firstChild.textContent+" "+v)});'
