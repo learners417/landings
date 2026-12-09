@@ -366,9 +366,7 @@ MAS_B2C = (
   '<li><b>17 dic</b>Tus mensajes, enviados a tus pacientes.</li><li class="oro"><b>24 dic</b><span>Tus pacientes ya pagaron su lugar de enero. <i>Brindas en paz.</i></span></li></ol>') +
  _s4('n4', '<h2 class="mid">Lo hago yo. Tú no preparas <i class="it">nada.</i></h2><ul class="lin chk"><li>Tu programa</li><li>Tu página con cobro</li>'
   '<li>Tus mensajes</li><li>Tu propia app</li><li>Mi equipo contigo hasta el 23</li></ul>'
-  '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a>') +
- _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
-  '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + QUIEN4 + CUENTA4)
+  '<a class="btn" href="#agenda" data-cta="llevas">Elegir mi horario</a>') + CUENTA4)
 HERO_B2B = ('<header class="hero s4 h4 n4">' + LOGO4 +
  '<div><img class="yo4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/c-retrato-chico.webp" alt="Javo Katz" width="92" height="92" fetchpriority="high"><p class="it">Para centros de salud mental, física e integral</p><h1 id="titular" class="big">Le armo a tu centro un programa grupal con cuota mensual. <u>En 3 días.</u></h1>'
  '<p class="tx" id="bajada">Un grupo online que dan tus especialistas y tus pacientes pagan cada mes. Tu equipo no prepara nada. <b>Por primera y única vez. Son mis últimos centros del año: me voy de vacaciones con mi familia y mi negocio sigue andando por mi equipo y mis sistemas.</b></p></div>'
@@ -460,53 +458,83 @@ ICO = {
  'send':'<path d="M3 11l18-8-8 18-2-8z"/>',
 }
 def _i(k): return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICO[k]
-def _regalo8(items):
-    return _s4('p4 kit8', '<p class="it">Te regalo, sin costo</p><h2 class="mid">Te llevas dos cosas <u>desde la llamada</u></h2><div class="kit">' +
-      ''.join('<div class="k"><div class="k-i">%s</div><b>%s</b><span>%s</span></div>' % (_i(k), b, s) for k, b, s in items) +
-      '</div><p class="tx"><b>Te lo regalo. Si te sirve y te interesa, te cuento más.</b></p>')
-def _todo8(titulo, items):
-    return _s4('n4 todo8', '<p class="it">Si quieres seguir</p><h2 class="mid">' + titulo + '</h2><ul class="ico8">' +
+def _regalo8(titulo, items):
+    return _s4('p4 kit8', '<p class="it">El regalo</p><h2 class="mid">' + titulo + '</h2><div class="kit">' +
+      ''.join('<div class="k"><div class="k-i">%s</div><b>%s</b><span>%s</span><em>Te sirve para %s</em></div>' % (_i(k), b, s, u) for k, b, s, u in items) +
+      '</div><p class="tx"><b>Es un regalo. Si te sirve y te interesa, te cuento más.</b></p>')
+def _todo8(titulo, sub, items):
+    return _s4('n4 todo8', '<p class="it">Después, si quieres</p><h2 class="mid">' + titulo + '</h2><p class="tx">' + sub + '</p><ul class="ico8">' +
       ''.join('<li><span>%s</span><b>%s</b></li>' % (_i(k), s) for k, s in items) + '</ul>' +
       '<a class="btn" href="#agenda" data-cta="todo">Reservar mi llamada</a>')
-S8 = ('<script>(function(){var q=document.querySelectorAll(".s4:not(.hero)");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});q.forEach(function(e){e.classList.add("rv8");o.observe(e)})}'
- 'var F=document.querySelector("[data-fiesta]");if(F&&Date.now()>=Date.parse("2026-12-16T00:00:00-03:00")){F.hidden=false;var e=document.querySelector(".t8 .it");if(e)e.textContent="Llamadas desde el 4 de enero · Precio 2026 congelado";var c=document.getElementById("cuenta4");if(c){c.removeAttribute("data-cierre");c.textContent="Bonus de fiestas: kit de mensajes · Reserva hasta el 31 de diciembre"}var k=document.querySelector(".kit8 .it");if(k)k.textContent="Bonus de fiestas";var ch=document.querySelector(".chips li:last-child");if(ch)ch.textContent="Precio 2026 congelado"}})();</script>')
+S8 = ('<script>(function(){document.querySelectorAll("[data-ver]").forEach(function(b){b.addEventListener("click",function(){[].forEach.call(document.querySelectorAll(".casos .t"),function(x){if(x.dataset.nombre===b.dataset.ver)x.click()})})});var q=document.querySelectorAll(".s4:not(.hero)");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});q.forEach(function(e){e.classList.add("rv8");o.observe(e)})}'
+ 'var F=document.querySelector("[data-fiesta]");if(F&&Date.now()>=Date.parse("2026-12-18T00:00:00-03:00")){F.hidden=false;var e=document.querySelector(".t8 .it");if(e)e.textContent="Llamadas desde el 4 de enero · Precio 2026 congelado";var c=document.getElementById("cuenta4");if(c){c.removeAttribute("data-cierre");c.textContent="Bonus de fiestas: kit de mensajes · Reserva hasta el 31 de diciembre"}var k=document.querySelector(".kit8 .it");if(k)k.textContent="Bonus de fiestas";var ch=document.querySelector(".chips li:last-child");if(ch)ch.textContent="Precio 2026 congelado"}})();</script>')
 CUENTA4 += S8
 
+
+IMG8 = "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/"
+TAPAS = ''.join('<img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/%s-chica.webp" alt="" loading="lazy" width="48" height="70">' % n for n in ('sanadores','heroe','bosque','lago','montana','rio','viento','libertades'))
+def _hola8(foto):
+    return _s4('p4 porque8', '<img class="yo8" src="' + foto + '" alt="Javo Katz" loading="lazy" width="600" height="600">'
+      '<h2 class="mid">Hola, soy <u>Javo Katz.</u></h2>'
+      '<p class="tx lead8">Vengo de una familia de psicólogos, terapeutas y médicos.</p>'
+      '<ul class="auto8"><li>Mentor de negocios digitales</li><li>Abogado</li><li>Experto en IA</li><li>Escritor de 8 libros</li></ul>'
+      '<p class="tx">Mi propósito es ayudar a quienes sanan, para que colaboren con la salud y el bienestar integral de la humanidad.</p>'
+      '<p class="tx">Por eso escribí 8 libros para ellos y creé la Colección Sanadores Libres.</p><div class="tapas">' + TAPAS + '</div>'
+      '<h2 class="mid sub8">¿Por qué te hago <u>este regalo?</u></h2>'
+      '<p class="tx">Hace más de 6 años trabajo con profesionales de la salud. Este regalo es mi forma de mostrarte cómo trabajo, sin riesgo: lo ves hecho y decides con algo real en la mano.</p>'
+      '<p class="tx">Si te sirve, puedo seguir ayudándote con mis programas y servicios. Si no, el regalo es tuyo igual.</p>')
+def _testi8(nombre, key, img, frase='', cls=''):
+    q = ('<span class="com">“</span><blockquote class="mid ' + cls + '">' + frase + '</blockquote>') if frase else '<h2 class="mid">Con quien <u>ya trabajé</u></h2>'
+    return _s4('p4 cita4 testi8', q + '<button type="button" class="tv8" data-ver="' + key + '" aria-label="Ver el video de ' + nombre + '">'
+      '<img src="' + IMG8 + img + '" alt="' + nombre + '" loading="lazy" width="96" height="96"><span><b>' + nombre + '</b>Trabajó conmigo · ver su video</span></button>')
+MATE = 'https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp'
 HERO_B2C = _hero8('Para profesionales que atienden 1&nbsp;a&nbsp;1',
   'Comienza enero <u>con nuevos consultantes.</u>',
-  'Te regalo una llamada de 30 minutos: armo la maqueta de tu oferta de enero y el script para vender a tu base antes de que termine el año.',
-  ['Sin costo', 'Sin compromiso', 'Solo 7 lugares'], 'Quiero mi llamada de regalo', ('2026-12-15T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el martes 15'), fiesta=True)
+  'Armo tu oferta de enero y te la entrego en una llamada de 30 minutos. Es un regalo.',
+  ['Sin costo', 'Sin compromiso', 'Solo 7 lugares'], 'Quiero mi regalo', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), fiesta=True)
 MAS_B2C = (
- _regalo8([('mock','La maqueta de tu oferta','Un adelanto real de lo que vamos a construir: tu programa de enero, con tu nombre.'),
-           ('send','El script para tu base','Qué enviarles a tus contactos para vender antes de que termine el año.')]) +
- _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Te llega un formulario corto. Lo completas y lo envías.'),
-  ('3','Preparo tu oferta de enero.'),('4','Nos reunimos 30 minutos: te la muestro, te la explico y la conversamos.'),
+ _regalo8('Lo armo yo, <u>te lo entrego en la llamada</u>', [('mock','Tu oferta de enero, ya armada','Qué programa ofrecer, qué incluye y cómo se cobra.','llegar a enero sabiendo qué vender'),
+           ('send','Los mensajes para tus contactos, ya escritos','Para enviar esta semana a quienes ya te conocen.','vender antes de que termine el año')]) +
+ _hola8(MATE) +
+ _testi8('Ani Martínez', 'Ani', '6abc83aa6c64b8e488a2f025-ani.webp', 'Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s>') +
+ _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Apenas reservas, te aparece un formulario corto. Lo completas y lo envías.'),
+  ('3','Preparo tu regalo con lo que me contaste.'),('4','Nos reunimos 30 minutos: te lo entrego, te lo explico y lo conversamos.'),
   ('5','Te cuento en qué más puedo ayudarte, con tu campaña de Navidad y todo lo que sigue.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
-  '<a class="btn" href="#agenda" data-cta="llevas">Quiero mi llamada de regalo</a>') +
- _todo8('Todo lo que puedo <u>hacer por ti</u>', [('doc','Tu programa completo'),('card','Tu página con cobro'),('mega','Tu campaña de Navidad'),('chat','Tus mensajes enviados y las respuestas armadas'),
-   ('phone','Tu app con tu marca'),('users','Mi equipo contigo hasta el 23'),('cal','Entrega el 16 y 17 de diciembre'),('chart','Seguimiento hasta que funcione')]) +
+  '<a class="btn" href="#agenda" data-cta="llevas">Quiero mi regalo</a>') +
+ _todo8('Si quieres seguir, <u>esto lo hago por ti</u>', 'Sin embudos, sin sistemas, sin tecnicismos. Yo lo armo, tú lo usas.', [('doc','Que tus consultantes paguen un programa completo, no una sesión suelta'),('card','Una página donde reservan y pagan solos'),('chat','Tus mensajes de venta, escritos y enviados'),('send','Las respuestas listas para cuando te escriban'),
+   ('mega','Tu campaña de Navidad para tus contactos'),('phone','Tu propia app, con tu marca'),('users','Mi equipo contigo hasta el 23 de diciembre'),('chart','Seguimiento hasta que funcione')]) +
  _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Atiendes hace años.</li><li><b>2</b>Cobras por sesión suelta.</li>'
   '<li><b>3</b>Tu agenda de enero tiene huecos.</li></ul>'
-  '<p class="tx">No es una venta ni una demo. Lo que armamos es tuyo, sigamos juntos o no. Escribimos solo a consultantes con quienes ya tienes vínculo, con tu criterio profesional.</p><p class="tx fiesta" data-fiesta="1" hidden><b>Precio 2026 congelado si reservas antes del 31 de diciembre.</b></p>') +
- _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
-  '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + CUENTA4)
-HERO_B2B = _hero8('Para centros de salud y bienestar',
+  '<p class="tx">No es una venta ni una demo. Lo que armamos es tuyo, sigamos juntos o no. Escribimos solo a consultantes con quienes ya tienes vínculo, con tu criterio profesional.</p><p class="tx fiesta" data-fiesta="1" hidden><b>Precio 2026 congelado si reservas antes del 31 de diciembre.</b></p>') + CUENTA4)
+HERO_B2B = _hero8('Para centros de salud y bienestar integral',
   'Desde enero, <u>que tu centro cobre suscripciones mensuales.</u>',
-  'Te regalo una llamada de 20 minutos: armo la maqueta de la suscripción mensual de tu centro y el script para vender a tu base antes de que termine el año.',
-  ['Sin costo', 'Sin compromiso', 'Solo 3 centros'], 'Quiero la llamada de regalo', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), foto=FOTO_C)
+  'Armo la suscripción mensual de tu centro y te la entrego en una llamada de 20 minutos. Es un regalo.',
+  ['Sin costo', 'Sin compromiso', 'Solo 3 centros'], 'Quiero el regalo para mi centro', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), foto=FOTO_C)
 MAS_B2B = (
- _regalo8([('mock','La maqueta de tu suscripción','Un adelanto real de lo que vamos a construir: la suscripción mensual de tu centro.'),
-           ('send','El script para tu base de datos','Qué enviarles a tus contactos para vender antes de que termine el año.')]) +
- _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Te llega un formulario corto. Lo completas y lo envías.'),
-  ('3','Preparo la suscripción mensual de tu centro.'),('4','Nos reunimos 20 minutos: te la muestro, te la explico y la conversamos.'),
+ _regalo8('Lo armo yo, <u>te lo entrego en la llamada</u>', [('mock','La suscripción mensual de tu centro, ya armada','Qué grupo ofrecer, cómo se arma cada semana y cómo se cobra cada mes.','saber qué ofrecer en enero'),
+           ('send','Los mensajes para tus contactos, ya escritos','Para enviar esta semana a quienes ya conocen tu centro.','vender antes de que termine el año')]) +
+ _hola8(MATE) +
+ _testi8('Rosana', 'Rosana', '6aa0b1e2fb76acb4a93c0ffd.webp', '23 años atendiendo y este año por primera vez dejé de sentir que mi trabajo me estaba comiendo viva.', 'q8') +
+ _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Apenas reservas, te aparece un formulario corto. Lo completas y lo envías.'),
+  ('3','Preparo la suscripción de tu centro con lo que me contaste.'),('4','Nos reunimos 20 minutos: te la entrego, te la explico y la conversamos.'),
   ('5','Te cuento en qué más puedo ayudarte, con todo lo que sigue.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
-  '<a class="btn" href="#agenda" data-cta="llevas">Quiero la llamada de regalo</a>') +
- _todo8('Todo lo que puedo <u>hacer por tu centro</u>', [('doc','El programa completo, semana por semana'),('card','Tu página con cobro mensual'),('phone','La app con la marca del centro'),('chat','Los mensajes de invitación'),
-   ('door','El guion de recepción'),('users','El estudio de tu centro y tus especialistas'),('mega','Tu campaña de lanzamiento'),('chart','Soporte de mi equipo en las fiestas')]) +
+  '<a class="btn" href="#agenda" data-cta="llevas">Quiero el regalo para mi centro</a>') +
+ _todo8('Si quieres seguir, <u>esto lo hago por tu centro</u>', 'Sin embudos, sin sistemas, sin tecnicismos. Yo lo armo, tu equipo lo usa.', [('doc','Un programa mensual armado, semana por semana'),('card','Una página donde tus consultantes se inscriben y pagan cada mes'),('phone','La app de tu centro, con tu marca'),('chat','Los mensajes para invitar a tus consultantes'),
+   ('door','Qué decir en recepción cuando preguntan'),('users','El estudio de tu centro y de lo que hace cada especialista'),('mega','Tu campaña de lanzamiento'),('chart','Mi equipo contigo en las fiestas')]) +
  _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Tu centro tiene varios profesionales.</li><li><b>2</b>La agenda del equipo no está pareja.</li>'
   '<li><b>3</b>Quien decide puede estar en la llamada.</li></ul>'
   '<p class="tx">No es una venta ni una demo. Lo que armamos es del centro, sigamos juntos o no. Escribimos solo a consultantes que ya tienen vínculo con el centro.</p>') + CUENTA4)
-CSS4 += ('.p4 p.tx b{color:#2B4E68;font-size:19px}.k-i{width:48px;height:48px;border-radius:14px;background:#2B4E68;color:#E7C583;display:grid;place-items:center}.k b{margin-top:14px}'
+CSS4 += ('.yo8{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #2B4E68;margin:0 auto 20px;display:block}.auto8{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0}.auto8 li{background:#2B4E68;color:#FBF8F1;border-radius:99px;padding:8px 14px;font:700 14px Manrope,sans-serif}'
+ '.tv8{display:flex;align-items:center;gap:14px;margin:26px auto 0;background:#fff;border:0;border-radius:18px;padding:12px 16px 12px 12px;text-align:left;cursor:pointer;box-shadow:0 14px 30px -20px #1C334566;max-width:380px;width:100%}.tv8 img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}.tv8 b{display:block;font:800 18px Manrope,sans-serif;color:#1C3345}.tv8 span{font:500 14px/1.3 Manrope,sans-serif;color:#4A5A66}'
+ '.q8{font-size:clamp(23px,6.4vw,34px)!important;line-height:1.22!important}.lead8{font:800 clamp(22px,6vw,30px)/1.2 Manrope,sans-serif!important;max-width:24ch!important;color:#1C3345;opacity:1!important}'
+ '.k em{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #C9BFAE;font:700 14px/1.3 Manrope,sans-serif;font-style:normal;color:#2B4E68}.sub8{margin-top:54px!important}.tapas{display:flex;gap:5px;justify-content:center;margin:20px auto 0;flex-wrap:wrap}.tapas img{width:36px;height:auto;border-radius:4px;box-shadow:0 6px 14px -6px #1C334588;transform:rotate(var(--r,0deg))}.tapas img:nth-child(odd){--r:-3deg}.tapas img:nth-child(even){--r:3deg}'
+ '.s4 u{background:linear-gradient(#E7C583,#E7C583) 0 100%/0 2px no-repeat;transition:background-size .9s .4s}.p4 u{background-image:linear-gradient(#E7C583,#E7C583)}.rv8.on u,.h8 u{background-size:100% 2px}'
+ '.rv8 .k,.rv8 .ico8 li,.rv8 .lin li{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv8.on .k,.rv8.on .ico8 li,.rv8.on .lin li{opacity:1;transform:none}'
+ '.on .ico8 li:nth-child(2),.on .lin li:nth-child(2),.on .k:nth-child(2){transition-delay:.1s}.on .ico8 li:nth-child(3),.on .lin li:nth-child(3){transition-delay:.2s}.on .ico8 li:nth-child(4){transition-delay:.3s}.on .ico8 li:nth-child(5){transition-delay:.4s}.on .ico8 li:nth-child(6){transition-delay:.5s}.on .ico8 li:nth-child(7){transition-delay:.6s}.on .ico8 li:nth-child(8){transition-delay:.7s}'
+ '.btn{transition:transform .2s,box-shadow .2s}.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px #0007}}'
+ '@supports(animation-timeline:scroll()){body:before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:#E7C583;transform-origin:0 50%;transform:scaleX(0);animation:prog linear both;animation-timeline:scroll();z-index:99}@keyframes prog{to{transform:scaleX(1)}}}'
+ '@media(prefers-reduced-motion:reduce){.rv8 .k,.rv8 .ico8 li,.rv8 .lin li{opacity:1;transform:none;transition:none}.s4 u{transition:none;background-size:100% 2px}body:before{display:none}}'
+ '.p4 p.tx b{color:#2B4E68;font-size:19px}.k-i{width:48px;height:48px;border-radius:14px;background:#2B4E68;color:#E7C583;display:grid;place-items:center}.k b{margin-top:14px}'
  '.ico8{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px auto 0;max-width:520px}.ico8 li{background:#FBF8F114;border:1px solid #FBF8F133;border-radius:16px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}.ico8 li span{width:46px;height:46px;border-radius:50%;background:#E7C583;color:#1C3345;display:grid;place-items:center}.ico8 li b{font:700 15px/1.3 Manrope,sans-serif;color:#FBF8F1}'
  '.h8{min-height:0!important;justify-content:flex-start!important;gap:16px!important;padding:14px 22px 48px!important}'
  '.f8{position:relative;margin:4px auto 0;width:min(56vw,236px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -26px #000A;animation:in8 .8s both}'
@@ -538,7 +566,7 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     titulo='Comienza enero con nuevos consultantes',
     desc='Comienza enero con nuevos consultantes. Llamada de 30 minutos, sin costo. Cupos limitados. Para profesionales que atienden 1 a 1.',
     h1='', bajada='', guia='', boton='Reservar mi llamada', pasos_t='', pasos=[], micro='',
-    fecha='Llamadas hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
+    fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='Son 30 minutos por videollamada, sin costo. Trabajamos sobre tu propia consulta.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué es un «programa»?', 'En vez de cobrar sesión por sesión, ofreces un proceso completo de varias semanas, con un resultado claro y un solo pago. Así tu ingreso deja de depender de cuántas sesiones das por semana.'),
@@ -559,7 +587,7 @@ arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     sub='Son 20 minutos por videollamada, sin costo. Con los números de tu centro.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué es una suscripción mensual?', 'Un programa grupal online que da uno de tus profesionales y que el centro cobra cada mes, directo. Sirve para quienes hoy esperan turno o ya terminaron su plan. El ingreso deja de depender de que haya un turno libre.'),
-         ('¿Qué pasa antes de la llamada?', 'Al reservar te llega un formulario corto. Con eso preparo la suscripción de tu centro y te la muestro en la llamada de 20 minutos.'),
+         ('¿Qué pasa antes de la llamada?', 'Apenas reservas te aparece un formulario corto. Con lo que me cuentas preparo la suscripción de tu centro y te la entrego en la llamada de 20 minutos.'),
          ('¿Qué pasa en la llamada?', 'Te la muestro, la explico y la conversamos. Después decides si seguimos trabajando juntos. Sin compromiso. Lo que armamos es del centro, sigamos juntos o no. Si decide un socio, súmalo.'),
          ('¿Qué tiene que hacer mi equipo?', 'Poner una hora por semana de un profesional. El programa, la página con el cobro, la app con la marca del centro y los mensajes los armo yo.'),
          ('¿Hay que prepararlo con tiempo?', 'No. Lo dejo listo en privado. Lo revisan tranquilos y lo lanzan cuando quieran en enero.'),
@@ -576,6 +604,7 @@ for _r in ('enero-cobrado', 'programa-de-tu-centro'):
     _a = _h.find('<section class="agenda"')
     if _m and _a > -1 and _m.start() > _a:
         _h = _h[:_a] + _m.group(0) + _h[_a:_m.start()] + _h[_m.end():]
+    _h = _h.replace('</head>', '<link rel="preload" as="image" href="' + (FOTO_C if _r == 'programa-de-tu-centro' else FOTO8) + '" fetchpriority="high"></head>', 1)
     _h = _h.replace('Pacientes', 'Consultantes').replace('pacientes', 'consultantes').replace('Paciente', 'Consultante').replace('paciente', 'consultante')
     _h = _h.replace('<link rel="preconnect" href="https://fast.wistia.com" crossorigin>', '<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://link.msgsndr.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">')
     open(_p, 'w', encoding='utf-8').write(_h)
