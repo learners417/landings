@@ -454,11 +454,13 @@ S8 = ('<script>(function(){var q=document.querySelectorAll(".s4:not(.hero)");if(
 CUENTA4 += S8
 HERO_B2C = _hero8('Para profesionales que atienden 1&nbsp;a&nbsp;1',
   'Empieza enero <u>con consultantes que ya pagaron.</u>',
-  'Una llamada de 30 minutos conmigo. Armamos tu oferta y el mensaje para tus consultantes.',
-  ['Sin costo', '30 minutos', 'Cupos limitados'], 'Reservar mi llamada', ('2026-12-15T23:59:59-03:00', 'Llamadas hasta el martes 15'), fiesta=True)
+  'Armamos tu oferta de enero y el mensaje para tus consultantes en una llamada de 30 minutos. Después decides si seguimos juntos.',
+  ['Te lo regalo', 'Sin compromiso', 'Cupos limitados'], 'Reservar mi llamada', ('2026-12-15T23:59:59-03:00', 'Llamadas hasta el martes 15'), fiesta=True)
 MAS_B2C = (
- _s4('p4', '<h2 class="mid">Cómo es la <i class="it">llamada</i></h2>' + _paso([('5 min','Me cuentas cómo trabajas y a quién atiendes.'),
-  ('20 min','Armamos tu programa y escribimos el mensaje.'),('5 min','Elegimos a tus primeros 10 consultantes.')]) + '<a class="btn" href="#agenda" data-cta="llevas">Reservar mi llamada</a>') +
+ _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Te llega un formulario corto. Lo completas y lo envías.'),
+  ('3','Preparo tu programa de enero y tu mensaje.'),('4','Nos reunimos 30 minutos: te lo muestro, te lo explico y lo conversamos.'),
+  ('5','Te cuento en qué más puedo ayudarte: cobrar por programa, página con cobro, mensajes, seguimiento.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
+  '<p class="tx"><b>Te lo regalo. Si te sirve y te interesa, te cuento más.</b></p><a class="btn" href="#agenda" data-cta="llevas">Reservar mi llamada</a>') +
  _kit8('Al reservar', 'Te mando esto <u>antes de la llamada</u>') +
  _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Atiendes hace años.</li><li><b>2</b>Cobras por sesión suelta.</li>'
   '<li><b>3</b>Tu agenda de enero tiene huecos.</li></ul>'
@@ -469,20 +471,22 @@ MAS_B2C = (
  _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + CUENTA4)
 HERO_B2B = _hero8('Para centros de salud y bienestar',
-  'Desde enero, <u>que tu centro cobre todos los meses.</u>',
-  'Una llamada de 20 minutos conmigo, con los números de tu centro. Armamos tu primer programa con cuota mensual.',
-  ['Sin costo', '20 minutos', 'Cupos limitados'], 'Reservar la llamada de mi centro', ('2026-12-17T23:59:59-03:00', 'Llamadas hasta el jueves 17'))
+  'Desde enero, <u>que tu centro cobre suscripciones mensuales.</u>',
+  'Armamos la suscripción mensual de tu centro en una llamada de 20 minutos. Después decides si seguimos trabajando juntos.',
+  ['Te lo regalo', 'Sin compromiso', 'Cupos limitados'], 'Reservar la llamada de mi centro', ('2026-12-17T23:59:59-03:00', 'Llamadas hasta el jueves 17'))
 MAS_B2B = (
- _s4('p4', '<h2 class="mid">Cómo es la <i class="it">llamada</i></h2>' + _paso([('5 min','Vemos la ocupación de tu equipo.'),
-  ('10 min','Armamos el primer programa con cuota mensual.'),('5 min','Escribimos el mensaje y elegimos a quiénes va primero.')]) + '<a class="btn" href="#agenda" data-cta="llevas">Reservar la llamada</a>') +
- _kit8('Al reservar', 'Te mando esto <u>antes de la llamada</u>').replace('Tu kit de mensajes','Tu planilla de ocupación').replace('Mensajes y guion para ofrecer tu programa, escritos por mí.','Para ver qué horas de tu equipo quedan vacías.').replace('Tus primeros 10 consultantes','Tu mensaje de invitación').replace('Una planilla simple para elegirlos antes de la llamada.','Escrito por mí, para tus primeros consultantes.') +
+ _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Te llega un formulario corto. Lo completas y lo envías.'),
+  ('3','Preparo la suscripción mensual de tu centro.'),('4','Nos reunimos 20 minutos: te la muestro, te la explico y la conversamos.'),
+  ('5','Te cuento en qué más puedo ayudarte: cobros mensuales, horas vacías, app con tu marca, mensajes a tus consultantes.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
+  '<p class="tx"><b>Te lo regalo. Si te sirve y te interesa, te cuento más.</b></p><a class="btn" href="#agenda" data-cta="llevas">Reservar la llamada</a>') +
  _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Tu centro tiene varios profesionales.</li><li><b>2</b>La agenda del equipo no está pareja.</li>'
   '<li><b>3</b>Quien decide puede estar en la llamada.</li></ul>'
   '<p class="tx">No es una venta ni una demo. Lo que armamos es del centro, sigamos juntos o no. Escribimos solo a consultantes que ya tienen vínculo con el centro.</p>') +
  _s4('g4', '<p class="it">Si quieres seguir</p><h2 class="mid">Lo dejo <u>funcionando</u></h2>' + _paso([('1','El programa completo, semana por semana.'),
   ('2','La página con cobro mensual y la app con la marca del centro.'),('3','Los mensajes de invitación y el guion de recepción.')], 'num') +
   '<p class="tx">La mitad, cuando ya lo viste hecho.</p>') + CUENTA4)
-CSS4 += ('.h8{min-height:0!important;justify-content:flex-start!important;gap:16px!important;padding:14px 22px 48px!important}'
+CSS4 += ('.p4 p.tx b{color:#2B4E68;font-size:19px}'
+ '.h8{min-height:0!important;justify-content:flex-start!important;gap:16px!important;padding:14px 22px 48px!important}'
  '.f8{position:relative;margin:4px auto 0;width:min(56vw,236px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -26px #000A;animation:in8 .8s both}'
  '.f8 img{width:100%;height:100%;object-fit:cover;display:block}.f8 figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,#1C3345E6);font:800 16px Manrope,sans-serif;text-align:left;color:#FBF8F1}'
  '.f8 small{display:block;font:600 12px Manrope,sans-serif;color:#E7C583;margin-top:2px}'
@@ -526,14 +530,15 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
 
 arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
-    titulo='Que tu centro cobre todos los meses',
-    desc='Desde enero, que tu centro cobre todos los meses. Llamada de 20 minutos, sin costo. Cupos limitados. Para centros de salud y bienestar.',
+    titulo='Que tu centro cobre suscripciones mensuales',
+    desc='Desde enero, que tu centro cobre suscripciones mensuales. Armamos tu suscripción en una llamada de 20 minutos, sin costo. Cupos limitados. Para centros de salud y bienestar.',
     h1='', bajada='', guia='', boton='Reservar la llamada de mi centro', pasos_t='', pasos=[], micro='',
     fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
     sub='Son 20 minutos por videollamada, sin costo. Con los números de tu centro.',
     casos='Con quienes <em>ya trabajé.</em>',
-    faq=[('¿Qué es un «programa con cuota mensual»?', 'Un grupo online que da uno de tus profesionales y que el centro cobra cada mes, directo. Sirve para quienes hoy esperan turno o ya terminaron su plan. El ingreso deja de depender de que haya un turno libre.'),
-         ('¿Qué pasa en la llamada?', 'Son 20 minutos por videollamada. Vemos la ocupación de tu equipo, armamos el primer programa y escribimos el mensaje para ofrecerlo. Lo que armamos es del centro, sigamos juntos o no. Si decide un socio, súmalo.'),
+    faq=[('¿Qué es una suscripción mensual?', 'Un programa grupal online que da uno de tus profesionales y que el centro cobra cada mes, directo. Sirve para quienes hoy esperan turno o ya terminaron su plan. El ingreso deja de depender de que haya un turno libre.'),
+         ('¿Qué pasa antes de la llamada?', 'Al reservar te llega un formulario corto. Con eso preparo la suscripción de tu centro y te la muestro en la llamada de 20 minutos.'),
+         ('¿Qué pasa en la llamada?', 'Te la muestro, la explico y la conversamos. Después decides si seguimos trabajando juntos. Sin compromiso. Lo que armamos es del centro, sigamos juntos o no. Si decide un socio, súmalo.'),
          ('¿Qué tiene que hacer mi equipo?', 'Poner una hora por semana de un profesional. El programa, la página con el cobro, la app con la marca del centro y los mensajes los armo yo.'),
          ('¿Hay que prepararlo con tiempo?', 'No. Lo dejo listo en privado. Lo revisan tranquilos y lo lanzan cuando quieran en enero.'),
          ('¿Reemplaza la atención individual?', 'No. Acompaña a quien espera turno o a quien ya terminó. No promete resultados clínicos.'),
