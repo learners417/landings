@@ -672,7 +672,7 @@ window.TCD = {
   /* Los links de pago de GHL (Pagos → Links de pago), entre las comillas. */
   pagos: {
     numero:     '',   // El Número · retirada el 6 nov 2026: su página lleva a /libros
-    lector:     '',   // Los 8 libros, sin app, para quien no atiende pacientes (TCD, 9 dic 2026: mismo precio que Tu nuevo precio). Vacío: abre tu WhatsApp
+    lector:     'https://link.fastpaydirect.com/payment-link/6b19dcab5da61e280b6b719e',   // Los 8 libros, sin app, para quien no atiende pacientes (TCD, 9 dic 2026: mismo precio que Tu nuevo precio). Producto GHL «Los 8 libros · Colección Libres (sin app)»
     obra:       'https://link.fastpaydirect.com/payment-link/6aee2c6118be8d04a49be0b0',   // Tu nuevo precio · los 8 libros + 5 días en la app · 97 · se enciende con librosPorCorreo (ver al final)
     verde:      'https://link.fastpaydirect.com/payment-link/6b17b09969d7f15863abf894',   // Tu Sistema · 497 (link creado el 8 dic 2026)
     negro:      'https://link.fastpaydirect.com/payment-link/6af94203906a8b62055d6971',   // La Base · 1.000 (TCD, 8 dic 2026: «La base 1000»)
@@ -749,7 +749,7 @@ window.TCD.fiestas = {
     { nombre: 'reyes',   desde: '2027-01-05', hasta: '2027-01-06', aviso: 'Solo el 5 y 6 de enero, por Reyes, a mitad de precio.' }
   ],
   link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47,
-  linkLector: '' };   // los 8 libros sin app a 47 (link de GHL pendiente)   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
+  linkLector: 'https://link.fastpaydirect.com/payment-link/6b19dcd35da61e280b6b719f' };   // los 8 libros sin app a 47   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
 (function () {
   var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
   var prueba = '';
