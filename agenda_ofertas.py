@@ -432,7 +432,7 @@ QUIEN7 = _s4('p4 quien4', '<img src="https://cdn.jsdelivr.net/gh/learners417/lan
 def _paso(items, cls=''):
     return '<ol class="lin %s">%s</ol>' % (cls, ''.join('<li><b>%s</b>%s</li>' % i for i in items))
 
-HERO_B2C = _hero7('Para profesionales que atienden 1 a 1',
+HERO_B2C = _hero7('Para profesionales que atienden 1&nbsp;a&nbsp;1',
   'Deja de vender sesiones sueltas. <u>Arma tu programa</u> en una llamada.',
   'Llamada de 30 minutos, sin costo. Armamos juntos un programa de varias semanas para tus consultantes y el mensaje para ofrecérselo en enero.',
   _vs('Hoy', '1 sesión', 'un pago por cada una', 'Con tu programa', '8 semanas', 'un solo pago'),
