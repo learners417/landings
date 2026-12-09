@@ -453,8 +453,8 @@ S8 = ('<script>(function(){var q=document.querySelectorAll(".s4:not(.hero)");if(
  'var F=document.querySelector("[data-fiesta]");if(F&&Date.now()>=Date.parse("2026-12-16T00:00:00-03:00")){F.hidden=false;var e=document.querySelector(".t8 .it");if(e)e.textContent="Llamadas desde el 4 de enero · Precio 2026 congelado";var c=document.getElementById("cuenta4");if(c){c.removeAttribute("data-cierre");c.textContent="Bonus de fiestas: kit de mensajes · Reserva hasta el 31 de diciembre"}var k=document.querySelector(".kit8 .it");if(k)k.textContent="Bonus de fiestas"}})();</script>')
 CUENTA4 += S8
 HERO_B2C = _hero8('Para profesionales que atienden 1&nbsp;a&nbsp;1',
-  'Empieza enero <u>con consultantes que ya pagaron.</u>',
-  'Armamos tu oferta de enero y el mensaje para tus consultantes en una llamada de 30 minutos. Después decides si seguimos juntos.',
+  'Comienza enero <u>con nuevos consultantes.</u>',
+  'Armamos tu oferta de enero en una llamada de 30 minutos. Después decides si seguimos juntos y armo tu campaña de Navidad.',
   ['Te lo regalo', 'Sin compromiso', 'Cupos limitados'], 'Reservar mi llamada', ('2026-12-15T23:59:59-03:00', 'Llamadas hasta el martes 15'), fiesta=True)
 MAS_B2C = (
  _s4('p4', '<h2 class="mid">Cómo <i class="it">funciona</i></h2>' + _paso([('1','Reservas tu horario.'),('2','Te llega un formulario corto. Lo completas y lo envías.'),
@@ -466,7 +466,7 @@ MAS_B2C = (
   '<li><b>3</b>Tu agenda de enero tiene huecos.</li></ul>'
   '<p class="tx">No es una venta ni una demo. Lo que armamos es tuyo, sigamos juntos o no. Escribimos solo a consultantes con quienes ya tienes vínculo, con tu criterio profesional.</p>') +
  _s4('g4', '<p class="it">Si quieres seguir</p><h2 class="mid">Lo dejo <u>funcionando</u></h2>' + _paso([('16 dic','Tu programa completo y tu página con cobro.'),
-  ('17 dic','Tus mensajes enviados, con las respuestas armadas.'),('23 dic','Mi equipo te acompaña hasta hoy.')]) +
+  ('17 dic','Tu campaña de Navidad lista, para mover entre tus contactos y tu entorno.'),('23 dic','Mi equipo te acompaña hasta hoy.')]) +
   '<p class="tx">La otra mitad la pagas después de que funcionó.</p><p class="tx fiesta" data-fiesta="1" hidden><b>Precio 2026 congelado si reservas antes del 31 de diciembre.</b></p>') +
  _s4('p4 cita4', '<span class="com">“</span><blockquote class="mid">Nadie me pide rebaja. <s>Antes me pedían todo el tiempo.</s></blockquote>'
   '<p class="tx">Ani Martínez, trabajó conmigo.</p>') + CUENTA4)
@@ -513,8 +513,8 @@ CSS4 += ('.n4 .lin b{color:#E7C583}.n4 .lin,.n4 .lin li{border-color:#FBF8F133}.
  '.dos{display:grid;gap:10px;margin:28px auto 0;max-width:460px;text-align:left}.dos>div{border-radius:16px;padding:18px 18px 8px}.dos small{display:block;font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}.dos ul{list-style:none;padding:0}.dos li{font:600 16px/1.35 Manrope,sans-serif;padding:0 0 12px 26px;position:relative}.dos li:before{content:"✓";position:absolute;left:0;top:0;font-weight:800}.d-a{background:#E7C583;color:#1C3345}.d-a li:before{color:#1C3345}.d-b{border:1.5px solid #E7C58399;color:#FBF8F1}.d-b small{color:#E7C583}.d-b li:before{color:#E7C583}.hero.h4 .tx{max-width:34ch}.hero.h4{padding-top:26px}')
 arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
-    titulo='Empieza enero con consultantes que ya pagaron',
-    desc='Empieza enero con consultantes que ya pagaron. Llamada de 30 minutos, sin costo. Cupos limitados. Para profesionales que atienden 1 a 1.',
+    titulo='Comienza enero con nuevos consultantes',
+    desc='Comienza enero con nuevos consultantes. Llamada de 30 minutos, sin costo. Cupos limitados. Para profesionales que atienden 1 a 1.',
     h1='', bajada='', guia='', boton='Reservar mi llamada', pasos_t='', pasos=[], micro='',
     fecha='Llamadas hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='Son 30 minutos por videollamada, sin costo. Trabajamos sobre tu propia consulta.',
