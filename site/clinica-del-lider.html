@@ -589,6 +589,10 @@ window.TCD = {
      El id del formulario de GHL «Herramientas · para empezar» (nombre, correo y el campo oculto herramienta).
      Vacío: los botones abren la herramienta directo. */
   formHerramientas: '0RGhK8342PTwkXk0MsCa',   // 8 nov 2026
+  /* La pregunta de /gracias «¿Atiendes pacientes o consultantes?» (decisión de TCD, 9 dic 2026): el id del formulario
+     de GHL «Compra · perfil» (correo y los campos ocultos perfil y producto, contacto fijo). Vacío: guarda la respuesta
+     solo en el navegador y en el píxel (Perfil_profesional / Perfil_lector). */
+  formPerfil: '',
 
   /* La línea única de Tu nuevo precio: la misma en todas las páginas (cada [data-linea97] la toma de aquí).
      El 27 nov, con los audios de la primera tanda, pasa a:
@@ -685,18 +689,30 @@ window.TCD = {
 
 /* El regalo de fiestas de Tu nuevo precio (decisión de Javo, 6 dic 2026): del jueves 18 al jueves 31 de diciembre,
    a mitad de precio. El número no se escribe en ninguna página: donde dice «97 USD» pasa a decir «regalo de fiestas»,
-   y el precio se ve recién en la página de pago. El 7 de enero (hora de Argentina) todo vuelve solo al link y al precio de siempre.
+   y el precio se ve recién en la página de pago. Fuera de las ventanas (abajo) todo vuelve solo al link y al precio de siempre.
    link: el link de pago de GHL con el precio de fiestas (mismo producto «Tu Precio Nuevo», así el flujo de entrega lo toma).
    Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
-/* Se anuncia hasta el 31 dic y se estira sin aviso previo hasta el 6 ene inclusive (decisión de TCD, 8 dic 2026):
-   del 1 al 6 de enero los textos dicen «Extendido hasta el 6 de enero». El 7 vuelve todo a 97. */
-window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', extension: '2027-01-06', link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
+/* Dos ventanas anunciadas desde el primer día (decisión de TCD, 9 dic 2026, board directivo): Navidad del 18 al 31 dic
+   y Reyes el 5 y 6 de enero. Reemplaza la extensión sin aviso del 8 dic. Del 1 al 4 de enero y desde el 7, 97 de siempre.
+   El de 47 recibe lo mismo que el de 97 (mismo producto «Tu Precio Nuevo»: 8 libros + días 1-5 de la app + el Mentor con IA).
+   Para mirarlo antes de tiempo: ?fiestas=1 (Navidad) o ?fiestas=reyes. */
+window.TCD.fiestas = {
+  ventanas: [
+    { nombre: 'navidad', desde: '2026-12-18', hasta: '2026-12-31', aviso: 'Hasta el 31 de diciembre, a mitad de precio. Vuelve solo el 5 y 6 de enero, por Reyes.' },
+    { nombre: 'reyes',   desde: '2027-01-05', hasta: '2027-01-06', aviso: 'Solo el 5 y 6 de enero, por Reyes, a mitad de precio.' }
+  ],
+  link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
 (function () {
   var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
-  var prueba = false;
-  try { prueba = new URLSearchParams(location.search).get('fiestas') === '1'; } catch (e) {}
-  F.activo = !!F.link && window.TCD.librosPorCorreo && (prueba || (hoy >= F.desde && hoy <= (F.extension || F.hasta)));
-  F.extendido = F.activo && hoy > F.hasta;
+  var prueba = '';
+  try { prueba = new URLSearchParams(location.search).get('fiestas') || ''; } catch (e) {}
+  F.ventana = null;
+  F.ventanas.forEach(function (v) {
+    if (prueba ? (prueba === v.nombre || (prueba === '1' && v.nombre === 'navidad')) : (hoy >= v.desde && hoy <= v.hasta)) F.ventana = F.ventana || v;
+  });
+  F.activo = !!F.link && window.TCD.librosPorCorreo && !!F.ventana;
+  F.reyes = F.activo && F.ventana.nombre === 'reyes';
+  F.aviso = F.activo ? F.ventana.aviso : '';
   if (F.activo) { window.TCD.pagos.obra = F.link; window.TCD.precios.obra = F.precio; }
 })();
 
@@ -1179,7 +1195,7 @@ body.organico .colofon .lomitos{display:none}
       if (!grande.nextElementSibling || !grande.nextElementSibling.classList.contains('fiestas-nota')) {
         var n = document.createElement('p');
         n.className = 'fiestas-nota'; n.style.cssText = 'font-size:18px;margin-top:10px';
-        n.textContent = (FI.extendido ? 'Extendido hasta el 6 de enero' : 'Hasta el 31 de diciembre') + ', a mitad de precio. El precio lo ves al pagar.';
+        n.textContent = FI.aviso + ' El precio lo ves al pagar.';
         grande.parentNode.insertBefore(n, grande.nextSibling);
       }
       return;
@@ -1195,7 +1211,7 @@ body.organico .colofon .lomitos{display:none}
     if (k === 'obra' && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
-  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.extendido ? f.replace('Hasta el 31 de diciembre', 'Extendido hasta el 6 de enero') : f; });
+  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.reyes ? f.replace('Hasta el 31 de diciembre', 'Solo el 5 y 6 de enero, por Reyes') : f.replace('Hasta el 31 de diciembre, a mitad de precio', 'Hasta el 31 de diciembre (y vuelve el 5 y 6 de enero, por Reyes), a mitad de precio'); });
   window.TCD_EN_FIESTAS = enFiestas;
   document.querySelectorAll('[data-suma]').forEach(function (el) {
     var t = 0; el.getAttribute('data-suma').split(',').forEach(function (k) { t += +(P[k.trim()] || 0); });

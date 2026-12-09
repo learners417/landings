@@ -60,6 +60,11 @@
   .g-hero .h1{animation-delay:.06s} .g-hero .lead{animation-delay:.12s}
   .paso-g:nth-child(1){animation-delay:.18s} .paso-g:nth-child(2){animation-delay:.26s} .paso-g:nth-child(3){animation-delay:.34s}
 }
+/* la pregunta del perfil (decisión de TCD, 9 dic 2026): separa al profesional del lector */
+.perfil{padding:0 0 18px}
+.perfil .paso-g{background:var(--fondo)}
+.perfil .botones .btn{flex:1 1 260px}
+.perfil .gracias-perfil{margin-top:14px;font-family:var(--lectura);font-size:19px;line-height:1.6;color:var(--piedra)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 </style>
 </head>
@@ -73,6 +78,22 @@
   <p class="g-k">Listo</p>
   <h1 class="h1">Gracias. Ya es tuyo.</h1>
   <p class="lead lectura" data-que>Aquí tienes todo lo que necesitas para empezar hoy.</p>
+ </div>
+</section>
+<section class="perfil oculto" data-perfil>
+ <div class="envase">
+  <div class="paso-g">
+   <div>
+    <h2>Una pregunta, para mandarte lo tuyo</h2>
+    <p>¿Atiendes pacientes o consultantes?</p>
+    <div class="botones" data-perfil-botones>
+     <button type="button" class="btn" data-perfil-r="profesional">Sí, atiendo pacientes o consultantes</button>
+     <button type="button" class="btn claro" data-perfil-r="lector">No, los leo para mí</button>
+    </div>
+    <div data-perfil-form></div>
+    <p class="gracias-perfil" data-perfil-ok hidden></p>
+   </div>
+  </div>
  </div>
 </section>
 <section class="g-pasos">
@@ -191,6 +212,33 @@
     var msg='Hola Javo, ya pagué '+(c==='obra'?'Tu nuevo precio':'El Número')+'. Mi correo para entrar a la app es: '+v;
     window.open('https://wa.me/'+(C.whatsapp||'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
   });
+
+  /* ¿atiende pacientes o consultantes? (decisión de TCD, 9 dic 2026). La respuesta etiqueta el contacto en GHL
+     (perfil-profesional / perfil-lector) y decide quién recibe la oferta de Tu Sistema (497). Con TCD.formPerfil
+     abre el formulario de GHL «Compra · perfil» (correo + campo oculto perfil, contacto fijo); sin él, solo la guarda. */
+  var PF=document.querySelector('[data-perfil]');
+  if(PF && (c==='obra'||c==='numero')){
+    PF.classList.remove('oculto');
+    var listo=function(r){
+      PF.querySelector('[data-perfil-botones]').hidden=true;
+      var ok=PF.querySelector('[data-perfil-ok]'); ok.hidden=false;
+      ok.textContent = r==='profesional'
+        ? 'Gracias. Te escribo pensando en tu consulta: los cinco días de la app son para eso.'
+        : 'Gracias. Te escribo pensando en ti: empieza por el Lago, lección 1, y la app te acompaña cinco días.';
+    };
+    var ya=''; try{ya=localStorage.getItem('tcd_perfil')||'';}catch(e){}
+    if(ya) listo(ya);
+    PF.querySelectorAll('[data-perfil-r]').forEach(function(b){ b.addEventListener('click',function(){
+      var r=b.getAttribute('data-perfil-r');
+      try{localStorage.setItem('tcd_perfil',r);}catch(e){}
+      if(window.pxc) try{pxc('Perfil_'+r);}catch(e){}
+      if(C.formPerfil){
+        PF.querySelector('[data-perfil-botones]').hidden=true;
+        PF.querySelector('[data-perfil-form]').innerHTML='<p>Déjame el correo con el que pagaste y te mando lo tuyo.</p><iframe title="Tu correo" style="width:100%;min-height:330px;border:0;margin-top:10px" src="https://api.leadconnectorhq.com/widget/form/'+C.formPerfil+'?perfil='+r+'&producto='+c+'"></iframe>';
+        window.addEventListener('message',function(ev){ var d=ev.data; if(Array.isArray(d)&&d[0]==='set-sticky-contacts'){ PF.querySelector('[data-perfil-form]').innerHTML=''; listo(r);} });
+      } else listo(r);
+    });});
+  }
 
   /* la compra, una sola vez por sesión */
   window.TCD_COMPRA = c ? { value: P[c]||0, currency:'USD', content_name:c } : null;
