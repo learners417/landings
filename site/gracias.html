@@ -635,6 +635,10 @@ window.TCD = {
      El id del formulario de GHL «Herramientas · para empezar» (nombre, correo y el campo oculto herramienta).
      Vacío: los botones abren la herramienta directo. */
   formHerramientas: '0RGhK8342PTwkXk0MsCa',   // 8 nov 2026
+  /* La pregunta de /gracias «¿Atiendes pacientes o consultantes?» (decisión de TCD, 9 dic 2026): el id del formulario
+     de GHL «Compra · perfil» (correo y los campos ocultos perfil y producto, contacto fijo). Vacío: guarda la respuesta
+     solo en el navegador y en el píxel (Perfil_profesional / Perfil_lector). */
+  formPerfil: '',
 
   /* La línea única de Tu nuevo precio: la misma en todas las páginas (cada [data-linea97] la toma de aquí).
      El 27 nov, con los audios de la primera tanda, pasa a:
@@ -731,18 +735,30 @@ window.TCD = {
 
 /* El regalo de fiestas de Tu nuevo precio (decisión de Javo, 6 dic 2026): del jueves 18 al jueves 31 de diciembre,
    a mitad de precio. El número no se escribe en ninguna página: donde dice «97 USD» pasa a decir «regalo de fiestas»,
-   y el precio se ve recién en la página de pago. El 7 de enero (hora de Argentina) todo vuelve solo al link y al precio de siempre.
+   y el precio se ve recién en la página de pago. Fuera de las ventanas (abajo) todo vuelve solo al link y al precio de siempre.
    link: el link de pago de GHL con el precio de fiestas (mismo producto «Tu Precio Nuevo», así el flujo de entrega lo toma).
    Vacío: no cambia nada, aunque sea 18. Para mirarlo antes de tiempo: ?fiestas=1 en la dirección. */
-/* Se anuncia hasta el 31 dic y se estira sin aviso previo hasta el 6 ene inclusive (decisión de TCD, 8 dic 2026):
-   del 1 al 6 de enero los textos dicen «Extendido hasta el 6 de enero». El 7 vuelve todo a 97. */
-window.TCD.fiestas = { desde: '2026-12-18', hasta: '2026-12-31', extension: '2027-01-06', link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
+/* Dos ventanas anunciadas desde el primer día (decisión de TCD, 9 dic 2026, board directivo): Navidad del 18 al 31 dic
+   y Reyes el 5 y 6 de enero. Reemplaza la extensión sin aviso del 8 dic. Del 1 al 4 de enero y desde el 7, 97 de siempre.
+   El de 47 recibe lo mismo que el de 97 (mismo producto «Tu Precio Nuevo»: 8 libros + días 1-5 de la app + el Mentor con IA).
+   Para mirarlo antes de tiempo: ?fiestas=1 (Navidad) o ?fiestas=reyes. */
+window.TCD.fiestas = {
+  ventanas: [
+    { nombre: 'navidad', desde: '2026-12-18', hasta: '2026-12-31', aviso: 'Hasta el 31 de diciembre, a mitad de precio. Vuelve solo el 5 y 6 de enero, por Reyes.' },
+    { nombre: 'reyes',   desde: '2027-01-05', hasta: '2027-01-06', aviso: 'Solo el 5 y 6 de enero, por Reyes, a mitad de precio.' }
+  ],
+  link: 'https://link.fastpaydirect.com/payment-link/6b17b0475655bbe50c8cde8d', precio: 47 };   // 47 USD: decisión de TCD, 8 dic 2026 (antes 48,5)
 (function () {
   var F = window.TCD.fiestas, hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);   // Argentina, UTC-3
-  var prueba = false;
-  try { prueba = new URLSearchParams(location.search).get('fiestas') === '1'; } catch (e) {}
-  F.activo = !!F.link && window.TCD.librosPorCorreo && (prueba || (hoy >= F.desde && hoy <= (F.extension || F.hasta)));
-  F.extendido = F.activo && hoy > F.hasta;
+  var prueba = '';
+  try { prueba = new URLSearchParams(location.search).get('fiestas') || ''; } catch (e) {}
+  F.ventana = null;
+  F.ventanas.forEach(function (v) {
+    if (prueba ? (prueba === v.nombre || (prueba === '1' && v.nombre === 'navidad')) : (hoy >= v.desde && hoy <= v.hasta)) F.ventana = F.ventana || v;
+  });
+  F.activo = !!F.link && window.TCD.librosPorCorreo && !!F.ventana;
+  F.reyes = F.activo && F.ventana.nombre === 'reyes';
+  F.aviso = F.activo ? F.ventana.aviso : '';
   if (F.activo) { window.TCD.pagos.obra = F.link; window.TCD.precios.obra = F.precio; }
 })();
 
@@ -818,6 +834,11 @@ if (!window.TCD.librosPorCorreo) window.TCD.pagos.obra = '';
   .g-hero .h1{animation-delay:.06s} .g-hero .lead{animation-delay:.12s}
   .paso-g:nth-child(1){animation-delay:.18s} .paso-g:nth-child(2){animation-delay:.26s} .paso-g:nth-child(3){animation-delay:.34s}
 }
+/* la pregunta del perfil (decisión de TCD, 9 dic 2026): separa al profesional del lector */
+.perfil{padding:0 0 18px}
+.perfil .paso-g{background:var(--fondo)}
+.perfil .botones .btn{flex:1 1 260px}
+.perfil .gracias-perfil{margin-top:14px;font-family:var(--lectura);font-size:19px;line-height:1.6;color:var(--piedra)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 </style>
 <style>
@@ -945,6 +966,22 @@ body.organico .colofon .lomitos{display:none}
   <p class="lead lectura" data-que>Aquí tienes todo lo que necesitas para empezar hoy.</p>
  </div>
 </section>
+<section class="perfil oculto" data-perfil>
+ <div class="envase">
+  <div class="paso-g">
+   <div>
+    <h2>Una pregunta, para mandarte lo tuyo</h2>
+    <p>¿Atiendes pacientes o consultantes?</p>
+    <div class="botones" data-perfil-botones>
+     <button type="button" class="btn" data-perfil-r="profesional">Sí, atiendo pacientes o consultantes</button>
+     <button type="button" class="btn claro" data-perfil-r="lector">No, los leo para mí</button>
+    </div>
+    <div data-perfil-form></div>
+    <p class="gracias-perfil" data-perfil-ok hidden></p>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="g-pasos">
  <div class="envase">
   <!-- 1 · la app (Tu nuevo precio) -->
@@ -1062,6 +1099,33 @@ body.organico .colofon .lomitos{display:none}
     window.open('https://wa.me/'+(C.whatsapp||'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
   });
 
+  /* ¿atiende pacientes o consultantes? (decisión de TCD, 9 dic 2026). La respuesta etiqueta el contacto en GHL
+     (perfil-profesional / perfil-lector) y decide quién recibe la oferta de Tu Sistema (497). Con TCD.formPerfil
+     abre el formulario de GHL «Compra · perfil» (correo + campo oculto perfil, contacto fijo); sin él, solo la guarda. */
+  var PF=document.querySelector('[data-perfil]');
+  if(PF && (c==='obra'||c==='numero')){
+    PF.classList.remove('oculto');
+    var listo=function(r){
+      PF.querySelector('[data-perfil-botones]').hidden=true;
+      var ok=PF.querySelector('[data-perfil-ok]'); ok.hidden=false;
+      ok.textContent = r==='profesional'
+        ? 'Gracias. Te escribo pensando en tu consulta: los cinco días de la app son para eso.'
+        : 'Gracias. Te escribo pensando en ti: empieza por el Lago, lección 1, y la app te acompaña cinco días.';
+    };
+    var ya=''; try{ya=localStorage.getItem('tcd_perfil')||'';}catch(e){}
+    if(ya) listo(ya);
+    PF.querySelectorAll('[data-perfil-r]').forEach(function(b){ b.addEventListener('click',function(){
+      var r=b.getAttribute('data-perfil-r');
+      try{localStorage.setItem('tcd_perfil',r);}catch(e){}
+      if(window.pxc) try{pxc('Perfil_'+r);}catch(e){}
+      if(C.formPerfil){
+        PF.querySelector('[data-perfil-botones]').hidden=true;
+        PF.querySelector('[data-perfil-form]').innerHTML='<p>Déjame el correo con el que pagaste y te mando lo tuyo.</p><iframe title="Tu correo" style="width:100%;min-height:330px;border:0;margin-top:10px" src="https://api.leadconnectorhq.com/widget/form/'+C.formPerfil+'?perfil='+r+'&producto='+c+'"></iframe>';
+        window.addEventListener('message',function(ev){ var d=ev.data; if(Array.isArray(d)&&d[0]==='set-sticky-contacts'){ PF.querySelector('[data-perfil-form]').innerHTML=''; listo(r);} });
+      } else listo(r);
+    });});
+  }
+
   /* la compra, una sola vez por sesión */
   window.TCD_COMPRA = c ? { value: P[c]||0, currency:'USD', content_name:c } : null;
 })();
@@ -1130,7 +1194,7 @@ body.organico .colofon .lomitos{display:none}
       if (!grande.nextElementSibling || !grande.nextElementSibling.classList.contains('fiestas-nota')) {
         var n = document.createElement('p');
         n.className = 'fiestas-nota'; n.style.cssText = 'font-size:18px;margin-top:10px';
-        n.textContent = (FI.extendido ? 'Extendido hasta el 6 de enero' : 'Hasta el 31 de diciembre') + ', a mitad de precio. El precio lo ves al pagar.';
+        n.textContent = FI.aviso + ' El precio lo ves al pagar.';
         grande.parentNode.insertBefore(n, grande.nextSibling);
       }
       return;
@@ -1146,7 +1210,7 @@ body.organico .colofon .lomitos{display:none}
     if (k === 'obra' && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
-  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.extendido ? f.replace('Hasta el 31 de diciembre', 'Extendido hasta el 6 de enero') : f; });
+  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.reyes ? f.replace('Hasta el 31 de diciembre', 'Solo el 5 y 6 de enero, por Reyes') : f.replace('Hasta el 31 de diciembre, a mitad de precio', 'Hasta el 31 de diciembre (y vuelve el 5 y 6 de enero, por Reyes), a mitad de precio'); });
   window.TCD_EN_FIESTAS = enFiestas;
   document.querySelectorAll('[data-suma]').forEach(function (el) {
     var t = 0; el.getAttribute('data-suma').split(',').forEach(function (k) { t += +(P[k.trim()] || 0); });
