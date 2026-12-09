@@ -467,7 +467,7 @@ def _todo8(titulo, sub, items):
       ''.join('<li><span>%s</span><b>%s</b></li>' % (_i(k), s) for k, s in items) + '</ul>' +
       '<a class="btn" href="#agenda" data-cta="todo">Reservar mi llamada</a>')
 S8 = ('<script>(function(){document.querySelectorAll("[data-ver]").forEach(function(b){b.addEventListener("click",function(){[].forEach.call(document.querySelectorAll(".casos .t"),function(x){if(x.dataset.nombre===b.dataset.ver)x.click()})})});var q=document.querySelectorAll(".s4:not(.hero)");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});q.forEach(function(e){e.classList.add("rv8");o.observe(e)})}'
- 'var F=document.querySelector("[data-fiesta]");if(F&&Date.now()>=Date.parse("2026-12-16T00:00:00-03:00")){F.hidden=false;var e=document.querySelector(".t8 .it");if(e)e.textContent="Llamadas desde el 4 de enero · Precio 2026 congelado";var c=document.getElementById("cuenta4");if(c){c.removeAttribute("data-cierre");c.textContent="Bonus de fiestas: kit de mensajes · Reserva hasta el 31 de diciembre"}var k=document.querySelector(".kit8 .it");if(k)k.textContent="Bonus de fiestas";var ch=document.querySelector(".chips li:last-child");if(ch)ch.textContent="Precio 2026 congelado"}})();</script>')
+ 'var F=document.querySelector("[data-fiesta]");if(F&&Date.now()>=Date.parse("2026-12-18T00:00:00-03:00")){F.hidden=false;var e=document.querySelector(".t8 .it");if(e)e.textContent="Llamadas desde el 4 de enero · Precio 2026 congelado";var c=document.getElementById("cuenta4");if(c){c.removeAttribute("data-cierre");c.textContent="Bonus de fiestas: kit de mensajes · Reserva hasta el 31 de diciembre"}var k=document.querySelector(".kit8 .it");if(k)k.textContent="Bonus de fiestas";var ch=document.querySelector(".chips li:last-child");if(ch)ch.textContent="Precio 2026 congelado"}})();</script>')
 CUENTA4 += S8
 
 
@@ -491,7 +491,7 @@ MATE = 'https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/ma
 HERO_B2C = _hero8('Para profesionales que atienden 1&nbsp;a&nbsp;1',
   'Comienza enero <u>con nuevos consultantes.</u>',
   'Armo tu oferta de enero y te la entrego en una llamada de 30 minutos. Es un regalo.',
-  ['Sin costo', 'Sin compromiso', 'Solo 7 lugares'], 'Quiero mi regalo', ('2026-12-15T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el martes 15'), fiesta=True)
+  ['Sin costo', 'Sin compromiso', 'Solo 7 lugares'], 'Quiero mi regalo', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), fiesta=True)
 MAS_B2C = (
  _regalo8('Lo armo yo, <u>te lo entrego en la llamada</u>', [('mock','Tu oferta de enero, ya armada','Qué programa ofrecer, qué incluye y cómo se cobra.','llegar a enero sabiendo qué vender'),
            ('send','Los mensajes para tus contactos, ya escritos','Para enviar esta semana a quienes ya te conocen.','vender antes de que termine el año')]) +
@@ -566,7 +566,7 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     titulo='Comienza enero con nuevos consultantes',
     desc='Comienza enero con nuevos consultantes. Llamada de 30 minutos, sin costo. Cupos limitados. Para profesionales que atienden 1 a 1.',
     h1='', bajada='', guia='', boton='Reservar mi llamada', pasos_t='', pasos=[], micro='',
-    fecha='Llamadas hasta el martes 15 de diciembre. Después no tomo clientes nuevos hasta abril.',
+    fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='Son 30 minutos por videollamada, sin costo. Trabajamos sobre tu propia consulta.',
     casos='Con quienes <em>ya trabajé.</em>',
     faq=[('¿Qué es un «programa»?', 'En vez de cobrar sesión por sesión, ofreces un proceso completo de varias semanas, con un resultado claro y un solo pago. Así tu ingreso deja de depender de cuántas sesiones das por semana.'),
