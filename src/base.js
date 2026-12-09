@@ -8,7 +8,7 @@
   var pagina = document.body.getAttribute('data-pagina') || 'pagina';
 
   var NOMBRES = {
-    numero: 'El Número', obra: 'Tu nuevo precio', verde: 'la app · Tu Sistema', negro: 'la app · El Programa Completo',
+    numero: 'El Número', obra: 'Tu nuevo precio', lector: 'los 8 libros, sin la app', verde: 'la app · Tu Sistema', negro: 'la app · El Programa Completo',
     sanadores: 'Sanadores Libres', lago: 'Lo que el lago te enseña', montana: 'Lo que la montaña te enseña',
     viento: 'Lo que el viento te enseña', rio: 'Lo que el río te enseña', bosque: 'Lo que el bosque te enseña',
     heroe: 'Héroe descapado', libertades: 'Las 7 libertades fundamentales',
@@ -74,7 +74,7 @@
   }
   document.querySelectorAll('[data-precio]').forEach(function (el) {
     var k = el.getAttribute('data-precio');
-    if (k === 'obra' && FI.activo) { enFiestas(el); return; }
+    if ((k === 'obra' || k === 'lector') && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
   if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.reyes ? f.replace('Hasta el 31 de diciembre', 'Solo el 5 y 6 de enero, por Reyes') : f.replace('Hasta el 31 de diciembre, a mitad de precio', 'Hasta el 31 de diciembre (y vuelve el 5 y 6 de enero, por Reyes), a mitad de precio'); });

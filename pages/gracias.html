@@ -164,11 +164,11 @@
 (function(){
   var C=window.TCD||{}, P=C.precios||{};
   var LIBROS=['sanadores','lago','montana','viento','rio','bosque','heroe','libertades'];
-  var NOM={numero:'El Número',obra:'Tu nuevo precio',sanadores:'Sanadores Libres',lago:'Lo que el lago te enseña',montana:'Lo que la montaña te enseña',viento:'Lo que el viento te enseña',rio:'Lo que el río te enseña',bosque:'Lo que el bosque te enseña',heroe:'Héroe descapado',libertades:'Las 7 libertades fundamentales'};
+  var NOM={numero:'El Número',obra:'Tu nuevo precio',lector:'Los 8 libros',sanadores:'Sanadores Libres',lago:'Lo que el lago te enseña',montana:'Lo que la montaña te enseña',viento:'Lo que el viento te enseña',rio:'Lo que el río te enseña',bosque:'Lo que el bosque te enseña',heroe:'Héroe descapado',libertades:'Las 7 libertades fundamentales'};
   var c='';
   try{c=(new URLSearchParams(location.search).get('c')||'').toLowerCase();}catch(e){}
   if(!NOM[c]) c='';
-  var libros = c==='obra' ? LIBROS : c==='numero' ? ['lago'] : (c ? [c] : []);
+  var libros = (c==='obra'||c==='lector') ? LIBROS : c==='numero' ? ['lago'] : (c ? [c] : []);
   var conApp = c==='numero' || c==='obra';
   document.querySelectorAll('[data-desc]').forEach(function(a){
     var D=C.descargas||{}, k=a.getAttribute('data-desc'), u=(typeof D==='object')?(D[k]||''):(D?D+k:'');
@@ -187,10 +187,11 @@
   var que=document.querySelector('[data-que]');
   if(c==='numero') que.innerHTML='Compraste <b>El Número</b>. Entra a la app y descarga <i>Lo que el lago te enseña</i>.';
   else if(c==='obra') que.innerHTML='Compraste <b>Tu nuevo precio</b>: tus 8 libros y los cinco primeros días de mi app. Empieza por la app y descarga tus libros.';
+  else if(c==='lector') que.innerHTML='Compraste <b>los 8 libros</b>. Empieza por <i>Lo que el lago te enseña</i>, lección 1.';
   else if(c) que.innerHTML='Compraste <b>'+NOM[c]+'</b>. Descárgalo aquí abajo.';
   /* Tu nuevo precio con el correo de entrega andando: los libros llegan por correo, no quedan en la página */
-  if(c==='obra' && C.librosPorCorreo){
-    que.innerHTML='Compraste <b>Tu nuevo precio</b>: tus 8 libros y los cinco primeros días de mi app. Empieza por la app; los libros ya van camino a tu correo.';
+  if((c==='obra'||c==='lector') && C.librosPorCorreo){
+    que.innerHTML = c==='lector' ? 'Compraste <b>los 8 libros</b>. Ya van camino a tu correo. Empieza por <i>Lo que el lago te enseña</i>, lección 1.' : 'Compraste <b>Tu nuevo precio</b>: tus 8 libros y los cinco primeros días de mi app. Empieza por la app; los libros ya van camino a tu correo.';
     t.textContent='Tus libros te llegan por correo';
     var bajada=t.parentNode.querySelector('p');
     if(bajada) bajada.textContent='Te mandé los 8 libros en PDF al correo con el que pagaste. Llegan en unos minutos: revisa también spam y promociones. Guarda ese correo, los enlaces quedan ahí.';
@@ -217,7 +218,7 @@
      (perfil-profesional / perfil-lector) y decide quién recibe la oferta de Tu Sistema (497). Con TCD.formPerfil
      abre el formulario de GHL «Compra · perfil» (correo + campo oculto perfil, contacto fijo); sin él, solo la guarda. */
   var PF=document.querySelector('[data-perfil]');
-  if(PF && (c==='obra'||c==='numero')){
+  if(PF && c==='numero'){
     PF.classList.remove('oculto');
     var listo=function(r){
       PF.querySelector('[data-perfil-botones]').hidden=true;
