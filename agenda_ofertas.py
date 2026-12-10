@@ -495,7 +495,6 @@ FOTOS9 = ''.join('<img src="' + 'https://cdn.jsdelivr.net/gh/learners417/landing
 def _serv9(titulo, sub, items):
     return _s4('n4 serv9', '<p class="it">Después, si quieres</p><h2 class="mid">' + titulo + '</h2><p class="tx">' + sub + '</p><ul class="sv9">' +
       ''.join('<li><span class="ic9">%s</span><div><b>%s</b><small>%s</small></div></li>' % (_i(k), t, d) for k, t, d in items) + '</ul>'
-      '<div class="rod9">' + FOTOS9 + '</div><p class="tx pie9">Detrás de cámara, en Bariloche.</p>'
       '<a class="btn" href="#agenda" data-cta="todo">Reservar mi llamada</a>')
 SERV9 = [('star','Tu programa de alto valor','Lo que ofreces, armado para cobrarlo bien.'),
  ('web','Tu página web','Donde te encuentran y te eligen.'),
