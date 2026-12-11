@@ -540,9 +540,9 @@ def _testi8(nombre, key, img, frase='', cls=''):
     return _s4('p4 cita4 testi8', q + '<button type="button" class="tv8" data-ver="' + key + '" aria-label="Ver el video de ' + nombre + '">'
       '<img src="' + IMG8 + img + '" alt="' + nombre + '" loading="lazy" width="96" height="96"><span><b>' + nombre + '</b>Trabajó conmigo · ver su video</span></button>')
 MATE = 'https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp'
-HERO_B2C = _hero8('Para profesionales que atienden 1&nbsp;a&nbsp;1',
-  'Comienza enero <u>con nuevos consultantes.</u>',
-  'Armo tu oferta de enero y te la entrego en una llamada de 30 minutos. Es un regalo.',
+HERO_B2C = _hero8('Para profesionales con la agenda llena',
+  'Te armo el sistema para que tu consulta <u>cobre sin depender de tus horas.</u>',
+  'Para quien ya tiene demanda y no tiene más horas. Te entrego tu oferta de enero armada en una llamada de 30 minutos. Es un regalo.',
   ['Sin costo', 'Sin compromiso', 'Solo 7 lugares'], 'Quiero mi regalo', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), fiesta=True)
 MAS_B2C = (
  _regalo9('Tu oferta de enero, ya armada', _doc9('Tu programa de enero', 'Para consultantes que quieren lograr [su resultado]', [('Semana 1','Empezamos: dónde estás hoy y a dónde quieres llegar'),('Semana 2','Primeros pasos con tu acompañamiento'),('Semana 3','Seguimos y ajustamos juntos'),('Semana 4','Cierre y siguiente paso')], 'Un solo pago al inscribirse'),
@@ -554,12 +554,13 @@ MAS_B2C = (
   ('5','Te cuento en qué más puedo ayudarte, con tu campaña de Navidad y todo lo que sigue.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
   '<a class="btn" href="#agenda" data-cta="llevas">Quiero mi regalo</a>') +
  _serv9('Si quieres seguir, <u>esto lo hago por ti</u>', 'Todo lo que armo, de punta a punta. Yo lo hago, tú lo usas.', SERV9) +
- _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Atiendes hace años.</li><li><b>2</b>Cobras por sesión suelta.</li>'
-  '<li><b>3</b>Tu agenda de enero tiene huecos.</li></ul>'
+ _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Atiendes hace 5 años o más.</li><li><b>2</b>Tu agenda está llena o tienes lista de espera.</li>'
+  '<li><b>3</b>Si paras, se para todo.</li></ul>'
+  '<p class="tx"><b>No es para ti si estás buscando tus primeros consultantes.</b> Para ese momento escribí mis libros, y te van a servir más que una llamada.</p>'
   '<p class="tx">No es una venta ni una demo. Lo que armamos es tuyo, sigamos juntos o no. Escribimos solo a consultantes con quienes ya tienes vínculo, con tu criterio profesional.</p><p class="tx fiesta" data-fiesta="1" hidden><b>Precio 2026 congelado si reservas antes del 31 de diciembre.</b></p>') + CUENTA4)
-HERO_B2B = _hero8('Para centros de salud y bienestar integral',
-  'Desde enero, <u>que tu centro cobre suscripciones mensuales.</u>',
-  'Armo la suscripción mensual de tu centro y te la entrego en una llamada de 20 minutos. Es un regalo.',
+HERO_B2B = _hero8('Para centros de salud y bienestar integral con 5 profesionales o más',
+  'Le armo a tu centro un ingreso mensual <u>que no depende del turno de cada día.</u>',
+  'Te entrego la suscripción mensual de tu centro, armada, en una llamada de 20 minutos. Es un regalo.',
   ['Sin costo', 'Sin compromiso', 'Solo 3 centros'], 'Quiero el regalo para mi centro', ('2026-12-17T23:59:59-03:00', 'Últimas fechas · Llamadas hasta el jueves 17'), foto=FOTO_C)
 MAS_B2B = (
  _regalo9('La suscripción mensual de tu centro, ya armada', _doc9('Grupo mensual de tu centro', 'Lo da uno de tus especialistas, online, cada semana', [('Semana 1','Encuentro grupal con tu especialista'),('Semana 2','Ejercicios y práctica en casa'),('Semana 3','Encuentro grupal y dudas'),('Semana 4','Cierre del mes y renovación')], 'Una cuota cada mes, directo a tu centro'),
@@ -571,8 +572,9 @@ MAS_B2B = (
   ('5','Te cuento en qué más puedo ayudarte, con todo lo que sigue.'),('6','Tú eliges si seguimos trabajando juntos. Sin compromiso ni presión.')], 'num') +
   '<a class="btn" href="#agenda" data-cta="llevas">Quiero el regalo para mi centro</a>') +
  _serv9('Si quieres seguir, <u>esto lo hago por tu centro</u>', 'Todo lo que armo, de punta a punta. Yo lo hago, tu equipo lo usa.', SERV9) +
- _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Tu centro tiene varios profesionales.</li><li><b>2</b>La agenda del equipo no está pareja.</li>'
-  '<li><b>3</b>Quien decide puede estar en la llamada.</li></ul>'
+ _s4('n4', '<h2 class="mid">Es para ti <i class="it">si</i></h2><ul class="lin"><li><b>1</b>Tu centro tiene 5 profesionales o más.</li><li><b>2</b>Los gastos llegan fijos y el ingreso, turno por turno.</li>'
+  '<li><b>3</b>Todo termina pasando por ti.</li><li><b>4</b>Quien decide puede estar en la llamada.</li></ul>'
+  '<p class="tx"><b>No es para ti si tu centro recién arranca</b> o todavía busca sus primeros consultantes.</p>'
   '<p class="tx">No es una venta ni una demo. Lo que armamos es del centro, sigamos juntos o no. Escribimos solo a consultantes que ya tienen vínculo con el centro.</p>') + CUENTA4)
 CSS4 += ('.yo8{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #2B4E68;margin:0 auto 20px;display:block}.auto8{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0}.auto8 li{background:#2B4E68;color:#FBF8F1;border-radius:99px;padding:8px 14px;font:700 14px Manrope,sans-serif}'
  '.tv8{display:flex;align-items:center;gap:14px;margin:26px auto 0;background:#fff;border:0;border-radius:18px;padding:12px 16px 12px 12px;text-align:left;cursor:pointer;box-shadow:0 14px 30px -20px #1C334566;max-width:380px;width:100%}.tv8 img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}.tv8 b{display:block;font:800 18px Manrope,sans-serif;color:#1C3345}.tv8 span{font:500 14px/1.3 Manrope,sans-serif;color:#4A5A66}'
@@ -613,8 +615,8 @@ CSS4 += ('.n4 .lin b{color:#E7C583}.n4 .lin,.n4 .lin li{border-color:#FBF8F133}.
  '.dos{display:grid;gap:10px;margin:28px auto 0;max-width:460px;text-align:left}.dos>div{border-radius:16px;padding:18px 18px 8px}.dos small{display:block;font:800 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}.dos ul{list-style:none;padding:0}.dos li{font:600 16px/1.35 Manrope,sans-serif;padding:0 0 12px 26px;position:relative}.dos li:before{content:"✓";position:absolute;left:0;top:0;font-weight:800}.d-a{background:#E7C583;color:#1C3345}.d-a li:before{color:#1C3345}.d-b{border:1.5px solid #E7C58399;color:#FBF8F1}.d-b small{color:#E7C583}.d-b li:before{color:#E7C583}.hero.h4 .tx{max-width:34ch}.hero.h4{padding-top:26px}')
 arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
     ruta='enero-cobrado', cal='xOi4KZWqWXpIxv6EQCtd',
-    titulo='Comienza enero con nuevos consultantes',
-    desc='Comienza enero con nuevos consultantes. Llamada de 30 minutos, sin costo. Cupos limitados. Para profesionales que atienden 1 a 1.',
+    titulo='Que tu consulta cobre sin depender de tus horas',
+    desc='Para profesionales con la agenda llena que llegaron al techo de sus horas. Llamada de 30 minutos, sin costo. Cupos limitados.',
     h1='', bajada='', guia='', boton='Reservar mi llamada', pasos_t='', pasos=[], micro='',
     fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo clientes nuevos hasta abril.',
     sub='Son 30 minutos por videollamada, sin costo. Trabajamos sobre tu propia consulta.',
@@ -624,14 +626,14 @@ arma(dict(hero=HERO_B2C, css=CSS4, prueba='', mas=MAS_B2C, corta=True,
          ('¿Tengo que enviar algo en la llamada?', 'No. El envío es opcional. Si quieres, lo hacemos ahí mismo. Escribimos solo a consultantes con quienes ya tienes vínculo, uno por uno y con tu criterio profesional.'),
          ('¿Qué es Enero cobrado?', 'Es lo que viene después, si quieres seguir: dos días de trabajo conmigo, el 16 y 17 de diciembre. Queda tu programa completo, tu página con el cobro y tus mensajes enviados, con las respuestas ya armadas. No es un curso: no te llevas tareas.'),
          ('¿Cuánto cuesta?', 'La llamada es sin costo. El valor de Enero cobrado te lo digo en la llamada, cuando conozco tu caso y sé si te sirve. Se paga en dos partes, y la segunda después de que funcionó.'),
-         ('¿Para quién no es?', 'Para quien recién empieza y todavía no tiene consultantes, ni para quien busca un curso para ver más adelante.')],
+         ('¿Para quién no es?', 'Para quien recién empieza o todavía busca sus primeros consultantes, ni para quien busca un curso para ver más adelante. Es para profesionales que ya tienen la agenda ocupada y quieren dejar de depender de sus horas.')],
     cierre='Enero se prepara <em style="color:var(--oro)">en diciembre.</em>',
     legal='Servicio de armado y acompañamiento en negocios para profesionales independientes de la salud.'))
 
 arma(dict(hero=HERO_B2B, css=CSS4, corta=True, mas=MAS_B2B,
     ruta='programa-de-tu-centro', cal='tkpCZBdxgaSeP5Y4oJPr', sin_wa=True,
-    titulo='Que tu centro cobre suscripciones mensuales',
-    desc='Desde enero, que tu centro cobre suscripciones mensuales. Armamos tu suscripción en una llamada de 20 minutos, sin costo. Cupos limitados. Para centros de salud y bienestar.',
+    titulo='Un ingreso mensual para tu centro que no depende del turno de cada día',
+    desc='Para centros de salud y bienestar integral con 5 profesionales o más. Armamos la suscripción mensual de tu centro en una llamada de 20 minutos, sin costo. Cupos limitados.',
     h1='', bajada='', guia='', boton='Reservar la llamada de mi centro', pasos_t='', pasos=[], micro='',
     fecha='Llamadas hasta el jueves 17 de diciembre. Después no tomo centros nuevos hasta abril.',
     sub='Son 20 minutos por videollamada, sin costo. Con los números de tu centro.',
