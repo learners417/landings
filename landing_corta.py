@@ -10,9 +10,9 @@ correo y WhatsApp: se guardan en GHL apenas los escribe, aunque después no agen
 4 preguntas de calificación y, al final, el calendario de GHL con sus datos ya puestos.
 Quien no califica no ve el calendario: se lo lleva con tono amable a Colección Libres.
 
-Movimiento SOLO con datos reales: los días que quedan con horarios (leídos del calendario de
-GHL en vivo) y, si existe y está al día, site/movimiento-<ruta>.json con reservas reales de la
-semana (solo nombre y ciudad de quien dio permiso). Si no hay dato real, no se muestra nada.
+Movimiento SOLO con datos reales: si existe y está al día, site/movimiento-<ruta>.json con reservas
+reales de la semana (solo nombre y ciudad de quien dio permiso). Si no hay dato real, no se muestra nada.
+Sin fechas de llamadas en la página (TCD, 12 dic): solo el regalo; el calendario de GHL muestra los días.
 
 Arma fijas/<ruta>.html y la copia a site/<ruta>.html.  Uso: python3 landing_corta.py
 """
@@ -31,6 +31,13 @@ CAPTURA_URL = ''
 # Uno de: {'wistia': 'id'} · {'youtube': 'id'} · {'mp4': 'url', 'tapa': 'url'} · {} (lugar reservado).
 VIDEO_PROF = {}
 VIDEO_CENTROS = {}
+
+# Portada del video: la misma foto clara de Javo para las dos (TCD, 12 dic: «la del centro se me ve más claro»).
+TAPA = CDN + 'imgs/centros/v3/tapa-vsl.webp'
+
+# Cinta de la Colección Libres en la pantalla de quien no califica. Sin número nunca.
+# activa=False hasta que TCD diga si se menciona la promo y hasta cuándo. Vista previa: ?promo=1
+PROMO = dict(activa=False, desde='2026-12-18', hasta='2027-01-07', texto='Precio de fiestas')
 
 CASOS = [  # (video, nombre, miniatura) · los mismos testimonios reales que ya estaban en la página
  ('6abc83aa6c64b8e488a2f025.mp4', 'Ani', '6abc83aa6c64b8e488a2f025-ani.webp'),
@@ -79,8 +86,10 @@ PAGINAS = {
    ('facturacion', '¿Cuánto factura tu consulta por mes, más o menos?', ['Menos de 1.000 USD', 'De 1.000 a 3.000 USD', 'De 3.000 a 6.000 USD', 'Más de 6.000 USD', 'Prefiero no decirlo']),
    ('resolver', '¿Qué te gustaría resolver primero?', ['Dejar de depender de mis horas', 'Ordenar cómo cobro', 'Que mis consultantes sigan conmigo', 'Otra cosa']),
   ],
-  # No califica (etapa 1): menos de 2 años, o pocos consultantes y poca facturación a la vez.
-  no_califica='a.anios==="Menos de 2"||(a.consultantes==="Menos de 5"&&a.facturacion==="Menos de 1.000 USD")',
+  # No califica (etapa 1, avatar nivel alto del 11 dic): menos de 2 años, menos de 5 consultantes por semana o menos de 1.000 USD al mes.
+  no_califica='a.anios==="Menos de 2"||a.consultantes==="Menos de 5"||a.facturacion==="Menos de 1.000 USD"',
+  no_t='Para este momento de tu consulta, empieza por aquí.', no_fin='Cuando tu consulta crezca, esta llamada te va a estar esperando.',
+  no_p='Por lo que me cuentas, hoy te va a servir más mi colección de libros que una llamada conmigo. Es lo mismo que le recomendaría a un colega.',
  ),
  'programa-de-tu-centro': dict(
   vertical='centros', cupos='Solo 3 centros', cal='tkpCZBdxgaSeP5Y4oJPr', minutos=20,
@@ -113,6 +122,8 @@ PAGINAS = {
    ('especialidad', '¿Qué especialidad tiene el centro?', ['Salud mental', 'Rehabilitación y kinesiología', 'Nutrición', 'Medicina integrativa', 'Terapias y bienestar', 'Otra']),
   ],
   no_califica='a.profesionales==="De 1 a 4"',
+  no_t='Para un equipo de tu tamaño, empieza por aquí.', no_fin='Cuando el centro crezca, esta llamada te va a estar esperando.',
+  no_p='Esta llamada es para centros de 5 profesionales o más. Para tu momento, mi colección de libros te va a servir más. Es lo mismo que le recomendaría a un colega.',
  ),
 }
 
@@ -120,23 +131,25 @@ E = html.escape
 
 
 def video_html(v, o):
-    """Portada estilo YouTube (pedido de TCD 12 dic): cara grande, 3 palabras enormes, una en caja oro, duración y play."""
+    """Portada estilo YouTube: foto grande y clara de Javo, cartel rojo, 3 líneas enormes (una en caja oro), duración y play."""
     attr = ''
     if v.get('wistia'): attr = ' data-wistia="%s"' % v['wistia']
     elif v.get('youtube'): attr = ' data-yt="%s"' % v['youtube']
     elif v.get('mp4'): attr = ' data-mp4="%s"' % v['mp4']
     else: attr = ' data-falta="1"'
     l1, l2, caja = o['portada']
-    return ('<div class="vid"%s><div class="tapa"><img src="%s" alt="" width="640" height="360" fetchpriority="high" style="object-position:%s">'
-            '<p class="tapa-tag">Mira esto antes de reservar</p>'
-            '<p class="tapa-txt"><span>%s</span><span>%s</span><b>%s</b></p>'
-            '<span class="tapa-dur">%s</span><button type="button" class="vid-play" aria-label="Ver el video"><span></span></button></div></div>'
-            ) % (attr, o['foto'], o['foto_pos_tapa'], l1, l2, caja, o['duracion'])
+    return ('<div class="vid"%s><button type="button" class="tapa" aria-label="Ver el video, %s minutos">'
+            '<img src="%s" alt="" width="800" height="800" fetchpriority="high">'
+            '<span class="tapa-tag">Mira esto antes de reservar</span>'
+            '<span class="tapa-txt"><span>%s</span><span>%s</span><b>%s</b></span>'
+            '<span class="tapa-dur">%s</span><span class="tapa-play"><i></i></span></button></div>'
+            ) % (attr, o['duracion'], TAPA, E(l1), E(l2), E(caja), o['duracion'])
 
 
 def pregunta_html(i, n, clave, texto, ops):
     lab = ''.join('<label class="op"><input type="radio" name="%s" value="%s"><span>%s</span></label>' % (clave, E(o), E(o)) for o in ops)
-    return '<fieldset class="qz-p" data-p="%d"><p class="qz-n">Paso %d de %d</p><p class="qz-q">%s</p><div class="ops">%s</div></fieldset>' % (i, i + 1, n, E(texto), lab)
+    return ('<fieldset class="qz-p" data-p="%d"><p class="qz-n">Paso %d de %d</p><div class="dice"><img class="av" src="{{FOTO}}" alt="" width="40" height="40">'
+            '<p class="qz-q">%s</p></div><div class="ops">%s</div></fieldset>') % (i, i + 1, n, E(texto), lab)
 
 
 def arma(ruta, o):
@@ -148,7 +161,7 @@ def arma(ruta, o):
                     for k, (v, nom, img) in enumerate(CASOS))
     cita = lambda c, cls: ('<figure class="cita %s"><blockquote>«%s»</blockquote><figcaption><button type="button" class="ver" data-ver="%s">'
                            '<span class="ver-p"></span>Ver el video de %s</button><small>%s</small></figcaption></figure>') % (cls, E(c[0]), c[1], E(c[2]), c[3])
-    cfg = dict(ruta=ruta, vertical=o['vertical'], cal=o['cal'], pixel=PIXEL, captura=CAPTURA_URL, minutos=o['minutos'])
+    cfg = dict(ruta=ruta, vertical=o['vertical'], cal=o['cal'], pixel=PIXEL, captura=CAPTURA_URL, minutos=o['minutos'], promo=PROMO)
     out = PLANTILLA
     rep = {
      '{{TITULO}}': E(o['titulo']), '{{DESC}}': E(o['desc']), '{{RUTA}}': ruta,
@@ -163,10 +176,11 @@ def arma(ruta, o):
      '{{FAQ}}': ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in o['faq']),
      '{{QZ_N}}': str(n), '{{QZ_PREGUNTAS}}': pasos_q, '{{MIN}}': str(o['minutos']), '{{CUPOS}}': E(o['cupos']),
      '{{CFG}}': json.dumps(cfg, ensure_ascii=False), '{{NO_CALIFICA}}': o['no_califica'],
-     '{{ES_CENTRO}}': 'true' if o['vertical'] == 'centros' else 'false',
+     '{{NO_T}}': E(o['no_t']), '{{NO_P}}': E(o['no_p']), '{{NO_FIN}}': E(o['no_fin']), '{{TAPA}}': TAPA,
     }
     for k, v in rep.items():
         out = out.replace(k, v)
+    out = out.replace('{{FOTO}}', o['foto'])   # también la usan las preguntas
     assert '{{' not in out, out[out.find('{{'):out.find('{{') + 40]
     for d in ('fijas', 'site'):
         (ECO / d / (ruta + '.html')).write_text(out, encoding='utf-8')
@@ -186,8 +200,8 @@ PLANTILLA = r'''<!DOCTYPE html>
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:image" content="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/69da9fb1b30bc52371f82e69.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://backend.leadconnectorhq.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preload" as="image" href="{{FOTO}}" fetchpriority="high">
+<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" as="image" href="{{TAPA}}" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@1,7..72,500;1,7..72,600&display=swap" media="print" onload="this.media='all'">
 <script>
 /* Clarity: la etiqueta del anuncio y los eventos de la página (igual que antes). */
@@ -213,7 +227,9 @@ fbq('trackSingleCustom','1306012398373458','VioAgenda',{pagina:'{{RUTA}}'});
 :root{--lago:#2B4E68;--noche:#1C3345;--crema:#F4EEE3;--papel:#FBF8F1;--oro:#E7C583;--tinta:#1C2A35;--gris:#4A5A66;--linea:#E3DACB}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+h1,h2,.qz-q,.qz-t{text-wrap:balance}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 body{font:500 17px/1.5 Manrope,system-ui,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
@@ -222,38 +238,43 @@ em{font-family:Literata,Georgia,serif;font-style:italic;font-weight:500;color:va
 h2{font:800 clamp(24px,6.6vw,32px)/1.15 Manrope,sans-serif;text-align:center;letter-spacing:-.01em;color:var(--noche)}
 h2 em{color:var(--lago)}
 section{padding:52px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:0 auto;min-height:58px;padding:14px 26px;border:0;border-radius:99px;
-  background:var(--oro);color:var(--noche);font:800 18px Manrope,sans-serif;text-decoration:none;box-shadow:0 14px 30px -14px #0008;transition:transform .2s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:0 auto;min-height:58px;padding:14px 22px;border:0;border-radius:99px;
+  background:var(--oro);color:var(--noche);font:800 17.5px/1.2 Manrope,sans-serif;text-decoration:none;box-shadow:0 14px 30px -14px #0008;transition:transform .2s}
 .btn:active{transform:scale(.97)}
 .btn svg{width:20px;height:20px}
 /* ── arriba ── */
-.hero{background:var(--noche) radial-gradient(120% 80% at 50% 0,#2B4E68 0,#1C3345 70%);color:var(--papel);padding:16px 0 30px;position:relative;overflow:hidden}
+.hero{background:var(--noche) radial-gradient(120% 80% at 50% 0,#2B4E68 0,#1C3345 70%);color:var(--papel);padding:14px 0 28px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .w{position:relative;text-align:center}
 .marca{display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px Manrope,sans-serif;color:var(--papel);opacity:.92}
 .marca img{width:24px;height:24px}
-.eyebrow{margin:14px auto 8px;font:700 13px/1.35 Manrope,sans-serif;letter-spacing:.04em;color:var(--oro);max-width:32ch}
-h1{font:800 clamp(27px,7.4vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.015em;max-width:20ch;margin:0 auto}
-.vid{position:relative;margin:18px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0d1c27;box-shadow:0 24px 50px -24px #000c;max-width:640px}
+.eyebrow{margin:12px auto 8px;font:700 13px/1.35 Manrope,sans-serif;letter-spacing:.03em;color:var(--oro);max-width:34ch}
+h1{font:800 clamp(26px,7.2vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.018em;max-width:20ch;margin:0 auto}
+/* la portada del video: de borde a borde en el celular, como un video de YouTube */
+.vid{position:relative;margin:18px -22px 0;aspect-ratio:6/5;overflow:hidden;background:#0d1c27}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tapa{position:absolute;inset:0;cursor:pointer}
-.tapa img{position:absolute;right:-8%;top:0;width:68%;height:100%;object-fit:cover}
-.tapa:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0E1B25 34%,#0E1B25d9 48%,#0E1B2500 72%)}
-.tapa-tag{position:absolute;z-index:2;left:4%;top:7%;background:#C8312B;color:#fff;font:800 clamp(9px,2.6vw,13px) Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
-.tapa-txt{position:absolute;z-index:2;left:4%;top:22%;width:62%;text-align:left;font:800 clamp(19px,6.4vw,38px)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#FBF8F1;text-transform:uppercase;text-shadow:0 2px 0 #0006}
-.tapa-txt span{display:block}
-.tapa-txt b{display:inline-block;margin-top:6px;background:var(--oro);color:var(--noche);padding:2px 8px 3px;border-radius:5px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 6px 0 #0005}
-.tapa-dur{position:absolute;z-index:2;right:3%;bottom:5%;background:#000c;color:#fff;font:700 12px Manrope,sans-serif;padding:2px 6px;border-radius:4px}
-.vid-play{position:absolute;z-index:3;left:auto;right:18%;top:62%;width:60px;height:42px;margin-top:-21px;border:0;border-radius:14px;background:#C8312B;display:grid;place-items:center;box-shadow:0 8px 20px -6px #000a;animation:lat 2.4s infinite}
-.vid-play span{border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
-@keyframes lat{0%,60%,100%{transform:scale(1)}80%{transform:scale(1.08)}}
+.tapa{position:absolute;inset:0;display:block;width:100%;border:0;padding:0;background:none;color:inherit;text-align:left}
+.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transition:transform .6s}
+.tapa:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0E1B2500 30%,#0E1B25b3 62%,#0E1B25f2 100%)}
+.tapa:hover img{transform:scale(1.03)}
+.tapa-tag{position:absolute;z-index:2;left:16px;top:14px;background:#D7342C;color:#fff;font:800 12px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 6px;border-radius:5px;box-shadow:0 6px 14px -6px #000a}
+.tapa-txt{position:absolute;z-index:2;left:16px;right:96px;bottom:18px;font:800 clamp(28px,8.6vw,46px)/.96 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;text-transform:uppercase;text-shadow:0 3px 18px #0009}
+.tapa-txt>span{display:block}
+.tapa-txt b{display:inline-block;margin-top:8px;background:var(--oro);color:var(--noche);padding:3px 10px 4px;border-radius:6px;transform:rotate(-2.5deg);text-shadow:none;box-shadow:0 8px 0 -2px #0007}
+.tapa-dur{position:absolute;z-index:2;right:14px;top:14px;background:#000d;color:#fff;font:800 12.5px/1 Manrope,sans-serif;padding:6px 7px;border-radius:5px}
+.tapa-play{position:absolute;z-index:3;right:16px;bottom:20px;width:68px;height:48px;border-radius:14px;background:#D7342C;display:grid;place-items:center;box-shadow:0 10px 24px -8px #000c}
+.tapa-play:before{content:"";position:absolute;inset:-6px;border-radius:18px;border:2px solid #D7342C;animation:ond 2.2s infinite}
+.tapa-play i{border-left:19px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+@keyframes ond{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
+@media(min-width:600px){
+  .vid{margin:22px auto 0;aspect-ratio:16/9;border-radius:18px;max-width:640px;box-shadow:0 30px 60px -28px #000d}
+  .tapa img{left:auto;width:62%;object-position:50% 18%}
+  .tapa:after{background:linear-gradient(90deg,#0E1B25 36%,#0E1B25cc 46%,#0E1B2500 70%)}
+  .tapa-txt{right:42%;bottom:auto;top:24%;font-size:40px}
+}
 .hero .btn{margin-top:20px}
 .micro{margin-top:12px;font:600 14px/1.4 Manrope,sans-serif;color:#FBF8F1cc}
-.vivo{display:none;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;padding:7px 14px;border-radius:99px;background:#FBF8F114;border:1px solid #FBF8F12a;
-  font:700 13.5px/1.3 Manrope,sans-serif;color:var(--papel);width:max-content;max-width:100%}
-.vivo.ver{display:flex}
-.vivo i{width:8px;height:8px;border-radius:50%;background:#6FD58E;flex:none;animation:pul 1.8s infinite}
-@keyframes pul{0%,100%{opacity:1}50%{opacity:.35}}
+.micro b{color:var(--oro);font-weight:800}
 .reservas{display:none;margin:10px auto 0;font:600 13.5px/1.35 Manrope,sans-serif;color:#FBF8F1cc;min-height:18px}
 .reservas.ver{display:block}
 /* ── regalo ── */
@@ -326,13 +347,16 @@ h1{font:800 clamp(27px,7.4vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.015e
 .qz-top p{flex:1;font:800 15px/1.2 Manrope,sans-serif;color:var(--noche)}
 .qz-top p small{display:block;font:600 12.5px Manrope,sans-serif;color:var(--gris)}
 .qz-x{border:0;background:none;font-size:30px;line-height:1;color:var(--gris);width:40px;height:40px}
-.qz-bar{height:4px;background:var(--linea);margin:0 18px;border-radius:4px;overflow:hidden}
+.qz-bar{height:6px;background:var(--linea);margin:0 18px;border-radius:4px;overflow:hidden}
 .qz-bar i{display:block;height:100%;width:0;background:var(--lago);transition:width .35s}
 .qz-f{flex:1;padding:22px 20px 26px}
 .qz-p{border:0;display:none;animation:ent .3s}
 .qz-p.on{display:block}
 @keyframes ent{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-.qz-n{font:700 13px Manrope,sans-serif;color:var(--lago);letter-spacing:.04em;margin-bottom:8px}
+.qz-n{font:700 13px Manrope,sans-serif;color:var(--lago);letter-spacing:.04em;margin-bottom:10px}
+.dice{display:flex;gap:10px;align-items:flex-end;margin-bottom:6px}
+.dice .av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:{{FOTO_POS}};border:2px solid var(--oro)}
+.dice .qz-q{background:#fff;border:1px solid var(--linea);border-radius:20px 20px 20px 6px;padding:14px 16px;margin:0;box-shadow:0 12px 26px -20px #1C334580;font-size:clamp(20px,5.6vw,24px);text-wrap:pretty}
 .qz-q,.qz-t{font:800 clamp(22px,6vw,27px)/1.2 Manrope,sans-serif;color:var(--noche);margin-bottom:8px;padding:0}
 .qz-s{color:var(--gris);font-size:15.5px;margin-bottom:18px}
 .campo{display:block;margin-top:14px;font:700 14px Manrope,sans-serif;color:var(--noche)}
@@ -345,9 +369,10 @@ h1{font:800 clamp(27px,7.4vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.015e
 .ops{display:grid;gap:10px;margin-top:14px}
 .op{display:block;position:relative}
 .op input{position:absolute;opacity:0;pointer-events:none}
-.op span{display:flex;align-items:center;min-height:56px;padding:12px 18px 12px 48px;border:1.5px solid #CFC5B5;border-radius:14px;background:#fff;font:700 16.5px/1.3 Manrope,sans-serif;color:var(--noche);position:relative;transition:border-color .15s,background .15s}
+.op span{display:flex;align-items:center;min-height:58px;padding:12px 18px 12px 48px;border:1.5px solid #CFC5B5;border-radius:14px;background:#fff;font:700 16.5px/1.3 Manrope,sans-serif;color:var(--noche);position:relative;transition:border-color .15s,background .15s}
 .op span:before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #B9AE9C}
-.op input:checked+span{border-color:var(--lago);background:#2B4E680f}
+.op input:checked+span{border-color:var(--lago);background:#2B4E6812;transform:scale(.99)}
+.op span:active{background:#2B4E680a}
 .op input:checked+span:before{border:6px solid var(--lago)}
 .op input:focus-visible+span{box-shadow:0 0 0 3px #2B4E6840}
 .qz-nav{display:flex;gap:10px;margin-top:22px}
@@ -362,8 +387,27 @@ h1{font:800 clamp(27px,7.4vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.015e
 .permiso input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--lago)}
 .permiso .ciudad{display:none;margin-top:8px;width:100%;min-height:44px;border:1.5px solid #CFC5B5;border-radius:10px;padding:8px 12px;font:600 15px Manrope,sans-serif}
 .permiso.si-ciudad .ciudad{display:block}
-.fuera .btn{margin-top:22px}
-.fuera p:not(.qz-t){margin-top:12px;color:var(--gris)}
+.fuera{text-align:center}
+.fuera .btn{margin-top:20px}
+.fuera p:not(.qz-t){margin-top:10px;color:var(--gris)}
+.fuera .qz-t{margin-top:4px}
+.mock{position:relative;height:250px;margin:-6px -20px 14px;background:radial-gradient(70% 90% at 50% 100%,#2B4E68 0,#1C3345 75%);overflow:hidden;border-radius:0 0 28px 28px}
+.mock:before{content:"";position:absolute;left:50%;bottom:-40px;width:280px;height:120px;margin-left:-140px;background:radial-gradient(closest-side,#E7C58355,#E7C58300)}
+.mock .tel{position:absolute;left:50%;top:26px;width:120px;margin-left:-60px;aspect-ratio:9/19.5;border-radius:20px;background:#0B151D;padding:5px;box-shadow:0 26px 40px -18px #000;transform:rotate(3deg)}
+.mock .tel img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:15px}
+.mock .lb{position:absolute;bottom:-18px;width:92px;border-radius:3px 6px 6px 3px;box-shadow:-2px 0 0 #0003 inset,0 18px 28px -10px #000d}
+.mock .lb1{left:calc(50% - 150px);transform:rotate(-14deg);bottom:-4px}
+.mock .lb2{left:calc(50% - 92px);transform:rotate(-5deg);bottom:-28px;z-index:2}
+.mock .lb3{left:calc(50% + 4px);transform:rotate(6deg);bottom:-30px;z-index:2}
+.mock .lb4{left:calc(50% + 62px);transform:rotate(15deg);bottom:-8px}
+.cinta{position:absolute;z-index:3;top:26px;left:-42px;transform:rotate(-35deg);background:#D7342C;color:#fff;font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 40px;box-shadow:0 6px 14px -6px #000a}
+.trae{list-style:none;text-align:left;margin:16px auto 0;max-width:340px;display:grid;gap:8px}
+.trae li{position:relative;padding-left:30px;font:700 15.5px/1.35 Manrope,sans-serif;color:var(--noche)}
+.trae li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C3345' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.suave{font-size:14px}
+#vdlg{max-width:min(96vw,960px);background:#000;border-radius:14px;overflow:hidden}
+#vdlg .marco{position:relative;aspect-ratio:16/9;width:100%}
+#vdlg iframe,#vdlg video{position:absolute;inset:0;width:100%;height:100%;border:0}
 dialog{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,420px);width:100%}
 dialog::backdrop{background:#000c}
 dialog video{width:100%;max-height:80vh;display:block}
@@ -379,8 +423,7 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
   <h1 id="titular">{{H1}}</h1>
   {{VIDEO}}
   <button type="button" class="btn" data-abre="arriba">{{BOTON}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="micro" id="micro">Sin costo · {{CUPOS}} · <span id="fecha">Llamadas hasta el jueves 17</span></p>
-  <p class="vivo" id="vivo" aria-live="polite"><i></i><span></span></p>
+  <p class="micro" id="micro">Sin costo · <b>{{CUPOS}}</b></p>
   <p class="reservas" id="reservas" aria-live="polite"></p>
 </div></header>
 
@@ -422,7 +465,7 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
 <section class="cierre"><div class="w">
   <h2>{{H1}}</h2>
   <button type="button" class="btn" data-abre="cierre">{{BOTON}}</button>
-  <p class="micro" style="color:var(--gris)" id="fecha2">Llamadas hasta el jueves 17 de diciembre. Después vuelvo a abrir la agenda el lunes 4 de enero, por las tardes.</p>
+  <p class="micro" style="color:var(--gris)">Sin costo · {{CUPOS}}</p>
 </div></section>
 
 <footer class="legal"><div class="w">
@@ -440,7 +483,7 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
   <form class="qz-f" id="qz-f" novalidate>
    <fieldset class="qz-p on" data-p="0">
     <p class="qz-n">Paso 1 de {{QZ_N}}</p>
-    <p class="qz-q">¿A dónde te envío la confirmación?</p>
+    <div class="dice"><img class="av" src="{{FOTO}}" alt="" width="40" height="40"><p class="qz-q">¡Hola! ¿A dónde te envío la confirmación?</p></div>
     <p class="qz-s">Así te llega el horario y el link de la llamada.</p>
     <label class="campo" data-c="nombre">Tu nombre<input name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido" required><span class="e">Escribe tu nombre.</span></label>
     <label class="campo" data-c="email">Tu correo<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required><span class="e">Revisa tu correo.</span></label>
@@ -449,22 +492,28 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
    </fieldset>
    {{QZ_PREGUNTAS}}
    <div class="qz-fin" id="qz-si">
-    <p class="qz-t" id="qz-si-t">Listo. Elige tu horario.</p>
+    <div class="dice"><img class="av" src="{{FOTO}}" alt="" width="40" height="40"><p class="qz-q" id="qz-si-t">Listo. Elige el día y la hora de tu llamada.</p></div>
     <p class="qz-s" id="qz-si-s">Son {{MIN}} minutos por videollamada, sin costo. Toca un día para ver las horas.</p>
     <div class="qz-cal" id="qz-cal"><p class="cargando">Cargando los horarios…</p></div>
     <label class="permiso" id="permiso"><input type="checkbox" id="permiso-ok"><span>Si reservo, pueden mostrar en esta página mi primer nombre y mi ciudad.<input class="ciudad" id="permiso-ciudad" type="text" placeholder="Tu ciudad" autocomplete="address-level2"></span></label>
    </div>
    <div class="qz-fin fuera" id="qz-no">
-    <p class="qz-t">Gracias por contarme, <span class="qz-nom"></span>.</p>
-    <p>Por lo que me cuentas, hoy esta llamada no es el mejor paso para ti. Prefiero decírtelo ahora y no hacerte perder tiempo.</p>
-    <p>Para este momento escribí mis libros: la Colección Sanadores Libres. Te van a servir más que una llamada.</p>
-    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Ver la Colección Sanadores Libres</a>
+    <div class="mock" aria-hidden="true"><span class="cinta" id="cinta" hidden></span>
+     <div class="tel"><img src="{{CDN}}imgs/app/dia1.webp" alt="" loading="lazy"></div>
+     <img class="lb lb1" src="{{CDN}}imgs/tapas/bosque-chica.webp" alt="" loading="lazy"><img class="lb lb2" src="{{CDN}}imgs/tapas/sanadores-chica.webp" alt="" loading="lazy">
+     <img class="lb lb3" src="{{CDN}}imgs/tapas/libertades-chica.webp" alt="" loading="lazy"><img class="lb lb4" src="{{CDN}}imgs/tapas/rio-chica.webp" alt="" loading="lazy"></div>
+    <p class="qz-t">Gracias, <span class="qz-nom"></span>. {{NO_T}}</p>
+    <p>{{NO_P}}</p>
+    <ul class="trae"><li>Los 8 libros de la Colección Sanadores Libres</li><li>Los primeros 5 días de la app</li><li>El Mentor con IA, para tus dudas</li></ul>
+    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Ver la colección</a>
+    <p class="suave">{{NO_FIN}}</p>
    </div>
    <div class="qz-nav" id="qz-nav"><button type="button" class="atras" id="qz-atras" hidden>Atrás</button><button type="submit" class="btn" id="qz-go">Seguir</button></div>
   </form>
  </div>
 </div>
 
+<dialog id="vdlg" aria-label="Video"><button type="button" aria-label="Cerrar">×</button><div class="marco"></div></dialog>
 <dialog id="dlg"><button type="button" aria-label="Cerrar">×</button><video controls playsinline></video></dialog>
 
 <script>
@@ -475,25 +524,17 @@ var Q=new URLSearchParams(location.search),UTM={};
 Q.forEach(function(v,k){if(/^utm_|^fbclid$|^gclid$/.test(k))UTM[k]=v.slice(0,120);});
 try{var g=JSON.parse(sessionStorage.getItem('tcd_utm')||'{}');for(var k in g)if(!UTM[k])UTM[k]=g[k];sessionStorage.setItem('tcd_utm',JSON.stringify(UTM));}catch(e){}
 
-/* ── fechas: hasta el jue 17 la llamada es de regalo; desde el 18 cambia sola ── */
-var AHORA=Date.now(),CIERRE=Date.parse('2026-12-17T23:59:59-03:00'),NUEVA=Date.parse('2026-12-18T00:00:00-03:00');
-if(AHORA>=NUEVA){
-  $('#fecha').textContent='Llamadas desde el lunes 4 de enero, por las tardes';
-  $('#fecha2').textContent='Llamadas desde el lunes 4 de enero, por las tardes.'+({{ES_CENTRO}}?'':' Si reservas antes del 31 de diciembre, mantienes el precio 2026.');
-}else{
-  var dias=Math.ceil((CIERRE-AHORA)/864e5);
-  $('#fecha').textContent=dias>1?'Quedan '+dias+' días para reservar':dias===1?'Último día para reservar':'Hoy cierra la agenda';
-}
-
 /* ── el video ── */
-var V=$('.vid');
+var V=$('.vid'),vd=$('#vdlg'),vm=vd.querySelector('.marco');
+function cierraVid(){vm.innerHTML='';if(vd.open)vd.close();}
 if(V&&!V.dataset.falta)V.querySelector('.tapa').addEventListener('click',function(){
   var h='';
   if(V.dataset.wistia)h='<iframe src="https://fast.wistia.net/embed/iframe/'+V.dataset.wistia+'?autoPlay=true&playsinline=true" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>';
   else if(V.dataset.yt)h='<iframe src="https://www.youtube-nocookie.com/embed/'+V.dataset.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
   else if(V.dataset.mp4)h='<video src="'+V.dataset.mp4+'" controls autoplay playsinline></video>';
-  V.insertAdjacentHTML('beforeend',h);this.remove();px('VideoPlay');
+  vm.innerHTML=h;vd.showModal();px('VideoPlay');
 });
+vd.querySelector('button').addEventListener('click',cierraVid);vd.addEventListener('cancel',cierraVid);vd.addEventListener('click',function(e){if(e.target===vd)cierraVid();});
 
 /* ── testimonios ── */
 var dlg=$('#dlg'),vv=dlg.querySelector('video'),vistos={};
@@ -507,28 +548,14 @@ $('#mas').addEventListener('click',function(){d.querySelectorAll('#grilla .t[hid
 
 /* ── barra fija: aparece cuando el botón de arriba ya no se ve ── */
 var fija=$('#fija'),hb=$('.hero .btn'),cb=$('.cierre .btn');
-function pinta(){var a=hb.getBoundingClientRect().bottom<0,c=cb.getBoundingClientRect().top<innerHeight;fija.classList.toggle('ver',a&&!c);}
-addEventListener('scroll',pinta,{passive:true});pinta();
-
-/* ── movimiento real 1: los días que quedan con horarios, leídos del calendario de GHL ahora mismo ── */
-(function(){
-  var desde=Math.max(AHORA,AHORA>=NUEVA?Date.parse('2027-01-04T00:00:00-03:00'):AHORA),hasta=AHORA<CIERRE?CIERRE:desde+14*864e5;
-  var u='https://backend.leadconnectorhq.com/calendars/'+C.cal+'/free-slots?startDate='+desde+'&endDate='+hasta+'&timezone=America/Argentina/Buenos_Aires';
-  fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-    var dias=Object.keys(j).filter(function(k){return /^\d{4}-\d\d-\d\d$/.test(k)&&j[k]&&j[k].slots&&j[k].slots.length;}).sort();
-    if(!dias.length)return;
-    var f=dias.slice(0,3).map(function(k){return new Date(k+'T12:00:00-03:00').toLocaleDateString('es',{weekday:'long',day:'numeric',timeZone:'America/Argentina/Buenos_Aires'});});
-    var t=f.length===1?'Quedan horarios solo el '+f[0]:'Quedan horarios el '+f.slice(0,-1).join(', ')+' y el '+f[f.length-1];
-    if(AHORA>=NUEVA)t='Primeros horarios: '+f.join(', ');
-    var v=$('#vivo');v.querySelector('span').textContent=t;v.classList.add('ver');
-  }).catch(function(){});
-})();
+function pinta(){var r=hb.getBoundingClientRect(),fuera=r.bottom<0||r.top>innerHeight-20,c=cb.getBoundingClientRect().top<innerHeight;fija.classList.toggle('ver',fuera&&!c);}
+addEventListener('scroll',pinta,{passive:true});addEventListener('resize',pinta);pinta();
 
 /* ── movimiento real 2: reservas de la semana (site/movimiento-<ruta>.json, solo si está al día y hay algo que mostrar) ── */
 (function(){
   fetch('https://raw.githubusercontent.com/learners417/landings/main/site/movimiento-'+C.ruta+'.json',{cache:'no-store',credentials:'omit'})
   .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){
-    if(!m||!m.actualizado||AHORA-Date.parse(m.actualizado)>36*36e5)return;
+    if(!m||!m.actualizado||Date.now()-Date.parse(m.actualizado)>36*36e5)return;
     var el=$('#reservas'),txt=[];
     if(m.semana>=3)txt.push(m.semana+' '+(C.vertical==='centros'?'centros reservaron':'profesionales reservaron')+' su llamada esta semana');
     var r=(m.recientes||[]).filter(function(x){return x&&x.nombre;});
@@ -585,9 +612,12 @@ function termina(){
   fin=1;paso(i);go.hidden=true;
   d.querySelectorAll('.qz-nom').forEach(function(s){s.textContent=(D.nombre||'').split(' ')[0];});
   if(no){D.califica='no';guarda('no-califica');px('NoCalifica',{pagina:C.ruta});
-    $('#qz-libros').href='https://tuclinica.digital/libros?desde='+C.ruta+'&via=formulario';$('#qz-no').classList.add('on');return;}
+    $('#qz-libros').href='https://tuclinica.digital/libros?desde='+C.ruta+'&via=formulario';
+    var pr=C.promo||{},hoy=new Date(Date.now()-3*36e5).toISOString().slice(0,10);
+    if(Q.get('promo')==='1'||(pr.activa&&hoy>=pr.desde&&hoy<=pr.hasta)){var ci=$('#cinta');ci.textContent=pr.texto;ci.hidden=false;}
+    $('#qz-no').classList.add('on');return;}
   D.califica='si';guarda('completo');px('QuizCompleto',{pagina:C.ruta});
-  $('#qz-si-t').textContent='Listo, '+(D.nombre||'').split(' ')[0]+'. Elige tu horario.';
+  $('#qz-si-t').textContent='Listo, '+(D.nombre||'').split(' ')[0]+'. Elige el día y la hora de tu llamada.';
   $('#qz-si').classList.add('on');
   precarga();
 }
