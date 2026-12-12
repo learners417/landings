@@ -32,8 +32,8 @@ CAPTURA_URL = ''
 VIDEO_PROF = {}
 VIDEO_CENTROS = {}
 
-# Portada del video: la misma foto clara de Javo para las dos (TCD, 12 dic: «la del centro se me ve más claro»).
-TAPA = CDN + 'imgs/centros/v3/tapa-vsl.webp'
+# Portada del video (TCD, 12 dic 18:25): sin título encima, como /instala-tu-clinica: una toma real de Javo en el sur
+# y la píldora «Toca para verlo». Cada página con su foto.
 
 # Cinta de la Colección Libres en la pantalla de quien no califica. Sin número nunca.
 # activa=False hasta que TCD diga si se menciona la promo y hasta cuándo. Vista previa: ?promo=1
@@ -63,14 +63,14 @@ PAGINAS = {
   eyebrow='Para profesionales con la agenda llena',
   h1='Te armo el sistema para que tu consulta <em>cobre sin depender de tus horas.</em>',
   boton='Quiero mi regalo',
-  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%', foto_pos_tapa='50% 20%', duracion='4:40', portada=('Lo que cobras', '÷ tus horas', '= ?'),
+  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%', tapa=CDN + 'imgs/centros/v3/tapa-prof.webp', tapa_pos='62% 40%', duracion='4:40',
   regalo_t='Lo que te llevas de la llamada',
   regalo=[('Tu primer programa, armado', 'Lo que incluye, cuántas semanas dura y cómo se cobra. Lo preparo yo antes de vernos.'),
           ('El mensaje para ofrecerlo, escrito', 'Para los consultantes que ya confían en ti. Sin anuncios ni desconocidos.')],
   regalo_pie='Es tuyo, sigamos trabajando juntos o no.',
   si=['Atiendes hace 5 años o más.', 'Tienes consultantes todas las semanas.', 'Llegaste al techo de tus horas: si paras, se para todo.'],
   no=['Recién empiezas.', 'Buscas tus primeros consultantes.'],
-  no_pie='Para ese momento escribí mis libros, y te van a servir más que una llamada.',
+  no_pie='Para ese momento armé «Tu nuevo precio»: mi app, el Mentor con IA y mis libros. Te va a servir más que una llamada.',
   cita=('Nadie me pide rebaja. Antes me pedían todo el tiempo.', 'Ani', 'Ani Martínez', 'Trabajó conmigo'),
   cita2=('23 años atendiendo y este año por primera vez dejé de sentir que mi trabajo me estaba comiendo viva.', 'Rosana', 'Rosana', 'Trabajó conmigo'),
   pasos=['Dejas tus datos y respondes 4 preguntas. Toma 1 minuto.', 'Eliges tu horario.', 'Preparo tu regalo con lo que me contaste.',
@@ -89,7 +89,7 @@ PAGINAS = {
   # No califica (etapa 1, avatar nivel alto del 11 dic): menos de 2 años, menos de 5 consultantes por semana o menos de 1.000 USD al mes.
   no_califica='a.anios==="Menos de 2"||a.consultantes==="Menos de 5"||a.facturacion==="Menos de 1.000 USD"',
   no_t='Para este momento de tu consulta, empieza por aquí.', no_fin='Cuando tu consulta crezca, esta llamada te va a estar esperando.',
-  no_p='Por lo que me cuentas, hoy te va a servir más mi colección de libros que una llamada conmigo. Es lo mismo que le recomendaría a un colega.',
+  no_p='Por lo que me cuentas, hoy te sirve más «Tu nuevo precio» que una llamada: en cinco días, con mi app, sellas el precio nuevo de tu consulta y el valor real de tu hora. Es lo mismo que le recomendaría a un colega.',
  ),
  'programa-de-tu-centro': dict(
   vertical='centros', cupos='Solo 3 centros', cal='tkpCZBdxgaSeP5Y4oJPr', minutos=20,
@@ -98,7 +98,7 @@ PAGINAS = {
   eyebrow='Para centros de salud y bienestar integral con 5 profesionales o más',
   h1='Le armo a tu centro un ingreso mensual <em>que no depende del turno de cada día.</em>',
   boton='Quiero el regalo para mi centro',
-  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%', foto_pos_tapa='50% 30%', duracion='4:10', portada=('Tu centro:', '¿cuánto factura', 'en marzo?'),
+  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%', tapa=CDN + 'imgs/centros/v3/tapa-centros.webp', tapa_pos='50% 40%', duracion='4:10',
   regalo_t='Lo que se lleva tu centro de la llamada',
   regalo=[('La suscripción mensual de tu centro, armada', 'Un grupo online que da uno de tus especialistas y el centro cobra cada mes. Lo preparo yo antes de vernos.'),
           ('El mensaje para quienes ya se atienden', 'Para quienes esperan turno o ya terminaron su plan. Sin anuncios ni desconocidos.')],
@@ -123,7 +123,7 @@ PAGINAS = {
   ],
   no_califica='a.profesionales==="De 1 a 4"',
   no_t='Para un equipo de tu tamaño, empieza por aquí.', no_fin='Cuando el centro crezca, esta llamada te va a estar esperando.',
-  no_p='Esta llamada es para centros de 5 profesionales o más. Para tu momento, mi colección de libros te va a servir más. Es lo mismo que le recomendaría a un colega.',
+  no_p='Esta llamada es para centros de 5 profesionales o más. Para tu momento te sirve más «Tu nuevo precio»: en cinco días, con mi app, sellas el precio nuevo de tus sesiones y el valor real de tu hora. Es lo mismo que le recomendaría a un colega.',
  ),
 }
 
@@ -131,19 +131,17 @@ E = html.escape
 
 
 def video_html(v, o):
-    """Portada estilo YouTube: foto grande y clara de Javo, cartel rojo, 3 líneas enormes (una en caja oro), duración y play."""
+    """Portada del video como la de /instala-tu-clinica: toma real de Javo, cartel rojo chico y la píldora para tocar."""
     attr = ''
     if v.get('wistia'): attr = ' data-wistia="%s"' % v['wistia']
     elif v.get('youtube'): attr = ' data-yt="%s"' % v['youtube']
     elif v.get('mp4'): attr = ' data-mp4="%s"' % v['mp4']
     else: attr = ' data-falta="1"'
-    l1, l2, caja = o['portada']
     return ('<div class="vid"%s><button type="button" class="tapa" aria-label="Ver el video, %s minutos">'
-            '<img src="%s" alt="" width="800" height="800" fetchpriority="high">'
+            '<img src="%s" alt="Javo Katz en el sur" width="960" height="540" fetchpriority="high" style="object-position:%s">'
             '<span class="tapa-tag">Mira esto antes de reservar</span>'
-            '<span class="tapa-txt"><span>%s</span><span>%s</span><b>%s</b></span>'
-            '<span class="tapa-dur">%s</span><span class="tapa-play"><i></i></span></button></div>'
-            ) % (attr, o['duracion'], TAPA, E(l1), E(l2), E(caja), o['duracion'])
+            '<span class="toca"><i></i><b>Toca para verlo</b><small>%s</small></span></button></div>'
+            ) % (attr, o['duracion'], o['tapa'], o['tapa_pos'], o['duracion'])
 
 
 def pregunta_html(i, n, clave, texto, ops):
@@ -176,7 +174,7 @@ def arma(ruta, o):
      '{{FAQ}}': ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in o['faq']),
      '{{QZ_N}}': str(n), '{{QZ_PREGUNTAS}}': pasos_q, '{{MIN}}': str(o['minutos']), '{{CUPOS}}': E(o['cupos']),
      '{{CFG}}': json.dumps(cfg, ensure_ascii=False), '{{NO_CALIFICA}}': o['no_califica'],
-     '{{NO_T}}': E(o['no_t']), '{{NO_P}}': E(o['no_p']), '{{NO_FIN}}': E(o['no_fin']), '{{TAPA}}': TAPA,
+     '{{NO_T}}': E(o['no_t']), '{{TAPA}}': o['tapa'], '{{NO_P}}': E(o['no_p']), '{{NO_FIN}}': E(o['no_fin'])
     }
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -243,36 +241,42 @@ section{padding:52px 0}
 .btn:active{transform:scale(.97)}
 .btn svg{width:20px;height:20px}
 /* ── arriba ── */
-.hero{background:var(--noche) radial-gradient(120% 80% at 50% 0,#2B4E68 0,#1C3345 70%);color:var(--papel);padding:14px 0 28px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero .w{position:relative;text-align:center}
-.marca{display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px Manrope,sans-serif;color:var(--papel);opacity:.92}
-.marca img{width:24px;height:24px}
-.eyebrow{margin:12px auto 8px;font:700 13px/1.35 Manrope,sans-serif;letter-spacing:.03em;color:var(--oro);max-width:34ch}
-h1{font:800 clamp(26px,7.2vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.018em;max-width:20ch;margin:0 auto}
-/* la portada del video: de borde a borde en el celular, como un video de YouTube */
-.vid{position:relative;margin:18px -22px 0;aspect-ratio:6/5;overflow:hidden;background:#0d1c27}
+.lomo{display:flex;height:6px}.lomo i{flex:1}
+.hero{background:radial-gradient(120% 70% at 50% 0,#21496B,var(--noche) 70%);color:var(--papel);padding:16px 0 30px;position:relative;overflow:hidden;text-align:center}
+.hero:before{content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .w{position:relative}
+.marca{display:inline-flex;align-items:center;gap:8px;font:800 12.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+.marca img{width:20px;height:20px}
+h1{font:800 clamp(29px,8vw,44px)/1.08 Manrope,sans-serif;letter-spacing:-.035em;max-width:17em;margin:12px auto 10px;animation:sube .9s cubic-bezier(.2,.8,.2,1) both}
+h1 em{display:block;font-family:Literata,Georgia,serif;letter-spacing:-.02em;margin-top:2px}
+.bajada{font:600 15.5px/1.45 Manrope,sans-serif;color:#CBD8E0;max-width:34ch;margin:0 auto;animation:sube .9s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.escenario{position:relative;padding-top:70px;margin-top:18px}
+.sierra{position:absolute;left:0;top:0;width:100%;height:104px;overflow:visible}
+.sierra .relleno{fill:#ffffff14}
+.sierra .hilo{fill:none;stroke:var(--oro);stroke-width:2;vector-effect:non-scaling-stroke}
+.bandera{position:absolute;left:46%;top:-6px;height:34px;padding-left:20px;border-left:1.5px solid var(--oro);color:var(--oro);font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bandera i{position:absolute;left:0;top:11px;width:15px;height:10px;background:var(--oro);clip-path:polygon(0 0,100% 50%,0 100%)}
+.vid{position:relative;z-index:2;aspect-ratio:16/9;overflow:hidden;background:#0d1c27}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tapa{position:absolute;inset:0;display:block;width:100%;border:0;padding:0;background:none;color:inherit;text-align:left}
-.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transition:transform .6s}
-.tapa:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0E1B2500 30%,#0E1B25b3 62%,#0E1B25f2 100%)}
-.tapa:hover img{transform:scale(1.03)}
-.tapa-tag{position:absolute;z-index:2;left:16px;top:14px;background:#D7342C;color:#fff;font:800 12px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 6px;border-radius:5px;box-shadow:0 6px 14px -6px #000a}
-.tapa-txt{position:absolute;z-index:2;left:16px;right:96px;bottom:18px;font:800 clamp(28px,8.6vw,46px)/.96 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;text-transform:uppercase;text-shadow:0 3px 18px #0009}
-.tapa-txt>span{display:block}
-.tapa-txt b{display:inline-block;margin-top:8px;background:var(--oro);color:var(--noche);padding:3px 10px 4px;border-radius:6px;transform:rotate(-2.5deg);text-shadow:none;box-shadow:0 8px 0 -2px #0007}
-.tapa-dur{position:absolute;z-index:2;right:14px;top:14px;background:#000d;color:#fff;font:800 12.5px/1 Manrope,sans-serif;padding:6px 7px;border-radius:5px}
-.tapa-play{position:absolute;z-index:3;right:16px;bottom:20px;width:68px;height:48px;border-radius:14px;background:#D7342C;display:grid;place-items:center;box-shadow:0 10px 24px -8px #000c}
-.tapa-play:before{content:"";position:absolute;inset:-6px;border-radius:18px;border:2px solid #D7342C;animation:ond 2.2s infinite}
-.tapa-play i{border-left:19px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-@keyframes ond{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
-@media(min-width:600px){
-  .vid{margin:22px auto 0;aspect-ratio:16/9;border-radius:18px;max-width:640px;box-shadow:0 30px 60px -28px #000d}
-  .tapa img{left:auto;width:62%;object-position:50% 18%}
-  .tapa:after{background:linear-gradient(90deg,#0E1B25 36%,#0E1B25cc 46%,#0E1B2500 70%)}
-  .tapa-txt{right:42%;bottom:auto;top:24%;font-size:40px}
+.tapa{position:absolute;inset:0;display:block;width:100%;border:0;padding:0;background:none;color:inherit}
+.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:vivo 18s ease-in-out infinite alternate}
+@keyframes vivo{from{transform:scale(1)}to{transform:scale(1.07)}}
+.tapa:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(16,29,40,.65))}
+.tapa-tag{position:absolute;z-index:2;left:12px;top:12px;background:#D7342C;color:#fff;font:800 10.5px/1 Manrope,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:6px 8px 5px;border-radius:4px;box-shadow:0 6px 14px -6px #000a}
+.toca{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(18,34,47,.62);border:1px solid rgba(231,197,131,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px #0006;color:#fff;font:700 15.5px Manrope,sans-serif}
+.toca i{width:42px;height:42px;border-radius:50%;background:var(--oro);display:grid;place-items:center;flex:none;position:relative}
+.toca i:before{content:"";border-left:14px solid var(--noche);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.toca i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--oro);animation:ond 2.2s infinite}
+.toca small{font:700 12.5px Manrope,sans-serif;color:#FBF8F1b3;padding-left:8px;border-left:1px solid #FBF8F140}
+@keyframes ond{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+@media(min-width:700px){
+  .escenario{max-width:860px;margin:6px auto 0;padding:80px 24px 0}
+  .sierra{height:150px}
+  .vid{border-radius:16px;box-shadow:0 0 0 1px #E7C58355,0 50px 90px -30px #000c}
+  .bandera{left:70%}
 }
-.hero .btn{margin-top:20px}
+.hero .btn{margin-top:22px}
 .micro{margin-top:12px;font:600 14px/1.4 Manrope,sans-serif;color:#FBF8F1cc}
 .micro b{color:var(--oro);font-weight:800}
 .reservas{display:none;margin:10px auto 0;font:600 13.5px/1.35 Manrope,sans-serif;color:#FBF8F1cc;min-height:18px}
@@ -393,12 +397,12 @@ h1{font:800 clamp(26px,7.2vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.018e
 .fuera .qz-t{margin-top:4px}
 .mock{position:relative;height:250px;margin:-6px -20px 14px;background:radial-gradient(70% 90% at 50% 100%,#2B4E68 0,#1C3345 75%);overflow:hidden;border-radius:0 0 28px 28px}
 .mock:before{content:"";position:absolute;left:50%;bottom:-40px;width:280px;height:120px;margin-left:-140px;background:radial-gradient(closest-side,#E7C58355,#E7C58300)}
-.mock .tel{position:absolute;left:50%;top:26px;width:120px;margin-left:-60px;aspect-ratio:9/19.5;border-radius:20px;background:#0B151D;padding:5px;box-shadow:0 26px 40px -18px #000;transform:rotate(3deg)}
+.mock .tel{position:absolute;z-index:3;left:50%;top:22px;width:132px;margin-left:-66px;aspect-ratio:9/19.5;border-radius:20px;background:#0B151D;padding:5px;box-shadow:0 26px 40px -18px #000;transform:rotate(3deg)}
 .mock .tel img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:15px}
-.mock .lb{position:absolute;bottom:-18px;width:92px;border-radius:3px 6px 6px 3px;box-shadow:-2px 0 0 #0003 inset,0 18px 28px -10px #000d}
+.mock .lb{position:absolute;bottom:-18px;width:78px;border-radius:3px 6px 6px 3px;box-shadow:-2px 0 0 #0003 inset,0 18px 28px -10px #000d}
 .mock .lb1{left:calc(50% - 150px);transform:rotate(-14deg);bottom:-4px}
-.mock .lb2{left:calc(50% - 92px);transform:rotate(-5deg);bottom:-28px;z-index:2}
-.mock .lb3{left:calc(50% + 4px);transform:rotate(6deg);bottom:-30px;z-index:2}
+.mock .lb2{left:calc(50% - 104px);transform:rotate(-7deg);bottom:-24px;z-index:2}
+.mock .lb3{left:calc(50% + 28px);transform:rotate(7deg);bottom:-26px;z-index:2}
 .mock .lb4{left:calc(50% + 62px);transform:rotate(15deg);bottom:-8px}
 .cinta{position:absolute;z-index:3;top:26px;left:-42px;transform:rotate(-35deg);background:#D7342C;color:#fff;font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 40px;box-shadow:0 6px 14px -6px #000a}
 .trae{list-style:none;text-align:left;margin:16px auto 0;max-width:340px;display:grid;gap:8px}
@@ -417,15 +421,24 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
 </style>
 </head>
 <body>
-<header class="hero"><div class="w">
-  <p class="marca"><img src="{{CDN}}imgs/organico/logo-chico.webp" alt="" width="24" height="24">Tu Clínica Digital</p>
-  <p class="eyebrow" id="eyebrow">{{EYEBROW}}</p>
-  <h1 id="titular">{{H1}}</h1>
-  {{VIDEO}}
-  <button type="button" class="btn" data-abre="arriba">{{BOTON}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="micro" id="micro">Sin costo · <b>{{CUPOS}}</b></p>
-  <p class="reservas" id="reservas" aria-live="polite"></p>
-</div></header>
+<div class="lomo" aria-hidden="true"><i style="background:#2B4E68"></i><i style="background:#904932"></i><i style="background:#B08A3E"></i><i style="background:#4A979B"></i><i style="background:#2C4A38"></i></div>
+<header class="hero">
+  <p class="marca"><img src="{{CDN}}imgs/organico/logo-chico.webp" alt="" width="20" height="20">Tu Clínica Digital</p>
+  <div class="w">
+    <h1 id="titular">{{H1}}</h1>
+    <p class="bajada" id="eyebrow">{{EYEBROW}}</p>
+  </div>
+  <div class="escenario">
+    <svg class="sierra" viewBox="0 0 1500 260" preserveAspectRatio="none" aria-hidden="true"><path class="relleno" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98 L1500 260 L0 260Z"/><path class="hilo" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98"/></svg>
+    <span class="bandera" aria-hidden="true"><i></i>Tu regalo</span>
+    {{VIDEO}}
+  </div>
+  <div class="w">
+    <button type="button" class="btn" data-abre="arriba">{{BOTON}} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="micro" id="micro">Sin costo · <b>{{CUPOS}}</b></p>
+    <p class="reservas" id="reservas" aria-live="polite"></p>
+  </div>
+</header>
 
 <section><div class="w">
   <h2>Es un regalo, <em>pero no es para cualquiera.</em></h2>
@@ -504,8 +517,8 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
      <img class="lb lb3" src="{{CDN}}imgs/tapas/libertades-chica.webp" alt="" loading="lazy"><img class="lb lb4" src="{{CDN}}imgs/tapas/rio-chica.webp" alt="" loading="lazy"></div>
     <p class="qz-t">Gracias, <span class="qz-nom"></span>. {{NO_T}}</p>
     <p>{{NO_P}}</p>
-    <ul class="trae"><li>Los 8 libros de la Colección Sanadores Libres</li><li>Los primeros 5 días de la app</li><li>El Mentor con IA, para tus dudas</li></ul>
-    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Ver la colección</a>
+    <ul class="trae"><li>Cinco días guiados en mi app, paso a paso</li><li>El Mentor con IA, para tus dudas de cada día</li><li>Mis 8 libros, para acompañarte en el camino</li></ul>
+    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Quiero mi nuevo precio</a>
     <p class="suave">{{NO_FIN}}</p>
    </div>
    <div class="qz-nav" id="qz-nav"><button type="button" class="atras" id="qz-atras" hidden>Atrás</button><button type="submit" class="btn" id="qz-go">Seguir</button></div>
