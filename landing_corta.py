@@ -56,7 +56,7 @@ PAGINAS = {
   eyebrow='Para profesionales con la agenda llena',
   h1='Te armo el sistema para que tu consulta <em>cobre sin depender de tus horas.</em>',
   boton='Quiero mi regalo',
-  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%',
+  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%', foto_pos_tapa='50% 20%', duracion='4:40', portada=('Lo que cobras', '÷ tus horas', '= ?'),
   regalo_t='Lo que te llevas de la llamada',
   regalo=[('Tu primer programa, armado', 'Lo que incluye, cuántas semanas dura y cómo se cobra. Lo preparo yo antes de vernos.'),
           ('El mensaje para ofrecerlo, escrito', 'Para los consultantes que ya confían en ti. Sin anuncios ni desconocidos.')],
@@ -89,7 +89,7 @@ PAGINAS = {
   eyebrow='Para centros de salud y bienestar integral con 5 profesionales o más',
   h1='Le armo a tu centro un ingreso mensual <em>que no depende del turno de cada día.</em>',
   boton='Quiero el regalo para mi centro',
-  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%',
+  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%', foto_pos_tapa='50% 30%', duracion='4:10', portada=('Tu centro:', '¿cuánto factura', 'en marzo?'),
   regalo_t='Lo que se lleva tu centro de la llamada',
   regalo=[('La suscripción mensual de tu centro, armada', 'Un grupo online que da uno de tus especialistas y el centro cobra cada mes. Lo preparo yo antes de vernos.'),
           ('El mensaje para quienes ya se atienden', 'Para quienes esperan turno o ya terminaron su plan. Sin anuncios ni desconocidos.')],
@@ -119,19 +119,19 @@ PAGINAS = {
 E = html.escape
 
 
-def video_html(v, foto):
-    if v.get('wistia'):
-        return ('<div class="vid" data-wistia="%s"><img class="vid-tapa" src="https://fast.wistia.com/embed/medias/%s/swatch" alt="" width="640" height="360">'
-                '<button type="button" class="vid-play" aria-label="Ver el video"><span></span></button></div>') % (v['wistia'], v['wistia'])
-    if v.get('youtube'):
-        return ('<div class="vid" data-yt="%s"><img class="vid-tapa" src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="640" height="360">'
-                '<button type="button" class="vid-play" aria-label="Ver el video"><span></span></button></div>') % (v['youtube'], v['youtube'])
-    if v.get('mp4'):
-        return ('<div class="vid" data-mp4="%s"><img class="vid-tapa" src="%s" alt="" width="640" height="360">'
-                '<button type="button" class="vid-play" aria-label="Ver el video"><span></span></button></div>') % (v['mp4'], v.get('tapa', foto))
-    # Lugar reservado hasta que esté el link del video que grabó TCD (no se publica así).
-    return ('<div class="vid vid-falta"><img class="vid-tapa" src="%s" alt="" width="640" height="360" style="object-position:50%% 22%%">'
-            '<button type="button" class="vid-play" aria-label="Video"><span></span></button><p class="vid-nota">Aquí va el video</p></div>') % foto
+def video_html(v, o):
+    """Portada estilo YouTube (pedido de TCD 12 dic): cara grande, 3 palabras enormes, una en caja oro, duración y play."""
+    attr = ''
+    if v.get('wistia'): attr = ' data-wistia="%s"' % v['wistia']
+    elif v.get('youtube'): attr = ' data-yt="%s"' % v['youtube']
+    elif v.get('mp4'): attr = ' data-mp4="%s"' % v['mp4']
+    else: attr = ' data-falta="1"'
+    l1, l2, caja = o['portada']
+    return ('<div class="vid"%s><div class="tapa"><img src="%s" alt="" width="640" height="360" fetchpriority="high" style="object-position:%s">'
+            '<p class="tapa-tag">Mira esto antes de reservar</p>'
+            '<p class="tapa-txt"><span>%s</span><span>%s</span><b>%s</b></p>'
+            '<span class="tapa-dur">%s</span><button type="button" class="vid-play" aria-label="Ver el video"><span></span></button></div></div>'
+            ) % (attr, o['foto'], o['foto_pos_tapa'], l1, l2, caja, o['duracion'])
 
 
 def pregunta_html(i, n, clave, texto, ops):
@@ -153,7 +153,7 @@ def arma(ruta, o):
     rep = {
      '{{TITULO}}': E(o['titulo']), '{{DESC}}': E(o['desc']), '{{RUTA}}': ruta,
      '{{EYEBROW}}': E(o['eyebrow']), '{{H1}}': o['h1'], '{{BOTON}}': E(o['boton']),
-     '{{VIDEO}}': video_html(video, o['foto']), '{{FOTO}}': o['foto'], '{{FOTO_POS}}': o['foto_pos'], '{{CDN}}': CDN,
+     '{{VIDEO}}': video_html(video, o), '{{FOTO}}': o['foto'], '{{FOTO_POS}}': o['foto_pos'], '{{CDN}}': CDN,
      '{{REGALO_T}}': E(o['regalo_t']),
      '{{REGALO}}': ''.join('<li><span class="n">%d</span><div><b>%s</b><p>%s</p></div></li>' % (i + 1, E(a), E(b)) for i, (a, b) in enumerate(o['regalo'])),
      '{{REGALO_PIE}}': E(o['regalo_pie']),
@@ -188,7 +188,7 @@ PLANTILLA = r'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://backend.leadconnectorhq.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" as="image" href="{{FOTO}}" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@1,7..72,500;1,7..72,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@1,7..72,500;1,7..72,600&display=swap" media="print" onload="this.media='all'">
 <script>
 /* Clarity: la etiqueta del anuncio y los eventos de la página (igual que antes). */
 (function(w){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
@@ -235,13 +235,18 @@ section{padding:52px 0}
 .eyebrow{margin:14px auto 8px;font:700 13px/1.35 Manrope,sans-serif;letter-spacing:.04em;color:var(--oro);max-width:32ch}
 h1{font:800 clamp(27px,7.4vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-.015em;max-width:20ch;margin:0 auto}
 .vid{position:relative;margin:18px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0d1c27;box-shadow:0 24px 50px -24px #000c;max-width:640px}
-.vid-tapa{width:100%;height:100%;object-fit:cover}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#0000,#0005);border:0}
-.vid-play span{width:68px;height:68px;border-radius:50%;background:var(--oro);display:grid;place-items:center;box-shadow:0 0 0 0 #E7C58366;animation:lat 2.4s infinite}
-.vid-play span:after{content:"";border-left:20px solid var(--noche);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.vid-nota{position:absolute;left:0;right:0;bottom:10px;font:700 13px Manrope,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
-@keyframes lat{0%,60%,100%{box-shadow:0 0 0 0 #E7C58355}80%{box-shadow:0 0 0 14px #E7C58300}}
+.tapa{position:absolute;inset:0;cursor:pointer}
+.tapa img{position:absolute;right:-8%;top:0;width:68%;height:100%;object-fit:cover}
+.tapa:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0E1B25 34%,#0E1B25d9 48%,#0E1B2500 72%)}
+.tapa-tag{position:absolute;z-index:2;left:4%;top:7%;background:#C8312B;color:#fff;font:800 clamp(9px,2.6vw,13px) Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.tapa-txt{position:absolute;z-index:2;left:4%;top:22%;width:62%;text-align:left;font:800 clamp(19px,6.4vw,38px)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#FBF8F1;text-transform:uppercase;text-shadow:0 2px 0 #0006}
+.tapa-txt span{display:block}
+.tapa-txt b{display:inline-block;margin-top:6px;background:var(--oro);color:var(--noche);padding:2px 8px 3px;border-radius:5px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 6px 0 #0005}
+.tapa-dur{position:absolute;z-index:2;right:3%;bottom:5%;background:#000c;color:#fff;font:700 12px Manrope,sans-serif;padding:2px 6px;border-radius:4px}
+.vid-play{position:absolute;z-index:3;left:auto;right:18%;top:62%;width:60px;height:42px;margin-top:-21px;border:0;border-radius:14px;background:#C8312B;display:grid;place-items:center;box-shadow:0 8px 20px -6px #000a;animation:lat 2.4s infinite}
+.vid-play span{border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+@keyframes lat{0%,60%,100%{transform:scale(1)}80%{transform:scale(1.08)}}
 .hero .btn{margin-top:20px}
 .micro{margin-top:12px;font:600 14px/1.4 Manrope,sans-serif;color:#FBF8F1cc}
 .vivo{display:none;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;padding:7px 14px;border-radius:99px;background:#FBF8F114;border:1px solid #FBF8F12a;
@@ -379,18 +384,18 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
   <p class="reservas" id="reservas" aria-live="polite"></p>
 </div></header>
 
+<section><div class="w">
+  <h2>Es un regalo, <em>pero no es para cualquiera.</em></h2>
+  <div class="quien-es">
+    <div class="col si"><small>Es para ti si</small><ul>{{SI}}</ul></div>
+    <div class="col no"><small>No es para ti si</small><ul>{{NO}}</ul><p>{{NO_PIE}}</p></div>
+  </div>
+</div></section>
+
 <section class="regalo"><div class="w">
   <h2>{{REGALO_T}}</h2>
   <ul class="lista">{{REGALO}}</ul>
   <p class="pie">{{REGALO_PIE}}</p>
-</div></section>
-
-<section><div class="w">
-  <h2>¿Es <em>para ti?</em></h2>
-  <div class="quien-es">
-    <div class="col si"><small>Es para ti si</small><ul>{{SI}}</ul></div>
-    <div class="col no"><small>Todavía no, si</small><ul>{{NO}}</ul><p>{{NO_PIE}}</p></div>
-  </div>
 </div></section>
 
 <section class="pruebas"><div class="w">
@@ -482,7 +487,7 @@ if(AHORA>=NUEVA){
 
 /* ── el video ── */
 var V=$('.vid');
-if(V&&!V.classList.contains('vid-falta'))V.querySelector('.vid-play').addEventListener('click',function(){
+if(V&&!V.dataset.falta)V.querySelector('.tapa').addEventListener('click',function(){
   var h='';
   if(V.dataset.wistia)h='<iframe src="https://fast.wistia.net/embed/iframe/'+V.dataset.wistia+'?autoPlay=true&playsinline=true" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>';
   else if(V.dataset.yt)h='<iframe src="https://www.youtube-nocookie.com/embed/'+V.dataset.yt+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
@@ -584,6 +589,11 @@ function termina(){
   D.califica='si';guarda('completo');px('QuizCompleto',{pagina:C.ruta});
   $('#qz-si-t').textContent='Listo, '+(D.nombre||'').split(' ')[0]+'. Elige tu horario.';
   $('#qz-si').classList.add('on');
+  precarga();
+}
+/* El calendario se pide apenas deja sus datos (escondido), así al final aparece al instante. */
+var calPedido=0;
+function precarga(){if(calPedido)return;calPedido=1;
   var nom=(D.nombre||'').trim().split(/\s+/),p=new URLSearchParams();
   p.set('first_name',nom[0]||'');p.set('last_name',nom.slice(1).join(' '));p.set('full_name',D.nombre||'');p.set('email',D.email||'');p.set('phone',D.telefono||'');
   for(var u in UTM)p.set(u,UTM[u]);
@@ -600,7 +610,7 @@ atras.addEventListener('click',function(){if(i>0)paso(i-1);});
 f.addEventListener('submit',function(e){e.preventDefault();
   if(i===0){if(!datosOk())return;
     if(!guardado.datos){guardado.datos=1;guarda('datos');px('Lead',{content_name:C.ruta},true);}
-    paso(1);return;}
+    paso(1);setTimeout(precarga,400);return;}
   if(!ps[i].querySelector('input:checked'))return;
   if(i<ps.length-1)paso(i+1);else termina();
 });
