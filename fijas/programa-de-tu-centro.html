@@ -64,12 +64,6 @@ h1{font:800 clamp(29px,8vw,44px)/1.08 Manrope,sans-serif;letter-spacing:-.035em;
 h1 em{display:block;font-family:Literata,Georgia,serif;letter-spacing:-.02em;margin-top:2px}
 .bajada{font:600 15.5px/1.45 Manrope,sans-serif;color:#CBD8E0;max-width:34ch;margin:0 auto;animation:sube .9s .1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.escenario{position:relative;padding-top:70px;margin-top:18px}
-.sierra{position:absolute;left:0;top:0;width:100%;height:104px;overflow:visible}
-.sierra .relleno{fill:#ffffff14}
-.sierra .hilo{fill:none;stroke:var(--oro);stroke-width:2;vector-effect:non-scaling-stroke}
-.bandera{position:absolute;left:46%;top:-6px;height:34px;padding-left:20px;border-left:1.5px solid var(--oro);color:var(--oro);font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.bandera i{position:absolute;left:0;top:11px;width:15px;height:10px;background:var(--oro);clip-path:polygon(0 0,100% 50%,0 100%)}
 .vid{position:relative;z-index:2;aspect-ratio:16/9;overflow:hidden;background:#0d1c27}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tapa{position:absolute;inset:0;display:block;width:100%;border:0;padding:0;background:none;color:inherit}
@@ -83,12 +77,6 @@ h1 em{display:block;font-family:Literata,Georgia,serif;letter-spacing:-.02em;mar
 .toca i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--oro);animation:ond 2.2s infinite}
 .toca small{font:700 12.5px Manrope,sans-serif;color:#FBF8F1b3;padding-left:8px;border-left:1px solid #FBF8F140}
 @keyframes ond{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
-@media(min-width:700px){
-  .escenario{max-width:860px;margin:6px auto 0;padding:80px 24px 0}
-  .sierra{height:150px}
-  .vid{border-radius:16px;box-shadow:0 0 0 1px #E7C58355,0 50px 90px -30px #000c}
-  .bandera{left:70%}
-}
 .hero .btn{margin-top:22px}
 .micro{margin-top:12px;font:600 14px/1.4 Manrope,sans-serif;color:#FBF8F1cc}
 .micro b{color:var(--oro);font-weight:800}
@@ -222,6 +210,16 @@ h1 em{display:block;font-family:Literata,Georgia,serif;letter-spacing:-.02em;mar
 .trae li{position:relative;padding-left:30px;font:700 15.5px/1.35 Manrope,sans-serif;color:var(--noche)}
 .trae li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C3345' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
 .suave{font-size:14px}
+.cuatro{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0;text-align:left}
+.cuatro li{background:#fff;border-radius:18px;padding:14px;box-shadow:0 0 0 1px var(--linea) inset,0 18px 30px -24px #1C334588;display:flex;flex-direction:column;gap:3px}
+.cuatro i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#3A6585,#1C3345);margin-bottom:6px;box-shadow:0 0 0 1px #E7C58366}
+.cuatro svg{width:20px;height:20px;fill:none;stroke:var(--oro);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cuatro b{font:800 15.5px/1.2 Manrope,sans-serif;color:var(--noche)}
+.cuatro span{font:600 13px/1.35 Manrope,sans-serif;color:var(--gris)}
+.flota{position:absolute;z-index:4;padding:7px 12px;border-radius:99px;background:#FBF8F1e6;color:var(--noche);font:800 11.5px/1 Manrope,sans-serif;box-shadow:0 10px 24px -8px #000b;backdrop-filter:blur(6px);animation:flota 4s ease-in-out infinite alternate}
+.flota:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--oro);margin-right:6px;vertical-align:1px}
+.f1{right:14px;top:58px}.f2{left:12px;top:120px;animation-delay:-2s}
+@keyframes flota{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 #vdlg{max-width:min(96vw,960px);background:#000;border-radius:14px;overflow:hidden}
 #vdlg .marco{position:relative;aspect-ratio:16/9;width:100%}
 #vdlg iframe,#vdlg video{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -229,6 +227,79 @@ dialog{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,
 dialog::backdrop{background:#000c}
 dialog video{width:100%;max-height:80vh;display:block}
 dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:#0008;color:#fff;width:38px;height:38px;border-radius:50%;font-size:24px}
+/* ═══ Capa premium (12 dic 18:29, TCD: más deluxe, menos plana, con efectos, sin más peso) ═══
+   Todo es CSS: luz, profundidad, hilos de oro y una sola entrada al bajar. Sin imágenes nuevas. */
+:root{--oro2:#F3DDA8;--oro3:#C99A4E;--sombra:0 1px 0 #ffffff0d inset,0 30px 60px -30px #0009}
+body{background:var(--papel)}
+.lomo{display:none}
+.hero{background:
+  radial-gradient(60% 40% at 85% 8%,#E7C5831f,transparent 70%),
+  radial-gradient(90% 60% at 10% 0,#2F5C7E,transparent 70%),
+  linear-gradient(180deg,#1F3C55 0,#152A3B 62%,#122434 100%);padding:18px 0 34px}
+.hero:after{content:"";position:absolute;left:50%;top:0;width:min(560px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#E7C583aa,transparent)}
+.marca{padding:7px 14px 7px 8px;border-radius:99px;background:#ffffff0a;border:1px solid #E7C58333;font-size:11.5px;letter-spacing:.2em}
+h1{margin-top:18px;text-shadow:0 2px 30px #0006}
+h1 em,.cierre h2 em{background:linear-gradient(100deg,var(--oro) 20%,var(--oro2) 45%,var(--oro) 60%,var(--oro3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:brillo 4.5s 1s ease-in-out infinite alternate;padding-bottom:.06em}
+@keyframes brillo{from{background-position:100% 0}to{background-position:0 0}}
+.escena{position:relative;margin:24px 14px 0}
+.aura{position:absolute;inset:8% 4% -4%;width:92%;height:96%;object-fit:cover;filter:blur(34px) saturate(1.5);opacity:.55;transform:scale(1.05);pointer-events:none}
+.vid{border-radius:20px;box-shadow:0 0 0 1px #E7C58366,0 0 0 6px #ffffff08,0 40px 70px -30px #000e}
+.vid:after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff22 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:reflejo 6s 1.5s ease-in-out infinite}
+@keyframes reflejo{0%,70%{background-position:-150% 0}100%{background-position:150% 0}}
+.tapa:after{background:linear-gradient(180deg,#0E1B2540 0,transparent 30%,transparent 50%,#0E1B25c0 100%);inset:0}
+.tapa-tag{left:14px;top:14px}
+.toca{bottom:14px}
+@media(min-width:700px){.escena{max-width:760px;margin:30px auto 0}}
+.btn{background:linear-gradient(180deg,#F4DDA6 0,#E7C583 48%,#D9AF63 100%);box-shadow:0 1px 0 #fff9 inset,0 -2px 0 #0000001a inset,0 18px 34px -14px #E7C58399,0 6px 14px -6px #0007;position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff8c 50%,transparent 65%) -200% 0/200% 100% no-repeat;animation:barrido 4.2s 2s ease-in-out infinite}
+@keyframes barrido{0%,65%{background-position:-200% 0}100%{background-position:200% 0}}
+.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(4px)}
+.micro{letter-spacing:.01em}
+section{position:relative}
+h2{font-size:clamp(26px,7vw,36px);letter-spacing:-.025em}
+/* para quién */
+.quien-es{gap:14px}
+.col{border-radius:22px;padding:22px 20px 12px}
+.si{background:radial-gradient(120% 90% at 100% 0,#3A6585,transparent 60%),linear-gradient(160deg,#2B4E68,#1C3345);box-shadow:0 0 0 1px #E7C58340 inset,0 30px 50px -28px #1C3345cc}
+.col li{padding-left:34px;margin-bottom:4px}
+.si li:before{content:"";top:1px;width:22px;height:22px;border-radius:50%;background:var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C3345' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 4px 10px -4px #E7C583}
+.no{border:1px solid var(--linea);background:#fff;box-shadow:0 20px 40px -30px #1C334555}
+.no li:before{content:"";top:3px;width:18px;height:18px;border-radius:50%;background:#F3E3DF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C3626' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/11px no-repeat}
+/* regalo */
+.regalo{background:radial-gradient(70% 50% at 50% 0,#fff,transparent 70%),var(--crema)}
+.lista li{border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #E3DACB inset,0 26px 40px -28px #1C334577}
+.lista li:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.lista .n{width:40px;height:40px;background:radial-gradient(circle at 30% 25%,#3A6585,#1C3345);box-shadow:0 0 0 1px #E7C58399,0 8px 16px -8px #1C3345;font-family:Literata,serif;font-style:italic;font-size:18px}
+/* pruebas */
+.cita blockquote:before{content:"“";display:block;font:500 72px/0.6 Literata,serif;color:var(--oro);margin-bottom:14px}
+.grilla{gap:10px}
+.grilla .t{border-radius:16px;box-shadow:0 18px 30px -20px #000a;transition:transform .3s}
+.grilla .t:active{transform:scale(.97)}
+.grilla .t:after{content:"";position:absolute;left:50%;top:42%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FBF8F1d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231C3345'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 6px 14px -4px #0008}
+/* Javo */
+.javo{background:radial-gradient(70% 50% at 50% 0,#2F5C7E,transparent 70%),linear-gradient(180deg,#1C3345,#142839);overflow:hidden}
+.yo{border:0;padding:4px;background:conic-gradient(from 200deg,var(--oro),var(--oro3),var(--oro2),var(--oro));box-shadow:0 0 60px -10px #E7C58366}
+.chips li{background:#ffffff08;border-color:#E7C58355;backdrop-filter:blur(6px)}
+/* cómo sigue */
+.pasos{gap:0;position:relative}
+.pasos:before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:1px;background:linear-gradient(var(--oro),var(--lago))}
+.pasos li{padding:0 0 18px;position:relative}
+.pasos span{background:var(--papel);border-color:var(--oro);color:var(--noche);box-shadow:0 0 0 4px var(--papel)}
+.dudas{display:grid;gap:10px}
+.dudas details{border:0;background:#fff;border-radius:16px;padding:0 18px;box-shadow:0 0 0 1px var(--linea) inset,0 14px 26px -22px #1C334566;transition:box-shadow .25s}
+.dudas details[open]{box-shadow:0 0 0 1px #E7C583 inset,0 20px 34px -24px #1C334588}
+.dudas summary:after{content:"";top:50%;right:2px;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--crema) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4E68' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s}
+.dudas details[open] summary:after{content:"";transform:rotate(45deg)}
+/* cierre */
+.cierre{background:radial-gradient(70% 60% at 50% 100%,#E7C58326,transparent 70%),linear-gradient(180deg,#1C3345,#122434);color:var(--papel)}
+.cierre h2{color:var(--papel)}
+.cierre .micro{color:#FBF8F1aa!important}
+.legal{background:#122434;color:#FBF8F166}
+/* barra fija con vidrio */
+.fija{box-shadow:0 1px 0 #fff9 inset,0 20px 40px -12px #000c,0 0 0 6px #12243466}
+/* entrada al bajar: una sola, suave */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
 @media(min-width:900px){section{padding:70px 0}.hero{padding:22px 0 46px}.w{max-width:680px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -241,9 +312,8 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
     <h1 id="titular">Le armo a tu centro un ingreso mensual <em>que no depende del turno de cada día.</em></h1>
     <p class="bajada" id="eyebrow">Para centros de salud y bienestar integral con 5 profesionales o más</p>
   </div>
-  <div class="escenario">
-    <svg class="sierra" viewBox="0 0 1500 260" preserveAspectRatio="none" aria-hidden="true"><path class="relleno" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98 L1500 260 L0 260Z"/><path class="hilo" d="M0 190 L40 168 L90 148 L130 126 L160 130 L200 150 L250 180 L290 202 L340 206 L380 196 L420 178 L460 150 L500 126 L530 102 L555 88 L570 95 L610 80 L660 62 L690 59 L720 66 L760 82 L810 98 L860 115 L910 135 L960 155 L1010 168 L1050 182 L1085 170 L1120 140 L1160 128 L1190 136 L1230 124 L1260 119 L1275 122 L1300 105 L1335 88 L1380 92 L1420 102 L1460 102 L1500 98"/></svg>
-    <span class="bandera" aria-hidden="true"><i></i>Tu regalo</span>
+  <div class="escena">
+    <img class="aura" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/tapa-centros.webp" alt="" aria-hidden="true">
     <div class="vid" data-falta="1"><button type="button" class="tapa" aria-label="Ver el video, 4:10 minutos"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/tapa-centros.webp" alt="Javo Katz en el sur" width="960" height="540" fetchpriority="high" style="object-position:50% 40%"><span class="tapa-tag">Mira esto antes de reservar</span><span class="toca"><i></i><b>Toca para verlo</b><small>4:10</small></span></button></div>
   </div>
   <div class="w">
@@ -268,8 +338,8 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
 </div></section>
 
 <section class="pruebas"><div class="w">
-  <figure class="cita c1"><blockquote>«23 años atendiendo y este año por primera vez dejé de sentir que mi trabajo me estaba comiendo viva.»</blockquote><figcaption><button type="button" class="ver" data-ver="Rosana"><span class="ver-p"></span>Ver el video de Rosana</button><small>Trabajó conmigo</small></figcaption></figure>
-  <figure class="cita c2"><blockquote>«Nadie me pide rebaja. Antes me pedían todo el tiempo.»</blockquote><figcaption><button type="button" class="ver" data-ver="Ani"><span class="ver-p"></span>Ver el video de Ani Martínez</button><small>Trabajó conmigo</small></figcaption></figure>
+  <figure class="cita c1"><blockquote>23 años atendiendo y este año por primera vez dejé de sentir que mi trabajo me estaba comiendo viva.</blockquote><figcaption><button type="button" class="ver" data-ver="Rosana"><span class="ver-p"></span>Ver el video de Rosana</button><small>Trabajó conmigo</small></figcaption></figure>
+  <figure class="cita c2"><blockquote>Nadie me pide rebaja. Antes me pedían todo el tiempo.</blockquote><figcaption><button type="button" class="ver" data-ver="Ani"><span class="ver-p"></span>Ver el video de Ani Martínez</button><small>Trabajó conmigo</small></figcaption></figure>
   <div class="grilla" id="grilla"><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abc83aa6c64b8e488a2f025.mp4" data-nombre="Ani"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abc83aa6c64b8e488a2f025-ani.webp" alt=""><b>Ani</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e2fb76acb4a93c0ffd.mp4" data-nombre="Rosana"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e2fb76acb4a93c0ffd.webp" alt=""><b>Rosana</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9b6e65597aeb9d7eca5b7.mp4" data-nombre="Gastón"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9b6e65597aeb9d7eca5b7.webp" alt=""><b>Gastón</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e5fa5597aeb9d7f13c31.mp4" data-nombre="Majo"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e5fa5597aeb9d7f13c31.webp" alt=""><b>Majo</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b40116ed327815b69e1a.mp4" data-nombre="Kath" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b40116ed327815b69e1a.webp" alt=""><b>Kath</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e2aac13d4373c2d28d8a.mp4" data-nombre="Damián" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e2aac13d4373c2d28d8a.webp" alt=""><b>Damián</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9ba4abe703c7b30305435.mp4" data-nombre="Karina" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9ba4abe703c7b30305435.webp" alt=""><b>Karina</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9e143b4d207ff9d0c5bc7.mp4" data-nombre="Federico" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9e143b4d207ff9d0c5bc7.webp" alt=""><b>Federico</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6abaf9a37ef452865a2fd7b4.mp4" data-nombre="Alejandra" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6abaf9a37ef452865a2fd7b4-ale.webp" alt=""><b>Alejandra</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ab9df5c5597aeb9d7f0b331.mp4" data-nombre="Grace" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ab9df5c5597aeb9d7f0b331.webp" alt=""><b>Grace</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6ad260a5f9a985d42cbe18a8.mp4" data-nombre="Roberto" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6ad260a5f9a985d42cbe18a8.webp" alt=""><b>Roberto</b></button><button type="button" class="t" data-src="https://assets.cdn.filesafe.space/SImzaMApYvtVV8UzvlgD/media/6aa0b1e24f7a82c2a89ab5c7.mov" data-nombre="Testimonio" hidden><img loading="lazy" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/casos/6aa0b1e24f7a82c2a89ab5c7.webp" alt=""></button></div>
   <button type="button" class="mas" id="mas">Ver más videos</button>
   <p class="nota">Personas reales que trabajaron conmigo · Los resultados varían</p>
@@ -327,11 +397,17 @@ dialog button{position:absolute;top:6px;right:8px;z-index:2;border:0;background:
     <div class="mock" aria-hidden="true"><span class="cinta" id="cinta" hidden></span>
      <div class="tel"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/app/dia1.webp" alt="" loading="lazy"></div>
      <img class="lb lb1" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/bosque-chica.webp" alt="" loading="lazy"><img class="lb lb2" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/sanadores-chica.webp" alt="" loading="lazy">
+ <span class="flota f1">Juego del Sur</span><span class="flota f2">Comunidad Sanadores Libres</span>
      <img class="lb lb3" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/libertades-chica.webp" alt="" loading="lazy"><img class="lb lb4" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/tapas/rio-chica.webp" alt="" loading="lazy"></div>
-    <p class="qz-t">Gracias, <span class="qz-nom"></span>. Para un equipo de tu tamaño, empieza por aquí.</p>
-    <p>Esta llamada es para centros de 5 profesionales o más. Para tu momento te sirve más «Tu nuevo precio»: en cinco días, con mi app, sellas el precio nuevo de tus sesiones y el valor real de tu hora. Es lo mismo que le recomendaría a un colega.</p>
-    <ul class="trae"><li>Cinco días guiados en mi app, paso a paso</li><li>El Mentor con IA, para tus dudas de cada día</li><li>Mis 8 libros, para acompañarte en el camino</li></ul>
-    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Quiero mi nuevo precio</a>
+    <p class="qz-t">Gracias, <span class="qz-nom"></span>. Para un equipo de tu tamaño, mi Colección Libres te va a servir más.</p>
+    <p>Esta llamada es para centros de 5 profesionales o más. Para tu momento te conviene empezar por aquí. Es lo mismo que le recomendaría a un colega.</p>
+    <ul class="cuatro">
+     <li><i><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></i><b>La app</b><span>Tu camino, día a día, con el Mentor con IA</span></li>
+     <li><i><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5v13c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg></i><b>Los 8 libros</b><span>Escritos para los que sanan</span></li>
+     <li><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg></i><b>Los juegos</b><span>Para ordenar tu consulta jugando</span></li>
+     <li><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5M14.5 14.2c2.6-.5 5 1 5.8 4.3"/></svg></i><b>La comunidad</b><span>Sanadores Libres, entre colegas</span></li>
+    </ul>
+    <a class="btn" id="qz-libros" href="https://tuclinica.digital/libros">Conocer mi Colección Libres</a>
     <p class="suave">Cuando el centro crezca, esta llamada te va a estar esperando.</p>
    </div>
    <div class="qz-nav" id="qz-nav"><button type="button" class="atras" id="qz-atras" hidden>Atrás</button><button type="submit" class="btn" id="qz-go">Seguir</button></div>
@@ -361,6 +437,12 @@ if(V&&!V.dataset.falta)V.querySelector('.tapa').addEventListener('click',functio
   vm.innerHTML=h;vd.showModal();px('VideoPlay');
 });
 vd.querySelector('button').addEventListener('click',cierraVid);vd.addEventListener('cancel',cierraVid);vd.addEventListener('click',function(e){if(e.target===vd)cierraVid();});
+
+/* ── entrada al bajar ── */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  d.querySelectorAll('section .w>*').forEach(function(el){el.classList.add('rv');io.observe(el);});
+}
 
 /* ── testimonios ── */
 var dlg=$('#dlg'),vv=dlg.querySelector('video'),vistos={};
