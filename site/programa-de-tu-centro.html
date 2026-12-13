@@ -452,7 +452,7 @@ h2{font-size:clamp(26px,7vw,36px);letter-spacing:-.025em}
 
 <script>
 (function(){
-var C={"ruta": "programa-de-tu-centro", "vertical": "centros", "cal": "tkpCZBdxgaSeP5Y4oJPr", "pixel": "1306012398373458", "captura": "", "minutos": 20, "promo": {"activa": false, "desde": "2026-12-18", "hasta": "2027-01-07", "texto": "Precio de fiestas"}},d=document,$=function(s){return d.querySelector(s)},P=C.pixel;
+var C={"ruta": "programa-de-tu-centro", "vertical": "centros", "cal": "tkpCZBdxgaSeP5Y4oJPr", "pixel": "1306012398373458", "captura": "https://services.leadconnectorhq.com/hooks/SImzaMApYvtVV8UzvlgD/webhook-trigger/c9b13dcf-2447-4964-9460-8ef3438b7acd", "minutos": 20, "promo": {"activa": false, "desde": "2026-12-18", "hasta": "2027-01-07", "texto": "Precio de fiestas"}},d=document,$=function(s){return d.querySelector(s)},P=C.pixel;
 function px(ev,data,std){if(window.fbq){fbq(std?'trackSingle':'trackSingleCustom',P,ev,data||{});}if(window.tcdCl)tcdCl(ev);}
 var Q=new URLSearchParams(location.search),UTM={};
 Q.forEach(function(v,k){if(/^utm_|^fbclid$|^gclid$/.test(k))UTM[k]=v.slice(0,120);});
@@ -551,14 +551,13 @@ if(location.hash==='#reservar')setTimeout(abre,300);
 function guarda(etapa){
   D.etapa=etapa;try{localStorage.setItem('tcd_agenda',JSON.stringify(D));}catch(e){}
   if(!C.captura)return;
-  var b=new URLSearchParams();var nom=(D.nombre||'').trim().split(/\s+/);
-  b.set('etapa',etapa);b.set('pagina',C.ruta);b.set('vertical',C.vertical);
-  b.set('first_name',nom[0]||'');b.set('last_name',nom.slice(1).join(' '));b.set('email',D.email||'');b.set('phone',D.telefono||'');
-  b.set('canal',UTM.utm_source||'directo');for(var k in UTM)b.set(k,UTM[k]);
-  for(var k2 in D)if(['nombre','email','telefono','etapa'].indexOf(k2)<0)b.set(k2,D[k2]);
-  b.set('url',location.href.split('#')[0]);
-  var ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(C.captura,b);}catch(e){}
-  if(!ok)try{fetch(C.captura,{method:'POST',mode:'no-cors',keepalive:true,body:b});}catch(e){}
+  var nom=(D.nombre||'').trim().split(/\s+/),b={etapa:etapa,pagina:C.ruta,vertical:C.vertical,
+    first_name:nom[0]||'',last_name:nom.slice(1).join(' '),email:D.email||'',phone:D.telefono||'',canal:UTM.utm_source||'directo'};
+  for(var k in UTM)b[k]=UTM[k];
+  for(var k2 in D)if(['nombre','email','telefono','etapa'].indexOf(k2)<0)b[k2]=D[k2];
+  b.url=location.href.split('#')[0];
+  /* JSON: el disparador Inbound Webhook de GHL lo lee directo (probado 12 dic: CORS permite JSON desde el navegador). */
+  try{fetch(C.captura,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}
 }
 function err(c,mal){var l=f.querySelector('[data-c='+c+']');l.classList.toggle('err',mal);return !mal;}
 function datosOk(){

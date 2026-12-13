@@ -25,7 +25,7 @@ PIXEL = '1306012398373458'
 # ── Donde se guarda cada paso del formulario ──────────────────────────────────────────────
 # URL del disparador «Inbound Webhook» del flujo de GHL «Agenda · datos del formulario».
 # Vacía = el formulario anda igual (y el calendario recibe los datos), pero no guarda nada antes de agendar.
-CAPTURA_URL = ''
+CAPTURA_URL = 'https://services.leadconnectorhq.com/hooks/SImzaMApYvtVV8UzvlgD/webhook-trigger/c9b13dcf-2447-4964-9460-8ef3438b7acd'
 
 # ── El video de cada página ──────────────────────────────────────────────────────────────
 # Uno de: {'wistia': 'id'} · {'youtube': 'id'} · {'mp4': 'url', 'tapa': 'url'} · {} (lugar reservado).
@@ -747,14 +747,13 @@ if(location.hash==='#reservar')setTimeout(abre,300);
 function guarda(etapa){
   D.etapa=etapa;try{localStorage.setItem('tcd_agenda',JSON.stringify(D));}catch(e){}
   if(!C.captura)return;
-  var b=new URLSearchParams();var nom=(D.nombre||'').trim().split(/\s+/);
-  b.set('etapa',etapa);b.set('pagina',C.ruta);b.set('vertical',C.vertical);
-  b.set('first_name',nom[0]||'');b.set('last_name',nom.slice(1).join(' '));b.set('email',D.email||'');b.set('phone',D.telefono||'');
-  b.set('canal',UTM.utm_source||'directo');for(var k in UTM)b.set(k,UTM[k]);
-  for(var k2 in D)if(['nombre','email','telefono','etapa'].indexOf(k2)<0)b.set(k2,D[k2]);
-  b.set('url',location.href.split('#')[0]);
-  var ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(C.captura,b);}catch(e){}
-  if(!ok)try{fetch(C.captura,{method:'POST',mode:'no-cors',keepalive:true,body:b});}catch(e){}
+  var nom=(D.nombre||'').trim().split(/\s+/),b={etapa:etapa,pagina:C.ruta,vertical:C.vertical,
+    first_name:nom[0]||'',last_name:nom.slice(1).join(' '),email:D.email||'',phone:D.telefono||'',canal:UTM.utm_source||'directo'};
+  for(var k in UTM)b[k]=UTM[k];
+  for(var k2 in D)if(['nombre','email','telefono','etapa'].indexOf(k2)<0)b[k2]=D[k2];
+  b.url=location.href.split('#')[0];
+  /* JSON: el disparador Inbound Webhook de GHL lo lee directo (probado 12 dic: CORS permite JSON desde el navegador). */
+  try{fetch(C.captura,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}
 }
 function err(c,mal){var l=f.querySelector('[data-c='+c+']');l.classList.toggle('err',mal);return !mal;}
 function datosOk(){
