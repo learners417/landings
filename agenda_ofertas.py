@@ -660,3 +660,8 @@ for _r in ('enero-cobrado', 'programa-de-tu-centro'):
     _h = _h.replace('Pacientes', 'Consultantes').replace('pacientes', 'consultantes').replace('Paciente', 'Consultante').replace('paciente', 'consultante')
     _h = _h.replace('<link rel="preconnect" href="https://fast.wistia.com" crossorigin>', '<link rel="preconnect" href="https://api.leadconnectorhq.com"><link rel="preconnect" href="https://link.msgsndr.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">')
     open(_p, 'w', encoding='utf-8').write(_h)
+
+# 12 dic 2026: /enero-cobrado y /programa-de-tu-centro ahora salen de landing_corta.py (página corta con video y formulario por pasos).
+import landing_corta as _lc
+for _ruta, _o in _lc.PAGINAS.items():
+    _lc.arma(_ruta, _o)
