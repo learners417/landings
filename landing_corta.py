@@ -63,7 +63,7 @@ PAGINAS = {
   eyebrow='Para profesionales con la agenda llena',
   h1='Te armo el sistema para que tu consulta <em>cobre sin depender de tus horas.</em>',
   boton='Quiero mi regalo',
-  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%', tapa=CDN + 'imgs/centros/v3/tapa-prof.webp', tapa_pos='62% 40%', duracion='4:40',
+  foto=CDN + 'imgs/centros/v3/retrato.webp', foto_pos='50% 18%', tapa=CDN + 'imgs/centros/v3/tapa-prof.webp', tapa_pos='50% 50%', duracion='4:40',
   regalo_t='Lo que te llevas de la llamada',
   regalo=[('Tu primer programa, armado', 'Lo que incluye, cuántas semanas dura y cómo se cobra. Lo preparo yo antes de vernos.'),
           ('El mensaje para ofrecerlo, escrito', 'Para los consultantes que ya confían en ti. Sin anuncios ni desconocidos.')],
@@ -98,7 +98,7 @@ PAGINAS = {
   eyebrow='Para centros de salud y bienestar integral con 5 profesionales o más',
   h1='Le armo a tu centro un ingreso mensual <em>que no depende del turno de cada día.</em>',
   boton='Quiero el regalo para mi centro',
-  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%', tapa=CDN + 'imgs/centros/v3/tapa-centros.webp', tapa_pos='50% 40%', duracion='4:10',
+  foto=CDN + 'imgs/centros/v3/javo-nieve-m.webp', foto_pos='50% 25%', tapa=CDN + 'imgs/centros/v3/tapa-centros.webp', tapa_pos='50% 50%', duracion='4:10',
   regalo_t='Lo que se lleva tu centro de la llamada',
   regalo=[('La suscripción mensual de tu centro, armada', 'Un grupo online que da uno de tus especialistas y el centro cobra cada mes. Lo preparo yo antes de vernos.'),
           ('El mensaje para quienes ya se atienden', 'Para quienes esperan turno o ya terminaron su plan. Sin anuncios ni desconocidos.')],
@@ -444,13 +444,13 @@ h1 em,.cierre h2 em{background:linear-gradient(100deg,var(--oro) 20%,var(--oro2)
 .vid .pista{position:absolute;inset:0;z-index:0}
 .tapa{z-index:2}
 .poster{transition:opacity .6s}
-.tapa:after{z-index:1;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,#0E1B2599 100%),linear-gradient(180deg,#0E1B2566 0,transparent 28%,transparent 55%,#0E1B25cc 100%)}
-.play{position:absolute;z-index:2;left:50%;top:50%;width:76px;height:76px;margin:-46px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F6E2B4,#E7C583 55%,#C99A4E);box-shadow:0 0 0 1px #fff6 inset,0 18px 40px -10px #000c,0 0 0 10px #E7C58326;transition:transform .25s}
+.tapa:after{z-index:1;background:linear-gradient(90deg,#0E1B25a6 0,#0E1B2533 38%,transparent 55%),linear-gradient(180deg,#0E1B2559 0,transparent 26%,transparent 62%,#0E1B25b3 100%)}
+.play{position:absolute;z-index:2;left:25%;top:50%;width:76px;height:76px;margin:-46px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F6E2B4,#E7C583 55%,#C99A4E);box-shadow:0 0 0 1px #fff6 inset,0 18px 40px -10px #000c,0 0 0 10px #E7C58326;transition:transform .25s}
 .play:before,.play:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid #E7C583aa;animation:ond 2.4s infinite}
 .play:after{animation-delay:1.2s}
 .play i{border-left:22px solid var(--noche);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
 .tapa:hover .play,.tapa:active .play{transform:scale(1.06)}
-.toca{position:absolute;z-index:2;left:0;right:0;bottom:14px;transform:none;display:flex;justify-content:center;align-items:baseline;gap:8px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;color:#fff;font:800 15px Manrope,sans-serif;text-shadow:0 2px 10px #000a}
+.toca{position:absolute;z-index:2;left:16px;width:auto;right:auto;bottom:14px;transform:none;display:flex;justify-content:flex-start;align-items:baseline;gap:8px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;color:#fff;font:800 15px Manrope,sans-serif;text-shadow:0 2px 10px #000a}
 .toca small{font:700 12.5px Manrope,sans-serif;color:#FBF8F1cc;padding:3px 7px;border-radius:5px;background:#0009;border:0;text-shadow:none}
 .mudo-aviso{display:none}
 /* sin sonido, andando solo */
