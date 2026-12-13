@@ -144,6 +144,7 @@ def video_html(v, o):
             '<button type="button" class="tapa" aria-label="Ver el video con sonido, %s minutos">'
             '<img class="poster" src="%s" alt="Javo Katz en el sur" width="960" height="540" fetchpriority="high" style="object-position:%s">'
             '<span class="tapa-tag">Mira esto antes de reservar</span>'
+            '<span class="firma"><b>Javo Katz</b><small>Mentor de negocios digitales</small></span>'
             '<span class="play"><i></i></span>'
             '<span class="toca"><b>Toca para verlo</b><small>%s min</small></span>'
             '<span class="mudo-aviso"><span class="parlante"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16.5 9.5l4 5M20.5 9.5l-4 5"/></svg></span>'
@@ -457,6 +458,7 @@ h1 em,.cierre h2 em{background:linear-gradient(100deg,var(--oro) 20%,var(--oro2)
 .vid.mudo .poster{opacity:0}
 .vid.mudo .pista video{object-fit:cover}
 .vid.mudo .play,.vid.mudo .toca,.vid.mudo .tapa-tag{display:none}
+.vid[data-falta] .play,.vid[data-falta] .toca,.vid[data-falta] .tapa-tag,.vid[data-falta] .avance{display:none}.vid[data-falta] .tapa{cursor:default}.firma{display:none}.vid[data-falta] .firma{display:flex;flex-direction:column;gap:4px;position:absolute;z-index:2;left:18px;bottom:18px;color:#FBF8F1;text-align:left;text-shadow:0 2px 12px #0009}.firma b{font:italic 500 24px/1 Literata,Georgia,serif;color:var(--oro)}.firma small{font:700 11.5px/1.2 Manrope,sans-serif;letter-spacing:.02em;opacity:.85}.vid[data-falta] .tapa:after{background:linear-gradient(90deg,#0E1B25cc 0,#0E1B2566 35%,transparent 55%)}.vid[data-falta] .poster{animation:none}
 .vid.mudo .tapa:after{background:linear-gradient(180deg,#0E1B2500 40%,#0E1B2599 100%)}
 .vid.mudo .mudo-aviso{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:8px 18px 8px 8px;border-radius:99px;background:rgba(14,27,37,.62);border:1px solid #E7C58366;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px -14px #000c;color:#fff;white-space:nowrap;animation:late 2.4s ease-in-out infinite}
 .parlante{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--oro);display:grid;place-items:center}
