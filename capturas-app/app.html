@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(manrope.woff2);font-weight:200 800}
+@font-face{font-family:F;src:url(fraunces-i.woff2);font-style:italic;font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#F1E9DC;font-family:M;color:#2A2622;position:relative}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:600;font-size:15px}
+.sb i{display:inline-block;width:17px;height:10px;border-radius:2px;background:#2A2622;margin-left:5px;font-style:normal}
+.top{display:flex;align-items:center;gap:8px;padding:4px 16px 10px}
+.top .t{flex:1;font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px}
+.mentor{border:1.3px solid #A88B57;color:#7A5E2C;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:.08em;background:#F6F1E8}
+.ic{width:34px;height:34px;border-radius:50%;background:#FBF9F5;display:grid;place-items:center;box-shadow:0 1px 3px #0001}
+.av{width:30px;height:30px;border-radius:50%;background:#E7D9BF;border:1px solid #CDB991;display:grid;place-items:center;font-size:12px;font-weight:700;color:#5B4A2C}
+.busca{margin:0 16px 12px;background:#FBF9F5;border-radius:22px;padding:10px 14px;font-size:13px;color:#7B746A;display:flex;gap:8px;align-items:center;box-shadow:0 1px 3px #0001}
+.wrap{padding:0 16px}
+.card{background:#F9F7F3;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #5a46200f;border:1px solid #ECE5D8}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8A6A2C;text-transform:uppercase}
+h2{font-size:21px;font-weight:500;margin:6px 0 6px;line-height:1.2}
+.d{font-size:13px;color:#5E574E;line-height:1.45}
+.chip{display:inline-flex;gap:5px;align-items:center;border:1px solid #CFC6B6;border-radius:14px;padding:4px 10px;font-size:12px;margin:12px 0 8px}
+.sale{font-size:13px;color:#3B362F}.sale b{font-weight:700}
+.btn{background:#2C4F68;color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:12px;text-align:center;margin-top:14px;width:62%}
+.ring{display:flex;gap:16px;align-items:center}
+.ring .r{position:relative;width:118px;height:118px;flex:none}
+.ring .r div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:34px;font-weight:500;color:#7A5E2C;line-height:1}.ring .s{font-size:10px;color:#6B645B;margin-top:3px}
+.ring .v{font-size:10px;color:#7A5E2C;text-decoration:underline;margin-top:6px;font-weight:600}
+.cin{font-size:18px;font-weight:500}.sem{font-size:12px;color:#6B645B;margin:2px 0 8px}
+.sis{font-size:12px}.sis b{font-weight:700}
+.q{border-left:2px solid #B8955A;padding-left:9px;font-size:12px;color:#4A443C;margin-top:8px;line-height:1.4}
+.fila{display:flex;justify-content:space-between;font-size:13px;margin:6px 2px 14px}.fila b{font-size:18px}.fila span:last-child{color:#7A5E2C;font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}.dots i{aspect-ratio:1;border-radius:50%;background:#DCD5C8}.dots i.on{background:#7A5E2C}
+.band{border-radius:12px;overflow:hidden;display:flex;height:76px;margin-bottom:10px}
+.band svg{width:100px;flex:none}.band .tx{padding:14px 14px;color:#fff}
+.band .k{font-size:11px;font-weight:700;letter-spacing:.14em;color:#E8C98A}.band .f{font-family:F;font-style:italic;font-size:14px;font-weight:600;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.cel{border-radius:12px;padding:12px;font-size:12px;min-height:92px}
+.cel.act{background:#F9F7F3;border:1px solid #B79A63}.cel.lock{border:1.3px dashed #C9BFAE;color:#6B645B}
+.cel .sm{font-size:10.5px;color:#6B645B}.cel .tt{font-weight:700;font-size:13px;margin:2px 0;color:#2A2622}
+.bar{height:4px;border-radius:3px;background:#E6E0D5;margin-top:10px}.bar i{display:block;height:100%;border-radius:3px;background:#7A5E2C}
+.chips{display:flex;gap:7px;margin-bottom:12px}.chips div{flex:1;border:1px solid #CDBF9F;border-radius:10px;padding:9px 8px;font-size:12px;font-weight:600;background:#F4EEE3}
+.nav{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#F6F3EE;border-radius:24px;box-shadow:0 4px 18px #3b2c1226;border:1px solid #E5DDCF;display:flex;gap:6px;padding:8px 14px}
+.nav div{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#6B645B;padding:0 8px;gap:3px}.nav div.on{color:#2A2622;font-weight:700}
+.nav svg{width:20px;height:20px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#F1E9DC00,#F1E9DC 70%)}
+</style></head><body><div id="r"></div><script>
+const P=new URLSearchParams(location.search);const D=+P.get('d');
+const BANDS={lago:['#1D4560','EL LAGO','Mirarte antes de moverte','<rect width=100 height=76 fill="#2B5874"/><path d="M0 38 18 18 30 30 46 10 62 28 76 16 100 36V38Z" fill="#5F8FAD"/><path d="M0 38 18 58 30 46 46 66 62 48 76 60 100 40V38Z" fill="#3E6C89"/><rect y=37 width=100 height=2 fill="#9CC0D4"/>'],
+montana:['#6E2E1D','LA MONTAÑA','Subir por etapas hasta la cumbre','<rect width=100 height=76 fill="#A8492F"/><path d="M0 76 34 22 52 46 66 30 100 76Z" fill="#D47A5B"/><path d="M34 22 42 35 37 33 31 38Z" fill="#F2C3AE"/><path d="M60 76 80 46 100 70V76Z" fill="#C2623F"/>'],
+viento:['#57431A','EL VIENTO','Que tu voz llegue lejos','<rect width=100 height=76 fill="#C08E2E"/><g stroke="#E6BE6A" stroke-width="2"><path d="M8 16h60M20 28h70M4 40h52M30 52h62M10 64h48"/></g><path d="M78 50v24M78 50l12 4-12 4" stroke="#4E3A14" stroke-width="2" fill="#4E3A14"/>'],
+rio:['#164A4C','EL RÍO','Que todo corra solo','<rect width=100 height=76 fill="#2F7A80"/><path d="M40 0C70 18 20 34 52 52S60 70 48 76" stroke="#BFE3E0" stroke-width="9" fill="none"/>'],
+bosque:['#1F3326','EL BOSQUE','Raíces, red y tiempo','<rect width=100 height=76 fill="#2C4A37"/><g fill="#173022"><path d="M14 70 24 20 34 70Z"/><path d="M38 70 50 10 62 70Z"/><path d="M66 70 76 28 86 70Z"/></g><rect y=68 width=100 height=8 fill="#173022"/>']};
+const band=(k,dia)=>{const b=BANDS[k];return `<div class="band" style="background:${b[0]}"><svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">${b[3]}</svg><div class="tx"><div class="k">${b[1]}</div><div class="f">${b[2]}</div>${dia?`<div style="font-size:11px;opacity:.8;margin-top:4px">${dia}</div>`:''}</div></div>`};
+const I={hoy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx=12 cy=12 r=4 /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',
+cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>',
+ent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18l12-12M4 16l4 4M16 4l4 4M3 19l2 2M19 3l2 2M8 12l4 4M12 8l4 4"/></svg>',
+com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx=9 cy=8 r=3.5 /><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2.5.6 4 2.6 4 6"/></svg>'};
+const nav=a=>`<div class="fade"></div><div class="nav">${[['hoy','Hoy'],['cam','Camino'],['ent','Entrenar'],['com','Comunidad']].map(([k,t])=>`<div class="${k==a?'on':''}">${I[k]}${t}</div>`).join('')}</div>`;
+const cab=t=>`<div class="sb"><span>9:41</span><span><i></i></span></div><div class="top"><div class="t">${t}</div><div class="mentor">MENTOR</div><div class="ic"><svg width=16 height=16 viewBox="0 0 24 24" fill="none" stroke="#2A2622" stroke-width="1.6"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg></div><div class="av">L</div></div><div class="busca"><svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="#7B746A" stroke-width="2"><circle cx=11 cy=11 r=7 /><path d="M20 20l-4-4"/></svg>Buscar secciones, tareas…</div>`;
+const ring=n=>{let s='';const segs=18;for(let i=0;i<segs;i++){const a0=i/segs*2*Math.PI-Math.PI/2+.06,a1=(i+1)/segs*2*Math.PI-Math.PI/2-.06,r=52;s+=`<path d="M${59+r*Math.cos(a0)} ${59+r*Math.sin(a0)}A${r} ${r} 0 0 1 ${59+r*Math.cos(a1)} ${59+r*Math.sin(a1)}" stroke="${i<Math.max(1,Math.round(n/90*segs))?'#7A5E2C':'#CFC9BF'}" stroke-width="7" fill="none" stroke-linecap="round"/>`}return `<svg width=118 height=118>${s}</svg>`};
+const HOY={1:['Tu punto de partida','Tu medición de entrada y tu hora real neta, escritas.','75 min','tus seis números de entrada'],
+2:['Tu árbol y el dinero','Escribes las frases sobre el dinero que escuchaste en tu casa.','75 min','tu permiso escrito'],
+3:['Cómo te frenas y cómo te empujas','Haces el test y miras tu tipo.','60 min','tus tres disparadores'],
+4:['Tu protocolo, escrito por ti','Para cada disparador, eliges un reemplazo que ya te guste.','45 min','tu protocolo pegado'],
+5:['Tu precio nuevo y lo que sueltas','Pones lado a lado tu hora real neta y tu precio de hoy.','75 min','tu precio nuevo, sellado']};
+const LATE={10:['montana','Sistema 2 · Tu programa','Tu programa de alto impacto','Una promesa: un resultado, no una actividad.','75 min','tu programa escrito','Días 6 a 12','Días 13 a 16','El viento'],
+30:['viento','Sistema 3 · Tu captación','Tus tres anuncios, listos para salir','Edita corto: sin música, sin intro y sin logo animado.','60 min','tus tres anuncios','Días 17 a 32','Días 33 a 37','El río'],
+38:['rio','Sistema 4 · Tu propia app','Tu app, con tu marca','Carga tu nombre, tu color y tu logo.','45 min','tu app con tu marca','Días 38 a 45','Días 46 a 84','El bosque'],
+88:['bosque','Sistema 5 · Tu ecosistema','Tu plan de 180 días','La app arma el borrador de tu plan de 180.','60 min','tu plan de 180 días','Días 85 a 88','Días 89 a 90','Tu cumbre']};
+let h='';
+if(D<=5){const x=HOY[D];h=cab('Hoy')+`<div class="wrap"><div class="card ring"><div class="r">${ring(D)}<div><span class="n">${D}</span><span class="s">de 90 días</span><span class="v">Ver mis 90 días</span></div></div><div><div class="cin">Cinturón Blanco</div><div class="sem">La semilla bajo la nieve</div><div class="sis">Sistema 1 de 5 · <b>Tu reset</b></div><div class="q">Hoy toca tu paso del día ${D}. Tu Mentor te arma el plan para llegar al 90.</div></div></div>
+<div class="card"><div class="lab">Hoy</div><h2>${x[0]}</h2><p class="d">${x[1]}</p><div class="chip">◷ ${x[2]}</div><div class="sale">✓ Sales con <b>${x[3]}</b></div><div class="btn">Empezar</div></div>
+<div class="fila"><span><b>0</b> de 10 consultantes nuevos</span><span>Registrar venta</span></div>
+<div class="lab">El juego del sur</div><div class="d" style="margin:2px 0 10px">El mismo que está en la guarda de tus libros.</div><div class="lab">Tu vaso</div><div class="dots">${Array.from({length:40},(_,i)=>`<i class="${i<D?'on':''}"></i>`).join('')}</div></div>`+nav('hoy')}
+else{const x=LATE[D];h=cab('El Camino')+`<div class="wrap"><div class="chips"><div>✧ Mi ADN</div><div>▥ El Método</div><div>↗ Métricas</div></div>${band(x[0],'Día '+D+' de 90')}
+<div class="card"><div class="lab">Hoy · ${x[1]}</div><h2>${x[2]}</h2><p class="d">${x[3]}</p><div class="chip">◷ ${x[4]}</div><div class="sale">✓ Sales con <b>${x[5]}</b></div><div class="btn">Empezar</div></div>
+<div class="grid"><div class="cel act"><div class="sm">${x[1]}</div><div class="tt">${x[6]}</div><div class="bar"><i style="width:${30+D%40}%"></i></div></div><div class="cel lock"><div class="sm">🔒</div><div class="tt" style="color:#6B645B">${x[8]}</div><div class="sm">${x[7]}</div></div></div>${D<88?band({10:'viento',30:'rio',38:'bosque'}[D])+`<div class="grid"><div class="cel lock"><div class="sm">🔒 Se abre más adelante</div></div><div class="cel lock"><div class="sm">🔒 Se abre más adelante</div></div></div>`:`<div class="card" style="text-align:center"><div class="lab">Tu cumbre</div><h2>Día 90</h2><p class="d">Cierras los 90 días con tu ecosistema andando y tu próximo semestre escrito.</p></div>`}</div>`+nav('cam')}
+document.getElementById('r').innerHTML=h;
+</script></body></html>
