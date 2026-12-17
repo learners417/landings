@@ -985,6 +985,22 @@ body.v19 .medallon{border-radius:50%}
     </div>
   </div>
 </section>
+<!-- 1a · El video de la colección (17 dic 2026) -->
+<section class="vsl19 banda papel" id="video" aria-labelledby="t-vsl" hidden>
+  <style>
+  .vsl19{padding:52px 0 0}
+  .vsl19 .cabeza{text-align:center;max-width:640px;margin:0 auto 20px}
+  .vsl19 .marco{max-width:880px;margin:0 auto;border-radius:18px;overflow:hidden;background:#1B3043;box-shadow:0 14px 40px #2a1d0a33;border:3px solid #E7C67E;aspect-ratio:16/9}
+  .vsl19 video{display:block;width:100%;height:100%;object-fit:cover;background:#1B3043}
+  </style>
+  <div class="envase">
+    <div class="cabeza">
+      <h2 class="h2" id="t-vsl">Todo, en cinco minutos.</h2>
+      <p class="lead">Qué son los libros, qué hace la app y qué te llevas.</p>
+    </div>
+    <div class="marco"><video data-vsl="imgs/vsl/coleccion.mp4" data-poster="imgs/vsl/coleccion.jpg" controls playsinline preload="none" aria-label="Video de la Colección Libres"></video></div>
+  </div>
+</section>
 <!-- 1b · Qué te llevas, de un vistazo (17 dic 2026) -->
 <section class="incluye4 banda papel" aria-label="Qué incluye Tu nuevo precio">
   <style>
@@ -2342,6 +2358,17 @@ function formSrc(id, dato) {
     s.classList.add(lomos[k++ % lomos.length]);
   });
 })();
+
+/* el video de ventas (VSL): del repo, de la rama que se está mirando; jsDelivr y, si falla, GitHub */
+(function (d) {
+  var rama = (window.__tcdCarga || {}).rama || 'main';
+  d.querySelectorAll('video[data-vsl]').forEach(function (v) {
+    var p = v.getAttribute('data-vsl'), q = v.getAttribute('data-poster');
+    if (q) v.poster = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + q;
+    v.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+    v.addEventListener('error', function () { if (v.src.indexOf('raw.githubusercontent') < 0) { v.src = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + p; if (q) v.poster = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + q; } }, { once: true });
+  });
+})(document);
 
 </script>
 </body>

@@ -1947,6 +1947,17 @@ function formSrc(id, dato) {
   });
 })();
 
+/* el video de ventas (VSL): del repo, de la rama que se está mirando; jsDelivr y, si falla, GitHub */
+(function (d) {
+  var rama = (window.__tcdCarga || {}).rama || 'main';
+  d.querySelectorAll('video[data-vsl]').forEach(function (v) {
+    var p = v.getAttribute('data-vsl'), q = v.getAttribute('data-poster');
+    if (q) v.poster = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + q;
+    v.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+    v.addEventListener('error', function () { if (v.src.indexOf('raw.githubusercontent') < 0) { v.src = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + p; if (q) v.poster = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + q; } }, { once: true });
+  });
+})(document);
+
 </script>
 </body>
 </html>
