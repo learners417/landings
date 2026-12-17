@@ -16,7 +16,8 @@ def imgs(s):
 css=open('src/base.css').read(); cfg=open('src/config.js').read(); js=open('src/base.js').read(); cla=open('src/clarity.js').read()
 ecss=open('src/edicion.css').read(); ejs=open('src/edicion.js').read(); estante=open('src/estante.html').read()
 pcss=open('src/paisaje.css').read(); vcss=open('src/vivo.css').read(); vjs=open('src/vivo.js').read(); pjs=open('src/paisaje.js').read()   # la piel Paisaje (14 nov 2026)
-ocss=open('src/organico.css').read(); ojs=open('src/organico.js').read()   # la piel orgánica de los libros (dic 2026): solo las páginas que la piden
+ocss=open('src/organico.css').read(); ojs=open('src/organico.js').read()
+v19css=open('src/v19.css').read(); v19js=open('src/v19.js').read()   # la piel v19 (17 dic 2026): la estética de los libros y carruseles, encima de la orgánica   # la piel orgánica de los libros (dic 2026): solo las páginas que la piden
 # Qué páginas llevan la piel orgánica y qué dibujo va en su portadilla ('' = sin dibujo). Una página que no está aquí no cambia.
 # Fuera a propósito: la agenda y la preparación (fijas/, campaña activa), /clase y /gracias-clase, y las redirecciones.
 ORG={'libros':'','gracias':'','capitulos':'libros','lo-que-el-sur-te-ensena':'ranasello','heroe-descapado':'heroe',
@@ -43,6 +44,12 @@ def organico(s,med):
     if med: s=re.sub(r'(<section class="portadilla"[^>]*>\s*<div class="wrap">\s*<div class="pliego">\s*<div class="recto">)',lambda m:m.group(1)+'\n    '+img(med),s,count=1)
     s=re.sub(r'(<footer class="colofon"[^>]*>\s*<div class="wrap">)',lambda m:m.group(1)+'\n  '+img('noche').replace('>',' loading="lazy">'),s,count=1)
     return s
+def v19(s):
+    # la piel v19 va encima de todo, en las mismas páginas que la orgánica: clase en el body, Fraunces, su estilo y su guion
+    i=s.index('</head>'); m=re.compile(r'<body[^>]*>').search(s,i); b=m.group(0)   # el body de verdad: el que sigue a </head> (los estilos nombran <body class=...> en sus comentarios)
+    s=s[:m.start()]+(b.replace('class="','class="v19 ',1) if 'class="' in b else b.replace('<body','<body class="v19"',1))+s[m.end():]
+    s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">\n<style>\n'+v19css+'\n</style>\n</head>',1)
+    return s[:s.rindex('</body>')]+'<script>\n'+v19js+'\n</script>\n'+s[s.rindex('</body>'):]
 cabeza='<script>\n'+cfg+'\n</script>\n<script>\n'+cla+'\n</script>'
 # Paisaje vivo sobre la Edición (16 nov 2026): lo que se mira pasa a Manrope y las versalitas a letra normal.
 # Cormorant queda solo para lo que se cita (frases, poemas, dedicatorias, la firma).
@@ -102,7 +109,7 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
     else:
         s=s.replace('<style>/*BASE_CSS*/</style>','<style>\n'+css+'\n</style>\n'+cabeza,1)
         s=s.replace('<script>/*BASE_JS*/</script>',imgs(s)+'\n<script>\n'+js+'\n</script>',1)
-    if f in ORG: s=organico(s,ORG[f])
+    if f in ORG: s=organico(s,ORG[f]); s=v19(s)
     assert '/*ORGANICO' not in s and '/*BASE' not in s and '/*EDICION' not in s and '/*PAISAJE' not in s, f
     open('dist/%s.html'%f,'w').write(s)
     print(f, len(s))

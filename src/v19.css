@@ -1,0 +1,43 @@
+/* Piel v19 · la estética de los libros y los carruseles (aprobada por TCD el 17 dic 2026, muestra v19).
+   Papel con grano moteado, Fraunces que titula, la frase que da la vuelta sobre caja dorada (v19.js),
+   portada teñida (lago en Colección Libres, noche en Tu Clínica Digital), bloques oscuros en colores de lomo,
+   botón dorado. Va encima de paisaje/edición/orgánica y solo actúa en <body class="v19">. */
+body.v19{--oro19:#E7C67E;--oro19b:#C9A35A;--crema19:#EFE6D4;--claro19:#F5EDDC;--tit19:Fraunces,Georgia,"Times New Roman",serif;
+  --papel:#EFE6D4;--banda:#E9DFCB;
+  --grano19:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.09'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.3'/%3E%3C/svg%3E")}
+body.v19,body.v19 .banda.papel,body.v19 .pie{background-color:var(--crema19);background-image:var(--grano19)}
+
+/* la letra que titula: Fraunces, pesada, como en las portadas de los carruseles */
+body.v19 h1,body.v19 h2,body.v19 .h1,body.v19 .h2,body.v19 .h3,body.v19 .ficha h3{font-family:var(--tit19)!important;font-weight:800!important;letter-spacing:-.022em!important;font-optical-sizing:auto;font-style:normal}
+body.v19 h1,body.v19 .h1{line-height:1.04}
+body.v19 h2,body.v19 .h2{line-height:1.08}
+/* la caja dorada detrás de la frase que da la vuelta */
+body.v19 .caja{background:var(--oro19);color:#1F2A2E!important;padding:.02em .14em .07em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.v19 .l.caja{display:inline}
+
+/* el botón: dorado, con la tinta adentro */
+body.v19 .btn:not(.claro):not(.claro-o):not(.link){background:var(--oro19)!important;color:#1F2A2E!important;border-radius:10px!important;font-weight:800;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset,0 10px 22px -12px rgba(0,0,0,.55)!important}
+body.v19 .btn:not(.claro):not(.claro-o):not(.link):hover{background:#EFD293!important}
+
+/* la portada teñida: lago en Colección Libres, noche en Tu Clínica Digital */
+body.v19 .hero,body.v19 .portadilla{--tinte:#264C66;background-color:var(--tinte)!important;background-image:var(--grano19)!important;color:var(--claro19)}
+body.v19.tcd .hero,body.v19.tcd .portadilla{--tinte:#1B3043}
+body.v19 .hero-txt>:not(.btn),body.v19 .hero-txt .h1,body.v19 .hero-txt b,body.v19 .hero-txt a:not(.btn),
+body.v19 .recto>:not(.acciones):not(.medallon),body.v19 .recto h1,body.v19 .recto b,body.v19 .recto .acciones a:not(.btn){color:var(--claro19)!important}
+body.v19 .hero-txt .caja,body.v19 .recto .caja{color:#1F2A2E!important}
+body.v19 .recto .filete{background:var(--oro19)!important}
+body.v19 .hero .vitrina{background:transparent!important}
+body.v19 .hero .nivel,body.v19 .hero .nivel b{color:var(--claro19)!important}
+body.v19 .colofon{background-image:var(--grano19)}
+
+/* los bloques oscuros: cada uno en el color de un lomo, con su grano */
+body.v19 .lomo-montana{background-color:#8E4530!important}
+body.v19 .lomo-rio{background-color:#2F7A80!important}
+body.v19 .lomo-bosque{background-color:#2C4A37!important}
+body.v19 .lomo-lago{background-color:#264C66!important}
+body.v19 [class*="lomo-"],body.v19 .cierre.noche{background-image:var(--grano19)!important}
+body.v19 .cierre.noche{background-color:#1B3043!important}
+body.v19 .cierre.noche .btn{background:var(--oro19)!important;color:#1F2A2E!important}
+
+/* las fotos en círculo llevan su aro dorado */
+body.v19 .medallon{border-radius:50%}

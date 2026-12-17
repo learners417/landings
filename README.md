@@ -242,3 +242,10 @@ todo lo que incluye la producción, un cronograma de ejemplo y las fechas 2027. 
 - Sin píxel en `?rama=` ni fuera de ropaez.com.
 - En vivo desde el 1 dic 2026: el paso /kensho (editor `0rgHqmX9XL1unSfDqeUD`) lleva solo la línea.
   El bloque anterior quedó en E:\Dev\_respaldos\kensho-bloque-ghl-2026-12-01.html.
+
+## La piel v19 · la estética de los libros (17 dic 2026)
+Aprobada por TCD sobre la muestra v19: papel con grano moteado, Fraunces que titula, la frase que da la vuelta sobre caja
+dorada, portada teñida (lago en Colección Libres, noche en Tu Clínica Digital), bloques oscuros en colores de lomo y botón dorado.
+- Páginas de `pages/` con piel orgánica (lista `ORG` de build.py): `src/v19.css` y `src/v19.js` (la caja), los pone `v19()` en build.py.
+- /enero-cobrado y /programa-de-tu-centro (fijas): `python3 v19_fijas.py` pone o renueva su bloque `<!--v19-->` antes de `</head>`.
+- Para quitarla de una página: sacarla de `ORG` (pierde también la orgánica) o agregar `data-sin-caja` a un título para dejarlo sin caja.

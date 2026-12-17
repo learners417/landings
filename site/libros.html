@@ -904,8 +904,55 @@ body.organico .colofon .lomitos{display:none}
 }
 
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">
+<style>
+/* Piel v19 · la estética de los libros y los carruseles (aprobada por TCD el 17 dic 2026, muestra v19).
+   Papel con grano moteado, Fraunces que titula, la frase que da la vuelta sobre caja dorada (v19.js),
+   portada teñida (lago en Colección Libres, noche en Tu Clínica Digital), bloques oscuros en colores de lomo,
+   botón dorado. Va encima de paisaje/edición/orgánica y solo actúa en <body class="v19">. */
+body.v19{--oro19:#E7C67E;--oro19b:#C9A35A;--crema19:#EFE6D4;--claro19:#F5EDDC;--tit19:Fraunces,Georgia,"Times New Roman",serif;
+  --papel:#EFE6D4;--banda:#E9DFCB;
+  --grano19:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.09'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.3'/%3E%3C/svg%3E")}
+body.v19,body.v19 .banda.papel,body.v19 .pie{background-color:var(--crema19);background-image:var(--grano19)}
+
+/* la letra que titula: Fraunces, pesada, como en las portadas de los carruseles */
+body.v19 h1,body.v19 h2,body.v19 .h1,body.v19 .h2,body.v19 .h3,body.v19 .ficha h3{font-family:var(--tit19)!important;font-weight:800!important;letter-spacing:-.022em!important;font-optical-sizing:auto;font-style:normal}
+body.v19 h1,body.v19 .h1{line-height:1.04}
+body.v19 h2,body.v19 .h2{line-height:1.08}
+/* la caja dorada detrás de la frase que da la vuelta */
+body.v19 .caja{background:var(--oro19);color:#1F2A2E!important;padding:.02em .14em .07em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.v19 .l.caja{display:inline}
+
+/* el botón: dorado, con la tinta adentro */
+body.v19 .btn:not(.claro):not(.claro-o):not(.link){background:var(--oro19)!important;color:#1F2A2E!important;border-radius:10px!important;font-weight:800;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset,0 10px 22px -12px rgba(0,0,0,.55)!important}
+body.v19 .btn:not(.claro):not(.claro-o):not(.link):hover{background:#EFD293!important}
+
+/* la portada teñida: lago en Colección Libres, noche en Tu Clínica Digital */
+body.v19 .hero,body.v19 .portadilla{--tinte:#264C66;background-color:var(--tinte)!important;background-image:var(--grano19)!important;color:var(--claro19)}
+body.v19.tcd .hero,body.v19.tcd .portadilla{--tinte:#1B3043}
+body.v19 .hero-txt>:not(.btn),body.v19 .hero-txt .h1,body.v19 .hero-txt b,body.v19 .hero-txt a:not(.btn),
+body.v19 .recto>:not(.acciones):not(.medallon),body.v19 .recto h1,body.v19 .recto b,body.v19 .recto .acciones a:not(.btn){color:var(--claro19)!important}
+body.v19 .hero-txt .caja,body.v19 .recto .caja{color:#1F2A2E!important}
+body.v19 .recto .filete{background:var(--oro19)!important}
+body.v19 .hero .vitrina{background:transparent!important}
+body.v19 .hero .nivel,body.v19 .hero .nivel b{color:var(--claro19)!important}
+body.v19 .colofon{background-image:var(--grano19)}
+
+/* los bloques oscuros: cada uno en el color de un lomo, con su grano */
+body.v19 .lomo-montana{background-color:#8E4530!important}
+body.v19 .lomo-rio{background-color:#2F7A80!important}
+body.v19 .lomo-bosque{background-color:#2C4A37!important}
+body.v19 .lomo-lago{background-color:#264C66!important}
+body.v19 [class*="lomo-"],body.v19 .cierre.noche{background-image:var(--grano19)!important}
+body.v19 .cierre.noche{background-color:#1B3043!important}
+body.v19 .cierre.noche .btn{background:var(--oro19)!important;color:#1F2A2E!important}
+
+/* las fotos en círculo llevan su aro dorado */
+body.v19 .medallon{border-radius:50%}
+
+</style>
 </head>
-<body class="vivo organico" data-pagina="libros" data-pagos="obra" data-libro-titulo="Los 8 libros y Tu nuevo precio">
+<body class="v19 vivo organico" data-pagina="libros" data-pagos="obra" data-libro-titulo="Los 8 libros y Tu nuevo precio">
 <header class="top">
   <a class="marca" data-link="inicio" href="/inicio" aria-label="Tu Clínica Digital, inicio"><span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</a>
   <a class="ir" href="#obra"><span>Tu nuevo precio · <span data-precio="obra">97</span>&nbsp;USD</span></a>
@@ -2224,6 +2271,50 @@ function formSrc(id, dato) {
     setTimeout(function () { window.TCD_LIBRO(l, true); }, 300);
   } catch (e) {}
 })();
+</script>
+<script>
+/* Piel v19 (17 dic 2026): la frase que da la vuelta sobre caja dorada, como en los carruseles y las tapas.
+   En cada título grande (h1 y h2) la última parte queda sobre la caja. Si el título ya trae líneas (.l),
+   la caja va en la última línea; si no, en la última mitad de las palabras (desde una coma o un punto si los hay). */
+(function () {
+  var d = document, b = d.body;
+  if (!b || !b.classList.contains('v19')) return;
+  var FUERA = '.ficha,.peli,.tarjeta-oferta,.lector,.hoja:not(.inicio):not(.fin),.modal,dialog,[data-sin-caja]';
+  function palabras(t) { return (t.match(/\S+/g) || []).length; }
+  function caja(h) {
+    if (h.querySelector('.caja') || h.closest(FUERA)) return;
+    var ls = h.querySelectorAll(':scope > .l');
+    if (ls.length > 1) { ls[ls.length - 1].classList.add('caja'); return; }
+    var total = palabras(h.textContent);
+    if (total < 3) return;
+    /* desde dónde: la última coma, punto o dos puntos que no esté al final; si no, la mitad de las palabras */
+    var txt = h.textContent.replace(/\s+$/, ''), corte = -1, m, re = /[,.:;?!»]\s+(?=\S)/g;
+    while ((m = re.exec(txt))) corte = m.index + m[0].length;
+    var quiero = corte > 0 ? palabras(txt.slice(corte)) : Math.max(2, Math.floor(total / 2));
+    if (quiero >= total || quiero < 1) quiero = Math.max(2, Math.floor(total / 2));
+    /* recorre los textos desde el final hasta juntar esas palabras */
+    var w = d.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodos = [], n;
+    while ((n = w.nextNode())) nodos.push(n);
+    var cuenta = 0, nodo = null, off = 0;
+    for (var i = nodos.length - 1; i >= 0 && !nodo; i--) {
+      var s = nodos[i].nodeValue, re2 = /\S+/g, pos = [], mm;
+      while ((mm = re2.exec(s))) pos.push(mm.index);
+      for (var j = pos.length - 1; j >= 0; j--) { cuenta++; if (cuenta === quiero) { nodo = nodos[i]; off = pos[j]; break; } }
+    }
+    if (!nodo) return;
+    var r = d.createRange(); r.setStart(nodo, off); r.setEndAfter(h.lastChild);
+    var sp = d.createElement('span'); sp.className = 'caja';
+    sp.appendChild(r.extractContents()); h.appendChild(d.createTextNode(' ')); h.appendChild(sp);
+  }
+  d.querySelectorAll('h1, h2, .h1, .h2').forEach(caja);
+  /* los bloques oscuros toman, en orden, los colores de los lomos */
+  var lomos = ['lomo-montana', 'lomo-rio', 'lomo-bosque', 'lomo-lago'], k = 0;
+  d.querySelectorAll('section.oscuro, section.noche, .banda.oscuro, .banda.noche').forEach(function (s) {
+    if (s.matches('.cierre')) return;   /* el cierre queda de noche, como el final de un libro */
+    s.classList.add(lomos[k++ % lomos.length]);
+  });
+})();
+
 </script>
 </body>
 </html>
