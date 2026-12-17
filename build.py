@@ -91,7 +91,7 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
     # el embudo de centros (dic 2026): estilo y guion propios, sin píxel ni Clarity todavía
     if '/*CENTROS_CSS*/' in s:
         s=s.replace('<style>/*CENTROS_CSS*/</style>','<style>\n'+open('src/centros.css').read()+'\n</style>',1).replace('<script>/*CENTROS_JS*/</script>','<script>\n'+open('src/centros.js').read()+'\n</script>',1)
-    if f in ORG: s=re.sub(r'(data-(?:img|tapa|repo)="(?:imgs/)?)tapas/',r'\1tapas4/',s)   # las tapas finales (dic 2026), con los mismos nombres y tamaños
+    if f in ORG: s=re.sub(r'(data-(?:img|tapa|repo)="(?:imgs/)?)tapas/',r'\1tapas5/',s)   # las tapas pintadas (17 dic 2026, tapas5; héroe sigue la de tapas4), con los mismos nombres y tamaños
     # el precio en los botones: en el celular baja a su propia línea («Quiero Tu nuevo precio» / «97 USD»), nunca se parte
     if f!='gracias': s=re.sub(r' · <span data-precio="(\w+)">(\d+)</span> USD',r'<span class="pr"><span class="sep"> · </span><span data-precio="\1">\2</span>&nbsp;USD</span>',s)
     if '/*PAISAJE_CSS*/' in s:   # la piel Paisaje de Tu Clínica Digital (14 nov 2026): las imágenes van por jsDelivr, no dentro de la página

@@ -840,8 +840,7 @@ body.organico:not(.tcd) .h2{line-height:1.08}
 /* la portada: el estante vivo. Cada tapa conserva su proporción (no se recorta) */
 body.organico .libro3d{aspect-ratio:var(--ar,2/3)}
 body.organico .libro3d img{object-fit:cover}
-body.organico .libro3d:has(img[data-repo*="tapas4/sanadores"]){--ar:.708}
-body.organico .libro3d:has(img[data-repo*="tapas4/heroe"]),body.organico .libro3d:has(img[data-repo*="tapas4/libertades"]){--ar:.652}
+body.organico .libro3d:has(img[data-repo*="tapas5/heroe"]){--ar:.652}
 body.organico .tapas-sel{align-items:flex-end}
 body.organico .tapas-sel button img{aspect-ratio:auto;height:auto}
 .escaparate{display:grid;gap:16px;justify-self:stretch;justify-items:center;min-width:0}
@@ -894,7 +893,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
 body.organico:not(.tcd) :is(h1,h2,h3):not(#_){font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
 body.organico:not(.tcd) .portadilla h1:not(#_){letter-spacing:-.028em;line-height:1.03}
 body.organico:not(.tcd) .colofon .cierre{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
-body.organico img[data-img*="tapas4"],body.organico img[src*="tapas4"]{object-fit:cover}
+body.organico img[data-img*="tapas5"],body.organico img[src*="tapas5"]{object-fit:cover}
 .recto>.medallon{display:block;width:clamp(92px,21vw,128px);height:auto;margin:0 0 16px;border-radius:50%}
 /* el colofón es el cierre de noche: el refugio encendido */
 body.organico .colofon{background:var(--noche) var(--grano);color:#F4EEE3;border-top:0}
@@ -1123,7 +1122,7 @@ body.v19 .medallon{border-radius:50%}
         <li class="lago">
           <button type="button" role="tab" id="t-lago" aria-controls="d-lago" aria-selected="true"><span class="lomo"></span><span class="n">Tu reset</span></button>
           <div class="reco-det" id="d-lago" role="tabpanel" aria-labelledby="t-lago">
-            <img class="tapa" data-repo="imgs/tapas4/lago-grande.webp" alt="Tapa del libro Lo que el lago te enseña" width="480" height="721" loading="lazy">
+            <img class="tapa" data-repo="imgs/tapas5/lago-grande.webp" alt="Tapa del libro Lo que el lago te enseña" width="480" height="721" loading="lazy">
             <div>
               <p class="dias">Días 1 a 7</p>
               <h3>Tu reset</h3>
@@ -1136,7 +1135,7 @@ body.v19 .medallon{border-radius:50%}
         <li class="montana">
           <button type="button" role="tab" id="t-montana" aria-controls="d-montana" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu programa</span></button>
           <div class="reco-det" id="d-montana" role="tabpanel" aria-labelledby="t-montana" hidden>
-            <img class="tapa" data-repo="imgs/tapas4/montana-grande.webp" alt="Tapa del libro Lo que la montaña te enseña" width="480" height="720" loading="lazy">
+            <img class="tapa" data-repo="imgs/tapas5/montana-grande.webp" alt="Tapa del libro Lo que la montaña te enseña" width="480" height="720" loading="lazy">
             <div>
               <p class="dias">Días 8 a 14</p>
               <h3>Tu programa</h3>
@@ -1149,7 +1148,7 @@ body.v19 .medallon{border-radius:50%}
         <li class="viento">
           <button type="button" role="tab" id="t-viento" aria-controls="d-viento" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu captación</span></button>
           <div class="reco-det" id="d-viento" role="tabpanel" aria-labelledby="t-viento" hidden>
-            <img class="tapa" data-repo="imgs/tapas4/viento-grande.webp" alt="Tapa del libro Lo que el viento te enseña" width="480" height="720" loading="lazy">
+            <img class="tapa" data-repo="imgs/tapas5/viento-grande.webp" alt="Tapa del libro Lo que el viento te enseña" width="480" height="720" loading="lazy">
             <div>
               <p class="dias">Días 15 a 35</p>
               <h3>Tu captación</h3>
@@ -1162,7 +1161,7 @@ body.v19 .medallon{border-radius:50%}
         <li class="rio">
           <button type="button" role="tab" id="t-rio" aria-controls="d-rio" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu propia app</span></button>
           <div class="reco-det" id="d-rio" role="tabpanel" aria-labelledby="t-rio" hidden>
-            <img class="tapa" data-repo="imgs/tapas4/rio-grande.webp" alt="Tapa del libro Lo que el río te enseña" width="480" height="721" loading="lazy">
+            <img class="tapa" data-repo="imgs/tapas5/rio-grande.webp" alt="Tapa del libro Lo que el río te enseña" width="480" height="721" loading="lazy">
             <div>
               <p class="dias">Días 36 a 84</p>
               <h3>Tu propia app</h3>
@@ -1175,7 +1174,7 @@ body.v19 .medallon{border-radius:50%}
         <li class="bosque">
           <button type="button" role="tab" id="t-bosque" aria-controls="d-bosque" aria-selected="false" tabindex="-1"><span class="lomo"></span><span class="n">Tu ecosistema</span></button>
           <div class="reco-det" id="d-bosque" role="tabpanel" aria-labelledby="t-bosque" hidden>
-            <img class="tapa" data-repo="imgs/tapas4/bosque-grande.webp" alt="Tapa del libro Lo que el bosque te enseña" width="480" height="720" loading="lazy">
+            <img class="tapa" data-repo="imgs/tapas5/bosque-grande.webp" alt="Tapa del libro Lo que el bosque te enseña" width="480" height="720" loading="lazy">
             <div>
               <p class="dias">Días 85 a 90</p>
               <h3>Tu ecosistema</h3>
@@ -1205,14 +1204,14 @@ body.v19 .medallon{border-radius:50%}
 
     <article class="forma" id="f-sola" role="tabpanel" aria-labelledby="b-sola">
       <div class="forma-img estante" role="img" aria-label="Los 8 libros de Tu nuevo precio">
-        <span class="libro3d" style="--c:#2B4E68"><img data-repo="imgs/tapas4/lago-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#904932"><img data-repo="imgs/tapas4/montana-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#B48B3F"><img data-repo="imgs/tapas4/viento-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#46979E"><img data-repo="imgs/tapas4/rio-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#294637"><img data-repo="imgs/tapas4/bosque-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas4/sanadores-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#6E5638"><img data-repo="imgs/tapas4/heroe-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
-        <span class="libro3d" style="--c:#7E4A35"><img data-repo="imgs/tapas4/libertades-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#2B4E68"><img data-repo="imgs/tapas5/lago-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#904932"><img data-repo="imgs/tapas5/montana-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#B48B3F"><img data-repo="imgs/tapas5/viento-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#46979E"><img data-repo="imgs/tapas5/rio-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#294637"><img data-repo="imgs/tapas5/bosque-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#3F5450"><img data-repo="imgs/tapas5/sanadores-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#6E5638"><img data-repo="imgs/tapas5/heroe-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
+        <span class="libro3d" style="--c:#7E4A35"><img data-repo="imgs/tapas5/libertades-grande.webp" alt="" width="480" height="720" loading="lazy"></span>
       </div>
       <div class="forma-txt">
         <h3 class="h3">Tu nuevo precio</h3>

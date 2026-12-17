@@ -1074,8 +1074,7 @@ body.organico:not(.tcd) .h2{line-height:1.08}
 /* la portada: el estante vivo. Cada tapa conserva su proporción (no se recorta) */
 body.organico .libro3d{aspect-ratio:var(--ar,2/3)}
 body.organico .libro3d img{object-fit:cover}
-body.organico .libro3d:has(img[data-repo*="tapas4/sanadores"]){--ar:.708}
-body.organico .libro3d:has(img[data-repo*="tapas4/heroe"]),body.organico .libro3d:has(img[data-repo*="tapas4/libertades"]){--ar:.652}
+body.organico .libro3d:has(img[data-repo*="tapas5/heroe"]){--ar:.652}
 body.organico .tapas-sel{align-items:flex-end}
 body.organico .tapas-sel button img{aspect-ratio:auto;height:auto}
 .escaparate{display:grid;gap:16px;justify-self:stretch;justify-items:center;min-width:0}
@@ -1128,7 +1127,7 @@ body.organico .cierre.noche .btn:hover{background:#fff}
 body.organico:not(.tcd) :is(h1,h2,h3):not(#_){font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
 body.organico:not(.tcd) .portadilla h1:not(#_){letter-spacing:-.028em;line-height:1.03}
 body.organico:not(.tcd) .colofon .cierre{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
-body.organico img[data-img*="tapas4"],body.organico img[src*="tapas4"]{object-fit:cover}
+body.organico img[data-img*="tapas5"],body.organico img[src*="tapas5"]{object-fit:cover}
 .recto>.medallon{display:block;width:clamp(92px,21vw,128px);height:auto;margin:0 0 16px;border-radius:50%}
 /* el colofón es el cierre de noche: el refugio encendido */
 body.organico .colofon{background:var(--noche) var(--grano);color:#F4EEE3;border-top:0}
