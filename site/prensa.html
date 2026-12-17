@@ -1784,6 +1784,7 @@ function formSrc(id, dato) {
   d.querySelectorAll('img[data-org]').forEach(function (im) {
     var p = im.getAttribute('data-org');
     im.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+    im.addEventListener('error', function () { if (im.src.indexOf('raw.githubusercontent') < 0) im.src = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + p; }, { once: true });
   });
 
   /* 1 · el hilo de oro, debajo de la barra. En los capítulos avanza por página leída */

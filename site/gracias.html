@@ -1704,6 +1704,8 @@ function formSrc(id, dato) {
   d.querySelectorAll('img[data-repo]').forEach(function (im) {
     var p = im.getAttribute('data-repo');
     im.src = local ? '../' + p : 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+    /* si jsDelivr no tiene la rama (pasa con las ramas de prueba nuevas), la trae de GitHub */
+    if (!local) im.addEventListener('error', function () { if (im.src.indexOf('raw.githubusercontent') < 0) im.src = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + p; }, { once: true });
   });
   /* las fotos de la carpeta de GHL: en webp y al tamaño justo */
   d.querySelectorAll('img[data-media]').forEach(function (im) {
@@ -2003,6 +2005,7 @@ function formSrc(id, dato) {
   d.querySelectorAll('img[data-org]').forEach(function (im) {
     var p = im.getAttribute('data-org');
     im.src = 'https://cdn.jsdelivr.net/gh/learners417/landings@' + rama + '/' + p;
+    im.addEventListener('error', function () { if (im.src.indexOf('raw.githubusercontent') < 0) im.src = 'https://raw.githubusercontent.com/learners417/landings/' + rama + '/' + p; }, { once: true });
   });
 
   /* 1 · el hilo de oro, debajo de la barra. En los capítulos avanza por página leída */
