@@ -1,4 +1,5 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
-for(const d of [1,2,3,4,5,10,30,38,88]){await p.goto('file:///tmp/claude-0/l/app3/app.html?d='+d);await p.waitForTimeout(400);await p.screenshot({path:'/tmp/claude-0/l/app3/dia'+d+'.png'})}
+p.on('pageerror',e=>console.log('ERR',e.message));
+for(const s of ['d1','d2','d3','d4','d5','c10','c30','c38','c88']){await p.goto('file://'+__dirname+'/app.html?s='+s);await p.waitForTimeout(500);await p.screenshot({path:__dirname+'/'+s+'.png'})}
 await b.close()})();

@@ -48,6 +48,8 @@ def v19(s):
     # la piel v19 va encima de todo, en las mismas páginas que la orgánica: clase en el body, Fraunces, su estilo y su guion
     i=s.index('</head>'); m=re.compile(r'<body[^>]*>').search(s,i); b=m.group(0)   # el body de verdad: el que sigue a </head> (los estilos nombran <body class=...> en sus comentarios)
     s=s[:m.start()]+(b.replace('class="','class="v19 ',1) if 'class="' in b else b.replace('<body','<body class="v19"',1))+s[m.end():]
+    s=s.replace('<html lang="es"','<html lang="es" translate="no"',1)   # Chrome en el celular «traducía» español a español (consultante → consultor, EE. UU. UU.)
+    s=s.replace('</head>','<meta name="google" content="notranslate">\n</head>',1)
     s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">\n<style>\n'+v19css+'\n</style>\n</head>',1)
     return s[:s.rindex('</body>')]+'<script>\n'+v19js+'\n</script>\n'+s[s.rindex('</body>'):]
 cabeza='<script>\n'+cfg+'\n</script>\n<script>\n'+cla+'\n</script>'
