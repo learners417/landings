@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -626,8 +626,22 @@ em.tapado{display:inline-block;width:3.4em;height:.65em;border-radius:99px;backg
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
+<meta name="google" content="notranslate">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">
+<style>
+/* Piel v19 para el resto del ecosistema (19 dic 2026): centros, agenda, llamada, clase y regalos.
+   Va encima del estilo propio de cada página: papel con grano, títulos en Fraunces y la frase final sobre caja dorada.
+   El guion (v19eco.js) pinta de papel los fondos claros y le pone grano a los oscuros, sin tocar las tarjetas blancas. */
+:root{--oro19:#E7C67E;--crema19:#EFE6D4;--grano19:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.09'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.3'/%3E%3C/svg%3E");--tit19:Fraunces,Georgia,"Times New Roman",serif}
+body.v19e h1,body.v19e h2{font-family:var(--tit19)!important;font-weight:800!important;letter-spacing:-.022em!important;line-height:1.1!important;font-style:normal!important;font-optical-sizing:auto}
+body.v19e h1 *,body.v19e h2 *{font-family:inherit!important;font-style:normal!important;font-weight:inherit!important}
+body.v19e .papel19{background-color:var(--crema19)!important;background-image:var(--grano19)!important}
+body.v19e .grano19{background-image:var(--grano19)!important;background-blend-mode:soft-light}
+body.v19e .caja{background:linear-gradient(180deg,transparent 15%,var(--oro19) 15%,var(--oro19) 93%,transparent 93%)!important;color:#1F2A2E!important;-webkit-text-fill-color:#1F2A2E!important;padding:0 .14em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
+
+</style>
 </head>
-<body class="lujo" data-vista="pagado">
+<body class="v19e lujo" data-vista="pagado">
 
 <div class="barra">
   <div class="w">
@@ -916,6 +930,54 @@ em.tapado{display:inline-block;width:3.4em;height:.65em;border-radius:99px;backg
 
   alBajar();
 })(document, window);
+
+</script>
+<script>
+/* Piel v19 para el resto del ecosistema (19 dic 2026). Tres cosas, sin tocar el contenido:
+   1. En cada h1 y h2 la última parte queda sobre la caja dorada: lo que la página ya marcaba en cursiva (em, i),
+      o si no marca nada, desde la última coma o punto, o la última mitad de las palabras.
+   2. Los fondos claros de las bandas pasan a papel crema con grano; las tarjetas blancas quedan blancas.
+   3. Los fondos oscuros llevan el grano encima de su color. */
+(function () {
+  var d = document, b = d.body;
+  if (!b || !b.classList.contains('v19e')) return;
+  function palabras(t) { return (t.match(/\S+/g) || []).length; }
+  function caja(h) {
+    if (h.querySelector('.caja') || h.closest('form,dialog,[data-sin-caja]')) return;
+    var marca = h.querySelectorAll('em, i');
+    if (marca.length) { var u = marca[marca.length - 1]; if (!u.children.length) u.classList.add('caja'); return; }   /* una cursiva armada por dentro (letras animadas) queda como está */
+    var total = palabras(h.textContent);
+    if (total < 3) return;
+    var txt = h.textContent.replace(/\s+$/, ''), corte = -1, m, re = /[,.:;?!»]\s+(?=\S)/g;
+    while ((m = re.exec(txt))) corte = m.index + m[0].length;
+    var quiero = corte > 0 ? palabras(txt.slice(corte)) : Math.max(2, Math.floor(total / 2));
+    if (quiero >= total || quiero < 1) quiero = Math.max(2, Math.floor(total / 2));
+    var w = d.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodos = [], n;
+    while ((n = w.nextNode())) nodos.push(n);
+    var cuenta = 0, nodo = null, off = 0;
+    for (var i = nodos.length - 1; i >= 0 && !nodo; i--) {
+      var s = nodos[i].nodeValue, re2 = /\S+/g, pos = [], mm;
+      while ((mm = re2.exec(s))) pos.push(mm.index);
+      for (var j = pos.length - 1; j >= 0; j--) { cuenta++; if (cuenta === quiero) { nodo = nodos[i]; off = pos[j]; break; } }
+    }
+    if (!nodo) return;
+    var r = d.createRange(); r.setStart(nodo, off); r.setEndAfter(h.lastChild);
+    var sp = d.createElement('span'); sp.className = 'caja';
+    sp.appendChild(r.extractContents()); h.appendChild(d.createTextNode(' ')); h.appendChild(sp);
+  }
+  d.querySelectorAll('h1, h2').forEach(caja);
+  function luz(c) {
+    var m = c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+    if (!m || (m[4] !== undefined && +m[4] < .5)) return -1;
+    return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+  }
+  d.querySelectorAll('body, header, section, footer, main, body > div, .hero, [class*=banda]').forEach(function (e) {
+    var cs = getComputedStyle(e), l = luz(cs.backgroundColor);
+    if (cs.backgroundImage !== 'none') return;   /* fotos y degradés: quedan como están */
+    if (l > .8 && l < .985) e.classList.add('papel19');
+    else if (l >= 0 && l < .25) e.classList.add('grano19');
+  });
+})();
 
 </script>
 </body>

@@ -1,0 +1,9 @@
+/* Piel v19 para el resto del ecosistema (19 dic 2026): centros, agenda, llamada, clase y regalos.
+   Va encima del estilo propio de cada página: papel con grano, títulos en Fraunces y la frase final sobre caja dorada.
+   El guion (v19eco.js) pinta de papel los fondos claros y le pone grano a los oscuros, sin tocar las tarjetas blancas. */
+:root{--oro19:#E7C67E;--crema19:#EFE6D4;--grano19:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.09'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.3'/%3E%3C/svg%3E");--tit19:Fraunces,Georgia,"Times New Roman",serif}
+body.v19e h1,body.v19e h2{font-family:var(--tit19)!important;font-weight:800!important;letter-spacing:-.022em!important;line-height:1.1!important;font-style:normal!important;font-optical-sizing:auto}
+body.v19e h1 *,body.v19e h2 *{font-family:inherit!important;font-style:normal!important;font-weight:inherit!important}
+body.v19e .papel19{background-color:var(--crema19)!important;background-image:var(--grano19)!important}
+body.v19e .grano19{background-image:var(--grano19)!important;background-blend-mode:soft-light}
+body.v19e .caja{background:linear-gradient(180deg,transparent 15%,var(--oro19) 15%,var(--oro19) 93%,transparent 93%)!important;color:#1F2A2E!important;-webkit-text-fill-color:#1F2A2E!important;padding:0 .14em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
