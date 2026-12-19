@@ -77,7 +77,7 @@
     if ((k === 'obra' || k === 'lector') && FI.activo) { enFiestas(el); return; }
     if (P[k] != null) el.textContent = P[k];
   });
-  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.reyes ? f.replace('Hasta el 31 de diciembre', 'Solo el 5 y 6 de enero, por Reyes') : f.replace('Hasta el 31 de diciembre, a mitad de precio', 'Hasta el 31 de diciembre (y vuelve el 5 y 6 de enero, por Reyes), a mitad de precio'); });
+  if (FI.activo) document.querySelectorAll('[data-fiestas]').forEach(function (el) { var f = el.getAttribute('data-fiestas'); el.innerHTML = FI.reyes ? f.replace('Hasta el 31 de diciembre', 'Solo el 5 y 6 de enero, por Reyes') : f; });   /* 19 dic, TCD: en Navidad no se anuncia Reyes */
   window.TCD_EN_FIESTAS = enFiestas;
   document.querySelectorAll('[data-suma]').forEach(function (el) {
     var t = 0; el.getAttribute('data-suma').split(',').forEach(function (k) { t += +(P[k.trim()] || 0); });
