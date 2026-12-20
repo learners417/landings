@@ -1662,7 +1662,7 @@ function formSrc(id, dato) {
   var pag = document.body.getAttribute('data-pagina');
   var NOMBRE = { phr: 'Tu hora real', guiadeprecios: 'Un precio sano', impostor: 'Es un meme, y se cambia',
     creatuprotocolo: 'Vende el resultado', 'generador-caja': 'Los consultantes que ya tienes',
-    automatizar: 'Un consultorio que funciona aunque tú pares', recursos: 'La comunidad' };
+    automatizar: 'Un consultorio que funciona aunque tú pares', recursos: 'La comunidad', comunidad: 'La comunidad' };
   if (!C.formHerramientas || !C.comunidad || !NOMBRE[pag]) return;
   var DESTINO = (pag !== 'recursos' && (C.herramientas || {})[pag]) || C.comunidad;
   var ES_COM = DESTINO === C.comunidad;

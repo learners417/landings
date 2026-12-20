@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La cuenta de tu centro · Tu Clínica Digital</title>
+<meta name="description" content="Para centros de salud y bienestar con equipo: cuántas horas de profesional quedan vacías cada mes y cuánto dinero no entra. En un minuto, sin costo.">
+<meta name="theme-color" content="#F4EEE3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La cuenta de tu centro">
+<meta property="og:description" content="Cuántas horas de tu equipo quedan vacías cada mes. En un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&display=swap">
+<style>/*EDICION_CSS*/</style>
+<style>
+
+@media (min-width:1000px){ .pliego>.verso{order:-1;display:flex;flex-direction:column;justify-content:center} .pliego h1{font-size:clamp(56px,5vw,78px)} }
+.enl{border-top:1px solid var(--linea)}
+.enl a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit}
+.enl b{font-family:var(--f-titulo);font-size:clamp(24px,6vw,30px);font-weight:700;line-height:1.1}
+.enl span{grid-column:1;font-size:17px;line-height:1.45;color:var(--tinta-2)}
+.enl i{grid-row:1 / span 2;grid-column:2;font-style:normal;font-size:24px;color:var(--oro)}
+.enl a:hover b{text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:6px}
+.regalo-c{background:#fff;border-radius:18px;padding:24px 22px;box-shadow:0 18px 40px -26px rgba(20,18,16,.45)}
+.regalo-c .ol-serie{margin:0}
+.regalo-c h2{font-size:clamp(30px,7.4vw,42px);line-height:1.08;margin-top:8px}
+.regalo-c p{font-size:18px;color:var(--tinta-2);margin-top:10px}
+.regalo-c .btn{margin-top:22px}
+.regalo-c,.regalo-c *:not(.btn):not(.caja),.calc,.calc *:not(.btn):not(.caja){color:#1F2A2E!important;-webkit-text-fill-color:currentColor}
+.regalo-c p,.regalo-c .ol-sub,.calc .res p,.calc .mu{color:#4A4744!important}
+.regalo-c .ol-serie{color:#8A5A1E!important}
+.calc .res .n{color:#B5532F!important}
+.calc .res p b,.calc .res p b span{display:inline!important;font:inherit!important;font-weight:800!important;color:#1F2A2E!important}
+.libro-g{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
+.libro-g img{width:96px;border-radius:2px 4px 4px 2px;box-shadow:10px 14px 24px -14px rgba(20,18,16,.6)}
+@media (min-width:760px){ .libro-g{grid-template-columns:130px 1fr;gap:32px} .libro-g img{width:130px} }
+
+.calc{background:#fff;border-radius:18px;padding:24px 22px;box-shadow:0 18px 40px -26px rgba(20,18,16,.45)}
+.calc label{display:block;margin-top:18px;font-size:17px;font-weight:600}
+.calc label:first-of-type{margin-top:0}
+.calc .v{float:right;font-weight:800;color:var(--tinta)}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:#B5532F}
+.calc .res{margin-top:24px;border-top:1px solid var(--linea);padding-top:20px}
+.calc .res .n{font-family:var(--f-titulo);font-size:clamp(52px,14vw,72px);line-height:1;font-weight:800;color:#B5532F}
+.calc .res p{font-size:18px;color:var(--tinta-2);margin-top:6px}
+.calc .res b{color:var(--tinta)}
+.calc .mu{font-size:15px;color:var(--tinta-2);margin-top:12px}
+
+</style>
+</head>
+<body data-pagina="regalo" data-pagos="" data-libro-titulo="La cuenta de tu centro">
+
+<header class="top"><div class="top-in">
+  <a class="marca" data-link="inicio" href="#">Javo Katz</a>
+  <p class="rotulo" aria-hidden="true"></p>
+  <div class="top-der">
+   <button type="button" class="btn-indice" data-indice><i></i>Índice</button>
+   <a class="btn" href="https://tuclinica.digital/centros#agendar">Agendar 30 minutos</a>
+  </div>
+</div></header>
+
+<main>
+<section class="portadilla" data-barra-desde>
+ <div class="wrap">
+  <div class="pliego">
+   <div class="recto">
+    <p class="serie">Para centros con equipo · tu regalo</p>
+    <h1>La cuenta que tu centro no hace.</h1>
+    <span class="filete"></span>
+    <p class="subtitulo">Cuántas horas de tu equipo<br>quedan vacías cada mes.</p>
+    <p class="bajada">El alquiler y los sueldos se pagan igual, haya consulta o no. <b>Mueve los valores hasta que se parezcan a tu centro</b> y mira cuánto dinero no entra. Un minuto, y no se guarda nada.</p>
+    <div class="acciones">
+     <a class="btn" href="#cuenta">Hacer la cuenta</a>
+     <a class="link" href="https://tuclinica.digital/centros">Ver cómo trabajo con centros</a>
+    </div>
+   </div>
+   <div class="verso" id="cuenta">
+    <div class="calc">
+     <label for="pro">Profesionales en tu centro <span class="v" id="pro-v"></span></label>
+     <input type="range" id="pro" min="2" max="30" value="8">
+     <label for="hs">Horas de atención por semana, cada uno <span class="v" id="hs-v"></span></label>
+     <input type="range" id="hs" min="5" max="45" value="25">
+     <label for="ocu">Agenda ocupada <span class="v" id="ocu-v"></span></label>
+     <input type="range" id="ocu" min="30" max="100" step="5" value="70">
+     <label for="val">Lo que deja una sesión <span class="v" id="val-v"></span></label>
+     <input type="range" id="val" min="10" max="200" step="5" value="40">
+     <div class="res">
+      <div class="n" id="r-h">0</div>
+      <p>horas de profesional vacías por mes.</p>
+      <p><b><span id="r-usd">0</span> USD</b> que no entran cada mes. <b><span id="r-ano">0</span> USD</b> en un año.</p>
+      <p class="mu">Con tus números. Es una cuenta, no una promesa de venta.</p>
+      <a class="btn ancho-total" href="#" data-cuenta-correo data-respaldo="https://wa.me/5492944217689?text=Hola%20Javo%2C%20hice%20la%20cuenta%20de%20mi%20centro.">Mándame la cuenta y qué haría primero</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cap" id="sigue" data-capitulo="Qué sigue" data-dato="30 minutos">
+ <div class="cap-in">
+  <header class="cap-cab">
+   <span class="cap-n">1</span>
+   <h2>Y ahora, qué hacer con esas horas.</h2>
+   <p class="bajada">En 30 minutos conmigo entiendes qué le pasa a tu centro, por qué, cómo se soluciona y cuáles son tus opciones. Si no encaja, te lo digo en la misma llamada.</p>
+  </header>
+  <div class="ancho enl">
+   <a href="https://tuclinica.digital/centros#agendar"><b>Agendar 30 minutos con Javo</b><span>Para centros de 5 a 20 profesionales. Sin costo.</span><i>→</i></a>
+   <a href="https://tuclinica.digital/programa-de-tu-centro"><b>Ver el video para centros</b><span>Un ingreso mensual que no depende del turno de cada día.</span><i>→</i></a>
+   <a href="https://tuclinica.digital/casos"><b>Casos reales</b><span>Profesionales que ya trabajan con su sistema.</span><i>→</i></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="colofon">
+ <div class="wrap">
+  <p class="cierre">¿Tu centro depende de ti para todo?</p>
+  <p class="micro" style="margin:16px auto 0;max-width:30em;font-size:18px">En 30 minutos entiendes qué le pasa, por qué, cómo se soluciona y cuáles son tus opciones.</p>
+  <div class="acciones"><a class="btn" href="https://tuclinica.digital/centros#agendar">Agendar 30 minutos</a></div>
+  <div class="lomitos" aria-hidden="true"><i style="--c:#F2EFE7;height:84%"></i><i style="--c:#2B4E68;height:90%"></i><i style="--c:#904932;height:90%"></i><i style="--c:#B48B3F;height:90%"></i><i style="--c:#2F7A80;height:90%"></i><i style="--c:#294637;height:90%"></i><i style="--c:#F5EFE5;height:100%"></i><i style="--c:#E6E1D5;height:100%"></i></div>
+  <nav aria-label="Más de Javo Katz"><a data-link="inicio" href="#">Inicio</a><a data-link="camino" href="#">El camino</a><a data-link="libros" href="#">Los libros</a><a data-link="capitulo" href="#">Los primeros capítulos</a><a data-link="agenda" href="#">Mentoría e instalación</a><a data-link="laCima" href="#">La Cima</a></nav>
+  <p class="nota-final">Escrito en Bariloche, Patagonia.</p>
+  <p class="legal">Javo Katz · Tu Clínica Digital. Los resultados dependen del trabajo de cada profesional. Este sitio no forma parte de Meta ni está avalado por Meta.</p>
+ </div>
+</footer>
+
+<div class="barra"><a class="btn" href="#cuenta">Hacer la cuenta de mi centro</a></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Testimonio"><button class="cerrar" type="button" aria-label="Cerrar">×</button><div class="caja"></div></div>
+
+<script>/*EDICION_JS*/</script>
+<script>
+/* La cuenta de tu centro (20 dic 2026): horas de profesional que nadie usa y lo que eso deja de entrar por mes.
+   Todo se calcula aquí, nada se guarda. El botón de correo abre el formulario de herramientas de GHL (herramienta=cuenta-centro). */
+(function () {
+  var d = document, C = window.TCD || {};
+  var q = function (s) { return d.querySelector(s); };
+  function fmt(n) { return Math.round(n).toLocaleString('es-AR'); }
+  function calc() {
+    var pro = +q('#pro').value, hs = +q('#hs').value, ocu = +q('#ocu').value, val = +q('#val').value;
+    q('#pro-v').textContent = pro; q('#hs-v').textContent = hs; q('#ocu-v').textContent = ocu + ' %'; q('#val-v').textContent = val + ' USD';
+    var vacias = pro * hs * 4.3 * (100 - ocu) / 100;
+    q('#r-h').textContent = fmt(vacias);
+    q('#r-usd').textContent = fmt(vacias * val);
+    q('#r-ano').textContent = fmt(vacias * val * 12);
+  }
+  ['pro', 'hs', 'ocu', 'val'].forEach(function (i) { q('#' + i).addEventListener('input', calc); });
+  calc();
+  var b = q('[data-cuenta-correo]');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!C.formHerramientas || typeof formSrc !== 'function') { location.href = b.getAttribute('data-respaldo'); return; }
+    var f = d.createElement('div');
+    f.className = 'espera-fondo'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true');
+    f.innerHTML = '<div class="espera card"><button type="button" class="espera-x" aria-label="Cerrar">×</button>' +
+      '<span class="eti">La cuenta de tu centro</span><b class="espera-t">Te la mando por correo</b>' +
+      '<p class="espera-p">Con lo que yo instalaría primero para recuperar esas horas.</p>' +
+      '<iframe title="Tu nombre y tu correo" src="' + formSrc(C.formHerramientas, 'herramienta=cuenta-centro') +
+      '" style="width:100%;height:330px;border:none;display:block;margin-top:14px;background:transparent"></iframe></div>';
+    f.addEventListener('click', function (ev) { if (ev.target === f || ev.target.className === 'espera-x') { f.remove(); d.documentElement.style.overflow = ''; } });
+    d.body.appendChild(f); d.documentElement.style.overflow = 'hidden';
+    if (window.pxc) pxc('CuentaCentro');
+  });
+  window.addEventListener('message', function (e) {
+    if (!Array.isArray(e.data) || e.data[0] !== 'set-sticky-contacts') return;
+    if (window.px) px('Lead', { content_name: 'cuenta-centro' });
+    var p = d.querySelector('.espera-p'); if (p) p.textContent = 'Listo, te llega al correo. Si quieres verla conmigo, agenda 30 minutos más abajo.';
+  });
+})();
+</script>
+</body>
+</html>

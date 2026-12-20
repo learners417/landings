@@ -30,7 +30,9 @@ ORG={'libros':'','gracias':'','capitulos':'libros','lo-que-el-sur-te-ensena':'ra
      # marca Tu Clínica Digital (tcd:): grano, hilo, dibujo y cierre de noche, con sus títulos en Manrope
      'inicio':'tcd:','recursos':'tcd:fogon','herramienta':'tcd:','phr':'tcd:brujula','impostor':'tcd:brujula','guiadeprecios':'tcd:brujula',
      'generador-caja':'tcd:brujula','creatuprotocolo':'tcd:brujula','automatizar':'tcd:brujula','la-cima':'tcd:refugio','mastermind':'tcd:cumbre',
-     'clinica-del-lider':'tcd:','prensa':'tcd:','privacidad':'tcd:','terminos':'tcd:'}
+     'clinica-del-lider':'tcd:','prensa':'tcd:','privacidad':'tcd:','terminos':'tcd:',
+     # 20 dic 2026: las páginas que faltaban (enlace del perfil de cada cuenta, la comunidad, los casos)
+     'regalo':'tcd:','regalo-libres':'','comunidad':'tcd:fogon','casos':'tcd:'}
 def organico(s,med):
     # la clase va primero: la piel nombra <body class="organico"> en sus comentarios y la búsqueda la encontraría antes que al body
     cl='organico tcd' if med.startswith('tcd:') else 'organico'; med=med[4:] if med.startswith('tcd:') else med
