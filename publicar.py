@@ -39,3 +39,5 @@ for f in sorted(list(DIST.glob('*.html')) + list(FIJAS.glob('*.html'))):
 (SITE / 'index.html').write_text('<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex">'
     '<meta http-equiv="refresh" content="0;url=https://tuclinica.digital/inicio"><title>Javo Katz</title></head><body></body></html>\n')
 print(n, 'páginas en site/')
+import marca4   # 20 dic 2026: letra del manual v4 (Cal Sans + Inter SemiBold) en todo menos las privadas
+print(marca4.aplicar(SITE), 'páginas con la letra del manual v4')

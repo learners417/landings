@@ -9,15 +9,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacidad · Javo Katz">
 <meta property="og:description" content="Qué datos guardo, para qué y cómo los pides o los borras.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    JAVO KATZ · EDICIÓN LIBRES (9 nov 2026)
    La página es un libro de la colección: portadilla, índice, capítulos, láminas y colofón.
-   Papel, tinta y un hilo de oro. Cormorant Garamond titula, Literata se lee. Nada por debajo de 16 px.
+   Papel, tinta y un hilo de oro. 'Cal Sans' titula, Inter se lee. Nada por debajo de 16 px.
    ═══════════════════════════════════════════════════════════════ */
 :root{
   color-scheme: light;
@@ -27,9 +23,9 @@
   --verde:#2F5638; --rojo:#9C3626;
   --lago:#1B4A66; --montana:#A64B2E; --viento:#9A6E1F; --rio:#1F6E6E; --bosque:#1E3A2B;
   --sanadores:#3E4C43; --heroe:#2B2724; --libertades:#874B45;
-  --f-titulo:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;
-  --f-texto:"Literata",Georgia,"Times New Roman",serif;
-  --f-lectura:"Literata",Georgia,serif;
+  --f-titulo:'Cal Sans',"Cormorant",Garamond,Georgia,serif;
+  --f-texto:Inter,Georgia,"Times New Roman",serif;
+  --f-lectura:Inter,Georgia,serif;
   --e:cubic-bezier(.2,.7,.2,1);
   --margen:max(22px,env(safe-area-inset-left,0px));
   --columna:680px;
@@ -39,7 +35,7 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;font-variant-numeric:lining-nums}
-body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-optical-sizing:auto;font-weight:400;font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-optical-sizing:auto;font-weight:600;font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;overflow-x:clip}
 @media (min-width:900px){ body{font-size:20px} }
 img,svg,video{max-width:100%;display:block}
 img{height:auto}
@@ -92,7 +88,7 @@ img[data-img]:not([src]){visibility:hidden}
 .lideres li{border-bottom:1px solid var(--linea)}
 .lideres a,.lideres .fila{display:flex;align-items:baseline;gap:10px;padding:15px 0;text-decoration:none;color:var(--tinta)}
 .lideres .n{flex:0 0 auto;min-width:28px;font-family:var(--vista);font-size:24px;font-weight:700;color:var(--oro-texto);letter-spacing:-.02em}
-.lideres .t{flex:0 1 auto;font-size:19px;font-weight:500}
+.lideres .t{flex:0 1 auto;font-size:19px;font-weight:600}
 .lideres .t i{color:var(--tinta-2)}
 .lideres .pg{flex:1 1 24px;min-width:24px;align-self:flex-end;margin-bottom:.42em;border-bottom:1px dotted var(--oro)}
 .lideres .d{flex:0 0 auto;font-size:17px;color:var(--tinta-2);text-align:right;max-width:46%}
@@ -135,7 +131,7 @@ img[data-img]:not([src]){visibility:hidden}
   box-shadow:none;transition:transform .25s var(--e),background .25s,box-shadow .25s}
 .btn:hover{background:#3A332E;box-shadow:none;transform:translateY(-1px)}
 .btn:active{transform:none}
-.btn small{font-size:16px;font-weight:500;opacity:.86}
+.btn small{font-size:16px;font-weight:600;opacity:.86}
 .btn svg{display:inline-block;vertical-align:-5px;margin-right:10px}
 .btn.claro{background:transparent;color:var(--tinta);box-shadow:none}
 .btn.claro:hover{background:var(--papel-2)}
@@ -267,7 +263,7 @@ img[data-img]:not([src]){visibility:hidden}
 .secuencia li{position:relative;display:grid;grid-template-columns:70px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--linea)}
 .secuencia li:last-child{border-bottom:1px solid var(--linea)}
 .secuencia .sn{font-family:var(--vista);font-size:19px;font-weight:700;color:var(--oro-texto);line-height:1.3;padding-top:6px;letter-spacing:-.02em}
-.secuencia .sn b{display:block;font-size:46px;font-weight:500;line-height:.9;color:var(--oro-texto)}
+.secuencia .sn b{display:block;font-size:46px;font-weight:600;line-height:.9;color:var(--oro-texto)}
 .secuencia h3{font-size:clamp(28px,6.6vw,36px);line-height:1.08}
 .secuencia p{margin-top:6px;color:var(--tinta-2);font-size:18px;line-height:1.55}
 .secuencia li.sello h3{color:var(--tinta)}
@@ -342,7 +338,7 @@ img[data-img]:not([src]){visibility:hidden}
 .lomitos{display:flex;justify-content:center;gap:3px;height:46px;align-items:flex-end;margin:clamp(64px,10vw,100px) auto 26px}
 .lomitos i{width:9px;border-radius:1px 1px 0 0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(43,39,36,.08)}
 .colofon nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;max-width:760px;margin:0 auto}
-.colofon nav a{padding:8px 2px;font-size:17px;font-weight:500;text-decoration:none}
+.colofon nav a{padding:8px 2px;font-size:17px;font-weight:600;text-decoration:none}
 .colofon nav a:hover{text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:5px}
 .colofon .nota-final{max-width:34em;margin:30px auto 0;font-style:italic;font-size:16px;line-height:1.55;color:var(--tinta-2)}
 .colofon .legal{max-width:40em;margin:14px auto 0;font-size:16px;line-height:1.5;color:var(--tinta-2)}
@@ -393,7 +389,7 @@ img[data-img]:not([src]){visibility:hidden}
 .cuenta{margin-top:36px;padding:clamp(22px,5vw,34px)}
 .cuenta .filas{display:grid;gap:22px}
 .rango label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:18px}
-.rango label small{display:block;font-weight:400;font-size:16px;color:var(--tinta-2)}
+.rango label small{display:block;font-weight:600;font-size:16px;color:var(--tinta-2)}
 .rango output{font-family:var(--vista);font-size:32px;font-weight:700;color:var(--tinta);white-space:nowrap;letter-spacing:-.02em}
 .rango input[type=range]{width:100%;margin-top:10px;accent-color:var(--tinta);height:28px}
 .resultado{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
@@ -410,15 +406,15 @@ img[data-img]:not([src]){visibility:hidden}
 
 /* el precio en los botones: junto en la pantalla ancha, en su propia línea en el celular */
 .pr{white-space:nowrap}
-@media (max-width:520px){ .btn .pr{display:block;margin-top:3px;font-weight:500} .btn .pr .sep{display:none} }
+@media (max-width:520px){ .btn .pr{display:block;margin-top:3px;font-weight:600} .btn .pr .sep{display:none} }
 
 /* ═══════════════════════════════════════════════════════════════
    PAISAJE VIVO · la piel nueva sobre las páginas de la Edición (16 nov 2026)
-   Lo mismo que la home: Manrope para lo que se mira, Literata para lo que se lee,
+   Lo mismo que la home: Inter para lo que se mira, Inter para lo que se lee,
    Cormorant solo para lo que se cita. Tarjetas de color, bandas que alternan,
    tapas como objetos y movimiento que responde al dedo. Nada por debajo de 16 px.
    ═══════════════════════════════════════════════════════════════ */
-:root{--vista:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-cita:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;--f-titulo:var(--vista);--banda:#EBE3D5;--tarjeta:#FBF8F2;--noche:#1C3346;--azul:#2B4E68;--azul-2:#213D52}
+:root{--vista:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-cita:'Cal Sans',"Cormorant",Garamond,Georgia,serif;--f-titulo:var(--vista);--banda:#EBE3D5;--tarjeta:#FBF8F2;--noche:#1C3346;--azul:#2B4E68;--azul-2:#213D52}
 body::after{display:none}
 h1,h2,h3,h4{font-family:var(--vista);font-weight:800;letter-spacing:-.035em;line-height:1.04}
 b,strong{font-weight:700}
@@ -752,14 +748,14 @@ window.TCD.precios.lector = window.TCD.precios.obra;   // el lector paga lo mism
 .otra{margin-top:26px;font-size:18px}
 </style>
 <style>
-/* Piel orgánica · los libros (dic 2026). Sigue el manual de marca v3: papel con grano, Literata titula,
+/* Piel orgánica · los libros (dic 2026). Sigue el manual de marca v3: papel con grano, Inter titula,
    las tapas finales enteras, un solo aro, el hilo de oro con su hito y su bandera, cierre de noche.
    Va encima de paisaje.css y solo actúa en las páginas con <body class="organico">. */
-body.organico{--noche:#1C3345;--oro-claro:#E8C786;--titulo:Literata,Georgia,"Times New Roman",serif;
+body.organico{--noche:#1C3345;--oro-claro:#E8C786;--titulo:Inter,Georgia,"Times New Roman",serif;
   --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 .3 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.organico,body.organico .banda.papel,body.organico .pie{background-image:var(--grano)}
 
-/* la letra: lo que se nombra va en Literata (Colección Libres). Las páginas de Tu Clínica Digital (body.tcd) conservan Manrope */
+/* la letra: lo que se nombra va en Inter (Colección Libres). Las páginas de Tu Clínica Digital (body.tcd) conservan Inter */
 body.organico:not(.tcd) .h1,body.organico:not(.tcd) .h2,body.organico:not(.tcd) .h3,body.organico:not(.tcd) .ficha h3,body.organico:not(.tcd) .reco-det h3{font-family:var(--titulo);font-weight:600;letter-spacing:-.022em}
 body.organico:not(.tcd) .h1{line-height:1.05}
 body.organico:not(.tcd) .h2{line-height:1.08}
@@ -863,18 +859,17 @@ body.organico .colofon .lomitos{display:none}
 
 </style>
 <meta name="google" content="notranslate">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">
 <style>
 /* Piel v19 · la estética de los libros y los carruseles (aprobada por TCD el 17 dic 2026, muestra v19).
-   Papel con grano moteado, Fraunces que titula, la frase que da la vuelta sobre caja dorada (v19.js),
+   Papel con grano moteado, 'Cal Sans' que titula, la frase que da la vuelta sobre caja dorada (v19.js),
    portada teñida (lago en Colección Libres, noche en Tu Clínica Digital), bloques oscuros en colores de lomo,
    botón dorado. Va encima de paisaje/edición/orgánica y solo actúa en <body class="v19">. */
-body.v19{--oro19:#E7C67E;--oro19b:#C9A35A;--crema19:#EFE6D4;--claro19:#F5EDDC;--tit19:Fraunces,Georgia,"Times New Roman",serif;
+body.v19{--oro19:#E7C67E;--oro19b:#C9A35A;--crema19:#EFE6D4;--claro19:#F5EDDC;--tit19:'Cal Sans',Georgia,"Times New Roman",serif;
   --papel:#EFE6D4;--banda:#E9DFCB;
   --grano19:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 .5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.09'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.3'/%3E%3C/svg%3E")}
 body.v19,body.v19 .banda.papel,body.v19 .pie{background-color:var(--crema19);background-image:var(--grano19)}
 
-/* la letra que titula: Fraunces, pesada, como en las portadas de los carruseles */
+/* la letra que titula: 'Cal Sans', pesada, como en las portadas de los carruseles */
 body.v19 h1,body.v19 h2,body.v19 .h1,body.v19 .h2,body.v19 .h3,body.v19 .ficha h3{font-family:var(--tit19)!important;font-weight:800!important;letter-spacing:-.022em!important;font-optical-sizing:auto;font-style:normal}
 body.v19 h1,body.v19 .h1{line-height:1.1}
 body.v19 h2,body.v19 .h2{line-height:1.12}
@@ -911,6 +906,14 @@ body.v19 .medallon{border-radius:50%}
 
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap">
+<style id="marca4">
+html{font-synthesis:none}
+body{font-family:Inter,system-ui,sans-serif;font-weight:600}
+h1,h2,h3{font-family:'Cal Sans',Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:0!important;word-spacing:.12em}
+h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{font-style:normal!important}
+b,strong{font-weight:800}
+</style>
 </head>
 <body class="v19 organico tcd" data-pagina="privacidad" data-pagos="" data-libro-titulo="Privacidad · Javo Katz">
 
