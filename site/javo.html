@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Javo Katz · elige tu camino</title>
-<meta name="description" content="Javo Katz ayuda a profesionales de la salud y a sus centros a dejar de depender de cada hora. Tres puertas: centros, profesionales 1 a 1 y la comunidad.">
+<title>Javo Katz</title>
+<meta name="description" content="En 90 días, tu consulta deja de depender de tus horas. Para profesionales de la salud con la agenda llena y centros de 5 a 20 profesionales.">
 <meta name="theme-color" content="#F4EEE3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Javo Katz">
-<meta property="og:description" content="Elige tu camino: centros, profesionales 1 a 1 o la comunidad.">
+<meta property="og:description" content="En 90 días, tu consulta deja de depender de tus horas.">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    JAVO KATZ · EDICIÓN LIBRES (9 nov 2026)
@@ -759,21 +759,30 @@ window.TCD.precios.lector = window.TCD.precios.obra;   // el lector paga lo mism
 .libro-g img{width:96px;border-radius:2px 4px 4px 2px;box-shadow:10px 14px 24px -14px rgba(20,18,16,.6)}
 @media (min-width:760px){ .libro-g{grid-template-columns:130px 1fr;gap:32px} .libro-g img{width:130px} }
 
-.foto-j{position:relative;max-width:420px;margin:0 auto}
-.foto-j img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 18px 18px;box-shadow:0 0 0 2px #A8875A,0 0 0 10px rgba(168,135,90,.18),0 30px 60px -30px rgba(20,18,16,.6)}
-.caminos{display:grid;gap:16px}
-.camino{display:block;background:#fff;border-radius:18px;padding:24px 22px;text-decoration:none;box-shadow:0 18px 40px -26px rgba(20,18,16,.45);border-top:6px solid var(--c,#2B4E68)}
-.camino,.camino *:not(.btn){color:#1F2A2E!important}
-.camino .ol-serie{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#7A5F33!important;font-family:var(--vista);font-weight:700}
-.camino h2{font-size:clamp(28px,6.6vw,38px);line-height:1.08;margin-top:8px}
-.camino p{font-size:18px;color:#4A4744!important;margin-top:10px}
-.camino .btn{margin-top:20px}
-@media (min-width:900px){ .paisaje-j{display:grid;grid-template-columns:1fr 1fr;align-items:center} .paisaje-j>div{padding:40px} .caminos{grid-template-columns:repeat(3,1fr)} .camino{display:flex;flex-direction:column} .camino .btn{margin-top:auto} .camino p{margin-bottom:22px} }
-.paisaje-j{border-radius:22px;overflow:hidden;background:#1C3345}
-.paisaje-j img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 60%}
-.paisaje-j>div{padding:26px 24px 30px}
-.paisaje-j h2,.paisaje-j p{color:#F4EEE3!important}
-.paisaje-j p{font-size:18px;margin-top:10px}
+.foto-j img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 30%;border-radius:6px;box-shadow:0 0 0 1px #A8875A,0 40px 80px -40px rgba(0,0,0,.7)}
+.autoridad{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px;letter-spacing:.02em;opacity:.85}
+.autoridad span{display:flex;align-items:center;gap:10px}
+.autoridad span+span:before{content:"";width:18px;height:1px;background:#A8875A}
+.puertas{border-top:1px solid rgba(43,39,36,.2)}
+.puerta{display:grid;grid-template-columns:44px 1fr auto;gap:4px 16px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(43,39,36,.2);text-decoration:none;color:#2B2724!important}
+.puerta .n{grid-row:1 / span 2;font-family:'Cal Sans',Inter,sans-serif;font-size:22px;color:#7A5F33}
+.puerta b{font-family:'Cal Sans',Inter,sans-serif;font-weight:600;font-size:clamp(28px,7vw,44px);line-height:1.05}
+.puerta span.d{grid-column:2;font-size:17px;color:#5A534D}
+.puerta i{grid-row:1 / span 2;grid-column:3;font-style:normal;font-size:28px;color:#7A5F33;transition:transform .2s}
+.puerta:hover i{transform:translateX(6px)}
+
+.portadilla .pliego>.verso{background:none!important;padding:0!important;box-shadow:none!important}
+.cap .ancho.puertas{grid-column:1 / -1}
+.puertas{border-top:0;display:grid;gap:12px}
+.puerta{background:#FBF8F2;border:1px solid rgba(168,135,90,.35)!important;border-radius:14px;padding:22px 22px;grid-template-columns:auto 1fr auto}
+.puerta .n{font-size:18px}
+@media (min-width:900px){ .puertas{grid-template-columns:repeat(3,1fr)} .puerta{grid-template-columns:1fr auto;padding:28px} .puerta .n{grid-row:auto;grid-column:1 / -1} .puerta b{font-size:32px} .puerta span.d{grid-column:1} .puerta i{grid-row:2 / span 2;grid-column:2} }
+.cap .ancho.frase-j{grid-column:1 / -1}
+.frase-j{display:grid;gap:28px;align-items:center}
+.frase-j img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% 30%;border-radius:6px;box-shadow:0 0 0 1px #A8875A}
+.frase-j blockquote{margin:0;font-family:'Cal Sans',Inter,sans-serif;font-size:clamp(34px,8vw,58px);line-height:1.05}
+.frase-j cite{display:block;margin-top:16px;font-style:normal;font-size:16px;opacity:.75}
+@media (min-width:900px){ .frase-j{grid-template-columns:5fr 7fr;gap:56px} }
 
 </style>
 <style>
@@ -960,17 +969,15 @@ b,strong{font-weight:800}
  <div class="wrap">
   <div class="pliego">
    <div class="recto">
-    <p class="serie">Javo Katz · Bariloche, Patagonia</p>
-    <h1>Trabajo con quienes sanan. <em>¿Cuál es tu caso?</em></h1>
+    <p class="serie">Javo Katz</p>
+    <h1>En 90 días, tu consulta deja de depender <span class="caja">de tus horas.</span></h1>
     <span class="filete"></span>
-    <p class="subtitulo">Soy Javo Katz.</p>
-    <p class="bajada">Ayudo a profesionales de la salud y a sus centros a <b>dejar de depender de cada hora.</b> Más de 50 profesionales en Latinoamérica, España y EE. UU. ya trabajan con mi sistema.</p>
-    <div class="acciones">
-     <a class="btn" href="#caminos">Elegir mi camino</a>
-    </div>
+    <p class="bajada">Para profesionales de la salud con la agenda llena y para centros de 5 a 20 profesionales.</p>
+    <div class="acciones"><a class="btn" href="#caminos">Elegir mi camino</a></div>
+    <p class="autoridad"><span>+50 profesionales con mi sistema</span><span>Latinoamérica, España y EE. UU.</span><span>Autor de la Colección Libres</span></p>
    </div>
    <div class="verso">
-    <div class="foto-j"><img data-img="javo/retrato.jpg" alt="Javo Katz entre flores amarillas en Bariloche" width="1000" height="1333"></div>
+    <div class="foto-j"><img data-img="javo/traje.jpg" alt="Javo Katz" width="1100" height="1467"></div>
    </div>
   </div>
  </div>
@@ -979,41 +986,24 @@ b,strong{font-weight:800}
 <section class="cap" id="caminos" data-capitulo="Tu camino" data-dato="tres puertas">
  <div class="cap-in">
   <header class="cap-cab">
-   <span class="cap-n">1</span>
-   <h2>Elige por dónde entrar.</h2>
-   <p class="bajada">Cada puerta tiene un regalo sin costo. Te lleva un minuto.</p>
+   <h2>¿Cuál es <em>tu caso?</em></h2>
   </header>
-  <div class="ancho caminos">
-   <a class="camino" style="--c:#2B4E68" href="https://tuclinica.digital/regalo" data-camino="Centro">
-    <span class="ol-serie">Tu Clínica Digital</span>
-    <h2>Diriges un centro.</h2>
-    <p>De 5 a 20 profesionales. Haz la cuenta de las horas que tu centro pierde cada mes y cuánto dinero no entra.</p>
-    <span class="btn ancho-total">Hacer la cuenta</span>
-   </a>
-   <a class="camino" style="--c:#904932" href="https://tuclinica.digital/regalo-libres" data-camino="Profesional">
-    <span class="ol-serie">Colección Libres</span>
-    <h2>Atiendes en <em>consulta individual.</em></h2>
-    <p>Tu agenda está llena y tu ingreso tiene techo. Empieza por el primer capítulo de Sanadores Libres.</p>
-    <span class="btn ancho-total">Leer mi capítulo</span>
-   </a>
-   <a class="camino" style="--c:#294637" href="https://tuclinica.digital/comunidad" data-camino="Comunidad">
-    <span class="ol-serie">Para los dos</span>
-    <h2>La comunidad.</h2>
-    <p>Sanadores Libres: herramientas, mis avisos, los vivos y tus preguntas. Sin costo.</p>
-    <span class="btn ancho-total">Entrar a la comunidad</span>
-   </a>
+  <div class="ancho puertas">
+   <a class="puerta" href="https://tuclinica.digital/regalo" data-camino="Centro"><span class="n">01</span><b>Dirijo un centro</b><span class="d">La cuenta de lo que tu centro pierde cada mes.</span><i>→</i></a>
+   <a class="puerta" href="https://tuclinica.digital/regalo-libres" data-camino="Profesional"><span class="n">02</span><b>Atiendo con agenda llena</b><span class="d">El primer capítulo de Sanadores Libres.</span><i>→</i></a>
+   <a class="puerta" href="https://tuclinica.digital/comunidad" data-camino="Comunidad"><span class="n">03</span><b>Quiero la comunidad</b><span class="d">Sanadores Libres, sin costo.</span><i>→</i></a>
   </div>
  </div>
 </section>
 
-<section class="cap" data-capitulo="Desde dónde escribo" data-dato="Bariloche">
+<section class="cap" data-capitulo="La idea" data-dato="Javo Katz">
  <div class="cap-in">
-  <div class="ancho paisaje-j">
-   <img data-img="javo/cascada.jpg" alt="Javo Katz sentado frente a una cascada en la Patagonia" width="1000" height="1333">
+  <div class="ancho frase-j">
+   <img data-img="javo/perfil.jpg" alt="Javo Katz de perfil, junto a una ventana" width="1100" height="1467">
    <div>
-    <h2>Los 8 libros salen de aquí.</h2>
-    <p>La Colección Libres es lo que aprendí en el sur sobre trabajar distinto. El primer capítulo de cada uno se lee sin costo.</p>
-    <div class="acciones"><a class="btn" data-link="capitulo" href="#">Ver los capítulos</a></div>
+    <blockquote>Si paras, se para todo. Eso se cambia.</blockquote>
+    <cite>Javo Katz · Bariloche, Patagonia</cite>
+    <div class="acciones" style="margin-top:28px"><a class="btn" href="#caminos">Elegir mi camino</a></div>
    </div>
   </div>
  </div>
@@ -1023,7 +1013,7 @@ b,strong{font-weight:800}
 <footer class="colofon">
  <div class="wrap">
   <img class="medallon" data-org="imgs/organico/noche.webp" alt="" width="480" height="480" loading="lazy">
-  <p class="cierre">¿Por dónde empiezas?</p>
+  <p class="cierre">¿Cuál es tu caso?</p>
   <div class="acciones"><a class="btn" href="#caminos">Elegir mi camino</a></div>
   <div class="lomitos" aria-hidden="true"><i style="--c:#F2EFE7;height:84%"></i><i style="--c:#2B4E68;height:90%"></i><i style="--c:#904932;height:90%"></i><i style="--c:#B48B3F;height:90%"></i><i style="--c:#2F7A80;height:90%"></i><i style="--c:#294637;height:90%"></i><i style="--c:#F5EFE5;height:100%"></i><i style="--c:#E6E1D5;height:100%"></i></div>
   <nav aria-label="Más de Javo Katz"><a data-link="inicio" href="#">Inicio</a><a data-link="camino" href="#">El camino</a><a data-link="libros" href="#">Los libros</a><a data-link="capitulo" href="#">Los primeros capítulos</a><a data-link="agenda" href="#">Mentoría e instalación</a><a data-link="laCima" href="#">La Cima</a></nav>
@@ -1035,7 +1025,7 @@ b,strong{font-weight:800}
 <div class="barra"><a class="btn" href="#caminos">Elegir mi camino</a></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Testimonio"><button class="cerrar" type="button" aria-label="Cerrar">×</button><div class="caja"></div></div>
 
-<script>window.TCD_IMGS={"javo/cascada.jpg": "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/javo/cascada.jpg", "javo/retrato.jpg": "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/javo/retrato.jpg"};</script>
+<script>window.TCD_IMGS={"javo/perfil.jpg": "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/javo/perfil.jpg", "javo/traje.jpg": "https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/javo/traje.jpg"};</script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
    Lo que hacen todas las páginas: precios y links desde config.js,
