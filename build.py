@@ -32,7 +32,7 @@ ORG={'libros':'','gracias':'','capitulos':'libros','lo-que-el-sur-te-ensena':'ra
      'generador-caja':'tcd:brujula','creatuprotocolo':'tcd:brujula','automatizar':'tcd:brujula','la-cima':'tcd:refugio','mastermind':'tcd:cumbre',
      'clinica-del-lider':'tcd:','prensa':'tcd:','privacidad':'tcd:','terminos':'tcd:',
      # 20 dic 2026: las páginas que faltaban (enlace del perfil de cada cuenta, la comunidad, los casos)
-     'regalo':'tcd:','regalo-libres':'','comunidad':'tcd:fogon','casos':'tcd:'}
+     'regalo':'tcd:','regalo-libres':'','comunidad':'tcd:fogon','casos':'tcd:','javo':'tcd:'}
 def organico(s,med):
     # la clase va primero: la piel nombra <body class="organico"> en sus comentarios y la búsqueda la encontraría antes que al body
     cl='organico tcd' if med.startswith('tcd:') else 'organico'; med=med[4:] if med.startswith('tcd:') else med
@@ -108,7 +108,7 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
             if not os.path.exists(os.path.join(os.path.dirname(I.rstrip(os.sep)),k)) and k not in FALTAN: FALTAN.append(k)
     elif '/*EDICION_CSS*/' in s:   # la Edición Libres (9 nov 2026) vestida de Paisaje vivo (16 nov 2026)
         s=s.replace('<style>/*EDICION_CSS*/</style>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">\n<style>\n'+ecss+'\n'+vcss+'\n</style>\n'+cabeza,1)
-        if f!='clinica-del-lider':   # La Clínica del Líder es otra marca (para líderes): conserva «Javo Katz»
+        if f not in ('clinica-del-lider','javo'):   # La Clínica del Líder es otra marca y /javo es la página personal: conservan «Javo Katz»
             s=re.sub(r'(<a class="marca"[^>]*>)\s*Javo Katz\s*</a>', r'\1<span class="lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Tu Clínica Digital</a>', s)
         s=s.replace('Compuesto en Cormorant Garamond y Literata.','Compuesto en Manrope y Literata.')
         s=re.sub(r'<style>(.*?)</style>', lambda m: '<style>'+a_paisaje(m.group(1))+'</style>', s, flags=re.S)
