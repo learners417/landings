@@ -800,6 +800,7 @@ window.TCD.precios.lector = window.TCD.precios.obra;   // el lector paga lo mism
 .gc .btn{width:100%;max-width:420px;min-height:66px;font-size:21px}
 .gc .caso{font-size:clamp(20px,5.2vw,24px);font-weight:600;color:var(--g)}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body class="vivo" data-pagina="gracias-clase">
 <header class="top">
@@ -931,10 +932,16 @@ window.TCD.precios.lector = window.TCD.precios.obra;   // el lector paga lo mism
     var k = a.getAttribute('data-link'); if (C[k]) a.href = C[k] + (a.getAttribute('data-hash') || '');
   });
   /* imágenes: van dentro de la página (window.TCD_IMGS) */
-  document.querySelectorAll('[data-img]').forEach(function (im) {
+  /* 20 dic 2026: llegan por jsDelivr; las que están lejos de la pantalla se piden al acercarse, y si jsDelivr falla, desde GitHub */
+  document.querySelectorAll('[data-img]').forEach(function (im, i) {
     var k = im.getAttribute('data-img'), E = window.TCD_IMGS || {};
+    if (!im.hasAttribute('loading') && im.getBoundingClientRect().top > innerHeight * 1.5) im.loading = 'lazy';
+    if (!im.hasAttribute('decoding')) im.decoding = 'async';
+    im.addEventListener('error', function () {
+      if (/cdn\.jsdelivr\.net\/gh\//.test(im.src) && !im.dataset.gh) { im.dataset.gh = 1; im.src = im.src.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/([^@]+)@([^/]+)\//, 'https://raw.githubusercontent.com/$1/$2/'); return; }
+      if (im.hasAttribute('data-quita-si-falla')) im.style.display = 'none';
+    });
     im.src = E[k] || ((C.img || '') + k);
-    im.addEventListener('error', function () { if (im.hasAttribute('data-quita-si-falla')) im.style.display = 'none'; });
   });
   /* aviso de pago: PayPal si hay links, WhatsApp si todavía no */
   var claves = (document.body.getAttribute('data-pagos') || '').split(' ').filter(Boolean);

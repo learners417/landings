@@ -11,7 +11,9 @@ def imgs(s):
     ks=sorted(set(re.findall(r'data-(?:img|tapa)="([^"]+)"',s)))
     for k in ks:
         if not os.path.exists(I+k) and k not in FALTAN: FALTAN.append(k)
-    m={k:'data:image/webp;base64,'+base64.b64encode(open(I+k,'rb').read()).decode() for k in ks if os.path.exists(I+k)}
+    # 20 dic 2026: las imágenes ya no van dentro de la página (llegaban a 461 KB de 604 en /lo-que-el-sur-te-ensena).
+    # Van por jsDelivr y base.js las pide al acercarse (loading=lazy); si jsDelivr falla, cae a GitHub.
+    m={k:'https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/'+k for k in ks if os.path.exists(I+k)}
     return '<script>window.TCD_IMGS='+json.dumps(m)+';</script>'
 css=open('src/base.css').read(); cfg=open('src/config.js').read(); js=open('src/base.js').read(); cla=open('src/clarity.js').read()
 ecss=open('src/edicion.css').read(); ejs=open('src/edicion.js').read(); estante=open('src/estante.html').read()
@@ -113,6 +115,8 @@ for f in sorted(p.stem for p in pathlib.Path('pages').glob('*.html')):
         s=s.replace('<style>/*BASE_CSS*/</style>','<style>\n'+css+'\n</style>\n'+cabeza,1)
         s=s.replace('<script>/*BASE_JS*/</script>',imgs(s)+'\n<script>\n'+js+'\n</script>',1)
     if f in ORG: s=organico(s,ORG[f]); s=v19(s)
+    if 'cdn.jsdelivr.net/gh/' in s and 'rel="preconnect" href="https://cdn.jsdelivr.net"' not in s:   # 20 dic 2026: las imágenes vienen de jsDelivr
+        s=s.replace('</head>','<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n</head>',1)
     assert '/*ORGANICO' not in s and '/*BASE' not in s and '/*EDICION' not in s and '/*PAISAJE' not in s, f
     open('dist/%s.html'%f,'w').write(s)
     print(f, len(s))

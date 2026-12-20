@@ -167,7 +167,8 @@ section.final{position:relative;min-height:max(100svh,760px);padding:12svh 0 0;j
 }
 @media(max-width:900px) and (max-height:750px){.msj{top:calc(var(--my)*.82 + 20%)}}
 @media(prefers-reduced-motion:reduce){section.orden{height:auto}.pin{position:relative;height:auto}.nube,.estado .antes{display:none}.destino li{opacity:1;translate:none}.destino{margin-top:40px}.estado .despues{opacity:1}}
-</style><meta name="google" content="notranslate">
+</style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta name="google" content="notranslate">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">
 <style>
 /* Piel v19 para el resto del ecosistema (19 dic 2026): centros, agenda, llamada, clase y regalos.
@@ -181,6 +182,23 @@ body.v19e .grano19{background-image:var(--grano19)!important;background-blend-mo
 body.v19e .caja{background:linear-gradient(180deg,transparent 15%,var(--oro19) 15%,var(--oro19) 93%,transparent 93%)!important;color:#1F2A2E!important;-webkit-text-fill-color:#1F2A2E!important;padding:0 .14em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
 
 </style>
+<script>window.TCD=window.TCD||{};window.TCD.clarity=window.TCD.clarity||'z9r79a8723';</script>
+<script>
+/* Clarity (Microsoft): grabaciones y mapas de calor, proyecto en config.js.
+   Si la página ya trae Clarity (el código de seguimiento de GHL), no se carga dos veces.
+   Se mira el script de Clarity y no solo window.clarity: alguien puede dejar la cola armada
+   sin cargarlo, y entonces sí hay que cargarlo. En las vistas previas no se carga. */
+(function (w, d, id) {
+  if (!id || ((w.__tcdCarga || {}).rama || 'main') !== 'main' || /claude\.ai|claudeusercontent|localhost|^file:/.test(location.href)) return;
+  if (d.querySelector('script[src*="clarity.ms/"]')) return;
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.clarity.ms/tag/' + id;
+  (d.head || d.documentElement).appendChild(s);
+})(window, document, (window.TCD || {}).clarity);
+
+</script>
 </head><body class="v19e">
 <nav><div class="w"><a class="logo" href="#top">Tu Clínica Digital</a><ul><li><a href="#cuenta">Tu cuenta</a></li><li><a href="#sistemas">Los 6 sistemas</a></li><li><a href="#javo">Quién soy</a></li><li><a href="#garantia">Garantía</a></li></ul><a class="btn sm" href="#agenda">Agendar llamada</a></div></nav>
 <main id="top">

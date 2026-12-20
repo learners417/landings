@@ -910,6 +910,7 @@ body.v19 .cierre.noche .btn{background:var(--oro19)!important;color:#1F2A2E!impo
 body.v19 .medallon{border-radius:50%}
 
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body class="v19 organico tcd" data-pagina="terminos" data-pagos="" data-libro-titulo="Términos y condiciones · Javo Katz">
 
@@ -1138,10 +1139,16 @@ body.v19 .medallon{border-radius:50%}
     var k = a.getAttribute('data-link'); if (C[k]) a.href = C[k] + (a.getAttribute('data-hash') || '');
   });
   /* imágenes: van dentro de la página (window.TCD_IMGS) */
-  document.querySelectorAll('[data-img]').forEach(function (im) {
+  /* 20 dic 2026: llegan por jsDelivr; las que están lejos de la pantalla se piden al acercarse, y si jsDelivr falla, desde GitHub */
+  document.querySelectorAll('[data-img]').forEach(function (im, i) {
     var k = im.getAttribute('data-img'), E = window.TCD_IMGS || {};
+    if (!im.hasAttribute('loading') && im.getBoundingClientRect().top > innerHeight * 1.5) im.loading = 'lazy';
+    if (!im.hasAttribute('decoding')) im.decoding = 'async';
+    im.addEventListener('error', function () {
+      if (/cdn\.jsdelivr\.net\/gh\//.test(im.src) && !im.dataset.gh) { im.dataset.gh = 1; im.src = im.src.replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/([^@]+)@([^/]+)\//, 'https://raw.githubusercontent.com/$1/$2/'); return; }
+      if (im.hasAttribute('data-quita-si-falla')) im.style.display = 'none';
+    });
     im.src = E[k] || ((C.img || '') + k);
-    im.addEventListener('error', function () { if (im.hasAttribute('data-quita-si-falla')) im.style.display = 'none'; });
   });
   /* aviso de pago: PayPal si hay links, WhatsApp si todavía no */
   var claves = (document.body.getAttribute('data-pagos') || '').split(' ').filter(Boolean);

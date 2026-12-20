@@ -147,6 +147,7 @@ fbq('init','1306012398373458',tcdU);
 fbq('trackSingle','1306012398373458','PageView');
 try{var tcdK='tcd_agenda_centro',tcdT=+localStorage.getItem(tcdK)||0;if(Date.now()-tcdT>6048e5){fbq('trackSingle','1306012398373458','Schedule');fbq('trackSingleCustom','1306012398373458','AgendaCentro');localStorage.setItem(tcdK,String(Date.now()));}}catch(e){fbq('trackSingle','1306012398373458','Schedule');fbq('trackSingleCustom','1306012398373458','AgendaCentro');}
 </script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="google" content="notranslate">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&display=swap">
 <style>
@@ -161,6 +162,23 @@ body.v19e .grano19{background-image:var(--grano19)!important;background-blend-mo
 body.v19e .caja{background:linear-gradient(180deg,transparent 15%,var(--oro19) 15%,var(--oro19) 93%,transparent 93%)!important;color:#1F2A2E!important;-webkit-text-fill-color:#1F2A2E!important;padding:0 .14em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
 
 </style>
+<script>window.TCD=window.TCD||{};window.TCD.clarity=window.TCD.clarity||'z9r79a8723';</script>
+<script>
+/* Clarity (Microsoft): grabaciones y mapas de calor, proyecto en config.js.
+   Si la página ya trae Clarity (el código de seguimiento de GHL), no se carga dos veces.
+   Se mira el script de Clarity y no solo window.clarity: alguien puede dejar la cola armada
+   sin cargarlo, y entonces sí hay que cargarlo. En las vistas previas no se carga. */
+(function (w, d, id) {
+  if (!id || ((w.__tcdCarga || {}).rama || 'main') !== 'main' || /claude\.ai|claudeusercontent|localhost|^file:/.test(location.href)) return;
+  if (d.querySelector('script[src*="clarity.ms/"]')) return;
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.clarity.ms/tag/' + id;
+  (d.head || d.documentElement).appendChild(s);
+})(window, document, (window.TCD || {}).clarity);
+
+</script>
 </head>
 <body class="v19e">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ridge" d="M0,90 L0,62 L60,48 L110,58 L170,30 L215,44 L260,22 L300,40 L350,8 L395,34 L440,26 L500,52 L560,36 L610,50 L680,18 L730,38 L790,30 L850,56 L910,40 L960,52 L1020,24 L1070,42 L1120,34 L1180,54 L1240,38 L1300,50 L1360,28 L1410,46 L1440,40 L1440,90 Z"/></defs></svg>

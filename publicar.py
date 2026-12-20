@@ -18,6 +18,9 @@ def v19eco(s):
     i = s.index('</head>'); m = re.compile(r'<body[^>]*>').search(s, i); b = m.group(0)
     b2 = b.replace('class="', 'class="v19e ', 1) if 'class="' in b else b.replace('<body', '<body class="v19e"', 1)
     s = s[:m.start()] + b2 + s[m.end():]
+    if 'clarity' not in s.lower():   # 20 dic 2026: medir también centros y regalos (dónde abandonan)
+        cid = re.search(r"clarity:\s*'([^']+)'", (ECO / 'src/config.js').read_text()).group(1)
+        s = s.replace('</head>', '<script>window.TCD=window.TCD||{};window.TCD.clarity=window.TCD.clarity||%r;</script>\n<script>\n' % cid + (ECO / 'src/clarity.js').read_text() + '\n</script>\n</head>', 1)
     return s[:s.rindex('</body>')] + '<script>\n' + V19ECO_JS + '\n</script>\n' + s[s.rindex('</body>'):]
 if SITE.exists(): shutil.rmtree(SITE)
 SITE.mkdir()

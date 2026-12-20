@@ -12,6 +12,23 @@ body.v19e .grano19{background-image:var(--grano19)!important;background-blend-mo
 body.v19e .caja{background:linear-gradient(180deg,transparent 15%,var(--oro19) 15%,var(--oro19) 93%,transparent 93%)!important;color:#1F2A2E!important;-webkit-text-fill-color:#1F2A2E!important;padding:0 .14em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline}
 
 </style>
+<script>window.TCD=window.TCD||{};window.TCD.clarity=window.TCD.clarity||'z9r79a8723';</script>
+<script>
+/* Clarity (Microsoft): grabaciones y mapas de calor, proyecto en config.js.
+   Si la página ya trae Clarity (el código de seguimiento de GHL), no se carga dos veces.
+   Se mira el script de Clarity y no solo window.clarity: alguien puede dejar la cola armada
+   sin cargarlo, y entonces sí hay que cargarlo. En las vistas previas no se carga. */
+(function (w, d, id) {
+  if (!id || ((w.__tcdCarga || {}).rama || 'main') !== 'main' || /claude\.ai|claudeusercontent|localhost|^file:/.test(location.href)) return;
+  if (d.querySelector('script[src*="clarity.ms/"]')) return;
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  var s = d.createElement('script');
+  s.async = true;
+  s.src = 'https://www.clarity.ms/tag/' + id;
+  (d.head || d.documentElement).appendChild(s);
+})(window, document, (window.TCD || {}).clarity);
+
+</script>
 </head><body class="v19e"><main><p class="m"><img src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/organico/logo-chico.webp" alt="" width="30" height="30">Tu Clínica Digital</p><img class="yo" src="https://cdn.jsdelivr.net/gh/learners417/landings@main/imgs/centros/v3/mate-lago-m.webp" alt="Javo Katz" width="96" height="96"><p class="it" style="margin-top:14px">Llamada agendada · 30 minutos conmigo</p><h1>Tu regalo <u>se prepara con esto.</u></h1><p class="s">Responde estas 7 preguntas (3 minutos). Con eso preparo tu programa y los mensajes para tus contactos, y te los entrego en la llamada.</p><form id="f" class="c"><p class="n">Paso único · 3 minutos</p><h2>Cuéntame de ti</h2><p>Solo uso esto para preparar tu regalo.</p><label>Tu nombre<input name="nombre" required></label><label>Tu profesión<input name="profesion" required></label><label>¿Cuántos consultantes atiendes por semana?<select name="semana" required><option value="">Elige una</option><option>Menos de 5</option><option>5 a 10</option><option>11 a 20</option><option>Más de 20</option></select></label><label>¿Cómo cobras hoy?<select name="cobro" required><option value="">Elige una</option><option>Por sesión suelta</option><option>Por paquete de sesiones</option><option>Ya vendo programas</option><option>Otra forma</option></select></label><label>¿Cuántos contactos tienes en tu base o difusión?<select name="base" required><option value="">Elige una</option><option>Menos de 100</option><option>100 a 500</option><option>501 a 1.000</option><option>Más de 1.000</option></select></label><label>¿A quién le ofrecerías primero tu programa de enero?<textarea name="primero" required></textarea></label><label>¿Qué te gustaría lograr en enero?<textarea name="lograr" required></textarea></label><input type="hidden" id="wa" value="Hola Javo, agendé mi llamada de regalo. Mis respuestas:"><button class="b" type="submit">Enviarme mis respuestas por WhatsApp</button><p class="p">Se abre WhatsApp con tus respuestas listas. No se guarda nada en esta página.</p></form><section class="c"><p class="n">Lo que viene</p><ol><li><b>1</b><span>Confirmas por WhatsApp y me envías tus respuestas.</span></li><li><b>2</b><span>Preparo tu regalo con lo que me contaste. Si necesito algo más, te lo pregunto por WhatsApp.</span></li><li><b>3</b><span>Nos reunimos 30 minutos y te lo entrego.</span></li><li><b>4</b><span>Decides si seguimos trabajando juntos. Sin compromiso.</span></li></ol></section></main><script>(function(){var f=document.getElementById("f"),e=document.getElementById("e");f.addEventListener("submit",function(ev){ev.preventDefault();var d=new FormData(f),l=[];d.forEach(function(v,k){l.push("• "+f.querySelector("[name="+k+"]").closest("label").firstChild.textContent+" "+v)});var t=document.getElementById("wa").value+"\n"+l.join("\n");location.href="https://wa.me/5492944217689?text="+encodeURIComponent(t)})})();</script><script>
 /* Piel v19 para el resto del ecosistema (19 dic 2026). Tres cosas, sin tocar el contenido:
    1. En cada h1 y h2 la última parte queda sobre la caja dorada: lo que la página ya marcaba en cursiva (em, i),
